@@ -61,6 +61,57 @@ def operations_between(
     return operations
 
 
+def operations_between_v2(
+    old_memories: list[dict[str, Any]],
+    new_events: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Minimal V2 patch. Payloads contain only type, subject, relation, and object."""
+    old_active = {
+        (norm_text(memory["subject"]), norm_text(memory["relation"])): memory
+        for memory in active_memories(old_memories)
+    }
+    operations: list[dict[str, Any]] = []
+    for fact in latest_active_facts(new_events):
+        key = (norm_text(fact["subject"]), norm_text(fact["relation"]))
+        sources = list(fact["source_event_ids"])
+        content = {
+            "type": fact["type"],
+            "subject": fact["subject"],
+            "relation": fact["relation"],
+            "object": fact["object"],
+        }
+        previous = old_active.get(key)
+        if previous is None:
+            operations.append(
+                {
+                    "op": "add",
+                    "target_memory_id": None,
+                    "source_event_ids": sources,
+                    "payload": content,
+                }
+            )
+            continue
+        if fact_key(previous) == fact_key(fact):
+            continue
+        operations.append(
+            {
+                "op": "supersede",
+                "target_memory_id": previous["memory_id"],
+                "source_event_ids": sources,
+                "payload": {},
+            }
+        )
+        operations.append(
+            {
+                "op": "add",
+                "target_memory_id": previous["memory_id"],
+                "source_event_ids": sources,
+                "payload": content,
+            }
+        )
+    return operations
+
+
 def apply_operations(
     memories: list[dict[str, Any]],
     operations: list[dict[str, Any]],

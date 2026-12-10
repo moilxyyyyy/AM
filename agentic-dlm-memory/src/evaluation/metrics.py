@@ -173,6 +173,109 @@ def evidence_prf(predicted: set[str], gold: set[str]) -> dict[str, float]:
     return _prf(predicted, gold)
 
 
+def evidence_pair_set(memories: list[dict[str, Any]]) -> set[tuple[tuple[str, str, str], str]]:
+    pairs: set[tuple[tuple[str, str, str], str]] = set()
+    for memory in memories:
+        key = fact_key(memory)
+        for event_id in memory.get("source_event_ids") or []:
+            pairs.add((key, event_id))
+    return pairs
+
+
+def consolidation_metrics_v2(
+    predicted: list[dict[str, Any]],
+    gold: list[dict[str, Any]],
+    n_events: int,
+    unsupported_facts: int,
+) -> dict[str, float]:
+    scores = consolidation_metrics(predicted, gold, n_events)
+    evidence = _prf(evidence_pair_set(predicted), evidence_pair_set(gold))
+    scores.update(
+        {
+            "evidence_precision": evidence["precision"],
+            "evidence_recall": evidence["recall"],
+            "evidence_f1": evidence["f1"],
+            "unsupported_fact_rate": (
+                unsupported_facts / len(predicted) if predicted else 0.0
+            ),
+        }
+    )
+    return scores
+
+
+def _operation_identity(operation: dict[str, Any]) -> tuple[Any, ...]:
+    payload = operation.get("payload") or {}
+    if not isinstance(payload, dict):
+        payload = {}
+    return (
+        operation.get("op"),
+        operation.get("target_memory_id"),
+        tuple(operation.get("source_event_ids") or []),
+        tuple(sorted((str(key), payload[key]) for key in payload)),
+    )
+
+
+def _state_tuple(memory: dict[str, Any]) -> tuple[Any, ...]:
+    return (
+        memory.get("memory_id"),
+        memory.get("version"),
+        memory.get("status"),
+        memory.get("type"),
+        memory.get("subject"),
+        memory.get("relation"),
+        memory.get("object"),
+        memory.get("valid_from"),
+        memory.get("valid_to"),
+        tuple(memory.get("source_event_ids") or []),
+    )
+
+
+def edit_metrics_v2(
+    old_memories: list[dict[str, Any]],
+    predicted_ops: list[dict[str, Any]],
+    gold_ops: list[dict[str, Any]],
+    predicted_state: list[dict[str, Any]],
+    gold_state: list[dict[str, Any]],
+    new_event_ids: set[str],
+) -> dict[str, float]:
+    """V1 edit metrics plus strict patch and final-state comparisons.
+
+    update_exact_match stays the older bag-of-semantic-ops score.
+    strict_patch_exact_match compares ordered op, target, source ids, and payload.
+    final_state_exact_match ignores confidence and links.
+    """
+    scores = edit_metrics(
+        old_memories,
+        predicted_ops,
+        gold_ops,
+        predicted_state,
+        gold_state,
+        new_event_ids,
+    )
+    operations = _prf(
+        set(_operation_identity(operation) for operation in predicted_ops),
+        set(_operation_identity(operation) for operation in gold_ops),
+    )
+    pred_active = {fact_key(memory) for memory in active_memories(predicted_state)}
+    gold_active = {fact_key(memory) for memory in active_memories(gold_state)}
+    scores.update(
+        {
+            "operation_precision": operations["precision"],
+            "operation_recall": operations["recall"],
+            "operation_f1": operations["f1"],
+            "strict_patch_exact_match": 1.0 if predicted_ops == gold_ops else 0.0,
+            "final_active_fact_exact_match": 1.0 if pred_active == gold_active else 0.0,
+            "final_state_exact_match": (
+                1.0
+                if sorted(_state_tuple(memory) for memory in predicted_state)
+                == sorted(_state_tuple(memory) for memory in gold_state)
+                else 0.0
+            ),
+        }
+    )
+    return scores
+
+
 def mean_metrics(rows: list[dict[str, float]]) -> dict[str, float]:
     if not rows:
         return {}
