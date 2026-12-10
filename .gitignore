@@ -1,5 +1,8 @@
-# 基座权重约 47GB，超过 Gitee 仓库容量。
-models/
+# 只忽略仓库根目录里的基座权重和词表。不要写成 models/，否则 src/models 和 dLLM 的模型源码也会被排除。
+# 权重目录里随仓库附带的 .py 仍是代码，单独放行。
+/models/**
+!/models/**/
+!/models/**/*.py
 .cache/
 .tmp/
 
