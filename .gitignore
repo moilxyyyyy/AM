@@ -1,0 +1,15 @@
+# 基座权重约 47GB，超过 Gitee 仓库容量。
+models/
+.cache/
+.tmp/
+
+# LoRA 权重单文件 154MB，超过 Gitee 普通仓库 100MB 单文件限制。
+**/*.safetensors
+
+# 缓存与第三方演示动图，不参与实验复现。
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+**/*.egg-info/
+**/*.gif
+**/.lock

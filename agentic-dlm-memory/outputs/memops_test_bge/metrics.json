@@ -1,0 +1,325 @@
+{
+  "abstract": {
+    "no_memory": {
+      "compression_ratio": 0.0,
+      "event_coverage": 0.0,
+      "evidence_attribution_accuracy": 0.0,
+      "fact_f1": 0.0,
+      "fact_precision": 0.0,
+      "fact_recall": 0.0,
+      "n": 110,
+      "redundancy": 0.0
+    },
+    "oracle": {
+      "compression_ratio": 0.3333333333333332,
+      "event_coverage": 1.0,
+      "evidence_attribution_accuracy": 1.0,
+      "fact_f1": 1.0,
+      "fact_precision": 1.0,
+      "fact_recall": 1.0,
+      "n": 110,
+      "redundancy": 0.0
+    },
+    "structured_rule": {
+      "compression_ratio": 0.3333333333333332,
+      "event_coverage": 1.0,
+      "evidence_attribution_accuracy": 1.0,
+      "fact_f1": 1.0,
+      "fact_precision": 1.0,
+      "fact_recall": 1.0,
+      "n": 110,
+      "redundancy": 0.0
+    }
+  },
+  "dense_backend": "faiss",
+  "gold_validation_errors": 0,
+  "n_chunks": 220,
+  "n_events_stored": 1650,
+  "n_samples": 440,
+  "notes": {
+    "stage4": "not started; text DLM gains are the precondition",
+    "stage5": "not started; needs LongMemEval-V2, AMA-Bench, or MemoryArena",
+    "structured_methods": "structured_latest, structured_edit, and structured_rule read simulator fields. They check the metric pipeline. They are not DLM or AR results."
+  },
+  "stage1_consolidation": {
+    "no_memory": {
+      "compression_ratio": 0.0,
+      "event_coverage": 0.0,
+      "evidence_attribution_accuracy": 0.0,
+      "fact_f1": 0.0,
+      "fact_precision": 0.0,
+      "fact_recall": 0.0,
+      "n": 110,
+      "redundancy": 0.0
+    },
+    "oracle": {
+      "compression_ratio": 0.3333333333333332,
+      "event_coverage": 1.0,
+      "evidence_attribution_accuracy": 1.0,
+      "fact_f1": 1.0,
+      "fact_precision": 1.0,
+      "fact_recall": 1.0,
+      "n": 110,
+      "redundancy": 0.0
+    },
+    "raw_store": {
+      "compression_ratio": 0.8333333333333326,
+      "event_coverage": 1.0,
+      "evidence_attribution_accuracy": 1.0,
+      "fact_f1": 0.7999999999999983,
+      "fact_precision": 0.6666666666666664,
+      "fact_recall": 1.0,
+      "n": 110,
+      "redundancy": 0.39999999999999913
+    },
+    "structured_latest": {
+      "compression_ratio": 0.3333333333333332,
+      "event_coverage": 1.0,
+      "evidence_attribution_accuracy": 1.0,
+      "fact_f1": 1.0,
+      "fact_precision": 1.0,
+      "fact_recall": 1.0,
+      "n": 110,
+      "redundancy": 0.0
+    }
+  },
+  "stage2_editing": {
+    "no_edit": {
+      "conflict_resolution_accuracy": 0.0,
+      "fact_f1": 0.5,
+      "n": 110,
+      "stale_fact_rate": 1.0,
+      "unchanged_fact_retention": 1.0,
+      "unsupported_edit_rate": 0.0,
+      "update_exact_match": 0.0
+    },
+    "oracle": {
+      "conflict_resolution_accuracy": 1.0,
+      "fact_f1": 1.0,
+      "n": 110,
+      "stale_fact_rate": 0.0,
+      "unchanged_fact_retention": 1.0,
+      "unsupported_edit_rate": 0.0,
+      "update_exact_match": 1.0
+    },
+    "structured_edit": {
+      "conflict_resolution_accuracy": 1.0,
+      "fact_f1": 1.0,
+      "n": 110,
+      "stale_fact_rate": 0.0,
+      "unchanged_fact_retention": 1.0,
+      "unsupported_edit_rate": 0.0,
+      "update_exact_match": 1.0
+    }
+  },
+  "stage3_by_query_type": {
+    "associative": {
+      "bm25": {
+        "evidence_precision": 0.0,
+        "evidence_recall": 0.0,
+        "mrr": 0.4220430107526882,
+        "n": 31,
+        "ndcg@8": 0.5685681886342308,
+        "recall@1": 0.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "dense": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 31,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "hybrid": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 31,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "lexical_select": {
+        "evidence_precision": 0.25806451612903225,
+        "evidence_recall": 0.25806451612903225,
+        "mrr": 0.25806451612903225,
+        "n": 31,
+        "ndcg@8": 0.25806451612903225,
+        "recall@1": 0.25806451612903225,
+        "recall@5": 0.25806451612903225,
+        "recall@8": 0.25806451612903225
+      },
+      "oracle": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 31,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      }
+    },
+    "direct": {
+      "bm25": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 37,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "dense": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 37,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "hybrid": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 37,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "lexical_select": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 37,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "oracle": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 37,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      }
+    },
+    "partial": {
+      "bm25": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 42,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "dense": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 42,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "hybrid": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 42,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "lexical_select": {
+        "evidence_precision": 0.8095238095238095,
+        "evidence_recall": 0.8095238095238095,
+        "mrr": 0.8095238095238095,
+        "n": 42,
+        "ndcg@8": 0.8095238095238095,
+        "recall@1": 0.8095238095238095,
+        "recall@5": 0.8095238095238095,
+        "recall@8": 0.8095238095238095
+      },
+      "oracle": {
+        "evidence_precision": 1.0,
+        "evidence_recall": 1.0,
+        "mrr": 1.0,
+        "n": 42,
+        "ndcg@8": 1.0,
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      }
+    }
+  },
+  "stage3_recall": {
+    "bm25": {
+      "evidence_precision": 0.7181818181818181,
+      "evidence_recall": 0.7181818181818181,
+      "mrr": 0.837121212121212,
+      "n": 110,
+      "ndcg@8": 0.8784146713423733,
+      "recall@1": 0.7181818181818181,
+      "recall@5": 1.0,
+      "recall@8": 1.0
+    },
+    "dense": {
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "mrr": 1.0,
+      "n": 110,
+      "ndcg@8": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@8": 1.0
+    },
+    "hybrid": {
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "mrr": 1.0,
+      "n": 110,
+      "ndcg@8": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@8": 1.0
+    },
+    "lexical_select": {
+      "evidence_precision": 0.7181818181818181,
+      "evidence_recall": 0.7181818181818181,
+      "mrr": 0.7181818181818181,
+      "n": 110,
+      "ndcg@8": 0.7181818181818181,
+      "recall@1": 0.7181818181818181,
+      "recall@5": 0.7181818181818181,
+      "recall@8": 0.7181818181818181
+    },
+    "oracle": {
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "mrr": 1.0,
+      "n": 110,
+      "ndcg@8": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@8": 1.0
+    }
+  }
+}

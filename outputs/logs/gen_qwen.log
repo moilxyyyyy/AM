@@ -1,0 +1,191 @@
+bash: /root/miniconda/envs/openvla/lib/libtinfo.so.6: no version information available (required by bash)
+writer=qwen split=dev selected=243 done=0 pending=243
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.24it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.24it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.19it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.26s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.10s/it]
+target_tokens {'n': 243, 'min': 132, 'p50': 445, 'p95': 522, 'max': 526}
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+progress 4/243 batch_s=5.4 elapsed_min=0.1
+ABSTRACT n=4 json=0.250 schema=0.000 fact_f1=0.000 exact=nan
+progress 8/243 batch_s=2.4 elapsed_min=0.1
+ABSTRACT n=8 json=0.125 schema=0.000 fact_f1=0.000 exact=nan
+progress 12/243 batch_s=5.1 elapsed_min=0.2
+ABSTRACT n=12 json=0.333 schema=0.000 fact_f1=0.000 exact=nan
+progress 16/243 batch_s=2.4 elapsed_min=0.3
+ABSTRACT n=16 json=0.375 schema=0.000 fact_f1=0.000 exact=nan
+progress 20/243 batch_s=2.2 elapsed_min=0.3
+ABSTRACT n=20 json=0.450 schema=0.000 fact_f1=0.000 exact=nan
+progress 24/243 batch_s=2.2 elapsed_min=0.3
+ABSTRACT n=24 json=0.458 schema=0.000 fact_f1=0.000 exact=nan
+progress 28/243 batch_s=2.5 elapsed_min=0.4
+ABSTRACT n=28 json=0.500 schema=0.000 fact_f1=0.000 exact=nan
+progress 32/243 batch_s=2.2 elapsed_min=0.4
+ABSTRACT n=32 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 36/243 batch_s=2.2 elapsed_min=0.4
+ABSTRACT n=36 json=0.444 schema=0.000 fact_f1=0.000 exact=nan
+progress 40/243 batch_s=2.3 elapsed_min=0.5
+ABSTRACT n=40 json=0.425 schema=0.000 fact_f1=0.000 exact=nan
+progress 44/243 batch_s=2.5 elapsed_min=0.5
+ABSTRACT n=44 json=0.432 schema=0.000 fact_f1=0.000 exact=nan
+progress 48/243 batch_s=2.1 elapsed_min=0.6
+ABSTRACT n=48 json=0.396 schema=0.000 fact_f1=0.000 exact=nan
+progress 52/243 batch_s=2.3 elapsed_min=0.6
+ABSTRACT n=52 json=0.423 schema=0.000 fact_f1=0.000 exact=nan
+progress 56/243 batch_s=2.2 elapsed_min=0.6
+ABSTRACT n=56 json=0.429 schema=0.000 fact_f1=0.000 exact=nan
+progress 60/243 batch_s=2.1 elapsed_min=0.7
+ABSTRACT n=60 json=0.433 schema=0.000 fact_f1=0.000 exact=nan
+progress 64/243 batch_s=2.4 elapsed_min=0.7
+ABSTRACT n=64 json=0.453 schema=0.000 fact_f1=0.000 exact=nan
+progress 68/243 batch_s=2.1 elapsed_min=0.7
+ABSTRACT n=68 json=0.456 schema=0.000 fact_f1=0.000 exact=nan
+progress 72/243 batch_s=2.6 elapsed_min=0.8
+ABSTRACT n=72 json=0.458 schema=0.000 fact_f1=0.000 exact=nan
+progress 76/243 batch_s=2.4 elapsed_min=0.8
+ABSTRACT n=76 json=0.461 schema=0.000 fact_f1=0.000 exact=nan
+progress 80/243 batch_s=2.3 elapsed_min=0.9
+ABSTRACT n=80 json=0.475 schema=0.000 fact_f1=0.000 exact=nan
+progress 84/243 batch_s=8.1 elapsed_min=1.0
+CONSOLIDATE n=3 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 88/243 batch_s=8.4 elapsed_min=1.1
+CONSOLIDATE n=7 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 92/243 batch_s=8.2 elapsed_min=1.3
+CONSOLIDATE n=11 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 96/243 batch_s=8.9 elapsed_min=1.4
+CONSOLIDATE n=15 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 100/243 batch_s=7.8 elapsed_min=1.6
+CONSOLIDATE n=19 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 104/243 batch_s=7.7 elapsed_min=1.7
+CONSOLIDATE n=23 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 108/243 batch_s=8.2 elapsed_min=1.8
+CONSOLIDATE n=27 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 112/243 batch_s=7.4 elapsed_min=1.9
+CONSOLIDATE n=31 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 116/243 batch_s=7.6 elapsed_min=2.1
+CONSOLIDATE n=35 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 120/243 batch_s=7.8 elapsed_min=2.2
+CONSOLIDATE n=39 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 124/243 batch_s=7.6 elapsed_min=2.3
+CONSOLIDATE n=43 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 128/243 batch_s=8.6 elapsed_min=2.5
+CONSOLIDATE n=47 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 132/243 batch_s=9.9 elapsed_min=2.6
+CONSOLIDATE n=51 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 136/243 batch_s=8.9 elapsed_min=2.8
+CONSOLIDATE n=55 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 140/243 batch_s=8.9 elapsed_min=2.9
+CONSOLIDATE n=59 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 144/243 batch_s=9.7 elapsed_min=3.1
+CONSOLIDATE n=63 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 148/243 batch_s=7.8 elapsed_min=3.2
+CONSOLIDATE n=67 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 152/243 batch_s=7.6 elapsed_min=3.3
+CONSOLIDATE n=71 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 156/243 batch_s=7.9 elapsed_min=3.5
+CONSOLIDATE n=75 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 160/243 batch_s=7.5 elapsed_min=3.6
+CONSOLIDATE n=79 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 164/243 batch_s=17.2 elapsed_min=3.9
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=2 json=1.000 schema=0.000 fact_f1=0.857 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 168/243 batch_s=16.2 elapsed_min=4.2
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=6 json=1.000 schema=0.167 fact_f1=0.702 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 172/243 batch_s=16.3 elapsed_min=4.4
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=10 json=1.000 schema=0.300 fact_f1=0.680 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 176/243 batch_s=12.5 elapsed_min=4.6
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=14 json=1.000 schema=0.286 fact_f1=0.703 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 180/243 batch_s=16.9 elapsed_min=4.9
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=18 json=1.000 schema=0.222 fact_f1=0.720 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 184/243 batch_s=12.2 elapsed_min=5.1
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=22 json=1.000 schema=0.273 fact_f1=0.723 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 188/243 batch_s=15.9 elapsed_min=5.4
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=26 json=1.000 schema=0.269 fact_f1=0.718 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 192/243 batch_s=16.0 elapsed_min=5.7
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=30 json=1.000 schema=0.267 fact_f1=0.730 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 196/243 batch_s=17.5 elapsed_min=6.0
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=34 json=1.000 schema=0.235 fact_f1=0.734 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 200/243 batch_s=16.6 elapsed_min=6.2
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=38 json=1.000 schema=0.237 fact_f1=0.727 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 204/243 batch_s=13.2 elapsed_min=6.4
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=42 json=1.000 schema=0.214 fact_f1=0.722 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 208/243 batch_s=11.1 elapsed_min=6.6
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=46 json=1.000 schema=0.196 fact_f1=0.719 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 212/243 batch_s=15.8 elapsed_min=6.9
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=50 json=1.000 schema=0.200 fact_f1=0.719 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 216/243 batch_s=19.5 elapsed_min=7.2
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=54 json=0.981 schema=0.185 fact_f1=0.716 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 220/243 batch_s=13.8 elapsed_min=7.5
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=58 json=0.983 schema=0.190 fact_f1=0.714 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 224/243 batch_s=12.2 elapsed_min=7.7
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=62 json=0.984 schema=0.194 fact_f1=0.709 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 228/243 batch_s=15.0 elapsed_min=7.9
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=66 json=0.985 schema=0.182 fact_f1=0.710 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 232/243 batch_s=18.6 elapsed_min=8.2
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=70 json=0.986 schema=0.186 fact_f1=0.708 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 236/243 batch_s=16.1 elapsed_min=8.5
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=74 json=0.986 schema=0.203 fact_f1=0.713 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 240/243 batch_s=16.3 elapsed_min=8.8
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=78 json=0.987 schema=0.218 fact_f1=0.706 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+progress 243/243 batch_s=15.7 elapsed_min=9.0
+CONSOLIDATE n=81 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+EDIT n=81 json=0.988 schema=0.235 fact_f1=0.704 exact=0.000
+ABSTRACT n=81 json=0.469 schema=0.000 fact_f1=0.000 exact=nan
+generative eval done

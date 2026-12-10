@@ -1,0 +1,432 @@
+bash: /root/miniconda/envs/openvla/lib/libtinfo.so.6: no version information available (required by bash)
+waiting for dllm, data, and Dream-v0-Base-7B
+bash: /root/miniconda/envs/openvla/lib/libtinfo.so.6: no version information available (required by bash)
+waiting for dllm, data, and Dream-v0-Base-7B
+already patched: /data/lxy/agent_memory/third_party/dllm/dllm/data/utils.py
+[38;5;110m[2026-12-09 08:37:45 [38;5;174mINFO [38;5;109mdllm.utils.configs/75-MainProcess[38;5;110m] [0mtraining_args.group_by_length=True: preprocessing may take some time after `trainer.train()` starts.
+
+===== Parsed arguments =====
+model_args:
+{'model_name_or_path': '/data/lxy/agent_memory/models/Dream-v0-Base-7B',
+ 'dtype': 'bfloat16',
+ 'load_in_4bit': False,
+ 'attn_implementation': None,
+ 'lora': True,
+ 'target_modules': 'all-linear',
+ 'r': 16,
+ 'lora_alpha': 32,
+ 'lora_dropout': 0.05,
+ 'bias': 'none',
+ 'modules_to_save': None}
+data_args:
+{'dataset_args': '/data/lxy/agent_memory/agentic-dlm-memory/data/memops_train/sft',
+ 'num_proc': 8,
+ 'disable_caching': False,
+ 'max_length': 2048,
+ 'truncation': 'right',
+ 'load_preprocessed_data': False,
+ 'mask_prompt_loss': True,
+ 'perbatch_cutoff': True,
+ 'resp_cutoff_ratio': 0.0}
+training_args:
+{'output_dir': '/data/lxy/agent_memory/agentic-dlm-memory/outputs/dream-memory-multitask/seed_42',
+ 'overwrite_output_dir': True,
+ 'do_train': False,
+ 'do_eval': True,
+ 'do_predict': False,
+ 'eval_strategy': <IntervalStrategy.EPOCH: 'epoch'>,
+ 'prediction_loss_only': False,
+ 'per_device_train_batch_size': 2,
+ 'per_device_eval_batch_size': 2,
+ 'per_gpu_train_batch_size': None,
+ 'per_gpu_eval_batch_size': None,
+ 'gradient_accumulation_steps': 8,
+ 'eval_accumulation_steps': None,
+ 'eval_delay': 0,
+ 'torch_empty_cache_steps': None,
+ 'learning_rate': 5e-05,
+ 'weight_decay': 0.0,
+ 'adam_beta1': 0.9,
+ 'adam_beta2': 0.999,
+ 'adam_epsilon': 1e-08,
+ 'max_grad_norm': 1.0,
+ 'num_train_epochs': 1.0,
+ 'max_steps': -1,
+ 'lr_scheduler_type': <SchedulerType.COSINE: 'cosine'>,
+ 'lr_scheduler_kwargs': {},
+ 'warmup_ratio': 0.03,
+ 'warmup_steps': 0,
+ 'log_level': 'passive',
+ 'log_level_replica': 'warning',
+ 'log_on_each_node': True,
+ 'logging_dir': '/data/lxy/agent_memory/agentic-dlm-memory/outputs/dream-memory-multitask/seed_42/runs/Dec09_08-37-44_61c52446bccd',
+ 'logging_strategy': <IntervalStrategy.STEPS: 'steps'>,
+ 'logging_first_step': False,
+ 'logging_steps': 5,
+ 'logging_nan_inf_filter': True,
+ 'save_strategy': <SaveStrategy.EPOCH: 'epoch'>,
+ 'save_steps': 0.1,
+ 'save_total_limit': 2,
+ 'save_safetensors': True,
+ 'save_on_each_node': False,
+ 'save_only_model': True,
+ 'restore_callback_states_from_checkpoint': False,
+ 'no_cuda': False,
+ 'use_cpu': False,
+ 'use_mps_device': False,
+ 'seed': 42,
+ 'data_seed': None,
+ 'jit_mode_eval': False,
+ 'bf16': True,
+ 'fp16': False,
+ 'fp16_opt_level': 'O1',
+ 'half_precision_backend': 'auto',
+ 'bf16_full_eval': False,
+ 'fp16_full_eval': False,
+ 'tf32': None,
+ 'local_rank': 0,
+ 'ddp_backend': None,
+ 'tpu_num_cores': None,
+ 'tpu_metrics_debug': False,
+ 'debug': [],
+ 'dataloader_drop_last': False,
+ 'eval_steps': 0.1,
+ 'dataloader_num_workers': 0,
+ 'dataloader_prefetch_factor': None,
+ 'past_index': -1,
+ 'run_name': '/data/lxy/agent_memory/agentic-dlm-memory/outputs/dream-memory-multitask/seed_42',
+ 'disable_tqdm': False,
+ 'remove_unused_columns': False,
+ 'label_names': None,
+ 'load_best_model_at_end': False,
+ 'metric_for_best_model': None,
+ 'greater_is_better': None,
+ 'ignore_data_skip': False,
+ 'fsdp': [],
+ 'fsdp_min_num_params': 0,
+ 'fsdp_config': {'min_num_params': 0,
+                 'xla': False,
+                 'xla_fsdp_v2': False,
+                 'xla_fsdp_grad_ckpt': False},
+ 'fsdp_transformer_layer_cls_to_wrap': None,
+ 'accelerator_config': {'split_batches': False,
+                        'dispatch_batches': None,
+                        'even_batches': True,
+                        'use_seedable_sampler': True,
+                        'non_blocking': False,
+                        'gradient_accumulation_kwargs': None,
+                        'use_configured_state': False},
+ 'parallelism_config': None,
+ 'deepspeed': None,
+ 'label_smoothing_factor': 0.0,
+ 'optim': <OptimizerNames.ADAMW_TORCH: 'adamw_torch'>,
+ 'optim_args': None,
+ 'adafactor': False,
+ 'group_by_length': True,
+ 'length_column_name': 'length',
+ 'report_to': [],
+ 'project': 'huggingface',
+ 'trackio_space_id': 'trackio',
+ 'ddp_find_unused_parameters': None,
+ 'ddp_bucket_cap_mb': None,
+ 'ddp_broadcast_buffers': None,
+ 'dataloader_pin_memory': True,
+ 'dataloader_persistent_workers': False,
+ 'skip_memory_metrics': True,
+ 'use_legacy_prediction_loop': False,
+ 'push_to_hub': False,
+ 'resume_from_checkpoint': None,
+ 'hub_model_id': None,
+ 'hub_strategy': <HubStrategy.EVERY_SAVE: 'every_save'>,
+ 'hub_token': None,
+ 'hub_private_repo': None,
+ 'hub_always_push': False,
+ 'hub_revision': None,
+ 'gradient_checkpointing': False,
+ 'gradient_checkpointing_kwargs': None,
+ 'include_inputs_for_metrics': False,
+ 'include_for_metrics': [],
+ 'eval_do_concat_batches': True,
+ 'fp16_backend': 'auto',
+ 'push_to_hub_model_id': None,
+ 'push_to_hub_organization': None,
+ 'push_to_hub_token': None,
+ '_n_gpu': 1,
+ 'mp_parameters': '',
+ 'auto_find_batch_size': False,
+ 'full_determinism': False,
+ 'torchdynamo': None,
+ 'ray_scope': 'last',
+ 'ddp_timeout': 1800,
+ 'torch_compile': False,
+ 'torch_compile_backend': None,
+ 'torch_compile_mode': None,
+ 'include_tokens_per_second': False,
+ 'include_num_input_tokens_seen': 'no',
+ 'neftune_noise_alpha': None,
+ 'optim_target_modules': None,
+ 'batch_eval_metrics': False,
+ 'eval_on_start': False,
+ 'use_liger_kernel': False,
+ 'liger_kernel_config': None,
+ 'eval_use_gather_object': False,
+ 'average_tokens_across_devices': True,
+ 'time_epsilon': 0.001,
+ 'loss_weight_type': 'cart[geo_p:0.3]',
+ 'loss_norm_type': 'token',
+ 'right_shift_logits': True}
+============================
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:06<00:19,  6.40s/it]Loading checkpoint shards:  25%|██▌       | 1/4 [00:03<00:09,  3.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:09<00:09,  4.67s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:06<00:06,  3.06s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:12<00:03,  3.80s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:12<00:00,  2.42s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:12<00:00,  3.23s/it]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:09<00:02,  2.98s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.07s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.42s/it]
+PeftModel(
+  (base_model): LoraModel(
+    (model): DreamModel(
+      (model): DreamBaseModel(
+        (embed_tokens): Embedding(152064, 3584, padding_idx=151643)
+        (layers): ModuleList(
+          (0-27): 28 x DreamDecoderLayer(
+            (self_attn): DreamSdpaAttention(
+              (q_proj): lora.Linear(
+                (base_layer): Linear(in_features=3584, out_features=3584, bias=True)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=3584, out_features=16, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=16, out_features=3584, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (k_proj): lora.Linear(
+                (base_layer): Linear(in_features=3584, out_features=512, bias=True)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=3584, out_features=16, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=16, out_features=512, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (v_proj): lora.Linear(
+                (base_layer): Linear(in_features=3584, out_features=512, bias=True)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=3584, out_features=16, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=16, out_features=512, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (o_proj): lora.Linear(
+                (base_layer): Linear(in_features=3584, out_features=3584, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=3584, out_features=16, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=16, out_features=3584, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (rotary_emb): DreamRotaryEmbedding()
+            )
+            (mlp): DreamMLP(
+              (gate_proj): lora.Linear(
+                (base_layer): Linear(in_features=3584, out_features=18944, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=3584, out_features=16, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=16, out_features=18944, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (up_proj): lora.Linear(
+                (base_layer): Linear(in_features=3584, out_features=18944, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=3584, out_features=16, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=16, out_features=18944, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (down_proj): lora.Linear(
+                (base_layer): Linear(in_features=18944, out_features=3584, bias=False)
+                (lora_dropout): ModuleDict(
+                  (default): Dropout(p=0.05, inplace=False)
+                )
+                (lora_A): ModuleDict(
+                  (default): Linear(in_features=18944, out_features=16, bias=False)
+                )
+                (lora_B): ModuleDict(
+                  (default): Linear(in_features=16, out_features=3584, bias=False)
+                )
+                (lora_embedding_A): ParameterDict()
+                (lora_embedding_B): ParameterDict()
+                (lora_magnitude_vector): ModuleDict()
+              )
+              (act_fn): SiLUActivation()
+            )
+            (input_layernorm): DreamRMSNorm((3584,), eps=1e-06)
+            (post_attention_layernorm): DreamRMSNorm((3584,), eps=1e-06)
+          )
+        )
+        (norm): DreamRMSNorm((3584,), eps=1e-06)
+        (rotary_emb): DreamRotaryEmbedding()
+      )
+      (lm_head): Linear(in_features=3584, out_features=152064, bias=False)
+    )
+  )
+)
+trainable params: 40,370,176 || all params: 7,655,986,688 || trainable%: 0.5273
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 2000 examples [00:01, 1651.94 examples/s]Generating train split: 2000 examples [00:01, 1651.46 examples/s]
+Generating test split: 0 examples [00:00, ? examples/s]Generating test split: 324 examples [00:00, 52574.84 examples/s]
+Mapping dataset to SFT format (num_proc=8):   0%|          | 0/2000 [00:00<?, ? examples/s]Mapping dataset to SFT format (num_proc=8):   0%|          | 7/2000 [00:02<11:18,  2.94 examples/s]Mapping dataset to SFT format (num_proc=8):   2%|▏         | 31/2000 [00:02<02:00, 16.28 examples/s]Mapping dataset to SFT format (num_proc=8):   3%|▎         | 54/2000 [00:02<01:00, 32.15 examples/s]Mapping dataset to SFT format (num_proc=8):   4%|▍         | 78/2000 [00:02<00:36, 52.02 examples/s]Mapping dataset to SFT format (num_proc=8):   5%|▌         | 104/2000 [00:02<00:24, 76.53 examples/s]Mapping dataset to SFT format (num_proc=8):   6%|▋         | 130/2000 [00:02<00:18, 102.26 examples/s]Mapping dataset to SFT format (num_proc=8):   8%|▊         | 156/2000 [00:03<00:14, 128.12 examples/s]Mapping dataset to SFT format (num_proc=8):   9%|▉         | 182/2000 [00:03<00:11, 152.02 examples/s]Mapping dataset to SFT format (num_proc=8):  10%|█         | 208/2000 [00:03<00:10, 173.22 examples/s]Mapping dataset to SFT format (num_proc=8):  12%|█▏        | 234/2000 [00:03<00:09, 190.97 examples/s]Mapping dataset to SFT format (num_proc=8):  13%|█▎        | 269/2000 [00:04<00:24, 70.04 examples/s] Mapping dataset to SFT format (num_proc=8):  15%|█▍        | 295/2000 [00:04<00:19, 87.59 examples/s]Mapping dataset to SFT format (num_proc=8):  17%|█▋        | 334/2000 [00:04<00:14, 116.14 examples/s]Mapping dataset to SFT format (num_proc=8):  18%|█▊        | 360/2000 [00:04<00:12, 135.21 examples/s]Mapping dataset to SFT format (num_proc=8):  20%|█▉        | 397/2000 [00:04<00:10, 158.81 examples/s]Mapping dataset to SFT format (num_proc=8):  21%|██        | 423/2000 [00:05<00:10, 148.78 examples/s]Mapping dataset to SFT format (num_proc=8):  22%|██▏       | 447/2000 [00:05<00:11, 138.24 examples/s]Mapping dataset to SFT format (num_proc=8):  23%|██▎       | 465/2000 [00:05<00:11, 132.69 examples/s]Mapping dataset to SFT format (num_proc=8):  24%|██▍       | 483/2000 [00:05<00:11, 129.00 examples/s]Mapping dataset to SFT format (num_proc=8):  25%|██▌       | 500/2000 [00:05<00:15, 97.47 examples/s] Mapping dataset to SFT format (num_proc=8):  26%|██▌       | 516/2000 [00:06<00:19, 76.91 examples/s]Mapping dataset to SFT format (num_proc=8):  26%|██▋       | 528/2000 [00:06<00:17, 82.88 examples/s]Mapping dataset to SFT format (num_proc=8):  27%|██▋       | 540/2000 [00:06<00:16, 88.30 examples/s]Mapping dataset to SFT format (num_proc=8):  28%|██▊       | 552/2000 [00:06<00:15, 94.40 examples/s]Mapping dataset to SFT format (num_proc=8):  28%|██▊       | 564/2000 [00:06<00:14, 98.32 examples/s]Mapping dataset to SFT format (num_proc=8):  29%|██▉       | 582/2000 [00:06<00:13, 105.48 examples/s]Mapping dataset to SFT format (num_proc=8):  30%|██▉       | 594/2000 [00:06<00:13, 108.07 examples/s]Mapping dataset to SFT format (num_proc=8):  30%|███       | 606/2000 [00:07<00:12, 108.96 examples/s]Mapping dataset to SFT format (num_proc=8):  31%|███       | 618/2000 [00:07<00:12, 110.91 examples/s]Mapping dataset to SFT format (num_proc=8):  32%|███▏      | 630/2000 [00:07<00:12, 112.54 examples/s]Mapping dataset to SFT format (num_proc=8):  32%|███▏      | 642/2000 [00:07<00:11, 113.77 examples/s]Mapping dataset to SFT format (num_proc=8):  33%|███▎      | 654/2000 [00:07<00:11, 115.00 examples/s]Mapping dataset to SFT format (num_proc=8):  33%|███▎      | 666/2000 [00:07<00:11, 115.84 examples/s]Mapping dataset to SFT format (num_proc=8):  34%|███▍      | 678/2000 [00:07<00:11, 115.13 examples/s]Mapping dataset to SFT format (num_proc=8):  34%|███▍      | 690/2000 [00:07<00:11, 115.64 examples/s]Mapping dataset to SFT format (num_proc=8):  35%|███▌      | 704/2000 [00:07<00:10, 120.82 examples/s]Mapping dataset to SFT format (num_proc=8):  36%|███▌      | 720/2000 [00:07<00:09, 130.02 examples/s]Mapping dataset to SFT format (num_proc=8):  37%|███▋      | 739/2000 [00:08<00:08, 142.46 examples/s]Mapping dataset to SFT format (num_proc=8):  38%|███▊      | 765/2000 [00:08<00:07, 167.34 examples/s]Mapping dataset to SFT format (num_proc=8):  39%|███▉      | 783/2000 [00:08<00:08, 144.50 examples/s]Mapping dataset to SFT format (num_proc=8):  40%|████      | 801/2000 [00:08<00:08, 133.25 examples/s]Mapping dataset to SFT format (num_proc=8):  41%|████      | 819/2000 [00:08<00:09, 125.00 examples/s]Mapping dataset to SFT format (num_proc=8):  42%|████▏     | 837/2000 [00:08<00:09, 122.02 examples/s]Mapping dataset to SFT format (num_proc=8):  43%|████▎     | 855/2000 [00:08<00:09, 119.97 examples/s]Mapping dataset to SFT format (num_proc=8):  44%|████▎     | 873/2000 [00:09<00:09, 117.23 examples/s]Mapping dataset to SFT format (num_proc=8):  44%|████▍     | 885/2000 [00:09<00:09, 116.92 examples/s]Mapping dataset to SFT format (num_proc=8):  45%|████▌     | 901/2000 [00:09<00:09, 110.57 examples/s]Mapping dataset to SFT format (num_proc=8):  46%|████▌     | 918/2000 [00:09<00:09, 111.35 examples/s]Mapping dataset to SFT format (num_proc=8):  47%|████▋     | 933/2000 [00:09<00:09, 112.50 examples/s]Mapping dataset to SFT format (num_proc=8):  47%|████▋     | 946/2000 [00:09<00:09, 114.22 examples/s]Mapping dataset to SFT format (num_proc=8):  48%|████▊     | 966/2000 [00:09<00:07, 132.53 examples/s]Mapping dataset to SFT format (num_proc=8):  49%|████▉     | 986/2000 [00:10<00:06, 145.23 examples/s]Mapping dataset to SFT format (num_proc=8):  50%|█████     | 1006/2000 [00:10<00:06, 156.49 examples/s]Mapping dataset to SFT format (num_proc=8):  51%|█████▏    | 1027/2000 [00:10<00:05, 168.55 examples/s]Mapping dataset to SFT format (num_proc=8):  52%|█████▏    | 1049/2000 [00:10<00:05, 181.01 examples/s]Mapping dataset to SFT format (num_proc=8):  53%|█████▎    | 1069/2000 [00:10<00:06, 151.31 examples/s]Mapping dataset to SFT format (num_proc=8):  54%|█████▍    | 1089/2000 [00:10<00:07, 125.63 examples/s]Mapping dataset to SFT format (num_proc=8):  55%|█████▌    | 1108/2000 [00:10<00:07, 116.55 examples/s]Mapping dataset to SFT format (num_proc=8):  56%|█████▌    | 1123/2000 [00:11<00:11, 78.68 examples/s] Mapping dataset to SFT format (num_proc=8):  58%|█████▊    | 1166/2000 [00:11<00:06, 130.24 examples/s]Mapping dataset to SFT format (num_proc=8):  60%|█████▉    | 1191/2000 [00:11<00:05, 144.82 examples/s]Mapping dataset to SFT format (num_proc=8):  61%|██████    | 1211/2000 [00:11<00:05, 153.27 examples/s]Mapping dataset to SFT format (num_proc=8):  62%|██████▏   | 1231/2000 [00:11<00:04, 160.25 examples/s]Mapping dataset to SFT format (num_proc=8):  63%|██████▎   | 1251/2000 [00:11<00:04, 164.53 examples/s]Mapping dataset to SFT format (num_proc=8):  64%|██████▎   | 1271/2000 [00:12<00:04, 169.69 examples/s]Mapping dataset to SFT format (num_proc=8):  65%|██████▍   | 1291/2000 [00:12<00:04, 175.96 examples/s]Mapping dataset to SFT format (num_proc=8):  66%|██████▌   | 1310/2000 [00:12<00:03, 174.97 examples/s]Mapping dataset to SFT format (num_proc=8):  66%|██████▋   | 1330/2000 [00:12<00:03, 168.97 examples/s]Mapping dataset to SFT format (num_proc=8):  68%|██████▊   | 1350/2000 [00:12<00:03, 175.46 examples/s]Mapping dataset to SFT format (num_proc=8):  68%|██████▊   | 1370/2000 [00:12<00:04, 135.90 examples/s]Mapping dataset to SFT format (num_proc=8):  70%|██████▉   | 1391/2000 [00:12<00:05, 120.82 examples/s]Mapping dataset to SFT format (num_proc=8):  70%|███████   | 1409/2000 [00:13<00:04, 119.19 examples/s]Mapping dataset to SFT format (num_proc=8):  71%|███████   | 1423/2000 [00:13<00:04, 118.13 examples/s]Mapping dataset to SFT format (num_proc=8):  72%|███████▏  | 1441/2000 [00:13<00:04, 122.81 examples/s]Mapping dataset to SFT format (num_proc=8):  73%|███████▎  | 1461/2000 [00:13<00:03, 139.95 examples/s]Mapping dataset to SFT format (num_proc=8):  74%|███████▍  | 1482/2000 [00:13<00:03, 155.18 examples/s]Mapping dataset to SFT format (num_proc=8):  75%|███████▌  | 1505/2000 [00:13<00:02, 173.19 examples/s]Mapping dataset to SFT format (num_proc=8):  76%|███████▋  | 1529/2000 [00:13<00:02, 190.66 examples/s]Mapping dataset to SFT format (num_proc=8):  78%|███████▊  | 1551/2000 [00:13<00:02, 181.95 examples/s]Mapping dataset to SFT format (num_proc=8):  79%|███████▊  | 1574/2000 [00:14<00:02, 144.42 examples/s]Mapping dataset to SFT format (num_proc=8):  80%|███████▉  | 1595/2000 [00:14<00:03, 127.12 examples/s]Mapping dataset to SFT format (num_proc=8):  80%|████████  | 1610/2000 [00:14<00:03, 117.62 examples/s]Mapping dataset to SFT format (num_proc=8):  81%|████████▏ | 1625/2000 [00:14<00:03, 118.11 examples/s]Mapping dataset to SFT format (num_proc=8):  82%|████████▏ | 1638/2000 [00:14<00:03, 118.18 examples/s]Mapping dataset to SFT format (num_proc=8):  83%|████████▎ | 1652/2000 [00:14<00:02, 122.71 examples/s]Mapping dataset to SFT format (num_proc=8):  83%|████████▎ | 1666/2000 [00:14<00:02, 124.10 examples/s]Mapping dataset to SFT format (num_proc=8):  84%|████████▍ | 1680/2000 [00:15<00:02, 124.35 examples/s]Mapping dataset to SFT format (num_proc=8):  85%|████████▌ | 1700/2000 [00:15<00:02, 143.08 examples/s]Mapping dataset to SFT format (num_proc=8):  86%|████████▌ | 1720/2000 [00:15<00:01, 154.49 examples/s]Mapping dataset to SFT format (num_proc=8):  87%|████████▋ | 1738/2000 [00:15<00:01, 156.40 examples/s]Mapping dataset to SFT format (num_proc=8):  88%|████████▊ | 1759/2000 [00:15<00:01, 163.11 examples/s]Mapping dataset to SFT format (num_proc=8):  89%|████████▉ | 1780/2000 [00:15<00:01, 171.99 examples/s]Mapping dataset to SFT format (num_proc=8):  90%|█████████ | 1801/2000 [00:15<00:01, 178.56 examples/s]Mapping dataset to SFT format (num_proc=8):  91%|█████████ | 1820/2000 [00:15<00:01, 170.04 examples/s]Mapping dataset to SFT format (num_proc=8):  92%|█████████▏| 1838/2000 [00:15<00:01, 150.37 examples/s]Mapping dataset to SFT format (num_proc=8):  93%|█████████▎| 1859/2000 [00:16<00:01, 130.60 examples/s]Mapping dataset to SFT format (num_proc=8):  94%|█████████▎| 1873/2000 [00:16<00:00, 129.92 examples/s]Mapping dataset to SFT format (num_proc=8):  94%|█████████▍| 1887/2000 [00:16<00:00, 130.13 examples/s]Mapping dataset to SFT format (num_proc=8):  95%|█████████▌| 1901/2000 [00:16<00:00, 130.16 examples/s]Mapping dataset to SFT format (num_proc=8):  96%|█████████▌| 1915/2000 [00:16<00:00, 129.58 examples/s]Mapping dataset to SFT format (num_proc=8):  96%|█████████▋| 1929/2000 [00:16<00:00, 130.12 examples/s]Mapping dataset to SFT format (num_proc=8):  97%|█████████▋| 1943/2000 [00:16<00:00, 130.43 examples/s]Mapping dataset to SFT format (num_proc=8):  98%|█████████▊| 1957/2000 [00:16<00:00, 129.49 examples/s]Mapping dataset to SFT format (num_proc=8):  99%|█████████▊| 1971/2000 [00:17<00:00, 127.78 examples/s]Mapping dataset to SFT format (num_proc=8):  99%|█████████▉| 1985/2000 [00:17<00:00, 128.14 examples/s]Mapping dataset to SFT format (num_proc=8): 100%|█████████▉| 1999/2000 [00:17<00:00, 128.65 examples/s]Mapping dataset to SFT format (num_proc=8): 100%|██████████| 2000/2000 [00:17<00:00, 114.63 examples/s]
+Mapping dataset to SFT format (num_proc=8):   0%|          | 0/324 [00:00<?, ? examples/s]Mapping dataset to SFT format (num_proc=8):   2%|▏         | 8/324 [00:02<01:38,  3.22 examples/s]Mapping dataset to SFT format (num_proc=8):  13%|█▎        | 41/324 [00:02<00:13, 20.26 examples/s]Mapping dataset to SFT format (num_proc=8):  18%|█▊        | 59/324 [00:04<00:17, 15.31 examples/s]Mapping dataset to SFT format (num_proc=8):  25%|██▌       | 82/324 [00:04<00:09, 25.01 examples/s]Mapping dataset to SFT format (num_proc=8):  30%|███       | 98/324 [00:06<00:13, 16.24 examples/s]Mapping dataset to SFT format (num_proc=8):  34%|███▍      | 110/324 [00:06<00:10, 20.47 examples/s]Mapping dataset to SFT format (num_proc=8):  38%|███▊      | 122/324 [00:06<00:07, 25.85 examples/s]Mapping dataset to SFT format (num_proc=8):  41%|████      | 133/324 [00:07<00:10, 18.00 examples/s]Mapping dataset to SFT format (num_proc=8):  45%|████▍     | 145/324 [00:07<00:07, 23.45 examples/s]Mapping dataset to SFT format (num_proc=8):  48%|████▊     | 157/324 [00:07<00:05, 30.31 examples/s]Mapping dataset to SFT format (num_proc=8):  52%|█████▏    | 167/324 [00:08<00:08, 18.13 examples/s]Mapping dataset to SFT format (num_proc=8):  55%|█████▍    | 177/324 [00:09<00:06, 23.04 examples/s]Mapping dataset to SFT format (num_proc=8):  58%|█████▊    | 187/324 [00:09<00:04, 28.99 examples/s]Mapping dataset to SFT format (num_proc=8):  61%|██████    | 197/324 [00:09<00:03, 35.77 examples/s]Mapping dataset to SFT format (num_proc=8):  64%|██████▍   | 207/324 [00:10<00:06, 18.50 examples/s]Mapping dataset to SFT format (num_proc=8):  67%|██████▋   | 217/324 [00:10<00:04, 23.74 examples/s]Mapping dataset to SFT format (num_proc=8):  72%|███████▏  | 232/324 [00:10<00:02, 33.42 examples/s]Mapping dataset to SFT format (num_proc=8):  75%|███████▍  | 242/324 [00:10<00:02, 40.19 examples/s]Mapping dataset to SFT format (num_proc=8):  78%|███████▊  | 253/324 [00:12<00:03, 20.82 examples/s]Mapping dataset to SFT format (num_proc=8):  83%|████████▎ | 268/324 [00:12<00:01, 29.29 examples/s]Mapping dataset to SFT format (num_proc=8):  88%|████████▊ | 284/324 [00:12<00:01, 38.97 examples/s]Mapping dataset to SFT format (num_proc=8):  90%|█████████ | 293/324 [00:13<00:01, 20.53 examples/s]Mapping dataset to SFT format (num_proc=8):  94%|█████████▎| 303/324 [00:13<00:00, 25.90 examples/s]Mapping dataset to SFT format (num_proc=8):  97%|█████████▋| 313/324 [00:13<00:00, 32.43 examples/s]Mapping dataset to SFT format (num_proc=8): 100%|██████████| 324/324 [00:13<00:00, 40.65 examples/s]Mapping dataset to SFT format (num_proc=8): 100%|██████████| 324/324 [00:13<00:00, 23.15 examples/s]
+Filtering samples with `prompt_len` <= 2048 (num_proc=8):   0%|          | 0/2000 [00:00<?, ? examples/s]Filtering samples with `prompt_len` <= 2048 (num_proc=8):  12%|█▎        | 250/2000 [00:00<00:01, 1084.02 examples/s]Filtering samples with `prompt_len` <= 2048 (num_proc=8): 100%|██████████| 2000/2000 [00:00<00:00, 4608.05 examples/s]
+Filtering samples with `prompt_len` <= 2048 (num_proc=8):   0%|          | 0/324 [00:00<?, ? examples/s]Filtering samples with `prompt_len` <= 2048 (num_proc=8):  13%|█▎        | 41/324 [00:00<00:01, 170.64 examples/s]Filtering samples with `prompt_len` <= 2048 (num_proc=8): 100%|██████████| 324/324 [00:00<00:00, 810.93 examples/s]
+Right-truncating samples to max_length=2048 (num_proc=8):   0%|          | 0/2000 [00:00<?, ? examples/s]Right-truncating samples to max_length=2048 (num_proc=8):  11%|█▏        | 228/2000 [00:00<00:01, 931.09 examples/s]Right-truncating samples to max_length=2048 (num_proc=8):  67%|██████▋   | 1333/2000 [00:00<00:00, 2262.30 examples/s]Right-truncating samples to max_length=2048 (num_proc=8):  79%|███████▉  | 1583/2000 [00:00<00:00, 2109.09 examples/s]Right-truncating samples to max_length=2048 (num_proc=8): 100%|██████████| 2000/2000 [00:00<00:00, 2052.00 examples/s]
+Right-truncating samples to max_length=2048 (num_proc=8):   0%|          | 0/324 [00:00<?, ? examples/s]Right-truncating samples to max_length=2048 (num_proc=8):  13%|█▎        | 41/324 [00:00<00:01, 164.30 examples/s]Right-truncating samples to max_length=2048 (num_proc=8):  51%|█████     | 164/324 [00:00<00:00, 239.86 examples/s]Right-truncating samples to max_length=2048 (num_proc=8):  75%|███████▌  | 244/324 [00:00<00:00, 324.08 examples/s]Right-truncating samples to max_length=2048 (num_proc=8): 100%|██████████| 324/324 [00:00<00:00, 334.08 examples/s]
+/data/lxy/agent_memory/third_party/dllm/dllm/core/trainers/mdlm.py:42: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `DreamTrainer.__init__`. Use `processing_class` instead.
+  super().__init__(args=args, *pargs, **kwargs)
+[38;5;110m[2026-12-09 08:39:10 [38;5;174mINFO [38;5;109m__main__/137-MainProcess[38;5;110m] [0mStart training...
+/data/lxy/agent_memory/third_party/dllm/dllm/core/trainers/mdlm.py:42: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `DreamTrainer.__init__`. Use `processing_class` instead.
+  super().__init__(args=args, *pargs, **kwargs)
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': 151665}.
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': 151665}.
+  0%|          | 0/63 [00:00<?, ?it/s][rank1]:[W1209 08:39:25.882746142 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[rank0]:[W1209 08:39:25.192805618 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+  2%|▏         | 1/63 [00:16<16:49, 16.29s/it]  3%|▎         | 2/63 [00:25<12:35, 12.39s/it]  5%|▍         | 3/63 [00:34<10:37, 10.62s/it]  6%|▋         | 4/63 [00:42<09:35,  9.75s/it]  8%|▊         | 5/63 [00:50<08:42,  9.01s/it]                                              {'loss': 0.2839, 'grad_norm': 4.348725318908691, 'learning_rate': 4.9867496890364726e-05, 'epoch': 0.08}
+  8%|▊         | 5/63 [00:50<08:42,  9.01s/it] 10%|▉         | 6/63 [00:58<08:02,  8.47s/it] 11%|█         | 7/63 [01:05<07:35,  8.13s/it] 13%|█▎        | 8/63 [01:12<07:13,  7.88s/it] 14%|█▍        | 9/63 [01:20<06:58,  7.75s/it] 16%|█▌        | 10/63 [01:27<06:41,  7.58s/it]                                               {'loss': 0.2674, 'grad_norm': 0.8845456838607788, 'learning_rate': 4.839292047601234e-05, 'epoch': 0.16}
+ 16%|█▌        | 10/63 [01:27<06:41,  7.58s/it] 17%|█▋        | 11/63 [01:34<06:28,  7.46s/it] 19%|█▉        | 12/63 [01:41<06:18,  7.42s/it] 21%|██        | 13/63 [01:49<06:11,  7.42s/it] 22%|██▏       | 14/63 [01:54<05:31,  6.76s/it] 24%|██▍       | 15/63 [01:59<04:54,  6.14s/it]                                               {'loss': 0.6015, 'grad_norm': 1.8717361688613892, 'learning_rate': 4.5375708437920284e-05, 'epoch': 0.24}
+ 24%|██▍       | 15/63 [01:59<04:54,  6.14s/it] 25%|██▌       | 16/63 [02:05<04:53,  6.25s/it] 27%|██▋       | 17/63 [02:14<05:19,  6.94s/it] 29%|██▊       | 18/63 [02:22<05:33,  7.42s/it] 30%|███       | 19/63 [02:31<05:40,  7.73s/it] 32%|███▏      | 20/63 [02:39<05:40,  7.92s/it]                                               {'loss': 0.2285, 'grad_norm': 0.5780097842216492, 'learning_rate': 4.101482946745439e-05, 'epoch': 0.32}
+ 32%|███▏      | 20/63 [02:39<05:40,  7.92s/it] 33%|███▎      | 21/63 [02:47<05:31,  7.89s/it] 35%|███▍      | 22/63 [02:55<05:18,  7.77s/it] 37%|███▋      | 23/63 [03:02<05:06,  7.67s/it] 38%|███▊      | 24/63 [03:10<04:57,  7.64s/it] 40%|███▉      | 25/63 [03:17<04:45,  7.52s/it]                                               {'loss': 0.2141, 'grad_norm': 0.8728052377700806, 'learning_rate': 3.5597859767746524e-05, 'epoch': 0.4}
+ 40%|███▉      | 25/63 [03:17<04:45,  7.52s/it] 41%|████▏     | 26/63 [03:24<04:34,  7.42s/it] 43%|████▎     | 27/63 [03:31<04:26,  7.41s/it] 44%|████▍     | 28/63 [03:38<04:10,  7.16s/it] 46%|████▌     | 29/63 [03:43<03:37,  6.40s/it] 48%|████▊     | 30/63 [03:47<03:13,  5.86s/it]                                               {'loss': 0.2977, 'grad_norm': 1.0386898517608643, 'learning_rate': 2.9482018970268393e-05, 'epoch': 0.48}
+ 48%|████▊     | 30/63 [03:47<03:13,  5.86s/it] 49%|████▉     | 31/63 [03:52<02:57,  5.54s/it] 51%|█████     | 32/63 [04:00<03:18,  6.40s/it] 52%|█████▏    | 33/63 [04:09<03:34,  7.16s/it] 54%|█████▍    | 34/63 [04:18<03:38,  7.53s/it] 56%|█████▌    | 35/63 [04:26<03:38,  7.80s/it]                                               {'loss': 0.2111, 'grad_norm': 0.6403648853302002, 'learning_rate': 2.3070613446833842e-05, 'epoch': 0.56}
+ 56%|█████▌    | 35/63 [04:26<03:38,  7.80s/it] 57%|█████▋    | 36/63 [04:34<03:29,  7.78s/it] 59%|█████▊    | 37/63 [04:41<03:19,  7.68s/it] 60%|██████    | 38/63 [04:49<03:10,  7.61s/it] 62%|██████▏   | 39/63 [04:56<03:01,  7.55s/it] 63%|██████▎   | 40/63 [05:03<02:51,  7.45s/it]                                               {'loss': 0.1303, 'grad_norm': 0.48830121755599976, 'learning_rate': 1.6786440452229134e-05, 'epoch': 0.64}
+ 63%|██████▎   | 40/63 [05:03<02:51,  7.45s/it] 65%|██████▌   | 41/63 [05:11<02:42,  7.37s/it] 67%|██████▋   | 42/63 [05:18<02:33,  7.31s/it] 68%|██████▊   | 43/63 [05:25<02:25,  7.27s/it] 70%|██████▉   | 44/63 [05:30<02:06,  6.66s/it] 71%|███████▏  | 45/63 [05:35<01:48,  6.03s/it]                                               {'loss': 0.1976, 'grad_norm': 1.261303186416626, 'learning_rate': 1.1043906949328387e-05, 'epoch': 0.72}
+ 71%|███████▏  | 45/63 [05:35<01:48,  6.03s/it] 73%|███████▎  | 46/63 [05:39<01:35,  5.59s/it] 75%|███████▍  | 47/63 [05:46<01:33,  5.87s/it] 76%|███████▌  | 48/63 [05:54<01:39,  6.64s/it] 78%|███████▊  | 49/63 [06:03<01:40,  7.19s/it] 79%|███████▉  | 50/63 [06:11<01:38,  7.56s/it]                                               {'loss': 0.1569, 'grad_norm': 0.2525859773159027, 'learning_rate': 6.221701728237009e-06, 'epoch': 0.8}
+ 79%|███████▉  | 50/63 [06:11<01:38,  7.56s/it] 81%|████████  | 51/63 [06:19<01:33,  7.79s/it] 83%|████████▎ | 52/63 [06:28<01:27,  7.92s/it] 84%|████████▍ | 53/63 [06:35<01:17,  7.75s/it] 86%|████████▌ | 54/63 [06:42<01:08,  7.64s/it] 87%|████████▋ | 55/63 [06:50<01:00,  7.57s/it]                                               {'loss': 0.1389, 'grad_norm': 0.6912602186203003, 'learning_rate': 2.637822944280116e-06, 'epoch': 0.88}
+ 87%|████████▋ | 55/63 [06:50<01:00,  7.57s/it] 89%|████████▉ | 56/63 [06:57<00:52,  7.48s/it] 90%|█████████ | 57/63 [07:04<00:44,  7.39s/it] 92%|█████████▏| 58/63 [07:11<00:36,  7.34s/it] 94%|█████████▎| 59/63 [07:19<00:29,  7.30s/it] 95%|█████████▌| 60/63 [07:26<00:21,  7.22s/it]                                               {'loss': 0.122, 'grad_norm': 1.3294965028762817, 'learning_rate': 5.286078726160549e-07, 'epoch': 0.96}
+ 95%|█████████▌| 60/63 [07:26<00:21,  7.22s/it] 97%|█████████▋| 61/63 [07:30<00:12,  6.46s/it] 98%|█████████▊| 62/63 [07:35<00:05,  5.92s/it]100%|██████████| 63/63 [07:39<00:00,  5.37s/it]
+  0%|          | 0/81 [00:00<?, ?it/s][A
+  2%|▏         | 2/81 [00:00<00:21,  3.62it/s][A
+  4%|▎         | 3/81 [00:01<00:29,  2.61it/s][A
+  5%|▍         | 4/81 [00:01<00:34,  2.23it/s][A
+  6%|▌         | 5/81 [00:02<00:36,  2.07it/s][A
+  7%|▋         | 6/81 [00:02<00:37,  2.00it/s][A
+  9%|▊         | 7/81 [00:03<00:36,  2.00it/s][A
+ 10%|▉         | 8/81 [00:03<00:36,  2.00it/s][A
+ 11%|█         | 9/81 [00:04<00:35,  2.02it/s][A
+ 12%|█▏        | 10/81 [00:04<00:34,  2.04it/s][A
+ 14%|█▎        | 11/81 [00:05<00:33,  2.06it/s][A
+ 15%|█▍        | 12/81 [00:05<00:33,  2.07it/s][A
+ 16%|█▌        | 13/81 [00:06<00:32,  2.10it/s][A
+ 17%|█▋        | 14/81 [00:06<00:31,  2.10it/s][A
+ 19%|█▊        | 15/81 [00:07<00:31,  2.12it/s][A
+ 20%|█▉        | 16/81 [00:07<00:30,  2.10it/s][A
+ 21%|██        | 17/81 [00:07<00:27,  2.32it/s][A
+ 22%|██▏       | 18/81 [00:08<00:25,  2.50it/s][A
+ 23%|██▎       | 19/81 [00:08<00:23,  2.65it/s][A
+ 25%|██▍       | 20/81 [00:08<00:22,  2.75it/s][A
+ 26%|██▌       | 21/81 [00:09<00:25,  2.40it/s][A
+ 27%|██▋       | 22/81 [00:09<00:27,  2.17it/s][A
+ 28%|██▊       | 23/81 [00:10<00:28,  2.05it/s][A
+ 30%|██▉       | 24/81 [00:11<00:28,  1.98it/s][A
+ 31%|███       | 25/81 [00:11<00:28,  1.94it/s][A
+ 32%|███▏      | 26/81 [00:12<00:27,  1.98it/s][A
+ 33%|███▎      | 27/81 [00:12<00:26,  2.00it/s][A
+ 35%|███▍      | 28/81 [00:13<00:26,  2.02it/s][A
+ 36%|███▌      | 29/81 [00:13<00:25,  2.04it/s][A
+ 37%|███▋      | 30/81 [00:13<00:25,  2.04it/s][A
+ 38%|███▊      | 31/81 [00:14<00:24,  2.06it/s][A
+ 40%|███▉      | 32/81 [00:15<00:25,  1.95it/s][A
+ 41%|████      | 33/81 [00:15<00:24,  1.99it/s][A
+ 42%|████▏     | 34/81 [00:15<00:23,  2.03it/s][A
+ 43%|████▎     | 35/81 [00:16<00:22,  2.00it/s][A
+ 44%|████▍     | 36/81 [00:16<00:20,  2.20it/s][A
+ 46%|████▌     | 37/81 [00:17<00:18,  2.41it/s][A
+ 47%|████▋     | 38/81 [00:17<00:16,  2.57it/s][A
+ 48%|████▊     | 39/81 [00:17<00:15,  2.70it/s][A
+ 49%|████▉     | 40/81 [00:18<00:14,  2.80it/s][A
+ 51%|█████     | 41/81 [00:18<00:16,  2.42it/s][A
+ 52%|█████▏    | 42/81 [00:19<00:18,  2.08it/s][A
+ 53%|█████▎    | 43/81 [00:19<00:19,  1.98it/s][A
+ 54%|█████▍    | 44/81 [00:20<00:19,  1.95it/s][A
+ 56%|█████▌    | 45/81 [00:20<00:18,  1.91it/s][A
+ 57%|█████▋    | 46/81 [00:21<00:17,  1.95it/s][A
+ 58%|█████▊    | 47/81 [00:21<00:17,  1.98it/s][A
+ 59%|█████▉    | 48/81 [00:22<00:16,  2.00it/s][A
+ 60%|██████    | 49/81 [00:22<00:15,  2.02it/s][A
+ 62%|██████▏   | 50/81 [00:23<00:15,  2.04it/s][A
+ 63%|██████▎   | 51/81 [00:23<00:14,  2.05it/s][A
+ 64%|██████▍   | 52/81 [00:24<00:14,  2.07it/s][A
+ 65%|██████▌   | 53/81 [00:24<00:13,  2.08it/s][A
+ 67%|██████▋   | 54/81 [00:25<00:12,  2.09it/s][A
+ 68%|██████▊   | 55/81 [00:25<00:12,  2.10it/s][A
+ 69%|██████▉   | 56/81 [00:26<00:10,  2.31it/s][A
+ 70%|███████   | 57/81 [00:26<00:09,  2.50it/s][A
+ 72%|███████▏  | 58/81 [00:26<00:08,  2.64it/s][A
+ 73%|███████▎  | 59/81 [00:27<00:07,  2.76it/s][A
+ 74%|███████▍  | 60/81 [00:27<00:07,  2.84it/s][A
+ 75%|███████▌  | 61/81 [00:27<00:08,  2.45it/s][A
+ 77%|███████▋  | 62/81 [00:28<00:08,  2.20it/s][A
+ 78%|███████▊  | 63/81 [00:29<00:08,  2.07it/s][A
+ 79%|███████▉  | 64/81 [00:29<00:08,  2.00it/s][A
+ 80%|████████  | 65/81 [00:30<00:08,  1.96it/s][A
+ 81%|████████▏ | 66/81 [00:30<00:07,  1.92it/s][A
+ 83%|████████▎ | 67/81 [00:31<00:07,  1.97it/s][A
+ 84%|████████▍ | 68/81 [00:31<00:06,  1.97it/s][A
+ 85%|████████▌ | 69/81 [00:32<00:05,  2.00it/s][A
+ 86%|████████▋ | 70/81 [00:32<00:05,  2.02it/s][A
+ 88%|████████▊ | 71/81 [00:33<00:04,  2.04it/s][A
+ 89%|████████▉ | 72/81 [00:33<00:04,  2.06it/s][A
+ 90%|█████████ | 73/81 [00:34<00:03,  2.07it/s][A
+ 91%|█████████▏| 74/81 [00:34<00:03,  2.09it/s][A
+ 93%|█████████▎| 75/81 [00:35<00:02,  2.09it/s][A
+ 94%|█████████▍| 76/81 [00:35<00:02,  2.10it/s][A
+ 95%|█████████▌| 77/81 [00:35<00:01,  2.32it/s][A
+ 96%|█████████▋| 78/81 [00:36<00:01,  2.50it/s][A
+ 98%|█████████▊| 79/81 [00:36<00:00,  2.65it/s][A
+ 99%|█████████▉| 80/81 [00:36<00:00,  2.76it/s][A
+100%|██████████| 81/81 [00:37<00:00,  2.52it/s][A                                               
+                                               [A{'eval_loss': 0.018178299069404602, 'eval_runtime': 37.8294, 'eval_samples_per_second': 8.565, 'eval_steps_per_second': 2.141, 'epoch': 1.0}
+100%|██████████| 63/63 [08:17<00:00,  5.37s/it]
+100%|██████████| 81/81 [00:37<00:00,  2.52it/s][A
+                                               [A                                               {'nll': 0.027159251272678375, 'ppl': 1.027531385421753, 'eval_nll': 0.015277613885700703, 'eval_ppl': 1.0153948068618774, 'epoch': 1.0}
+100%|██████████| 63/63 [08:17<00:00,  5.37s/it][step 63 epoch 1.0] nll=0.027159 ppl=1.027531 eval_nll=0.015278 eval_ppl=1.015395 epoch=1.000000
+                                               {'train_runtime': 497.877, 'train_samples_per_second': 4.017, 'train_steps_per_second': 0.127, 'train_loss': 0.24363785414468675, 'epoch': 1.0}
+100%|██████████| 63/63 [08:17<00:00,  5.37s/it]100%|██████████| 63/63 [08:17<00:00,  7.90s/it]
+[rank0]:[W1209 08:47:30.035169806 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

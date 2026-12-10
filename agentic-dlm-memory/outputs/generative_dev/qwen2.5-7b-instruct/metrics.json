@@ -1,0 +1,65 @@
+{
+  "writer": "qwen",
+  "model_path": "/data/lxy/agent_memory/models/Qwen2.5-7B-Instruct",
+  "adapter": null,
+  "split": "dev",
+  "tasks": [
+    "ABSTRACT",
+    "CONSOLIDATE",
+    "EDIT"
+  ],
+  "max_new_tokens": 640,
+  "steps": null,
+  "temperature": 0.0,
+  "alg": "greedy",
+  "batch_size": 4,
+  "target_tokens": {
+    "n": 243,
+    "min": 132,
+    "p50": 445,
+    "p95": 522,
+    "max": 526
+  },
+  "notes": "JSON failures are scored as empty predictions and stay in the mean. Qwen2.5-7B-Instruct is the prompted AR writer, not an SFT checkpoint. Dream-Instruct is the zero-shot DLM. The LoRA row is the MemOps SFT model.",
+  "n": 243,
+  "by_task": {
+    "CONSOLIDATE": {
+      "n": 81,
+      "json_ok_rate": 1.0,
+      "schema_ok_rate": 0.0,
+      "truncated_rate": 1.0,
+      "fact_precision": 0.0,
+      "fact_recall": 0.0,
+      "fact_f1": 0.0,
+      "evidence_attribution_accuracy": 0.0,
+      "event_coverage": 0.8348765432098766,
+      "redundancy": 0.0,
+      "compression_ratio": 0.29115226337448546
+    },
+    "EDIT": {
+      "n": 81,
+      "json_ok_rate": 0.9876543209876543,
+      "schema_ok_rate": 0.2345679012345679,
+      "truncated_rate": 0.7407407407407407,
+      "update_exact_match": 0.0,
+      "conflict_resolution_accuracy": 0.3333333333333333,
+      "stale_fact_rate": 0.012345679012345678,
+      "unchanged_fact_retention": 0.9259259259259259,
+      "unsupported_edit_rate": 0.1872427983539095,
+      "fact_f1": 0.7038506760728974
+    },
+    "ABSTRACT": {
+      "n": 81,
+      "json_ok_rate": 0.4691358024691358,
+      "schema_ok_rate": 0.0,
+      "truncated_rate": 0.9135802469135802,
+      "fact_precision": 0.0,
+      "fact_recall": 0.0,
+      "fact_f1": 0.0,
+      "evidence_attribution_accuracy": 0.0,
+      "event_coverage": 0.4691358024691358,
+      "redundancy": 0.0,
+      "compression_ratio": 0.15637860082304533
+    }
+  }
+}

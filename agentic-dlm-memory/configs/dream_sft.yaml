@@ -1,0 +1,23 @@
+model_name_or_path: /data/lxy/agent_memory/models/Dream-v0-Base-7B
+revision: 6572adb5535263e4d1a337b56942ba48b6dee2a9
+dllm_commit: ca176752fbceec49c6b4777a2c18ae88e4eb10ed
+objective: masked discrete diffusion SFT, prompt visible, loss on masked target tokens
+lora: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+precision: bf16
+optimizer: adamw
+learning_rate: 5.0e-5
+learning_rates_to_compare: [1.0e-5, 2.0e-5, 5.0e-5]
+epochs_smoke: 1
+epochs_full: 3
+warmup_ratio: 0.03
+max_length: 2048
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+num_gpus: 2
+effective_batch_size: 32
+seed: 42
+tasks: [CONSOLIDATE, EDIT, RECALL, ABSTRACT]
+output_dir: /data/lxy/agent_memory/agentic-dlm-memory/outputs/dream-memory-multitask/seed_42

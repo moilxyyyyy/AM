@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "dev:ABSTRACT": 81,
+    "dev:CONSOLIDATE": 81,
+    "dev:EDIT": 81,
+    "dev:RECALL": 81,
+    "test:ABSTRACT": 110,
+    "test:CONSOLIDATE": 110,
+    "test:EDIT": 110,
+    "test:RECALL": 110,
+    "train:ABSTRACT": 400,
+    "train:CONSOLIDATE": 500,
+    "train:EDIT": 600,
+    "train:RECALL": 500
+  },
+  "dev_messages_as_test": 324,
+  "held_out_from_sft": "test",
+  "label_source": "program_state",
+  "n_trajectories": 1000,
+  "quota_met": true,
+  "seed": 42,
+  "train_messages": 2000
+}

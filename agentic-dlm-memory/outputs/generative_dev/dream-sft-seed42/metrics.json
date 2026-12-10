@@ -1,0 +1,65 @@
+{
+  "writer": "dream",
+  "model_path": "/data/lxy/agent_memory/models/Dream-v0-Base-7B",
+  "adapter": "/data/lxy/agent_memory/agentic-dlm-memory/outputs/dream-memory-multitask/seed_42/checkpoint-final",
+  "split": "dev",
+  "tasks": [
+    "ABSTRACT",
+    "CONSOLIDATE",
+    "EDIT"
+  ],
+  "max_new_tokens": 640,
+  "steps": 512,
+  "temperature": 0.0,
+  "alg": "entropy",
+  "batch_size": 4,
+  "target_tokens": {
+    "n": 243,
+    "min": 132,
+    "p50": 445,
+    "p95": 522,
+    "max": 526
+  },
+  "notes": "JSON failures are scored as empty predictions and stay in the mean. Qwen2.5-7B-Instruct is the prompted AR writer, not an SFT checkpoint. Dream-Instruct is the zero-shot DLM. The LoRA row is the MemOps SFT model.",
+  "n": 243,
+  "by_task": {
+    "CONSOLIDATE": {
+      "n": 81,
+      "json_ok_rate": 0.3950617283950617,
+      "schema_ok_rate": 0.0,
+      "truncated_rate": 0.2962962962962963,
+      "fact_precision": 0.0012345679012345679,
+      "fact_recall": 0.0030864197530864196,
+      "fact_f1": 0.0017636684303350973,
+      "evidence_attribution_accuracy": 0.012345679012345678,
+      "event_coverage": 0.2654320987654321,
+      "redundancy": 0.03815402704291594,
+      "compression_ratio": 0.12139917695473251
+    },
+    "EDIT": {
+      "n": 81,
+      "json_ok_rate": 0.8518518518518519,
+      "schema_ok_rate": 0.16049382716049382,
+      "truncated_rate": 0.0,
+      "update_exact_match": 0.0,
+      "conflict_resolution_accuracy": 0.1111111111111111,
+      "stale_fact_rate": 0.7654320987654321,
+      "unchanged_fact_retention": 0.9876543209876543,
+      "unsupported_edit_rate": 0.0,
+      "fact_f1": 0.6633352929649224
+    },
+    "ABSTRACT": {
+      "n": 81,
+      "json_ok_rate": 0.2222222222222222,
+      "schema_ok_rate": 0.0,
+      "truncated_rate": 0.3950617283950617,
+      "fact_precision": 0.0,
+      "fact_recall": 0.0,
+      "fact_f1": 0.0,
+      "evidence_attribution_accuracy": 0.0,
+      "event_coverage": 0.12345679012345678,
+      "redundancy": 0.0,
+      "compression_ratio": 0.07818930041152261
+    }
+  }
+}

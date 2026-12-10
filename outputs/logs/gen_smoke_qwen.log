@@ -1,0 +1,9 @@
+bash: /root/miniconda/envs/openvla/lib/libtinfo.so.6: no version information available (required by bash)
+writer=qwen split=dev selected=1 done=0 pending=1
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.25it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.30it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.13it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.00s/it]
+target_tokens {'n': 1, 'min': 446, 'p50': 446, 'p95': 446, 'max': 446}
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+progress 1/1 batch_s=12.4 elapsed_min=0.2
+CONSOLIDATE n=1 json=1.000 schema=0.000 fact_f1=0.000 exact=nan
+generative eval done

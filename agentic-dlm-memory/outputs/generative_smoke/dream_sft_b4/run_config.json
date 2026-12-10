@@ -1,0 +1,23 @@
+{
+  "writer": "dream",
+  "model_path": "/data/lxy/agent_memory/models/Dream-v0-Base-7B",
+  "adapter": "/data/lxy/agent_memory/agentic-dlm-memory/outputs/dream-memory-multitask/seed_42/checkpoint-final",
+  "split": "dev",
+  "tasks": [
+    "CONSOLIDATE",
+    "EDIT"
+  ],
+  "max_new_tokens": 640,
+  "steps": 512,
+  "temperature": 0.0,
+  "alg": "entropy",
+  "batch_size": 4,
+  "target_tokens": {
+    "n": 4,
+    "min": 440,
+    "p50": 446,
+    "p95": 449,
+    "max": 449
+  },
+  "notes": "JSON failures are scored as empty predictions and stay in the mean. Qwen2.5-7B-Instruct is the prompted AR writer, not an SFT checkpoint. Dream-Instruct is the zero-shot DLM. The LoRA row is the MemOps SFT model."
+}
