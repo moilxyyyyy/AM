@@ -24,7 +24,7 @@ def extract_json(text: str) -> dict[str, Any]:
 
 
 class QwenWriter:
-    def __init__(self, model_path: str):
+    def __init__(self, model_path: str, adapter_path: str | None = None):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -37,12 +37,20 @@ class QwenWriter:
             torch_dtype=torch.bfloat16,
             device_map="auto",
         )
+        self.adapter_path = None
+        if adapter_path:
+            from peft import PeftModel
+
+            self.model = PeftModel.from_pretrained(self.model, adapter_path)
+            self.adapter_path = adapter_path
         self.model.eval()
+        self.last_generated_token_counts: list[int] = []
 
     def generate(self, prompts: list[str], max_new_tokens: int = 512) -> list[str]:
         import torch
 
         if not prompts:
+            self.last_generated_token_counts = []
             return []
         messages = [[{"role": "user", "content": prompt}] for prompt in prompts]
         encoded = self.tokenizer.apply_chat_template(
@@ -65,6 +73,7 @@ class QwenWriter:
                 max_new_tokens=max_new_tokens,
                 do_sample=False,
             )
+        self.last_generated_token_counts = [int(row.shape[-1] - width) for row in output]
         return [
             self.tokenizer.decode(row[width:], skip_special_tokens=True)
             for row in output
@@ -86,6 +95,8 @@ class DreamWriter:
         self.tokenizer = dllm.utils.get_tokenizer(model_args=args)
         self.sampler = dream.DreamSampler(model=self.model, tokenizer=self.tokenizer)
         self._dllm = dllm
+        self.adapter_path = adapter_path
+        self.last_generated_token_counts: list[int] = []
 
     def generate(
         self,
@@ -98,6 +109,7 @@ class DreamWriter:
         from dllm.pipelines import dream
 
         if not prompts:
+            self.last_generated_token_counts = []
             return []
         config = dream.DreamSamplerConfig(
             steps=steps,
@@ -117,7 +129,11 @@ class DreamWriter:
         sequences = self._dllm.utils.sample_trim(
             self.tokenizer, outputs.sequences.tolist(), inputs
         )
-        return [text.strip() for text in sequences]
+        texts = [text.strip() for text in sequences]
+        self.last_generated_token_counts = [
+            len(self.tokenizer.encode(text, add_special_tokens=False)) for text in texts
+        ]
+        return texts
 
 
 def generate_qwen(

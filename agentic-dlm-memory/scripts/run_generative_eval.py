@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -30,16 +32,80 @@ def load_samples(path: Path, split: str, tasks: set[str]) -> list[dict]:
     return samples
 
 
+def build_writer(kind: str, model_path: str, adapter_path: str | None):
+    if kind == "qwen":
+        from models.writers import QwenWriter
+
+        return QwenWriter(model_path, adapter_path=adapter_path)
+    from models.writers import DreamWriter
+
+    return DreamWriter(model_path, adapter_path=adapter_path)
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def git_commit() -> str | None:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def same_run(previous: dict, identity: dict) -> bool:
+    """Batch size only changes throughput, so a larger resume stays the same run."""
+    left = dict(previous)
+    right = dict(identity)
+    left.pop("batch_size", None)
+    right.pop("batch_size", None)
+    return left == right
+
+
+def run_identity(args, tasks: set[str]) -> dict:
+    return {
+        "writer": args.writer,
+        "model_path": str(args.model_path.resolve()),
+        "adapter": str(args.adapter.resolve()) if args.adapter else None,
+        "samples": str(args.samples.resolve()),
+        "split": args.split,
+        "tasks": sorted(tasks),
+        "max_new_tokens": args.max_new_tokens,
+        "steps": args.steps if args.writer == "dream" else None,
+        "temperature": args.temperature if args.writer == "dream" else 0.0,
+        "alg": args.alg if args.writer == "dream" else "greedy",
+        "batch_size": args.batch_size,
+        "seed": args.seed,
+    }
+
+
 def load_done(path: Path) -> dict[str, dict]:
     done: dict[str, dict] = {}
     if not path.exists():
         return done
-    with path.open(encoding="utf-8") as handle:
-        for line in handle:
-            if not line.strip():
-                continue
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for index, line in enumerate(lines):
+        if not line.strip():
+            continue
+        try:
             row = json.loads(line)
-            done[row["sample_id"]] = row
+        except json.JSONDecodeError:
+            if index == len(lines) - 1:
+                path.write_text(
+                    "".join(f"{item}\n" for item in lines[:-1]), encoding="utf-8"
+                )
+                continue
+            raise
+        done[row["sample_id"]] = row
     return done
 
 
@@ -73,6 +139,7 @@ def main() -> None:
     parser.add_argument("--steps", type=int, default=128)
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--alg", default="entropy")
+    parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
 
@@ -98,21 +165,37 @@ def main() -> None:
     except BlockingIOError:
         print(f"already running: {args.out}", flush=True)
         raise SystemExit(0)
+    identity = run_identity(args, tasks)
+    config_path = args.out / "run_config.json"
+    if config_path.exists():
+        previous = json.loads(config_path.read_text(encoding="utf-8"))
+        if not same_run(previous.get("identity") or {}, identity):
+            raise SystemExit(f"output config does not match this run: {args.out}")
     if not pending:
         print("nothing pending", flush=True)
+        if config_path.exists() and prediction_path.exists():
+            meta_existing = json.loads(config_path.read_text(encoding="utf-8"))
+            selected_ids = {sample["sample_id"] for sample in samples}
+            rows = [
+                row
+                for row in load_done(prediction_path).values()
+                if row["sample_id"] in selected_ids
+            ]
+            report = summarize(rows, meta_existing)
+            (args.out / "metrics.json").write_text(
+                json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
+        print("generative eval done", flush=True)
         return
 
-    if args.writer == "qwen":
-        from models.writers import QwenWriter
-
-        writer = QwenWriter(str(args.model_path))
-        tokenizer = writer.tokenizer
-    else:
-        from models.writers import DreamWriter
-
-        adapter = str(args.adapter) if args.adapter else None
-        writer = DreamWriter(str(args.model_path), adapter_path=adapter)
-        tokenizer = writer.tokenizer
+    dataset_version = samples[0].get("dataset_version") if samples else None
+    manifest_path = args.samples.parent / "manifest.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        dataset_version = manifest.get("dataset_version", dataset_version)
+    adapter = str(args.adapter) if args.adapter else None
+    writer = build_writer(args.writer, str(args.model_path), adapter)
+    tokenizer = writer.tokenizer
 
     lengths = target_lengths(tokenizer, samples)
     print(f"target_tokens {lengths}", flush=True)
@@ -134,7 +217,12 @@ def main() -> None:
         "temperature": args.temperature if args.writer == "dream" else 0.0,
         "alg": args.alg if args.writer == "dream" else "greedy",
         "batch_size": args.batch_size,
+        "seed": args.seed,
+        "dataset_version": dataset_version,
+        "samples_sha256": file_sha256(args.samples),
+        "git_commit": git_commit(),
         "target_tokens": lengths,
+        "identity": identity,
         "notes": (
             "JSON failures are scored as empty predictions and stay in the mean. "
             "Qwen2.5-7B-Instruct is the prompted AR writer, not an SFT checkpoint. "
@@ -148,6 +236,22 @@ def main() -> None:
     def flush_summary() -> None:
         rows = list(load_done(prediction_path).values())
         rows = [row for row in rows if row["sample_id"] in {sample["sample_id"] for sample in samples}]
+        seconds = [row["seconds"] for row in rows if isinstance(row.get("seconds"), (int, float))]
+        tokens = [row["generated_tokens"] for row in rows if isinstance(row.get("generated_tokens"), int)]
+        peak = None
+        try:
+            import torch
+
+            if torch.cuda.is_available() and torch.cuda.device_count():
+                peak = max(torch.cuda.max_memory_allocated(index) for index in range(torch.cuda.device_count()))
+        except Exception:
+            peak = None
+        meta["efficiency"] = {
+            "mean_seconds": (sum(seconds) / len(seconds)) if seconds else None,
+            "mean_generated_tokens": (sum(tokens) / len(tokens)) if tokens else None,
+            "tokens_per_second": (sum(tokens) / sum(seconds)) if tokens and seconds and sum(seconds) else None,
+            "peak_gpu_memory_bytes": peak,
+        }
         report = summarize(rows, meta)
         (args.out / "metrics.json").write_text(
             json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -180,9 +284,11 @@ def main() -> None:
                     alg=args.alg,
                 )
             elapsed = time.time() - batch_started
-            for sample, text in zip(batch, texts):
+            token_counts = list(getattr(writer, "last_generated_token_counts", []))
+            for index, (sample, text) in enumerate(zip(batch, texts)):
                 record = score_generation(sample, text)
                 record["seconds"] = elapsed / len(batch)
+                record["generated_tokens"] = token_counts[index] if index < len(token_counts) else None
                 closing = text.strip()
                 if closing.endswith("```"):
                     closing = closing[:-3].strip()

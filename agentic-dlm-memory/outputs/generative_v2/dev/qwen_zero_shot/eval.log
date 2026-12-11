@@ -1,0 +1,50 @@
+
+===== gpu=1 batch=16 2026-12-11T04:54:57 =====
+writer=qwen split=dev selected=218 done=0 pending=218
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.04it/s]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.12it/s]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.15it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.05s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.00it/s]
+target_tokens {'n': 218, 'min': 4, 'p50': 163, 'p95': 204, 'max': 214}
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+progress 16/218 batch_s=12.4 elapsed_min=0.2
+CONSOLIDATE n=16 json=1.000 schema=0.000 fact_f1=0.402 exact=nan
+progress 32/218 batch_s=14.2 elapsed_min=0.4
+CONSOLIDATE n=32 json=0.906 schema=0.000 fact_f1=0.374 exact=nan
+progress 48/218 batch_s=10.7 elapsed_min=0.6
+CONSOLIDATE n=48 json=0.896 schema=0.000 fact_f1=0.351 exact=nan
+progress 64/218 batch_s=9.9 elapsed_min=0.8
+CONSOLIDATE n=64 json=0.875 schema=0.000 fact_f1=0.336 exact=nan
+progress 80/218 batch_s=12.3 elapsed_min=1.0
+CONSOLIDATE n=80 json=0.875 schema=0.000 fact_f1=0.340 exact=nan
+progress 96/218 batch_s=12.8 elapsed_min=1.2
+CONSOLIDATE n=96 json=0.875 schema=0.000 fact_f1=0.332 exact=nan
+progress 112/218 batch_s=12.0 elapsed_min=1.4
+CONSOLIDATE n=109 json=0.872 schema=0.000 fact_f1=0.338 exact=nan
+EDIT n=3 json=1.000 schema=0.333 fact_f1=0.869 exact=0.333
+progress 128/218 batch_s=11.3 elapsed_min=1.6
+CONSOLIDATE n=109 json=0.872 schema=0.000 fact_f1=0.338 exact=nan
+EDIT n=19 json=1.000 schema=0.421 fact_f1=0.870 exact=0.421
+progress 144/218 batch_s=11.1 elapsed_min=1.8
+CONSOLIDATE n=109 json=0.872 schema=0.000 fact_f1=0.338 exact=nan
+EDIT n=35 json=1.000 schema=0.400 fact_f1=0.876 exact=0.343
+progress 160/218 batch_s=11.0 elapsed_min=2.0
+CONSOLIDATE n=109 json=0.872 schema=0.000 fact_f1=0.338 exact=nan
+EDIT n=51 json=1.000 schema=0.412 fact_f1=0.866 exact=0.373
+progress 176/218 batch_s=11.6 elapsed_min=2.2
+CONSOLIDATE n=109 json=0.872 schema=0.000 fact_f1=0.338 exact=nan
+EDIT n=67 json=1.000 schema=0.433 fact_f1=0.864 exact=0.388
+progress 192/218 batch_s=11.3 elapsed_min=2.3
+CONSOLIDATE n=109 json=0.872 schema=0.000 fact_f1=0.338 exact=nan
+EDIT n=83 json=1.000 schema=0.410 fact_f1=0.861 exact=0.361
+progress 208/218 batch_s=11.2 elapsed_min=2.5
+CONSOLIDATE n=109 json=0.872 schema=0.000 fact_f1=0.338 exact=nan
+EDIT n=99 json=1.000 schema=0.404 fact_f1=0.859 exact=0.354
+progress 218/218 batch_s=9.1 elapsed_min=2.7
+CONSOLIDATE n=109 json=0.872 schema=0.000 fact_f1=0.338 exact=nan
+EDIT n=109 json=1.000 schema=0.404 fact_f1=0.856 exact=0.358
+generative eval done

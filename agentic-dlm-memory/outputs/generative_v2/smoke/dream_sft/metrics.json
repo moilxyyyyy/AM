@@ -1,0 +1,83 @@
+{
+  "writer": "dream",
+  "model_path": "/data/lxy/agent_memory/models/Dream-v0-Base-7B",
+  "adapter": "outputs/v2_training/smoke/dream/seed_42/checkpoint-final",
+  "split": "train",
+  "tasks": [
+    "CONSOLIDATE",
+    "EDIT"
+  ],
+  "max_new_tokens": 512,
+  "steps": 128,
+  "temperature": 0.0,
+  "alg": "entropy",
+  "batch_size": 4,
+  "seed": 42,
+  "dataset_version": "memops-v2.0",
+  "samples_sha256": "4f11a54bf1f0e4d0edd8e66d076f3b7798de79fb92395da3393723edc82f3cca",
+  "git_commit": "49d2b5db09120516458aa314545a956b2d238419",
+  "target_tokens": {
+    "n": 192,
+    "min": 4,
+    "p50": 161,
+    "p95": 204,
+    "max": 210
+  },
+  "identity": {
+    "writer": "dream",
+    "model_path": "/data/lxy/agent_memory/models/Dream-v0-Base-7B",
+    "adapter": "/data/lxy/agent_memory/agentic-dlm-memory/outputs/v2_training/smoke/dream/seed_42/checkpoint-final",
+    "samples": "/data/lxy/agent_memory/agentic-dlm-memory/data/memops_train_v2_smoke/samples.jsonl",
+    "split": "train",
+    "tasks": [
+      "CONSOLIDATE",
+      "EDIT"
+    ],
+    "max_new_tokens": 512,
+    "steps": 128,
+    "temperature": 0.0,
+    "alg": "entropy",
+    "batch_size": 4,
+    "seed": 42
+  },
+  "notes": "JSON failures are scored as empty predictions and stay in the mean. Qwen2.5-7B-Instruct is the prompted AR writer, not an SFT checkpoint. Dream-Instruct is the zero-shot DLM. The LoRA row is the MemOps SFT model.",
+  "n": 192,
+  "by_task": {
+    "CONSOLIDATE": {
+      "n": 96,
+      "json_ok_rate": 0.10416666666666667,
+      "schema_ok_rate": 0.0,
+      "truncated_rate": 0.0,
+      "fact_precision": 0.054315476190476185,
+      "fact_recall": 0.052083333333333336,
+      "fact_f1": 0.05078914141414142,
+      "evidence_attribution_accuracy": 0.09548611111111112,
+      "event_coverage": 0.08437500000000002,
+      "redundancy": 0.003802910052910053,
+      "compression_ratio": 0.07552083333333333,
+      "evidence_precision": 0.04768105158730159,
+      "evidence_recall": 0.04635416666666667,
+      "evidence_f1": 0.04574488011988012,
+      "unsupported_fact_rate": 0.05861441798941799
+    },
+    "EDIT": {
+      "n": 96,
+      "json_ok_rate": 0.4270833333333333,
+      "schema_ok_rate": 0.16666666666666666,
+      "truncated_rate": 0.08333333333333333,
+      "update_exact_match": 0.2708333333333333,
+      "conflict_resolution_accuracy": 0.5,
+      "stale_fact_rate": 0.5,
+      "unchanged_fact_retention": 1.0,
+      "unsupported_edit_rate": 0.020833333333333332,
+      "fact_f1": 0.7797619047619045,
+      "operation_precision": 0.2934027777777778,
+      "operation_recall": 0.35329861111111116,
+      "operation_f1": 0.2916666666666667,
+      "strict_patch_exact_match": 0.2708333333333333,
+      "final_active_fact_exact_match": 0.3333333333333333,
+      "final_state_exact_match": 0.3333333333333333,
+      "no_op_accuracy": 0.5
+    }
+  }
+}

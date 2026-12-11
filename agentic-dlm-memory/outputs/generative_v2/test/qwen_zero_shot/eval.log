@@ -1,0 +1,5 @@
+
+===== gpu=0 batch=16 2026-12-11T13:13:55 =====
+writer=qwen split=test selected=270 done=270 pending=0
+nothing pending
+generative eval done

@@ -9,6 +9,11 @@
 # LoRA 权重单文件 154MB，超过 Gitee 普通仓库 100MB 单文件限制。
 **/*.safetensors
 
+# 只忽略名为 checkpoint-* 的训练目录（含 checkpoint-final 和中间步）。
+# 不要写成 outputs/ 或 checkpoint，否则评测结果和源码也会被排除。
+# 同目录下的 run_manifest.json、train.log、trainer_state.json 仍然提交。
+**/checkpoint-*/
+
 # 缓存与第三方演示动图，不参与实验复现。
 **/__pycache__/
 **/.pytest_cache/

@@ -1,0 +1,32 @@
+
+===== gpu=0 batch=32 2026-12-11T04:57:52 =====
+writer=dream split=dev selected=218 done=0 pending=218
+⚙️  Running in WANDB offline mode
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.31s/it]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.19s/it]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.08s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.23it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.06it/s]
+target_tokens {'n': 218, 'min': 4, 'p50': 163, 'p95': 204, 'max': 214}
+progress 32/218 batch_s=272.2 elapsed_min=4.5
+CONSOLIDATE n=32 json=0.375 schema=0.031 fact_f1=0.125 exact=nan
+progress 64/218 batch_s=257.8 elapsed_min=8.8
+CONSOLIDATE n=64 json=0.281 schema=0.016 fact_f1=0.088 exact=nan
+progress 96/218 batch_s=257.5 elapsed_min=13.1
+CONSOLIDATE n=96 json=0.208 schema=0.010 fact_f1=0.062 exact=nan
+progress 128/218 batch_s=328.9 elapsed_min=18.6
+CONSOLIDATE n=109 json=0.202 schema=0.009 fact_f1=0.061 exact=nan
+EDIT n=19 json=0.211 schema=0.158 fact_f1=0.765 exact=0.263
+progress 160/218 batch_s=327.3 elapsed_min=24.1
+CONSOLIDATE n=109 json=0.202 schema=0.009 fact_f1=0.061 exact=nan
+EDIT n=51 json=0.216 schema=0.157 fact_f1=0.775 exact=0.275
+progress 192/218 batch_s=327.9 elapsed_min=29.5
+CONSOLIDATE n=109 json=0.202 schema=0.009 fact_f1=0.061 exact=nan
+EDIT n=83 json=0.229 schema=0.157 fact_f1=0.777 exact=0.301
+progress 218/218 batch_s=264.4 elapsed_min=33.9
+CONSOLIDATE n=109 json=0.202 schema=0.009 fact_f1=0.061 exact=nan
+EDIT n=109 json=0.275 schema=0.165 fact_f1=0.777 exact=0.294
+generative eval done
+[rank0]:[W1211 05:32:06.877620026 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

@@ -1,0 +1,11 @@
+{"time":"2026-12-11T01:41:51.589934001Z","level":"INFO","msg":"wandb-core"}
+{"time":"2026-12-11T01:41:51.589959053Z","level":"INFO","msg":"stream: starting","core version":"0.31.3"}
+{"time":"2026-12-11T01:41:51.590080702Z","level":"INFO","msg":"stream: created new stream","id":"09qaume0"}
+{"time":"2026-12-11T01:41:51.590117813Z","level":"INFO","msg":"handler: started"}
+{"time":"2026-12-11T01:41:51.590157855Z","level":"INFO","msg":"stream: started"}
+{"time":"2026-12-11T01:41:51.590174536Z","level":"INFO","msg":"sender: started"}
+{"time":"2026-12-11T01:41:51.590166824Z","level":"INFO","msg":"writer: started","stream_id":"09qaume0"}
+{"time":"2026-12-11T01:54:47.940554014Z","level":"INFO","msg":"stream: finishing up"}
+{"time":"2026-12-11T01:54:47.940589225Z","level":"INFO","msg":"handler: closed"}
+{"time":"2026-12-11T01:54:47.940651797Z","level":"INFO","msg":"sender: closed"}
+{"time":"2026-12-11T01:54:47.940691264Z","level":"INFO","msg":"stream: all finished"}

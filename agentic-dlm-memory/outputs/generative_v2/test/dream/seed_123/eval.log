@@ -1,0 +1,37 @@
+
+===== gpu=1 batch=32 2026-12-11T08:25:59 =====
+writer=dream split=test selected=270 done=0 pending=270
+⚙️  Running in WANDB offline mode
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.10s/it]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.10s/it]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.02s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.20it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.09it/s]
+target_tokens {'n': 270, 'min': 4, 'p50': 163, 'p95': 204, 'max': 214}
+progress 32/270 batch_s=1039.4 elapsed_min=17.3
+CONSOLIDATE n=32 json=0.531 schema=0.062 fact_f1=0.162 exact=nan
+progress 64/270 batch_s=1037.1 elapsed_min=34.6
+CONSOLIDATE n=64 json=0.531 schema=0.047 fact_f1=0.146 exact=nan
+progress 96/270 batch_s=1038.6 elapsed_min=51.9
+CONSOLIDATE n=96 json=0.531 schema=0.042 fact_f1=0.154 exact=nan
+progress 128/270 batch_s=1037.1 elapsed_min=69.2
+CONSOLIDATE n=128 json=0.539 schema=0.031 fact_f1=0.182 exact=nan
+progress 160/270 batch_s=1310.6 elapsed_min=91.0
+CONSOLIDATE n=135 json=0.548 schema=0.030 fact_f1=0.184 exact=nan
+EDIT n=25 json=0.480 schema=0.240 fact_f1=0.820 exact=0.360
+progress 192/270 batch_s=1313.3 elapsed_min=112.9
+CONSOLIDATE n=135 json=0.548 schema=0.030 fact_f1=0.184 exact=nan
+EDIT n=57 json=0.561 schema=0.298 fact_f1=0.830 exact=0.368
+progress 224/270 batch_s=1311.1 elapsed_min=134.8
+CONSOLIDATE n=135 json=0.548 schema=0.030 fact_f1=0.184 exact=nan
+EDIT n=89 json=0.596 schema=0.315 fact_f1=0.827 exact=0.360
+progress 256/270 batch_s=1311.4 elapsed_min=156.6
+CONSOLIDATE n=135 json=0.548 schema=0.030 fact_f1=0.184 exact=nan
+EDIT n=121 json=0.678 schema=0.364 fact_f1=0.835 exact=0.355
+progress 270/270 batch_s=578.2 elapsed_min=166.3
+CONSOLIDATE n=135 json=0.548 schema=0.030 fact_f1=0.184 exact=nan
+EDIT n=135 json=0.674 schema=0.348 fact_f1=0.833 exact=0.356
+generative eval done
+[rank0]:[W1211 11:12:30.456073279 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

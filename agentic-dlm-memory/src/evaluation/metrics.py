@@ -9,6 +9,19 @@ from memory.edit import active_memories
 from memory.schema import fact_key, norm_text
 
 
+def _id_set(value: Any) -> set[Any]:
+    if isinstance(value, str) or value is None:
+        items = [] if value is None else [value]
+    elif isinstance(value, list):
+        items = value
+    else:
+        items = [value]
+    frozen = []
+    for item in items:
+        frozen.append(_freeze(item))
+    return set(frozen)
+
+
 def _f1(precision: float, recall: float) -> float:
     if precision + recall == 0:
         return 0.0
@@ -33,20 +46,20 @@ def consolidation_metrics(
     gold_keys = {fact_key(memory) for memory in gold_active}
     scores = _prf(pred_keys, gold_keys)
     gold_sources = {
-        fact_key(memory): set(memory.get("source_event_ids") or []) for memory in gold_active
+        fact_key(memory): _id_set(memory.get("source_event_ids")) for memory in gold_active
     }
     attributions = []
     for memory in pred_active:
         key = fact_key(memory)
         if key not in gold_sources:
             continue
-        sources = set(memory.get("source_event_ids") or [])
+        sources = _id_set(memory.get("source_event_ids"))
         if not sources:
             attributions.append(0.0)
         else:
             attributions.append(len(sources & gold_sources[key]) / len(sources))
-    pred_source_union = set().union(*(set(m.get("source_event_ids") or []) for m in pred_active)) if pred_active else set()
-    gold_source_union = set().union(*(set(m.get("source_event_ids") or []) for m in gold_active)) if gold_active else set()
+    pred_source_union = set().union(*(_id_set(m.get("source_event_ids")) for m in pred_active)) if pred_active else set()
+    gold_source_union = set().union(*(_id_set(m.get("source_event_ids")) for m in gold_active)) if gold_active else set()
     n_pred = len(pred_active)
     unique = len(pred_keys)
     return {
@@ -99,7 +112,7 @@ def edit_metrics(
     )
     unsupported = 0
     for operation in predicted_ops:
-        sources = set(operation.get("source_event_ids") or [])
+        sources = _id_set(operation.get("source_event_ids"))
         if not sources or not sources <= new_event_ids:
             unsupported += 1
     changes = 0
@@ -177,8 +190,11 @@ def evidence_pair_set(memories: list[dict[str, Any]]) -> set[tuple[tuple[str, st
     pairs: set[tuple[tuple[str, str, str], str]] = set()
     for memory in memories:
         key = fact_key(memory)
-        for event_id in memory.get("source_event_ids") or []:
-            pairs.add((key, event_id))
+        sources = memory.get("source_event_ids") or []
+        if isinstance(sources, str):
+            sources = [sources]
+        for event_id in sources:
+            pairs.add((key, _freeze(event_id)))
     return pairs
 
 
@@ -203,30 +219,47 @@ def consolidation_metrics_v2(
     return scores
 
 
+def _freeze(value: Any) -> Any:
+    """Make model JSON hashable. Gold strings and numbers stay themselves."""
+    if isinstance(value, dict):
+        return tuple(sorted((str(key), _freeze(item)) for key, item in value.items()))
+    if isinstance(value, (list, tuple)):
+        return tuple(_freeze(item) for item in value)
+    if isinstance(value, (str, int, float, bool)) or value is None:
+        return value
+    return str(value)
+
+
 def _operation_identity(operation: dict[str, Any]) -> tuple[Any, ...]:
     payload = operation.get("payload") or {}
     if not isinstance(payload, dict):
         payload = {}
+    sources = operation.get("source_event_ids") or []
+    if not isinstance(sources, list):
+        sources = [sources]
     return (
-        operation.get("op"),
-        operation.get("target_memory_id"),
-        tuple(operation.get("source_event_ids") or []),
-        tuple(sorted((str(key), payload[key]) for key in payload)),
+        _freeze(operation.get("op")),
+        _freeze(operation.get("target_memory_id")),
+        _freeze(sources),
+        _freeze(payload),
     )
 
 
 def _state_tuple(memory: dict[str, Any]) -> tuple[Any, ...]:
+    sources = memory.get("source_event_ids") or []
+    if not isinstance(sources, list):
+        sources = [sources]
     return (
-        memory.get("memory_id"),
-        memory.get("version"),
-        memory.get("status"),
-        memory.get("type"),
-        memory.get("subject"),
-        memory.get("relation"),
-        memory.get("object"),
-        memory.get("valid_from"),
-        memory.get("valid_to"),
-        tuple(memory.get("source_event_ids") or []),
+        _freeze(memory.get("memory_id")),
+        _freeze(memory.get("version")),
+        _freeze(memory.get("status")),
+        _freeze(memory.get("type")),
+        _freeze(memory.get("subject")),
+        _freeze(memory.get("relation")),
+        _freeze(memory.get("object")),
+        _freeze(memory.get("valid_from")),
+        _freeze(memory.get("valid_to")),
+        _freeze(sources),
     )
 
 
