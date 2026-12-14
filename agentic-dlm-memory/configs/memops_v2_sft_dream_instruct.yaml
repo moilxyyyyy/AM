@@ -1,0 +1,36 @@
+# Dream-v0-Instruct-7B MemOps V2 supplement.
+# Training budget matches the original Dream Base run. Decode steps are chosen on dev, not copied.
+base_model: /data/lxy/agent_memory/models/Dream-v0-Instruct-7B
+objective: masked discrete diffusion SFT
+mask_prompt_loss: true
+truncation: filter
+perbatch_cutoff: false
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: all-linear
+precision: bf16
+optimizer: adamw
+warmup_ratio: 0.03
+lr_scheduler_type: cosine
+max_length: 2048
+max_new_tokens: 512
+smoke:
+  epochs: 5
+  learning_rate: 5.0e-5
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 2
+  num_gpus: 2
+  effective_batch_size: 8
+  seed: 42
+full:
+  epochs: 3
+  learning_rates: [1.0e-5, 2.0e-5, 5.0e-5]
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  num_gpus: 2
+  effective_batch_size: 32
+  selection_seed: 42
+  diffusion_steps: [64, 128, 256]
+  seeds: [42, 123, 3407]

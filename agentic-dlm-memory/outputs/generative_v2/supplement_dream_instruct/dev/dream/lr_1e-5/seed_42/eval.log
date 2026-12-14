@@ -1,0 +1,33 @@
+
+===== gpu=0 batch=32 2026-12-12T15:35:00 =====
+writer=dream split=dev selected=218 done=0 pending=218
+⚙️  Running in WANDB offline mode
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.05s/it]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.02s/it]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.04it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.45it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.25it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+target_tokens {'n': 218, 'min': 4, 'p50': 163, 'p95': 204, 'max': 214}
+progress 32/218 batch_s=517.4 elapsed_min=8.6
+CONSOLIDATE n=32 json=0.188 schema=0.000 fact_f1=0.036 exact=nan
+progress 64/218 batch_s=515.0 elapsed_min=17.2
+CONSOLIDATE n=64 json=0.219 schema=0.000 fact_f1=0.043 exact=nan
+progress 96/218 batch_s=514.7 elapsed_min=25.8
+CONSOLIDATE n=96 json=0.229 schema=0.000 fact_f1=0.039 exact=nan
+progress 128/218 batch_s=654.7 elapsed_min=36.7
+CONSOLIDATE n=109 json=0.275 schema=0.000 fact_f1=0.050 exact=nan
+EDIT n=19 json=0.421 schema=0.053 fact_f1=0.788 exact=0.316
+progress 160/218 batch_s=656.3 elapsed_min=47.6
+CONSOLIDATE n=109 json=0.275 schema=0.000 fact_f1=0.050 exact=nan
+EDIT n=51 json=0.431 schema=0.020 fact_f1=0.784 exact=0.235
+progress 192/218 batch_s=656.3 elapsed_min=58.6
+CONSOLIDATE n=109 json=0.275 schema=0.000 fact_f1=0.050 exact=nan
+EDIT n=83 json=0.458 schema=0.012 fact_f1=0.782 exact=0.241
+progress 218/218 batch_s=529.2 elapsed_min=67.4
+CONSOLIDATE n=109 json=0.275 schema=0.000 fact_f1=0.050 exact=nan
+EDIT n=109 json=0.422 schema=0.009 fact_f1=0.781 exact=0.248
+generative eval done
+[rank0]:[W1212 16:42:38.504344321 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

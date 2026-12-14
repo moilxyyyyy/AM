@@ -1,0 +1,31 @@
+
+===== gpu=0 batch=64 2026-12-13T04:45:02 =====
+writer=qwen split=test selected=270 done=0 pending=270
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.21it/s]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.21it/s]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.21it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.02it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.08it/s]
+target_tokens {'n': 270, 'min': 4, 'p50': 163, 'p95': 204, 'max': 214}
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+progress 64/270 batch_s=53.0 elapsed_min=0.9
+CONSOLIDATE n=64 json=0.125 schema=0.125 fact_f1=0.125 exact=nan
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+progress 128/270 batch_s=52.6 elapsed_min=1.8
+CONSOLIDATE n=128 json=0.242 schema=0.211 fact_f1=0.217 exact=nan
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+progress 192/270 batch_s=65.1 elapsed_min=2.8
+CONSOLIDATE n=135 json=0.237 schema=0.207 fact_f1=0.213 exact=nan
+EDIT n=57 json=0.561 schema=0.474 fact_f1=0.883 exact=0.667
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+progress 256/270 batch_s=65.0 elapsed_min=3.9
+CONSOLIDATE n=135 json=0.237 schema=0.207 fact_f1=0.213 exact=nan
+EDIT n=121 json=0.587 schema=0.504 fact_f1=0.883 exact=0.661
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+progress 270/270 batch_s=26.0 elapsed_min=4.4
+CONSOLIDATE n=135 json=0.237 schema=0.207 fact_f1=0.213 exact=nan
+EDIT n=135 json=0.578 schema=0.489 fact_f1=0.879 exact=0.644
+generative eval done

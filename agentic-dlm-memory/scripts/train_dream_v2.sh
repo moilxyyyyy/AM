@@ -206,7 +206,7 @@ fi
 fi
 
 python - "$OUTPUT" "$MODEL" "$DATA" "$LR" "$SEED" "$EPOCHS" "$BATCH" "$GRAD_ACCUM" "$GPUS" "$MAX_LENGTH" "$EXPECTED_TRAIN" "$EXPECTED_EVAL" "$PEAK" "$ROOT" <<'PY'
-import json, math, re, subprocess, sys
+import json, math, os, re, subprocess, sys
 from pathlib import Path
 (
     output, model, data, lr, seed, epochs, batch, accum, gpus, max_length,
@@ -307,7 +307,7 @@ manifest = {
     "all_params": all_params,
     "checkpoint": str(checkpoint),
     "peak_gpu_memory_mib": int(Path(peak_file).read_text().strip() or "0"),
-    "wandb": {"project": "memops-v2"},
+    "wandb": {"project": os.environ.get("WANDB_PROJECT", "memops-v2"), "mode": os.environ.get("WANDB_MODE", "offline")},
 }
 (out / "training_config.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 (out / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

@@ -234,7 +234,10 @@ def main() -> None:
         "all_params": total_params,
         "trainable_params": trainable_params,
         "checkpoint": str(final),
-        "wandb": {"project": "memops-v2", "mode": __import__("os").environ.get("WANDB_MODE", "online")},
+        "wandb": {
+            "project": __import__("os").environ.get("WANDB_PROJECT", "memops-v2"),
+            "mode": __import__("os").environ.get("WANDB_MODE", "offline"),
+        },
     }
     (args.output_dir / "training_config.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
