@@ -1,0 +1,86 @@
+{
+  "chat_calls": 3495,
+  "code_hash": "d32b8e512321936ac72e13a837da5846886bdcc646897126d878e84f2f68766b",
+  "config_sha256": "811833696cfa28add657b248c18ce9d26065ce33bd9997b8ba96e564c93c278c",
+  "context_cap": 2048,
+  "data_seed": 20261216,
+  "dry_run": false,
+  "git_head": "03cc13842cb0eb6bf60d555b8b9a2fbc51547894",
+  "git_status": " M gmem_research/configs/sources.yaml\n M gmem_research/pyproject.toml\n M gmem_research/src/gmem/cli.py\n M gmem_research/src/gmem/experiment/e0.py\n M gmem_research/src/gmem/models/common.py\n M gmem_research/src/gmem/models/packing.py\n M gmem_research/src/gmem/report/decision.py\n?? gmem_research/document/\n?? gmem_research/runs/pilot42_e0fix/\n?? gmem_research/runs/pilot42_e0fix_driver.log\n?? gmem_research/src/gmem/experiment/artifacts.py\n?? gmem_research/src/gmem/experiment/baselines.py\n?? gmem_research/src/gmem/experiment/capacity.py\n?? gmem_research/src/gmem/experiment/visibility.py\n?? gmem_research/src/gmem/models/prompts.py\n?? gmem_research/src/gmem/models/tokenize.py\n?? gmem_research/tests/test_e0_audit.py\n",
+  "pilot_seed": 42,
+  "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.39",
+  "prompt_sha256": {
+    "COMMON": "dd443b77c82d06c4d766c8f2336012dee9dbb956827ca8e557605952d7f208ec",
+    "FILL": "49385684ae1ebb67f504f0b8c4647abf2ac963d8fe7bf5e15ba46e8447998f13",
+    "FULL": "da94f024033360721aaa2b2c7cf5b3e6edc0b79f1f451917e9ec984adbe3b6eb",
+    "PLAN": "ce49cb53bb264d6704b11902620f52c7d8f110a4c8487b039e9e97d2b3e99635"
+  },
+  "protocol": "gmem-2.0",
+  "python": "3.11.18",
+  "tokenizer": {
+    "dream": {
+      "chat_template_present": true,
+      "chat_template_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+      "class": "DreamTokenizer",
+      "files": {
+        "config.json": {
+          "bytes": 927,
+          "sha256": "11afc7fe7a1881e73dcd70cca6868aaaf8eb89ad45ea5fc6426c3fb82dec9340"
+        },
+        "generation_config.json": {
+          "bytes": 326,
+          "sha256": "e4fa42a31ef22740804534395c7a18f335a3c1f9abd9db83a6941b1c8748b2ee"
+        },
+        "merges.txt": {
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        "special_tokens_map.json": {
+          "bytes": 661,
+          "sha256": "fa14641fdc084244b0a530556b1d5bfcb9fa0ed9151a780ffec3b44ba96a0dfe"
+        },
+        "tokenizer_config.json": {
+          "bytes": 7486,
+          "sha256": "b0e9c1a6299d8832a1362d6b24f007de8a2acfe0243d8a3a1d1b57aa8250f7ee"
+        },
+        "vocab.json": {
+          "bytes": 3383407,
+          "sha256": "87a257b04b17642a0688c98cd1df89c398bda4fee532d6f88b38a659ecb4ac8d"
+        }
+      },
+      "path": "/data/lxy/agent_memory/models/Dream-v0-Instruct-7B"
+    },
+    "qwen": {
+      "chat_template_present": true,
+      "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "class": "Qwen2TokenizerFast",
+      "files": {
+        "config.json": {
+          "bytes": 663,
+          "sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c"
+        },
+        "generation_config.json": {
+          "bytes": 243,
+          "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f"
+        },
+        "merges.txt": {
+          "bytes": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        "tokenizer.json": {
+          "bytes": 7031645,
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        },
+        "tokenizer_config.json": {
+          "bytes": 7305,
+          "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+        },
+        "vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      },
+      "path": "/data/lxy/agent_memory/models/Qwen2.5-7B-Instruct"
+    }
+  }
+}

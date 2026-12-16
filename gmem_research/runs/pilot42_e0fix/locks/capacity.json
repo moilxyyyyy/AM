@@ -1,0 +1,48 @@
+{
+  "attempts": [
+    {
+      "compact": false,
+      "legal_configs": 216,
+      "passing": 144
+    }
+  ],
+  "canvas": 384,
+  "chat_calls": 3495,
+  "compact": false,
+  "config": {
+    "full_width": 384,
+    "insert_cap": 6,
+    "old_cap": 8,
+    "plan_width": 48,
+    "slot_width": 64
+  },
+  "coverage": {
+    "T1": 0.9298701298701298,
+    "T2": 0.9714285714285714
+  },
+  "previous_capacity": {
+    "canvas": 384,
+    "config": {
+      "full_width": 384,
+      "insert_cap": 6,
+      "old_cap": 8,
+      "plan_width": 48,
+      "slot_width": 64
+    },
+    "coverage": {
+      "T1": 0.9272727272727272,
+      "T2": 0.9558441558441558
+    },
+    "initial_base_yaml": {
+      "full_width": 512,
+      "insert_cap": 4,
+      "old_cap": 8,
+      "plan_width": 48,
+      "slot_width": 96
+    },
+    "selected_on": "fit",
+    "validation_gold_used": false
+  },
+  "selected_on": "fit",
+  "validation_gold_used": false
+}

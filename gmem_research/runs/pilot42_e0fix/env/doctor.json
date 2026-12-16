@@ -1,0 +1,21 @@
+{
+  "code_hash": "d32b8e512321936ac72e13a837da5846886bdcc646897126d878e84f2f68766b",
+  "cuda": true,
+  "dry_run": false,
+  "gpus": [
+    "NVIDIA A100-SXM4-80GB",
+    "NVIDIA A100-SXM4-80GB"
+  ],
+  "in_tmux": true,
+  "missing": [],
+  "models": {
+    "dream": "/data/lxy/agent_memory/models/Dream-v0-Instruct-7B",
+    "embedder": "/data/lxy/agent_memory/models/bge-m3",
+    "qwen": "/data/lxy/agent_memory/models/Qwen2.5-7B-Instruct"
+  },
+  "optional_missing": [],
+  "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.39",
+  "python": "3.11.18",
+  "status": "PASS",
+  "torch": "2.6.0+cu124"
+}

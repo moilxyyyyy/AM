@@ -1,0 +1,13 @@
+START 2026-12-16T12:38:54+00:00
+DOCTOR_EXIT:0
+capacity search legal=1 compact=False
+capacity search legal=36 compact=False
+capacity search legal=72 compact=False
+capacity search legal=108 compact=False
+capacity search legal=144 compact=False
+capacity search legal=180 compact=False
+capacity search legal=216 compact=False
+AUDIT_EXIT:0
+DECIDE_EXIT:0
+PIPELINE_EXIT:0
+END 2026-12-16T12:47:31+00:00

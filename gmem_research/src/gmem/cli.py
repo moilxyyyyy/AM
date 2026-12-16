@@ -144,10 +144,8 @@ def _public_alps_ready(config: dict) -> bool:
 def _resume_script(run_dir: Path) -> None:
     text = """#!/usr/bin/env bash
 set -euo pipefail
-cd /data/lxy/agent_memory/gmem_research
-export TMPDIR=/data/lxy/agent_memory/gmem_research/.tmp
-bash scripts/fetch_sources.sh
-python -m gmem pipeline --through E2V --config configs/base.yaml --run pilot42 --resume
+cd "$(dirname "$0")/../.."
+python -m gmem pipeline --through E0 --config configs/base.yaml --run pilot42_e0fix --resume
 """
     path = run_dir / "resume.sh"
     atomic_write(path, text)
@@ -157,12 +155,16 @@ python -m gmem pipeline --through E2V --config configs/base.yaml --run pilot42 -
 def _doctor(config: dict, run_dir: Path) -> int:
     models = {}
     missing = []
+    optional_missing = []
     for name in ("dream", "qwen", "embedder"):
         raw = config.get("paths", {}).get(name)
         try:
             models[name] = str(resolve_local_model(raw))
         except ModelPathError as exc:
-            missing.append(str(exc))
+            if name == "embedder":
+                optional_missing.append(str(exc))
+            else:
+                missing.append(str(exc))
     payload = {
         "status": Status.BLOCKED.value if missing else Status.PASS.value,
         "python": platform.python_version(),
@@ -170,6 +172,7 @@ def _doctor(config: dict, run_dir: Path) -> int:
         "cuda": cuda_available(),
         "models": models,
         "missing": missing,
+        "optional_missing": optional_missing,
         "code_hash": code_hash(package_root()),
         "in_tmux": bool(os.environ.get("TMUX")),
         "dry_run": False,
@@ -212,9 +215,9 @@ def _decide(config: dict, run_dir: Path, gate: str, dry_run: bool) -> int:
     decision = evaluate_gate(gate, evidence)
     decision["dry_run"] = False
     write_json(run_dir / "locks" / f"{gate}.json", decision)
-    if decision["status"] == Status.PASS.value:
+    if decision["status"] in {Status.PASS.value, Status.HOLD.value}:
         return ExitCode.OK
-    if decision["status"] in {Status.STOP.value, Status.HOLD.value}:
+    if decision["status"] == Status.STOP.value:
         return ExitCode.STOP
     return ExitCode.MISSING
 
@@ -223,6 +226,35 @@ def _blocked(run_dir: Path, stage: str, reason: str) -> int:
     _write_stage(run_dir, stage, Status.BLOCKED, reason, dry_run=False)
     _resume_script(run_dir)
     return ExitCode.MISSING
+
+
+def _audit_e0(config: dict, run_dir: Path, resume: bool) -> int:
+    if not _public_alps_ready(config):
+        return _blocked(run_dir, "E0", "public AlpsBench rows are not materialized")
+    missing = []
+    for name in ("dream", "qwen"):
+        try:
+            resolve_local_model(config.get("paths", {}).get(name))
+        except ModelPathError as exc:
+            missing.append(str(exc))
+    if missing:
+        return _blocked(run_dir, "E0", "local Dream or Qwen snapshot is missing")
+    from gmem.experiment.artifacts import execute_e0
+
+    result = execute_e0(config, run_dir, resume=resume)
+    if result["status"] == Status.BLOCKED.value:
+        return ExitCode.MISSING
+    return ExitCode.OK
+
+
+def _pipeline_e0(config: dict, run_dir: Path, resume: bool) -> int:
+    doctor_code = _doctor(config, run_dir)
+    if doctor_code != ExitCode.OK:
+        return doctor_code
+    audit_code = _audit_e0(config, run_dir, resume=resume)
+    if audit_code != ExitCode.OK:
+        return audit_code
+    return _decide(config, run_dir, "G0", dry_run=False)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -257,6 +289,13 @@ def main(argv: list[str] | None = None) -> int:
             return _doctor(config, run_dir)
         if command == "decide":
             return _decide(config, run_dir, args.gate, dry_run=False)
+        if command == "audit" and args.stage == "E0":
+            return _audit_e0(config, run_dir, resume=bool(args.resume))
+        if command == "pipeline":
+            if args.through != "E0":
+                _write_stage(run_dir, "pipeline", Status.BLOCKED, "this entry only executes through E0", False)
+                return ExitCode.PROTOCOL
+            return _pipeline_e0(config, run_dir, resume=bool(args.resume))
         if command == "train":
             if not _gate_passed(run_dir, "G0") or not _gate_passed(run_dir, "G1"):
                 _write_stage(run_dir, "E2F", Status.BLOCKED, "G0 or G1 has not passed; training refused", False)

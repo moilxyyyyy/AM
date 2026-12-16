@@ -1,0 +1,25 @@
+{
+  "files": {
+    "checked_files": 12,
+    "ok": true,
+    "pointers": []
+  },
+  "sources": {
+    "AlpsBench": {
+      "checkout": "9930dc7c86aefc17b6833838b87453368807789c",
+      "sha": "9930dc7c86aefc17b6833838b87453368807789c"
+    },
+    "Dream": {
+      "checkout": "31f94a60d187e3fd481fee3bbc2c732eb94a879c",
+      "sha": "31f94a60d187e3fd481fee3bbc2c732eb94a879c"
+    },
+    "MultiWOZ2.4": {
+      "checkout": "6807c1d85f547fcaae10494d26991d2d37c90a63",
+      "sha": "6807c1d85f547fcaae10494d26991d2d37c90a63"
+    },
+    "dllm": {
+      "checkout": "ca176752fbceec49c6b4777a2c18ae88e4eb10ed",
+      "sha": "ca176752fbceec49c6b4777a2c18ae88e4eb10ed"
+    }
+  }
+}

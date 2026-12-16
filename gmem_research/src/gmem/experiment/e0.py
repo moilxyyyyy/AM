@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import itertools
 import json
 from pathlib import Path
 
@@ -11,18 +10,8 @@ from gmem.datasets.groups import assign_splits, build_groups, normalize_text
 from gmem.datasets.sources import SchemaError
 from gmem.state.canonical import canon
 from gmem.state.multiset import make_delta
-from gmem.types import Status
 
 EXPECTED_ROWS = {"examples": 2, "dev": 454, "validation": 454}
-CONTEXT_CAP = 2048
-SOURCE_RESERVE = 384
-SEARCH = {
-    "old_cap": (8, 12, 16),
-    "insert_cap": (4, 6, 8),
-    "slot_width": (64, 96, 128),
-    "plan_width": (48, 80),
-    "full_width": (384, 512, 768, 1024),
-}
 
 
 def _dialogue_text(row: dict) -> str:
@@ -35,120 +24,7 @@ def _dialogue_text(row: dict) -> str:
     return "\n".join(parts)
 
 
-def _item_text(item: dict) -> str:
-    values = [item.get(field) for field in (
-        "value",
-        "label",
-        "type",
-        "preference_attitude",
-        "time_scope",
-        "emotion",
-    )]
-    return json.dumps(values, ensure_ascii=False, separators=(",", ":"))
-
-
-class _Tokenizers:
-    def __init__(self, dream_path: str, qwen_path: str):
-        import os
-
-        os.environ.setdefault("HF_HUB_OFFLINE", "1")
-        os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
-        from transformers import AutoTokenizer
-
-        self.dream = AutoTokenizer.from_pretrained(dream_path, trust_remote_code=True, local_files_only=True)
-        self.qwen = AutoTokenizer.from_pretrained(qwen_path, trust_remote_code=True, local_files_only=True)
-        self._cache: dict[str, int] = {}
-
-    def length(self, text: str) -> int:
-        cached = self._cache.get(text)
-        if cached is not None:
-            return cached
-        dream_len = len(self.dream(text, add_special_tokens=False)["input_ids"])
-        qwen_len = len(self.qwen(text, add_special_tokens=False)["input_ids"])
-        value = max(dream_len, qwen_len)
-        self._cache[text] = value
-        return value
-
-
-def _representable(row: dict, config: dict, tokens: _Tokenizers) -> bool:
-    old = row["memory"]
-    gold = row["target"]
-    try:
-        delta, new = make_delta(old, gold, canon)
-    except Exception:
-        return False
-    chosen = []
-    for item in reversed(old):
-        if len(chosen) >= config["old_cap"]:
-            break
-        if tokens.length(_item_text(item)) + 1 > config["slot_width"]:
-            if not chosen:
-                return False
-            break
-        chosen.append(item)
-    start = len(old) - len(chosen)
-    if any(index < start for index in delta["drop"]):
-        return False
-    if delta["n"] > config["insert_cap"]:
-        return False
-    if any(tokens.length(_item_text(item)) + 1 > config["slot_width"] for item in new):
-        return False
-    full = json.dumps([json.loads(_item_text(item)) for item in gold], ensure_ascii=False, separators=(",", ":"))
-    plan = json.dumps({"drop": delta["drop"], "n": delta["n"]}, separators=(",", ":"))
-    if tokens.length(full) + 1 > config["full_width"]:
-        return False
-    if tokens.length(plan) + 1 > config["plan_width"]:
-        return False
-    return True
-
-
-def _choose_capacity(fit_rows: list[dict], tokens: _Tokenizers, template_len: int) -> dict:
-    best = None
-    legal = 0
-    for values in itertools.product(
-        SEARCH["old_cap"],
-        SEARCH["insert_cap"],
-        SEARCH["slot_width"],
-        SEARCH["plan_width"],
-        SEARCH["full_width"],
-    ):
-        config = {
-            "old_cap": values[0],
-            "insert_cap": values[1],
-            "slot_width": values[2],
-            "plan_width": values[3],
-            "full_width": values[4],
-        }
-        canvas = max(config["full_width"], config["plan_width"], config["insert_cap"] * config["slot_width"])
-        if CONTEXT_CAP - template_len - canvas < SOURCE_RESERVE:
-            continue
-        legal += 1
-        covered = {"T1": [0, 0], "T2": [0, 0]}
-        for row in fit_rows:
-            covered[row["task"]][1] += 1
-            if _representable(row, config, tokens):
-                covered[row["task"]][0] += 1
-        rates = {
-            task: (hits / total if total else 0.0)
-            for task, (hits, total) in covered.items()
-        }
-        if rates["T1"] < 0.90 or rates["T2"] < 0.90:
-            continue
-        rank = (
-            canvas,
-            -min(rates.values()),
-            tuple(sorted(config.items())),
-        )
-        if best is None or rank < best[0]:
-            best = (rank, config, rates, canvas)
-    return {"best": None if best is None else {
-        "config": best[1],
-        "coverage": best[2],
-        "canvas": best[3],
-    }, "legal_configs": legal}
-
-
-def run_e0(vendor: Path, dream_path: str, qwen_path: str) -> dict:
+def load_corpus(vendor: Path) -> dict:
     summary_path = vendor / "alps-v4" / "benchmark_data" / "artifacts" / "build_summary.json"
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     if summary.get("dataset_version") != "v4":
@@ -187,49 +63,29 @@ def run_e0(vendor: Path, dream_path: str, qwen_path: str) -> dict:
     dev_rows = [row for row in rows if row["split"] == "dev"]
     replay_failures = []
     for row in dev_rows:
-        if row["task"] == "T1":
-            old = []
-        else:
-            old = row["memory"]
+        old = [] if row["task"] == "T1" else row["memory"]
         try:
             make_delta(old, row["target"], canon)
         except Exception as exc:
             replay_failures.append({"id": row["benchmark_id"], "task": row["task"], "error": str(exc)})
-    replay_checked = len(dev_rows)
     blocked, conflict_pairs = _cross_split_conflicts(rows)
     assignment = assign_splits(rows, blocked_groups=blocked)
     fit_ids = {row_id for row_id, place in assignment.placement.items() if place == "fit"}
     fit_rows = [row for row in dev_rows if f"dev|{row['task']}|{row['benchmark_id']}" in fit_ids]
-    # T1 rows joined above have targets. Validation rows were input-only and are not in dev_rows.
-    tokens = _Tokenizers(dream_path, qwen_path)
-    template = (
-        "Maintain reusable memory from the supplied evidence. "
-        "Items are [value,label,type,preference_attitude,time_scope,emotion]."
-    )
-    template_len = tokens.length(template)
-    choice = _choose_capacity(fit_rows, tokens, template_len)
-    visibility = _evidence_visibility(fit_rows)
-    passed = (
-        choice["best"] is not None
-        and replay_checked == len(dev_rows)
-        and not replay_failures
-        and visibility["counted"]
-    )
+    for row in rows:
+        if row["split"] == "validation" and (row["target"] or row["memory"]):
+            raise SchemaError("validation gold entered the audit corpus")
     return {
-        "status": Status.PASS.value if passed else Status.HOLD.value,
-        "dataset_version": "v4",
+        "rows": rows,
+        "dev_rows": dev_rows,
+        "fit_rows": fit_rows,
         "counts": counts,
-        "replay_checked": replay_checked,
+        "replay_checked": len(dev_rows),
         "replay_failures": replay_failures,
-        "n_fit": len(fit_rows),
-        "n_inner_dev": sum(1 for place in assignment.placement.values() if place == "inner_dev"),
-        "n_isolated": sum(1 for place in assignment.placement.values() if place == "isolated"),
-        "template_tokens": template_len,
-        "capacity": choice,
-        "cross_split_conflicts": len(conflict_pairs),
-        "conflict_pairs": conflict_pairs[:50],
-        "evidence_visibility": visibility,
-        "placement": assignment.placement,
+        "conflict_pairs": conflict_pairs,
+        "blocked": blocked,
+        "assignment": assignment,
+        "dataset_version": summary.get("dataset_version"),
     }
 
 
@@ -266,46 +122,3 @@ def _cross_split_conflicts(rows: list[dict]) -> tuple[set[str], list[dict]]:
                 blocked.add(dev_key)
                 pairs.append({"dev_group": dev_key, "validation_group": val_key, "jaccard": round(score, 4)})
     return blocked, pairs
-
-
-def _evidence_strings(item: dict) -> list[str]:
-    evidence = item.get("evidence")
-    if isinstance(evidence, str):
-        return [evidence]
-    if isinstance(evidence, dict):
-        texts = []
-        if isinstance(evidence.get("text"), str):
-            texts.append(evidence["text"])
-        for turn in evidence.get("turns") or []:
-            if isinstance(turn, dict) and isinstance(turn.get("text"), str):
-                texts.append(turn["text"])
-        return texts
-    return []
-
-
-def _evidence_visibility(fit_rows: list[dict]) -> dict:
-    """Automatic string proxy. This is not a human visibility label."""
-    checked = 0
-    visible = 0
-    missing = 0
-    for row in fit_rows:
-        if row["task"] != "T2":
-            continue
-        dialogue = _dialogue_text(row).casefold()
-        for item in row["target"]:
-            texts = [text.strip() for text in _evidence_strings(item) if text and text.strip()]
-            if not texts:
-                missing += 1
-                continue
-            checked += 1
-            if any(len(text) >= 12 and text.casefold() in dialogue for text in texts):
-                visible += 1
-    return {
-        "counted": True,
-        "method": "automatic_substring_proxy",
-        "human_review": "pending",
-        "checked_items": checked,
-        "visible_items": visible,
-        "missing_evidence_text": missing,
-        "rate": (visible / checked) if checked else None,
-    }

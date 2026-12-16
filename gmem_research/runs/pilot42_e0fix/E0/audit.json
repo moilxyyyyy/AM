@@ -1,0 +1,96 @@
+{
+  "baselines": {
+    "copy_old": {
+      "T2": {
+        "n": 454,
+        "official_f1": 0.5041828436123346
+      }
+    },
+    "empty": {
+      "T1": {
+        "n": 454,
+        "official_f1": 0.0
+      },
+      "T2": {
+        "n": 454,
+        "official_f1": 0.0
+      }
+    },
+    "mismatch_ids": [],
+    "official_local_mismatches": 0,
+    "scorer": "alps-v4 src/benchmark/metrics.py",
+    "scoring_policy": {
+      "dev": {
+        "local_scoring_expected": true,
+        "reference_output_public": true
+      },
+      "examples": {
+        "local_scoring_expected": true,
+        "reference_output_public": true
+      },
+      "test": {
+        "local_scoring_expected": false,
+        "reference_output_public": false
+      },
+      "validation": {
+        "local_scoring_expected": true,
+        "reference_output_public": true
+      }
+    },
+    "truth_roundtrip": {
+      "checked": 908,
+      "failures": 0,
+      "ok": true
+    }
+  },
+  "config": {
+    "full_width": 384,
+    "insert_cap": 6,
+    "old_cap": 8,
+    "plan_width": 48,
+    "slot_width": 64
+  },
+  "counts": {
+    "examples": 4,
+    "fit": 770,
+    "inner_dev": 138,
+    "isolated": 0,
+    "validation": 908
+  },
+  "coverage": {
+    "T1": 0.9298701298701298,
+    "T2": 0.9714285714285714
+  },
+  "human_review": "pending",
+  "provisional": true,
+  "replay_checked": 908,
+  "replay_failures": [],
+  "status": "HOLD",
+  "visibility": {
+    "counted": true,
+    "evidence_total": 2343,
+    "fragment_visible_rate": 0.5139251523063534,
+    "fragments": {
+      "invisible": 1104,
+      "missing": 45,
+      "undetermined": 13,
+      "visible": 1181
+    },
+    "human_review": "pending",
+    "invisible": 1104,
+    "item_visible_rate": 0.5122699386503068,
+    "items": {
+      "invisible": 1100,
+      "missing": 575,
+      "undetermined": 13,
+      "visible": 1169
+    },
+    "missing_evidence_text": 45,
+    "packed_input_hash": "0cf2db858f983be4056683d5292eee11647f9d04c3478be76e8f93505daa24bb",
+    "provisional": true,
+    "undetermined": 13,
+    "visibility_method": "packed_input_turn_alignment",
+    "visible": 1181,
+    "visible_rate": 0.5139251523063534
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "checks": {
+    "capacity_frozen": {
+      "canvas": 384,
+      "chat_template": true,
+      "compact": false,
+      "config": {
+        "full_width": 384,
+        "insert_cap": 6,
+        "old_cap": 8,
+        "plan_width": 48,
+        "slot_width": 64
+      },
+      "coverage": {
+        "T1": 0.9298701298701298,
+        "T2": 0.9714285714285714
+      },
+      "ok": true,
+      "validation_gold_used": false
+    },
+    "no_hidden_or_private_gold": {
+      "forbidden_hits": [],
+      "ok": true
+    },
+    "no_lfs_pointers": {
+      "checked_files": 12,
+      "ok": true,
+      "pointers": []
+    },
+    "schemas_valid": {
+      "counts": {
+        "dev_T1": {
+          "inputs": 454,
+          "references": 454
+        },
+        "dev_T2": {
+          "inputs": 454,
+          "references": 454
+        },
+        "examples_T1": {
+          "inputs": 2,
+          "references": 2
+        },
+        "examples_T2": {
+          "inputs": 2,
+          "references": 2
+        },
+        "validation_T1": {
+          "inputs": 454,
+          "references": 454
+        },
+        "validation_T2": {
+          "inputs": 454,
+          "references": 454
+        }
+      },
+      "ok": true
+    },
+    "sources_pinned": {
+      "ok": true,
+      "sources": {
+        "AlpsBench": {
+          "checkout": "9930dc7c86aefc17b6833838b87453368807789c",
+          "sha": "9930dc7c86aefc17b6833838b87453368807789c"
+        },
+        "Dream": {
+          "checkout": "31f94a60d187e3fd481fee3bbc2c732eb94a879c",
+          "sha": "31f94a60d187e3fd481fee3bbc2c732eb94a879c"
+        },
+        "MultiWOZ2.4": {
+          "checkout": "6807c1d85f547fcaae10494d26991d2d37c90a63",
+          "sha": "6807c1d85f547fcaae10494d26991d2d37c90a63"
+        },
+        "dllm": {
+          "checkout": "ca176752fbceec49c6b4777a2c18ae88e4eb10ed",
+          "sha": "ca176752fbceec49c6b4777a2c18ae88e4eb10ed"
+        }
+      }
+    },
+    "splits_isolated": {
+      "known_conflicts": 0,
+      "ok": true,
+      "placement_match": true
+    }
+  },
+  "evidence_visibility": {
+    "counted": true,
+    "evidence_total": 2343,
+    "fragment_visible_rate": 0.5139251523063534,
+    "fragments": {
+      "invisible": 1104,
+      "missing": 45,
+      "undetermined": 13,
+      "visible": 1181
+    },
+    "human_review": "pending",
+    "invisible": 1104,
+    "item_visible_rate": 0.5122699386503068,
+    "items": {
+      "invisible": 1100,
+      "missing": 575,
+      "undetermined": 13,
+      "visible": 1169
+    },
+    "missing_evidence_text": 45,
+    "packed_input_hash": "0cf2db858f983be4056683d5292eee11647f9d04c3478be76e8f93505daa24bb",
+    "provisional": true,
+    "undetermined": 13,
+    "visibility_method": "packed_input_turn_alignment",
+    "visible": 1181,
+    "visible_rate": 0.5139251523063534
+  },
+  "human_review": "pending",
+  "official_local_mismatches": 0,
+  "provisional": true,
+  "replay_checked": 908,
+  "replay_failures": [],
+  "t1_coverage": 0.9298701298701298,
+  "t2_coverage": 0.9714285714285714,
+  "truth_roundtrip_ok": true,
+  "validation_gold_used": false
+}

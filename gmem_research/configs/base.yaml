@@ -6,10 +6,10 @@ bootstrap_seed: 2701
 n_boot: 5000
 context_cap: 2048
 old_cap: 8
-insert_cap: 4
-slot_width: 96
+insert_cap: 6
+slot_width: 64
 plan_width: 48
-full_width: 512
+full_width: 384
 reader_budget: 1024
 reader_top_k: 8
 retrieval_depth_per_index: 20

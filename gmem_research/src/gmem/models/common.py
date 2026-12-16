@@ -31,6 +31,8 @@ def resolve_device(require_gpu: bool = False) -> torch.device:
 
 
 def resolve_local_model(path: str | Path) -> Path:
+    if not isinstance(path, (str, Path)) or not str(path):
+        raise ModelPathError(f"refusing to download; missing local snapshot: {path}")
     local = Path(path)
     if not local.is_dir() or not (local / "config.json").is_file():
         raise ModelPathError(f"refusing to download; missing local snapshot: {path}")

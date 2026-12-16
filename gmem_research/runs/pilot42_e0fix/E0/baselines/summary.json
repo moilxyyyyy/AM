@@ -1,0 +1,44 @@
+{
+  "copy_old": {
+    "T2": {
+      "n": 454,
+      "official_f1": 0.5041828436123346
+    }
+  },
+  "empty": {
+    "T1": {
+      "n": 454,
+      "official_f1": 0.0
+    },
+    "T2": {
+      "n": 454,
+      "official_f1": 0.0
+    }
+  },
+  "mismatch_ids": [],
+  "official_local_mismatches": 0,
+  "scorer": "alps-v4 src/benchmark/metrics.py",
+  "scoring_policy": {
+    "dev": {
+      "local_scoring_expected": true,
+      "reference_output_public": true
+    },
+    "examples": {
+      "local_scoring_expected": true,
+      "reference_output_public": true
+    },
+    "test": {
+      "local_scoring_expected": false,
+      "reference_output_public": false
+    },
+    "validation": {
+      "local_scoring_expected": true,
+      "reference_output_public": true
+    }
+  },
+  "truth_roundtrip": {
+    "checked": 908,
+    "failures": 0,
+    "ok": true
+  }
+}

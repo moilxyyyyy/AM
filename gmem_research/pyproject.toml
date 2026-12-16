@@ -9,6 +9,8 @@ description = "DLM as Generative Memory, protocol gmem-2.0"
 requires-python = ">=3.11"
 dependencies = [
   "numpy",
+  "pandas",
+  "pyarrow",
   "pydantic>=2",
   "pyyaml",
   "scipy",

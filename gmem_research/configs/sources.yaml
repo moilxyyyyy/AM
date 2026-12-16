@@ -1,6 +1,6 @@
 first_round:
   - name: AlpsBench
-    url: https://github.com/AlpsBench/AlpsBench.git
+    url: https://github.com/ThisIsCosine/AlpsBench.git
     sha: 9930dc7c86aefc17b6833838b87453368807789c
     role: sft_and_eval
   - name: MultiWOZ2.4
