@@ -1,9 +1,0 @@
-embedding: /data/lxy/agent_memory/models/bge-m3
-bm25_top_k: 20
-dense_top_k: 20
-fusion: reciprocal_rank_fusion
-rrf_k: 60
-rerank_top_k: 8
-faiss: IndexFlatIP
-chunk_tokens: 512
-context_limit_tokens: 2048

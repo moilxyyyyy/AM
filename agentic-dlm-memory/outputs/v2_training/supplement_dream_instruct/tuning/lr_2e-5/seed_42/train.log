@@ -1,553 +1,0 @@
-⚙️  Running in WANDB offline mode
-⚙️  Running in WANDB offline mode
-[38;5;110m[2026-12-12 14:50:48 [38;5;174mINFO [38;5;109mdllm.utils.configs/75-MainProcess[38;5;110m] [0mtraining_args.group_by_length=True: preprocessing may take some time after `trainer.train()` starts.
-
-===== Parsed arguments =====
-model_args:
-{'model_name_or_path': '/data/lxy/agent_memory/models/Dream-v0-Instruct-7B',
- 'dtype': 'bfloat16',
- 'load_in_4bit': False,
- 'attn_implementation': None,
- 'lora': True,
- 'target_modules': 'all-linear',
- 'r': 16,
- 'lora_alpha': 32,
- 'lora_dropout': 0.05,
- 'bias': 'none',
- 'modules_to_save': None}
-data_args:
-{'dataset_args': '/data/lxy/agent_memory/agentic-dlm-memory/data/memops_train_v2/sft',
- 'num_proc': 8,
- 'disable_caching': False,
- 'max_length': 2048,
- 'truncation': 'filter',
- 'load_preprocessed_data': False,
- 'mask_prompt_loss': True,
- 'perbatch_cutoff': False,
- 'resp_cutoff_ratio': 0.0}
-training_args:
-{'output_dir': '/data/lxy/agent_memory/agentic-dlm-memory/outputs/v2_training/supplement_dream_instruct/tuning/lr_2e-5/seed_42',
- 'overwrite_output_dir': False,
- 'do_train': False,
- 'do_eval': True,
- 'do_predict': False,
- 'eval_strategy': <IntervalStrategy.EPOCH: 'epoch'>,
- 'prediction_loss_only': False,
- 'per_device_train_batch_size': 2,
- 'per_device_eval_batch_size': 2,
- 'per_gpu_train_batch_size': None,
- 'per_gpu_eval_batch_size': None,
- 'gradient_accumulation_steps': 8,
- 'eval_accumulation_steps': None,
- 'eval_delay': 0,
- 'torch_empty_cache_steps': None,
- 'learning_rate': 2e-05,
- 'weight_decay': 0.0,
- 'adam_beta1': 0.9,
- 'adam_beta2': 0.999,
- 'adam_epsilon': 1e-08,
- 'max_grad_norm': 1.0,
- 'num_train_epochs': 3.0,
- 'max_steps': -1,
- 'lr_scheduler_type': <SchedulerType.COSINE: 'cosine'>,
- 'lr_scheduler_kwargs': {},
- 'warmup_ratio': 0.03,
- 'warmup_steps': 0,
- 'log_level': 'passive',
- 'log_level_replica': 'warning',
- 'log_on_each_node': True,
- 'logging_dir': '/data/lxy/agent_memory/agentic-dlm-memory/outputs/v2_training/supplement_dream_instruct/tuning/lr_2e-5/seed_42/runs/Dec12_14-50-48_61c52446bccd',
- 'logging_strategy': <IntervalStrategy.STEPS: 'steps'>,
- 'logging_first_step': False,
- 'logging_steps': 5,
- 'logging_nan_inf_filter': True,
- 'save_strategy': <SaveStrategy.EPOCH: 'epoch'>,
- 'save_steps': 0.1,
- 'save_total_limit': 2,
- 'save_safetensors': True,
- 'save_on_each_node': False,
- 'save_only_model': True,
- 'restore_callback_states_from_checkpoint': False,
- 'no_cuda': False,
- 'use_cpu': False,
- 'use_mps_device': False,
- 'seed': 42,
- 'data_seed': None,
- 'jit_mode_eval': False,
- 'bf16': True,
- 'fp16': False,
- 'fp16_opt_level': 'O1',
- 'half_precision_backend': 'auto',
- 'bf16_full_eval': False,
- 'fp16_full_eval': False,
- 'tf32': None,
- 'local_rank': 0,
- 'ddp_backend': None,
- 'tpu_num_cores': None,
- 'tpu_metrics_debug': False,
- 'debug': [],
- 'dataloader_drop_last': False,
- 'eval_steps': 0.1,
- 'dataloader_num_workers': 0,
- 'dataloader_prefetch_factor': None,
- 'past_index': -1,
- 'run_name': '/data/lxy/agent_memory/agentic-dlm-memory/outputs/v2_training/supplement_dream_instruct/tuning/lr_2e-5/seed_42',
- 'disable_tqdm': False,
- 'remove_unused_columns': False,
- 'label_names': None,
- 'load_best_model_at_end': False,
- 'metric_for_best_model': None,
- 'greater_is_better': None,
- 'ignore_data_skip': False,
- 'fsdp': [],
- 'fsdp_min_num_params': 0,
- 'fsdp_config': {'min_num_params': 0,
-                 'xla': False,
-                 'xla_fsdp_v2': False,
-                 'xla_fsdp_grad_ckpt': False},
- 'fsdp_transformer_layer_cls_to_wrap': None,
- 'accelerator_config': {'split_batches': False,
-                        'dispatch_batches': None,
-                        'even_batches': True,
-                        'use_seedable_sampler': True,
-                        'non_blocking': False,
-                        'gradient_accumulation_kwargs': None,
-                        'use_configured_state': False},
- 'parallelism_config': None,
- 'deepspeed': None,
- 'label_smoothing_factor': 0.0,
- 'optim': <OptimizerNames.ADAMW_TORCH: 'adamw_torch'>,
- 'optim_args': None,
- 'adafactor': False,
- 'group_by_length': True,
- 'length_column_name': 'length',
- 'report_to': ['wandb'],
- 'project': 'huggingface',
- 'trackio_space_id': 'trackio',
- 'ddp_find_unused_parameters': None,
- 'ddp_bucket_cap_mb': None,
- 'ddp_broadcast_buffers': None,
- 'dataloader_pin_memory': True,
- 'dataloader_persistent_workers': False,
- 'skip_memory_metrics': True,
- 'use_legacy_prediction_loop': False,
- 'push_to_hub': False,
- 'resume_from_checkpoint': None,
- 'hub_model_id': None,
- 'hub_strategy': <HubStrategy.EVERY_SAVE: 'every_save'>,
- 'hub_token': None,
- 'hub_private_repo': None,
- 'hub_always_push': False,
- 'hub_revision': None,
- 'gradient_checkpointing': False,
- 'gradient_checkpointing_kwargs': None,
- 'include_inputs_for_metrics': False,
- 'include_for_metrics': [],
- 'eval_do_concat_batches': True,
- 'fp16_backend': 'auto',
- 'push_to_hub_model_id': None,
- 'push_to_hub_organization': None,
- 'push_to_hub_token': None,
- '_n_gpu': 1,
- 'mp_parameters': '',
- 'auto_find_batch_size': False,
- 'full_determinism': False,
- 'torchdynamo': None,
- 'ray_scope': 'last',
- 'ddp_timeout': 1800,
- 'torch_compile': False,
- 'torch_compile_backend': None,
- 'torch_compile_mode': None,
- 'include_tokens_per_second': False,
- 'include_num_input_tokens_seen': 'no',
- 'neftune_noise_alpha': None,
- 'optim_target_modules': None,
- 'batch_eval_metrics': False,
- 'eval_on_start': False,
- 'use_liger_kernel': False,
- 'liger_kernel_config': None,
- 'eval_use_gather_object': False,
- 'average_tokens_across_devices': True,
- 'time_epsilon': 0.001,
- 'loss_weight_type': 'cart[geo_p:0.3]',
- 'loss_norm_type': 'token',
- 'right_shift_logits': True}
-============================
-
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.17s/it]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.73s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:02,  1.45s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.70s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.39s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.16s/it]
-The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.67s/it]PeftModel(
-  (base_model): LoraModel(
-    (model): DreamModel(
-      (model): DreamBaseModel(
-        (embed_tokens): Embedding(152064, 3584, padding_idx=151643)
-        (layers): ModuleList(
-          (0-27): 28 x DreamDecoderLayer(
-            (self_attn): DreamSdpaAttention(
-              (q_proj): lora.Linear(
-                (base_layer): Linear(in_features=3584, out_features=3584, bias=True)
-                (lora_dropout): ModuleDict(
-                  (default): Dropout(p=0.05, inplace=False)
-                )
-                (lora_A): ModuleDict(
-                  (default): Linear(in_features=3584, out_features=16, bias=False)
-                )
-                (lora_B): ModuleDict(
-                  (default): Linear(in_features=16, out_features=3584, bias=False)
-                )
-                (lora_embedding_A): ParameterDict()
-                (lora_embedding_B): ParameterDict()
-                (lora_magnitude_vector): ModuleDict()
-              )
-              (k_proj): lora.Linear(
-                (base_layer): Linear(in_features=3584, out_features=512, bias=True)
-                (lora_dropout): ModuleDict(
-                  (default): Dropout(p=0.05, inplace=False)
-                )
-                (lora_A): ModuleDict(
-                  (default): Linear(in_features=3584, out_features=16, bias=False)
-                )
-                (lora_B): ModuleDict(
-                  (default): Linear(in_features=16, out_features=512, bias=False)
-                )
-                (lora_embedding_A): ParameterDict()
-                (lora_embedding_B): ParameterDict()
-                (lora_magnitude_vector): ModuleDict()
-              )
-              (v_proj): lora.Linear(
-                (base_layer): Linear(in_features=3584, out_features=512, bias=True)
-                (lora_dropout): ModuleDict(
-                  (default): Dropout(p=0.05, inplace=False)
-                )
-                (lora_A): ModuleDict(
-                  (default): Linear(in_features=3584, out_features=16, bias=False)
-                )
-                (lora_B): ModuleDict(
-                  (default): Linear(in_features=16, out_features=512, bias=False)
-                )
-                (lora_embedding_A): ParameterDict()
-                (lora_embedding_B): ParameterDict()
-                (lora_magnitude_vector): ModuleDict()
-              )
-              (o_proj): lora.Linear(
-                (base_layer): Linear(in_features=3584, out_features=3584, bias=False)
-                (lora_dropout): ModuleDict(
-                  (default): Dropout(p=0.05, inplace=False)
-                )
-                (lora_A): ModuleDict(
-                  (default): Linear(in_features=3584, out_features=16, bias=False)
-                )
-                (lora_B): ModuleDict(
-                  (default): Linear(in_features=16, out_features=3584, bias=False)
-                )
-                (lora_embedding_A): ParameterDict()
-                (lora_embedding_B): ParameterDict()
-                (lora_magnitude_vector): ModuleDict()
-              )
-              (rotary_emb): DreamRotaryEmbedding()
-            )
-            (mlp): DreamMLP(
-              (gate_proj): lora.Linear(
-                (base_layer): Linear(in_features=3584, out_features=18944, bias=False)
-                (lora_dropout): ModuleDict(
-                  (default): Dropout(p=0.05, inplace=False)
-                )
-                (lora_A): ModuleDict(
-                  (default): Linear(in_features=3584, out_features=16, bias=False)
-                )
-                (lora_B): ModuleDict(
-                  (default): Linear(in_features=16, out_features=18944, bias=False)
-                )
-                (lora_embedding_A): ParameterDict()
-                (lora_embedding_B): ParameterDict()
-                (lora_magnitude_vector): ModuleDict()
-              )
-              (up_proj): lora.Linear(
-                (base_layer): Linear(in_features=3584, out_features=18944, bias=False)
-                (lora_dropout): ModuleDict(
-                  (default): Dropout(p=0.05, inplace=False)
-                )
-                (lora_A): ModuleDict(
-                  (default): Linear(in_features=3584, out_features=16, bias=False)
-                )
-                (lora_B): ModuleDict(
-                  (default): Linear(in_features=16, out_features=18944, bias=False)
-                )
-                (lora_embedding_A): ParameterDict()
-                (lora_embedding_B): ParameterDict()
-                (lora_magnitude_vector): ModuleDict()
-              )
-              (down_proj): lora.Linear(
-                (base_layer): Linear(in_features=18944, out_features=3584, bias=False)
-                (lora_dropout): ModuleDict(
-                  (default): Dropout(p=0.05, inplace=False)
-                )
-                (lora_A): ModuleDict(
-                  (default): Linear(in_features=18944, out_features=16, bias=False)
-                )
-                (lora_B): ModuleDict(
-                  (default): Linear(in_features=16, out_features=3584, bias=False)
-                )
-                (lora_embedding_A): ParameterDict()
-                (lora_embedding_B): ParameterDict()
-                (lora_magnitude_vector): ModuleDict()
-              )
-              (act_fn): SiLUActivation()
-            )
-            (input_layernorm): DreamRMSNorm((3584,), eps=1e-06)
-            (post_attention_layernorm): DreamRMSNorm((3584,), eps=1e-06)
-          )
-        )
-        (norm): DreamRMSNorm((3584,), eps=1e-06)
-        (rotary_emb): DreamRotaryEmbedding()
-      )
-      (lm_head): Linear(in_features=3584, out_features=152064, bias=False)
-    )
-  )
-)
-trainable params: 40,370,176 || all params: 7,655,986,688 || trainable%: 0.5273
-Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.13s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.33s/it]
-The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-/data/lxy/agent_memory/third_party/dllm/dllm/core/trainers/mdlm.py:42: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `DreamTrainer.__init__`. Use `processing_class` instead.
-  super().__init__(args=args, *pargs, **kwargs)
-[38;5;110m[2026-12-12 14:51:06 [38;5;174mINFO [38;5;109m__main__/137-MainProcess[38;5;110m] [0mStart training...
-/data/lxy/agent_memory/third_party/dllm/dllm/core/trainers/mdlm.py:42: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `DreamTrainer.__init__`. Use `processing_class` instead.
-  super().__init__(args=args, *pargs, **kwargs)
-The model is already on multiple devices. Skipping the move to device specified in `args`.
-The model is already on multiple devices. Skipping the move to device specified in `args`.
-The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': 151665}.
-The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': 151665}.
-wandb: WARNING The `run_name` is currently set to the same value as `TrainingArguments.output_dir`. If this was not intended, please specify a different run name by setting the `TrainingArguments.run_name` parameter.
-wandb: Tracking run with wandb version 0.31.3
-wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
-wandb: Run data is saved locally in /data/lxy/agent_memory/agentic-dlm-memory/outputs/wandb/wandb/offline-run-20261212_145107-avsjs1lj
-wandb: View this run in the terminal with `wandb leet`
-  0%|          | 0/189 [00:00<?, ?it/s][rank1]:[W1212 14:51:15.514181241 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
-[rank0]:[W1212 14:51:15.524223316 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
-  1%|          | 1/189 [00:08<27:49,  8.88s/it]  1%|          | 2/189 [00:16<24:50,  7.97s/it]  2%|▏         | 3/189 [00:23<23:28,  7.58s/it]  2%|▏         | 4/189 [00:30<22:40,  7.35s/it]  3%|▎         | 5/189 [00:36<21:33,  7.03s/it]                                               {'loss': 1.0054, 'grad_norm': 3.826550245285034, 'learning_rate': 1.3333333333333333e-05, 'epoch': 0.08}
-  3%|▎         | 5/189 [00:36<21:33,  7.03s/it]  3%|▎         | 6/189 [00:43<20:48,  6.82s/it]  4%|▎         | 7/189 [00:49<20:17,  6.69s/it]  4%|▍         | 8/189 [00:56<19:54,  6.60s/it]  5%|▍         | 9/189 [01:02<19:29,  6.49s/it]  5%|▌         | 10/189 [01:08<19:09,  6.42s/it]                                                {'loss': 5.0388, 'grad_norm': 1.2479243278503418, 'learning_rate': 1.9986740898848306e-05, 'epoch': 0.16}
-  5%|▌         | 10/189 [01:08<19:09,  6.42s/it]  6%|▌         | 11/189 [01:14<18:42,  6.31s/it]  6%|▋         | 12/189 [01:20<18:18,  6.21s/it]  7%|▋         | 13/189 [01:26<18:01,  6.14s/it]  7%|▋         | 14/189 [01:32<17:45,  6.09s/it]  8%|▊         | 15/189 [01:38<17:32,  6.05s/it]                                                {'loss': 0.3846, 'grad_norm': 0.8590372800827026, 'learning_rate': 1.990584035457797e-05, 'epoch': 0.24}
-  8%|▊         | 15/189 [01:38<17:32,  6.05s/it]  8%|▊         | 16/189 [01:45<18:04,  6.27s/it]  9%|▉         | 17/189 [01:52<18:57,  6.61s/it] 10%|▉         | 18/189 [01:59<19:17,  6.77s/it] 10%|█         | 19/189 [02:06<19:29,  6.88s/it] 11%|█         | 20/189 [02:13<19:00,  6.75s/it]                                                {'loss': 0.4246, 'grad_norm': 3.153144359588623, 'learning_rate': 1.9752000402445824e-05, 'epoch': 0.32}
- 11%|█         | 20/189 [02:13<19:00,  6.75s/it] 11%|█         | 21/189 [02:19<18:39,  6.67s/it] 12%|█▏        | 22/189 [02:26<18:22,  6.60s/it] 12%|█▏        | 23/189 [02:32<18:06,  6.54s/it] 13%|█▎        | 24/189 [02:39<17:46,  6.46s/it] 13%|█▎        | 25/189 [02:45<17:27,  6.39s/it]                                                {'loss': 3.0408, 'grad_norm': 0.8179038763046265, 'learning_rate': 1.9526353808033827e-05, 'epoch': 0.4}
- 13%|█▎        | 25/189 [02:45<17:27,  6.39s/it] 14%|█▍        | 26/189 [02:51<17:12,  6.34s/it] 14%|█▍        | 27/189 [02:57<16:49,  6.23s/it] 15%|█▍        | 28/189 [03:03<16:31,  6.16s/it] 15%|█▌        | 29/189 [03:09<16:15,  6.10s/it] 16%|█▌        | 30/189 [03:15<16:05,  6.07s/it]                                                {'loss': 0.2969, 'grad_norm': 0.5411720871925354, 'learning_rate': 1.9230562068841764e-05, 'epoch': 0.48}
- 16%|█▌        | 30/189 [03:15<16:05,  6.07s/it] 16%|█▋        | 31/189 [03:21<15:54,  6.04s/it] 17%|█▋        | 32/189 [03:28<16:58,  6.49s/it] 17%|█▋        | 33/189 [03:36<17:35,  6.77s/it] 18%|█▊        | 34/189 [03:43<17:47,  6.89s/it] 19%|█▊        | 35/189 [03:50<17:52,  6.96s/it]                                                {'loss': 0.2396, 'grad_norm': 2.9766621589660645, 'learning_rate': 1.8866803180227403e-05, 'epoch': 0.56}
- 19%|█▊        | 35/189 [03:50<17:52,  6.96s/it] 19%|█▉        | 36/189 [03:57<17:24,  6.83s/it] 20%|█▉        | 37/189 [04:03<17:00,  6.72s/it] 20%|██        | 38/189 [04:09<16:40,  6.63s/it] 21%|██        | 39/189 [04:16<16:24,  6.56s/it] 21%|██        | 40/189 [04:22<16:03,  6.47s/it]                                                {'loss': 1.6395, 'grad_norm': 0.7369703650474548, 'learning_rate': 1.8437755598231857e-05, 'epoch': 0.64}
- 21%|██        | 40/189 [04:22<16:03,  6.47s/it] 22%|██▏       | 41/189 [04:28<15:47,  6.41s/it] 22%|██▏       | 42/189 [04:34<15:23,  6.28s/it] 23%|██▎       | 43/189 [04:40<15:03,  6.19s/it] 23%|██▎       | 44/189 [04:46<14:47,  6.12s/it] 24%|██▍       | 45/189 [04:52<14:35,  6.08s/it]                                                {'loss': 0.1837, 'grad_norm': 0.6553204655647278, 'learning_rate': 1.794657851737625e-05, 'epoch': 0.72}
- 24%|██▍       | 45/189 [04:52<14:35,  6.08s/it] 24%|██▍       | 46/189 [04:58<14:33,  6.11s/it] 25%|██▍       | 47/189 [05:05<14:54,  6.30s/it] 25%|██▌       | 48/189 [05:13<15:37,  6.65s/it] 26%|██▌       | 49/189 [05:20<15:52,  6.81s/it] 26%|██▋       | 50/189 [05:27<15:58,  6.90s/it]                                                {'loss': 0.1749, 'grad_norm': 0.8769450187683105, 'learning_rate': 1.7396888608649673e-05, 'epoch': 0.8}
- 26%|██▋       | 50/189 [05:27<15:58,  6.90s/it] 27%|██▋       | 51/189 [05:34<15:57,  6.94s/it] 28%|██▊       | 52/189 [05:40<15:31,  6.80s/it] 28%|██▊       | 53/189 [05:47<15:12,  6.71s/it] 29%|██▊       | 54/189 [05:53<14:54,  6.62s/it] 29%|██▉       | 55/189 [06:00<14:40,  6.57s/it]                                                {'loss': 1.3945, 'grad_norm': 5.139351844787598, 'learning_rate': 1.679273338897293e-05, 'epoch': 0.88}
- 29%|██▉       | 55/189 [06:00<14:40,  6.57s/it] 30%|██▉       | 56/189 [06:06<14:23,  6.49s/it] 30%|███       | 57/189 [06:12<14:07,  6.42s/it] 31%|███       | 58/189 [06:19<13:47,  6.32s/it] 31%|███       | 59/189 [06:24<13:28,  6.22s/it] 32%|███▏      | 60/189 [06:30<13:12,  6.15s/it]                                                {'loss': 0.1436, 'grad_norm': 0.9703772068023682, 'learning_rate': 1.613856141822612e-05, 'epoch': 0.96}
- 32%|███▏      | 60/189 [06:30<13:12,  6.15s/it] 32%|███▏      | 61/189 [06:36<13:00,  6.09s/it] 33%|███▎      | 62/189 [06:42<12:48,  6.05s/it] 33%|███▎      | 63/189 [06:46<10:58,  5.22s/it]
-  0%|          | 0/55 [00:00<?, ?it/s][A
-  4%|▎         | 2/55 [00:00<00:13,  4.01it/s][A
-  5%|▌         | 3/55 [00:00<00:17,  2.94it/s][A
-  7%|▋         | 4/55 [00:01<00:19,  2.56it/s][A
-  9%|▉         | 5/55 [00:01<00:20,  2.46it/s][A
- 11%|█         | 6/55 [00:02<00:20,  2.40it/s][A
- 13%|█▎        | 7/55 [00:02<00:20,  2.37it/s][A
- 15%|█▍        | 8/55 [00:03<00:20,  2.32it/s][A
- 16%|█▋        | 9/55 [00:03<00:19,  2.33it/s][A
- 18%|█▊        | 10/55 [00:04<00:19,  2.34it/s][A
- 20%|██        | 11/55 [00:04<00:18,  2.37it/s][A
- 22%|██▏       | 12/55 [00:04<00:17,  2.40it/s][A
- 24%|██▎       | 13/55 [00:05<00:17,  2.40it/s][A
- 25%|██▌       | 14/55 [00:05<00:16,  2.41it/s][A
- 27%|██▋       | 15/55 [00:06<00:18,  2.16it/s][A
- 29%|██▉       | 16/55 [00:06<00:18,  2.13it/s][A
- 31%|███       | 17/55 [00:07<00:17,  2.12it/s][A
- 33%|███▎      | 18/55 [00:07<00:17,  2.12it/s][A
- 35%|███▍      | 19/55 [00:08<00:17,  2.10it/s][A
- 36%|███▋      | 20/55 [00:08<00:16,  2.15it/s][A
- 38%|███▊      | 21/55 [00:09<00:15,  2.20it/s][A
- 40%|████      | 22/55 [00:09<00:14,  2.23it/s][A
- 42%|████▏     | 23/55 [00:09<00:14,  2.25it/s][A
- 44%|████▎     | 24/55 [00:10<00:13,  2.28it/s][A
- 45%|████▌     | 25/55 [00:10<00:12,  2.33it/s][A
- 47%|████▋     | 26/55 [00:11<00:12,  2.37it/s][A
- 49%|████▉     | 27/55 [00:11<00:11,  2.38it/s][A
- 51%|█████     | 28/55 [00:12<00:11,  2.25it/s][A
- 53%|█████▎    | 29/55 [00:12<00:11,  2.21it/s][A
- 55%|█████▍    | 30/55 [00:13<00:11,  2.18it/s][A
- 56%|█████▋    | 31/55 [00:13<00:10,  2.20it/s][A
- 58%|█████▊    | 32/55 [00:13<00:10,  2.23it/s][A
- 60%|██████    | 33/55 [00:14<00:09,  2.26it/s][A
- 62%|██████▏   | 34/55 [00:14<00:09,  2.28it/s][A
- 64%|██████▎   | 35/55 [00:15<00:08,  2.31it/s][A
- 65%|██████▌   | 36/55 [00:15<00:08,  2.32it/s][A
- 67%|██████▋   | 37/55 [00:16<00:07,  2.35it/s][A
- 69%|██████▉   | 38/55 [00:16<00:07,  2.38it/s][A
- 71%|███████   | 39/55 [00:16<00:06,  2.40it/s][A
- 73%|███████▎  | 40/55 [00:17<00:06,  2.41it/s][A
- 75%|███████▍  | 41/55 [00:17<00:05,  2.39it/s][A
- 76%|███████▋  | 42/55 [00:18<00:06,  2.16it/s][A
- 78%|███████▊  | 43/55 [00:18<00:05,  2.14it/s][A
- 80%|████████  | 44/55 [00:19<00:05,  2.13it/s][A
- 82%|████████▏ | 45/55 [00:19<00:04,  2.18it/s][A
- 84%|████████▎ | 46/55 [00:20<00:04,  2.21it/s][A
- 85%|████████▌ | 47/55 [00:20<00:03,  2.23it/s][A
- 87%|████████▋ | 48/55 [00:20<00:03,  2.26it/s][A
- 89%|████████▉ | 49/55 [00:21<00:02,  2.29it/s][A
- 91%|█████████ | 50/55 [00:21<00:02,  2.33it/s][A
- 93%|█████████▎| 51/55 [00:22<00:01,  2.36it/s][A
- 95%|█████████▍| 52/55 [00:22<00:01,  2.39it/s][A
- 96%|█████████▋| 53/55 [00:22<00:00,  2.41it/s][A
- 98%|█████████▊| 54/55 [00:23<00:00,  2.40it/s][A
-100%|██████████| 55/55 [00:23<00:00,  2.40it/s][A                                                
-                                               [A{'eval_loss': 0.05037611350417137, 'eval_runtime': 24.4215, 'eval_samples_per_second': 8.927, 'eval_steps_per_second': 2.252, 'epoch': 1.0}
- 33%|███▎      | 63/189 [07:10<10:58,  5.22s/it]
-100%|██████████| 55/55 [00:23<00:00,  2.40it/s][A
-                                               [A                                                {'nll': 0.04171864688396454, 'ppl': 1.0426011085510254, 'eval_nll': 0.02213175967335701, 'eval_ppl': 1.0223785638809204, 'epoch': 1.0}
- 33%|███▎      | 63/189 [07:10<10:58,  5.22s/it][step 63 epoch 1.0] nll=0.041719 ppl=1.042601 eval_nll=0.022132 eval_ppl=1.022379 epoch=1.000000
- 34%|███▍      | 64/189 [07:18<27:51, 13.37s/it] 34%|███▍      | 65/189 [07:25<23:51, 11.55s/it]                                                {'loss': 0.1247, 'grad_norm': 0.9526695013046265, 'learning_rate': 1.5439189543287247e-05, 'epoch': 1.03}
- 34%|███▍      | 65/189 [07:25<23:51, 11.55s/it] 35%|███▍      | 66/189 [07:32<20:57, 10.22s/it] 35%|███▌      | 67/189 [07:40<18:53,  9.29s/it] 36%|███▌      | 68/189 [07:46<17:08,  8.50s/it] 37%|███▋      | 69/189 [07:53<15:46,  7.89s/it] 37%|███▋      | 70/189 [07:59<14:47,  7.46s/it]                                                {'loss': 0.5327, 'grad_norm': 3.020939350128174, 'learning_rate': 1.4699767430273202e-05, 'epoch': 1.11}
- 37%|███▋      | 70/189 [07:59<14:47,  7.46s/it] 38%|███▊      | 71/189 [08:06<14:03,  7.15s/it] 38%|███▊      | 72/189 [08:12<13:28,  6.91s/it] 39%|███▊      | 73/189 [08:18<12:58,  6.71s/it] 39%|███▉      | 74/189 [08:24<12:33,  6.55s/it] 40%|███▉      | 75/189 [08:30<12:07,  6.38s/it]                                                {'loss': 0.5071, 'grad_norm': 0.6011344790458679, 'learning_rate': 1.3925739646141721e-05, 'epoch': 1.19}
- 40%|███▉      | 75/189 [08:30<12:07,  6.38s/it] 40%|████      | 76/189 [08:36<11:47,  6.26s/it] 41%|████      | 77/189 [08:42<11:31,  6.17s/it] 41%|████▏     | 78/189 [08:48<11:17,  6.11s/it] 42%|████▏     | 79/189 [08:55<11:31,  6.29s/it] 42%|████▏     | 80/189 [09:02<12:03,  6.64s/it]                                                {'loss': 0.1022, 'grad_norm': 0.23691904544830322, 'learning_rate': 1.3122805568857948e-05, 'epoch': 1.27}
- 42%|████▏     | 80/189 [09:02<12:03,  6.64s/it] 43%|████▎     | 81/189 [09:10<12:14,  6.80s/it] 43%|████▎     | 82/189 [09:17<12:17,  6.89s/it] 44%|████▍     | 83/189 [09:23<11:59,  6.79s/it] 44%|████▍     | 84/189 [09:30<11:42,  6.69s/it] 45%|████▍     | 85/189 [09:36<11:27,  6.61s/it]                                                {'loss': 0.4876, 'grad_norm': 2.2591307163238525, 'learning_rate': 1.2296877421317958e-05, 'epoch': 1.35}
- 45%|████▍     | 85/189 [09:36<11:27,  6.61s/it] 46%|████▌     | 86/189 [09:43<11:16,  6.57s/it] 46%|████▌     | 87/189 [09:49<11:01,  6.49s/it] 47%|████▋     | 88/189 [09:55<10:47,  6.41s/it] 47%|████▋     | 89/189 [10:01<10:32,  6.33s/it] 48%|████▊     | 90/189 [10:07<10:16,  6.23s/it]                                                {'loss': 0.3414, 'grad_norm': 0.439921498298645, 'learning_rate': 1.14540367380369e-05, 'epoch': 1.43}
- 48%|████▊     | 90/189 [10:07<10:16,  6.23s/it] 48%|████▊     | 91/189 [10:13<10:03,  6.16s/it] 49%|████▊     | 92/189 [10:19<09:51,  6.10s/it] 49%|████▉     | 93/189 [10:25<09:41,  6.06s/it] 50%|████▉     | 94/189 [10:31<09:33,  6.03s/it] 50%|█████     | 95/189 [10:39<10:09,  6.48s/it]                                                {'loss': 0.0903, 'grad_norm': 0.6613305807113647, 'learning_rate': 1.0600489585149485e-05, 'epoch': 1.51}
- 50%|█████     | 95/189 [10:39<10:09,  6.48s/it] 51%|█████     | 96/189 [10:46<10:25,  6.72s/it] 51%|█████▏    | 97/189 [10:53<10:29,  6.84s/it] 52%|█████▏    | 98/189 [11:00<10:26,  6.89s/it] 52%|█████▏    | 99/189 [11:07<10:08,  6.76s/it] 53%|█████▎    | 100/189 [11:13<09:54,  6.68s/it]                                                 {'loss': 0.2583, 'grad_norm': 3.2499046325683594, 'learning_rate': 9.742520863450116e-06, 'epoch': 1.59}
- 53%|█████▎    | 100/189 [11:13<09:54,  6.68s/it] 53%|█████▎    | 101/189 [11:20<09:41,  6.61s/it] 54%|█████▍    | 102/189 [11:26<09:29,  6.55s/it] 54%|█████▍    | 103/189 [11:32<09:15,  6.46s/it] 55%|█████▌    | 104/189 [11:38<09:03,  6.40s/it] 56%|█████▌    | 105/189 [11:45<08:50,  6.31s/it]                                                 {'loss': 0.4402, 'grad_norm': 0.4938289523124695, 'learning_rate': 8.886448030951912e-06, 'epoch': 1.67}
- 56%|█████▌    | 105/189 [11:45<08:50,  6.31s/it] 56%|█████▌    | 106/189 [11:51<08:35,  6.21s/it] 57%|█████▋    | 107/189 [11:56<08:23,  6.14s/it] 57%|█████▋    | 108/189 [12:02<08:12,  6.09s/it] 58%|█████▊    | 109/189 [12:08<08:04,  6.05s/it] 58%|█████▊    | 110/189 [12:15<08:14,  6.26s/it]                                                 {'loss': 0.0833, 'grad_norm': 1.1713062524795532, 'learning_rate': 8.038574585718032e-06, 'epoch': 1.75}
- 58%|█████▊    | 110/189 [12:15<08:14,  6.26s/it] 59%|█████▊    | 111/189 [12:23<08:37,  6.63s/it] 59%|█████▉    | 112/189 [12:30<08:42,  6.78s/it] 60%|█████▉    | 113/189 [12:37<08:43,  6.89s/it] 60%|██████    | 114/189 [12:44<08:34,  6.86s/it] 61%|██████    | 115/189 [12:50<08:19,  6.75s/it]                                                 {'loss': 0.2406, 'grad_norm': 3.589343786239624, 'learning_rate': 7.2051436514839064e-06, 'epoch': 1.83}
- 61%|██████    | 115/189 [12:50<08:19,  6.75s/it] 61%|██████▏   | 116/189 [12:57<08:05,  6.65s/it] 62%|██████▏   | 117/189 [13:03<07:54,  6.59s/it] 62%|██████▏   | 118/189 [13:09<07:41,  6.50s/it] 63%|██████▎   | 119/189 [13:16<07:30,  6.44s/it] 63%|██████▎   | 120/189 [13:22<07:18,  6.36s/it]                                                 {'loss': 0.4175, 'grad_norm': 0.41890692710876465, 'learning_rate': 6.3922920078321685e-06, 'epoch': 1.91}
- 63%|██████▎   | 120/189 [13:22<07:18,  6.36s/it] 64%|██████▍   | 121/189 [13:28<07:04,  6.24s/it] 65%|██████▍   | 122/189 [13:34<06:52,  6.16s/it] 65%|██████▌   | 123/189 [13:40<06:42,  6.10s/it] 66%|██████▌   | 124/189 [13:46<06:33,  6.06s/it] 66%|██████▌   | 125/189 [13:52<06:25,  6.03s/it]                                                 {'loss': 0.0718, 'grad_norm': 0.5119734406471252, 'learning_rate': 5.6060049034085815e-06, 'epoch': 1.99}
- 66%|██████▌   | 125/189 [13:52<06:25,  6.03s/it] 67%|██████▋   | 126/189 [13:55<05:28,  5.21s/it]
-  0%|          | 0/55 [00:00<?, ?it/s][A
-  4%|▎         | 2/55 [00:00<00:12,  4.08it/s][A
-  5%|▌         | 3/55 [00:00<00:17,  2.93it/s][A
-  7%|▋         | 4/55 [00:01<00:19,  2.56it/s][A
-  9%|▉         | 5/55 [00:01<00:20,  2.46it/s][A
- 11%|█         | 6/55 [00:02<00:20,  2.41it/s][A
- 13%|█▎        | 7/55 [00:02<00:20,  2.36it/s][A
- 15%|█▍        | 8/55 [00:03<00:20,  2.35it/s][A
- 16%|█▋        | 9/55 [00:03<00:19,  2.34it/s][A
- 18%|█▊        | 10/55 [00:04<00:19,  2.34it/s][A
- 20%|██        | 11/55 [00:04<00:18,  2.37it/s][A
- 22%|██▏       | 12/55 [00:04<00:17,  2.40it/s][A
- 24%|██▎       | 13/55 [00:05<00:17,  2.41it/s][A
- 25%|██▌       | 14/55 [00:05<00:16,  2.42it/s][A
- 27%|██▋       | 15/55 [00:06<00:18,  2.14it/s][A
- 29%|██▉       | 16/55 [00:06<00:18,  2.13it/s][A
- 31%|███       | 17/55 [00:07<00:17,  2.13it/s][A
- 33%|███▎      | 18/55 [00:07<00:16,  2.18it/s][A
- 35%|███▍      | 19/55 [00:08<00:16,  2.21it/s][A
- 36%|███▋      | 20/55 [00:08<00:15,  2.24it/s][A
- 38%|███▊      | 21/55 [00:08<00:14,  2.27it/s][A
- 40%|████      | 22/55 [00:09<00:14,  2.27it/s][A
- 42%|████▏     | 23/55 [00:09<00:13,  2.30it/s][A
- 44%|████▎     | 24/55 [00:10<00:13,  2.34it/s][A
- 45%|████▌     | 25/55 [00:10<00:12,  2.37it/s][A
- 47%|████▋     | 26/55 [00:11<00:12,  2.40it/s][A
- 49%|████▉     | 27/55 [00:11<00:11,  2.40it/s][A
- 51%|█████     | 28/55 [00:11<00:11,  2.27it/s][A
- 53%|█████▎    | 29/55 [00:12<00:11,  2.21it/s][A
- 55%|█████▍    | 30/55 [00:12<00:11,  2.18it/s][A
- 56%|█████▋    | 31/55 [00:13<00:11,  2.16it/s][A
- 58%|█████▊    | 32/55 [00:13<00:10,  2.20it/s][A
- 60%|██████    | 33/55 [00:14<00:09,  2.21it/s][A
- 62%|██████▏   | 34/55 [00:14<00:09,  2.23it/s][A
- 64%|██████▎   | 35/55 [00:15<00:08,  2.26it/s][A
- 65%|██████▌   | 36/55 [00:15<00:08,  2.29it/s][A
- 67%|██████▋   | 37/55 [00:15<00:07,  2.34it/s][A
- 69%|██████▉   | 38/55 [00:16<00:07,  2.37it/s][A
- 71%|███████   | 39/55 [00:16<00:06,  2.39it/s][A
- 73%|███████▎  | 40/55 [00:17<00:06,  2.40it/s][A
- 75%|███████▍  | 41/55 [00:17<00:05,  2.41it/s][A
- 76%|███████▋  | 42/55 [00:18<00:06,  2.16it/s][A
- 78%|███████▊  | 43/55 [00:18<00:05,  2.14it/s][A
- 80%|████████  | 44/55 [00:19<00:05,  2.13it/s][A
- 82%|████████▏ | 45/55 [00:19<00:04,  2.17it/s][A
- 84%|████████▎ | 46/55 [00:19<00:04,  2.20it/s][A
- 85%|████████▌ | 47/55 [00:20<00:03,  2.24it/s][A
- 87%|████████▋ | 48/55 [00:20<00:03,  2.25it/s][A
- 89%|████████▉ | 49/55 [00:21<00:02,  2.28it/s][A
- 91%|█████████ | 50/55 [00:21<00:02,  2.31it/s][A
- 93%|█████████▎| 51/55 [00:22<00:01,  2.35it/s][A
- 95%|█████████▍| 52/55 [00:22<00:01,  2.37it/s][A
- 96%|█████████▋| 53/55 [00:22<00:00,  2.40it/s][A
- 98%|█████████▊| 54/55 [00:23<00:00,  2.39it/s][A
-100%|██████████| 55/55 [00:23<00:00,  2.30it/s][A                                                 
-                                               [A{'eval_loss': 0.021431265398859978, 'eval_runtime': 24.373, 'eval_samples_per_second': 8.944, 'eval_steps_per_second': 2.257, 'epoch': 2.0}
- 67%|██████▋   | 126/189 [14:19<05:28,  5.21s/it]
-100%|██████████| 55/55 [00:23<00:00,  2.30it/s][A
-                                               [A                                                 {'nll': 0.01341892872005701, 'ppl': 1.0135092735290527, 'eval_nll': 0.00972642283886671, 'eval_ppl': 1.0097739696502686, 'epoch': 2.0}
- 67%|██████▋   | 126/189 [14:19<05:28,  5.21s/it][step 126 epoch 2.0] nll=0.013419 ppl=1.013509 eval_nll=0.009726 eval_ppl=1.009774 epoch=2.000000
- 67%|██████▋   | 127/189 [14:27<13:46, 13.33s/it] 68%|██████▊   | 128/189 [14:35<11:43, 11.53s/it] 68%|██████▊   | 129/189 [14:42<10:12, 10.20s/it] 69%|██████▉   | 130/189 [14:49<09:06,  9.27s/it]                                                 {'loss': 0.0614, 'grad_norm': 0.8591440320014954, 'learning_rate': 4.852071984901696e-06, 'epoch': 2.06}
- 69%|██████▉   | 130/189 [14:49<09:06,  9.27s/it] 69%|██████▉   | 131/189 [14:55<08:08,  8.43s/it] 70%|██████▉   | 132/189 [15:02<07:27,  7.84s/it] 70%|███████   | 133/189 [15:08<06:55,  7.42s/it] 71%|███████   | 134/189 [15:15<06:32,  7.13s/it] 71%|███████▏  | 135/189 [15:21<06:11,  6.88s/it]                                                 {'loss': 0.5938, 'grad_norm': 0.3341493308544159, 'learning_rate': 4.1360446662930445e-06, 'epoch': 2.14}
- 71%|███████▏  | 135/189 [15:21<06:11,  6.88s/it] 72%|███████▏  | 136/189 [15:27<05:54,  6.69s/it] 72%|███████▏  | 137/189 [15:33<05:37,  6.50s/it] 73%|███████▎  | 138/189 [15:39<05:23,  6.34s/it] 74%|███████▎  | 139/189 [15:45<05:11,  6.23s/it] 74%|███████▍  | 140/189 [15:51<05:01,  6.14s/it]                                                 {'loss': 0.0645, 'grad_norm': 1.064202904701233, 'learning_rate': 3.4631952522799396e-06, 'epoch': 2.22}
- 74%|███████▍  | 140/189 [15:51<05:01,  6.14s/it] 75%|███████▍  | 141/189 [15:57<04:52,  6.08s/it] 75%|███████▌  | 142/189 [16:04<04:55,  6.29s/it] 76%|███████▌  | 143/189 [16:11<05:05,  6.65s/it] 76%|███████▌  | 144/189 [16:18<05:06,  6.81s/it] 77%|███████▋  | 145/189 [16:26<05:03,  6.90s/it]                                                 {'loss': 0.0765, 'grad_norm': 0.7569414377212524, 'learning_rate': 2.8384781168560693e-06, 'epoch': 2.3}
- 77%|███████▋  | 145/189 [16:26<05:03,  6.90s/it] 77%|███████▋  | 146/189 [16:32<04:55,  6.87s/it] 78%|███████▊  | 147/189 [16:39<04:43,  6.75s/it] 78%|███████▊  | 148/189 [16:45<04:33,  6.68s/it] 79%|███████▉  | 149/189 [16:52<04:23,  6.60s/it] 79%|███████▉  | 150/189 [16:58<04:14,  6.53s/it]                                                 {'loss': 0.5939, 'grad_norm': 0.8268380761146545, 'learning_rate': 2.2664932229027025e-06, 'epoch': 2.38}
- 79%|███████▉  | 150/189 [16:58<04:14,  6.53s/it] 80%|███████▉  | 151/189 [17:04<04:05,  6.46s/it] 80%|████████  | 152/189 [17:11<03:56,  6.39s/it] 81%|████████  | 153/189 [17:17<03:46,  6.29s/it] 81%|████████▏ | 154/189 [17:23<03:36,  6.19s/it] 82%|████████▏ | 155/189 [17:29<03:27,  6.12s/it]                                                 {'loss': 0.0621, 'grad_norm': 0.5796287655830383, 'learning_rate': 1.7514522514057552e-06, 'epoch': 2.46}
- 82%|████████▏ | 155/189 [17:29<03:27,  6.12s/it] 83%|████████▎ | 156/189 [17:35<03:20,  6.08s/it] 83%|████████▎ | 157/189 [17:41<03:13,  6.04s/it] 84%|████████▎ | 158/189 [17:48<03:20,  6.47s/it] 84%|████████▍ | 159/189 [17:55<03:21,  6.73s/it] 85%|████████▍ | 160/189 [18:03<03:18,  6.86s/it]                                                 {'loss': 0.0637, 'grad_norm': 1.0892503261566162, 'learning_rate': 1.2971475896984475e-06, 'epoch': 2.54}
- 85%|████████▍ | 160/189 [18:03<03:18,  6.86s/it] 85%|████████▌ | 161/189 [18:10<03:13,  6.92s/it] 86%|████████▌ | 162/189 [18:16<03:03,  6.79s/it] 86%|████████▌ | 163/189 [18:23<02:54,  6.70s/it] 87%|████████▋ | 164/189 [18:29<02:45,  6.62s/it] 87%|████████▋ | 165/189 [18:35<02:37,  6.56s/it]                                                 {'loss': 0.4583, 'grad_norm': 0.5458121299743652, 'learning_rate': 9.069244070776428e-07, 'epoch': 2.62}
- 87%|████████▋ | 165/189 [18:35<02:37,  6.56s/it] 88%|████████▊ | 166/189 [18:42<02:28,  6.47s/it] 88%|████████▊ | 167/189 [18:48<02:20,  6.40s/it] 89%|████████▉ | 168/189 [18:54<02:12,  6.29s/it] 89%|████████▉ | 169/189 [19:00<02:03,  6.20s/it] 90%|████████▉ | 170/189 [19:06<01:56,  6.12s/it]                                                 {'loss': 0.0522, 'grad_norm': 0.26982733607292175, 'learning_rate': 5.836560234087418e-07, 'epoch': 2.7}
- 90%|████████▉ | 170/189 [19:06<01:56,  6.12s/it] 90%|█████████ | 171/189 [19:12<01:49,  6.07s/it] 91%|█████████ | 172/189 [19:18<01:42,  6.03s/it] 92%|█████████▏| 173/189 [19:25<01:39,  6.25s/it] 92%|█████████▏| 174/189 [19:32<01:39,  6.61s/it] 93%|█████████▎| 175/189 [19:39<01:35,  6.79s/it]                                                 {'loss': 0.0712, 'grad_norm': 0.7197479009628296, 'learning_rate': 3.2972275208679625e-07, 'epoch': 2.78}
- 93%|█████████▎| 175/189 [19:39<01:35,  6.79s/it] 93%|█████████▎| 176/189 [19:46<01:29,  6.90s/it] 94%|█████████▎| 177/189 [19:53<01:22,  6.84s/it] 94%|█████████▍| 178/189 [20:00<01:14,  6.73s/it] 95%|█████████▍| 179/189 [20:06<01:06,  6.64s/it] 95%|█████████▌| 180/189 [20:12<00:59,  6.58s/it]                                                 {'loss': 0.4692, 'grad_norm': 0.924156129360199, 'learning_rate': 1.4699437313891007e-07, 'epoch': 2.86}
- 95%|█████████▌| 180/189 [20:12<00:59,  6.58s/it] 96%|█████████▌| 181/189 [20:19<00:52,  6.52s/it] 96%|█████████▋| 182/189 [20:25<00:45,  6.43s/it] 97%|█████████▋| 183/189 [20:31<00:38,  6.38s/it] 97%|█████████▋| 184/189 [20:37<00:31,  6.27s/it] 98%|█████████▊| 185/189 [20:43<00:24,  6.18s/it]                                                 {'loss': 0.0652, 'grad_norm': 0.35314273834228516, 'learning_rate': 3.681636552324452e-08, 'epoch': 2.94}
- 98%|█████████▊| 185/189 [20:43<00:24,  6.18s/it] 98%|█████████▊| 186/189 [20:49<00:18,  6.12s/it] 99%|█████████▉| 187/189 [20:55<00:12,  6.07s/it] 99%|█████████▉| 188/189 [21:01<00:06,  6.04s/it]100%|██████████| 189/189 [21:04<00:00,  5.22s/it]
-  0%|          | 0/55 [00:00<?, ?it/s][A
-  4%|▎         | 2/55 [00:00<00:13,  4.05it/s][A
-  5%|▌         | 3/55 [00:00<00:17,  2.93it/s][A
-  7%|▋         | 4/55 [00:01<00:19,  2.56it/s][A
-  9%|▉         | 5/55 [00:01<00:20,  2.38it/s][A
- 11%|█         | 6/55 [00:02<00:20,  2.36it/s][A
- 13%|█▎        | 7/55 [00:02<00:20,  2.33it/s][A
- 15%|█▍        | 8/55 [00:03<00:20,  2.34it/s][A
- 16%|█▋        | 9/55 [00:03<00:19,  2.35it/s][A
- 18%|█▊        | 10/55 [00:04<00:19,  2.35it/s][A
- 20%|██        | 11/55 [00:04<00:18,  2.37it/s][A
- 22%|██▏       | 12/55 [00:04<00:18,  2.38it/s][A
- 24%|██▎       | 13/55 [00:05<00:17,  2.40it/s][A
- 25%|██▌       | 14/55 [00:05<00:16,  2.41it/s][A
- 27%|██▋       | 15/55 [00:06<00:18,  2.14it/s][A
- 29%|██▉       | 16/55 [00:06<00:18,  2.14it/s][A
- 31%|███       | 17/55 [00:07<00:17,  2.13it/s][A
- 33%|███▎      | 18/55 [00:07<00:17,  2.17it/s][A
- 35%|███▍      | 19/55 [00:08<00:16,  2.21it/s][A
- 36%|███▋      | 20/55 [00:08<00:15,  2.24it/s][A
- 38%|███▊      | 21/55 [00:08<00:15,  2.23it/s][A
- 40%|████      | 22/55 [00:09<00:14,  2.25it/s][A
- 42%|████▏     | 23/55 [00:09<00:14,  2.28it/s][A
- 44%|████▎     | 24/55 [00:10<00:13,  2.31it/s][A
- 45%|████▌     | 25/55 [00:10<00:12,  2.35it/s][A
- 47%|████▋     | 26/55 [00:11<00:12,  2.38it/s][A
- 49%|████▉     | 27/55 [00:11<00:11,  2.40it/s][A
- 51%|█████     | 28/55 [00:12<00:11,  2.26it/s][A
- 53%|█████▎    | 29/55 [00:12<00:11,  2.21it/s][A
- 55%|█████▍    | 30/55 [00:12<00:11,  2.18it/s][A
- 56%|█████▋    | 31/55 [00:13<00:10,  2.22it/s][A
- 58%|█████▊    | 32/55 [00:13<00:10,  2.22it/s][A
- 60%|██████    | 33/55 [00:14<00:09,  2.25it/s][A
- 62%|██████▏   | 34/55 [00:14<00:09,  2.28it/s][A
- 64%|██████▎   | 35/55 [00:15<00:08,  2.32it/s][A
- 65%|██████▌   | 36/55 [00:15<00:08,  2.35it/s][A
- 67%|██████▋   | 37/55 [00:15<00:07,  2.37it/s][A
- 69%|██████▉   | 38/55 [00:16<00:07,  2.40it/s][A
- 71%|███████   | 39/55 [00:16<00:06,  2.40it/s][A
- 73%|███████▎  | 40/55 [00:17<00:06,  2.42it/s][A
- 75%|███████▍  | 41/55 [00:17<00:05,  2.42it/s][A
- 76%|███████▋  | 42/55 [00:18<00:06,  2.15it/s][A
- 78%|███████▊  | 43/55 [00:18<00:05,  2.14it/s][A
- 80%|████████  | 44/55 [00:19<00:05,  2.11it/s][A
- 82%|████████▏ | 45/55 [00:19<00:04,  2.16it/s][A
- 84%|████████▎ | 46/55 [00:19<00:04,  2.19it/s][A
- 85%|████████▌ | 47/55 [00:20<00:03,  2.23it/s][A
- 87%|████████▋ | 48/55 [00:20<00:03,  2.25it/s][A
- 89%|████████▉ | 49/55 [00:21<00:02,  2.27it/s][A
- 91%|█████████ | 50/55 [00:21<00:02,  2.30it/s][A
- 93%|█████████▎| 51/55 [00:22<00:01,  2.33it/s][A
- 95%|█████████▍| 52/55 [00:22<00:01,  2.36it/s][A
- 96%|█████████▋| 53/55 [00:22<00:00,  2.38it/s][A
- 98%|█████████▊| 54/55 [00:23<00:00,  2.40it/s][A
-100%|██████████| 55/55 [00:23<00:00,  2.29it/s][A                                                 
-                                               [A{'eval_loss': 0.029014460742473602, 'eval_runtime': 24.3646, 'eval_samples_per_second': 8.947, 'eval_steps_per_second': 2.257, 'epoch': 3.0}
-100%|██████████| 189/189 [21:29<00:00,  5.22s/it]
-100%|██████████| 55/55 [00:23<00:00,  2.29it/s][A
-                                               [A                                                 {'nll': 0.009279168210923672, 'ppl': 1.0093224048614502, 'eval_nll': 0.010518895462155342, 'eval_ppl': 1.010574460029602, 'epoch': 3.0}
-100%|██████████| 189/189 [21:29<00:00,  5.22s/it][step 189 epoch 3.0] nll=0.009279 ppl=1.009322 eval_nll=0.010519 eval_ppl=1.010574 epoch=3.000000
-                                                 {'train_runtime': 1289.8698, 'train_samples_per_second': 4.652, 'train_steps_per_second': 0.147, 'train_loss': 0.5400901004750892, 'epoch': 3.0}
-100%|██████████| 189/189 [21:29<00:00,  5.22s/it]100%|██████████| 189/189 [21:29<00:00,  6.82s/it]
-[1;34mwandb[0m: 
-[1;34mwandb[0m: You can sync this run to the cloud by running:
-[1;34mwandb[0m: [1mwandb sync /data/lxy/agent_memory/agentic-dlm-memory/outputs/wandb/wandb/offline-run-20261212_145107-avsjs1lj[0m
-[1;34mwandb[0m: Find logs at: [1;35m../../agentic-dlm-memory/outputs/wandb/wandb/offline-run-20261212_145107-avsjs1lj/logs[0m
-[rank0]:[W1212 15:12:38.699429805 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

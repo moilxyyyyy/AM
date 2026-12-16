@@ -1,1 +1,0 @@
-"""Generative model adapters."""

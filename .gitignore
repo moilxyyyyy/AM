@@ -1,11 +1,8 @@
 # 旧版归档整目录不提交。
 /Research_v1/
 
-# 只忽略仓库根目录下的模型权重。不要写成 models/，否则 gmem_research/src/gmem/models 会被排除。
-# 根目录 models 里已经入库的 .py 仍保留。
-/models/**
-!/models/**/
-!/models/**/*.py
+# 只忽略仓库根目录下的模型目录。不要写成 models/，否则 gmem_research/src/gmem/models 会被排除。
+/models/
 
 # 单文件权重超过 Gitee 100MB 限制，且不属于这次要交的代码和数据。
 **/*.safetensors

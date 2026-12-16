@@ -1,7 +1,0 @@
-bash: /root/miniconda/envs/openvla/lib/libtinfo.so.6: no version information available (required by bash)
-writer=dream split=dev selected=1 done=0 pending=1
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.80s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:02,  1.46s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.29s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.10s/it]
-target_tokens {'n': 1, 'min': 446, 'p50': 446, 'p95': 446, 'max': 446}
-progress 1/1 batch_s=26.4 elapsed_min=0.4
-CONSOLIDATE n=1 json=0.000 schema=0.000 fact_f1=0.000 exact=nan
-generative eval done
