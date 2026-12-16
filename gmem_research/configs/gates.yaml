@@ -1,0 +1,31 @@
+# Frozen before the first real gate decision. Do not edit after a run has read this file.
+protocol: gmem-2.0
+gates:
+  G0:
+    description: E0 audit must pass before any training
+    require:
+      - sources_pinned
+      - no_lfs_pointers
+      - no_hidden_or_private_gold
+      - schemas_valid
+      - splits_isolated
+      - capacity_frozen
+  G1:
+    description: E2F inner-dev decode is selected without validation
+    require:
+      - smoke_loss_finite
+      - formal_seed_42_finished
+      - inner_dev_only
+  G2:
+    description: validation stays sealed until E2F evidence is sufficient
+    require:
+      - g1_pass
+      - validation_sealed_during_selection
+  G3:
+    description: reserved for the memory-reader comparison
+    require:
+      - e3_protocol_locked
+  G4:
+    description: reserved for the downstream comparison
+    require:
+      - e4_protocol_locked

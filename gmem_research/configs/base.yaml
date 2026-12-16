@@ -1,0 +1,73 @@
+protocol: gmem-2.0
+pilot_seed: 42
+replication_seeds: [123, 3407]
+data_seed: 20261216
+bootstrap_seed: 2701
+n_boot: 5000
+context_cap: 2048
+old_cap: 8
+insert_cap: 4
+slot_width: 96
+plan_width: 48
+full_width: 512
+reader_budget: 1024
+reader_top_k: 8
+retrieval_depth_per_index: 20
+rrf_k: 60
+allow_external_api: false
+allow_test_tuning: false
+
+paths:
+  project_root: /data/lxy/agent_memory
+  package_root: /data/lxy/agent_memory/gmem_research
+  models_root: /data/lxy/agent_memory/models
+  dream: /data/lxy/agent_memory/models/Dream-v0-Instruct-7B
+  qwen: /data/lxy/agent_memory/models/Qwen2.5-7B-Instruct
+  embedder: /data/lxy/agent_memory/models/bge-m3
+  vendor: /data/lxy/agent_memory/gmem_research/vendor
+  runs: /data/lxy/agent_memory/gmem_research/runs
+
+sources:
+  AlpsBench: 9930dc7c86aefc17b6833838b87453368807789c
+  MultiWOZ2.4: 6807c1d85f547fcaae10494d26991d2d37c90a63
+  dllm: ca176752fbceec49c6b4777a2c18ae88e4eb10ed
+  Dream: 31f94a60d187e3fd481fee3bbc2c732eb94a879c
+
+training:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  dtype: bfloat16
+  optimizer: adamw
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.01
+  grad_clip: 1.0
+  lr: 5.0e-5
+  warmup_ratio: 0.05
+  scheduler: cosine
+  epochs: 3
+  gradient_checkpointing: true
+  micro_batch_size: 1
+  grad_accum_single: 16
+  grad_accum_ddp: 8
+  effective_batch_size: 16
+  smoke_max_steps: 80
+  seed: 42
+
+wandb:
+  project: gmem-2.0
+  mode: offline
+  dir: /data/lxy/agent_memory/gmem_research/runs/wandb
+
+runtime:
+  tmux_required_for_train: true
+  gpus: [0, 1]

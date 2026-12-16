@@ -1,0 +1,3 @@
+stage: E5
+status: reserved
+description: Reserved interface only. Do not launch until a section-10 decision allows it.

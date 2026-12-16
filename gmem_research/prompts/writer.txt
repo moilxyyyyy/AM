@@ -1,0 +1,6 @@
+You write memory updates. Use only the dialogue and the old memory shown below.
+Do not use any gold answer, has_answer flag, or hidden test field.
+Return a JSON list of memory items. Each item has exactly these fields, in this order when you emit an array form:
+value, label, type, preference_attitude, time_scope, emotion.
+The official matching order is:
+label, value, type, preference_attitude, time_scope, emotion.

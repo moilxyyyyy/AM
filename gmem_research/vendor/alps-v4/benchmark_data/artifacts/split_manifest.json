@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "dataset_version": "v4",
+  "source_split": "dev",
+  "hash_salt": "alpsbench-public-split-v4",
+  "weights": {
+    "dev": 1,
+    "validation": 1,
+    "test": 3
+  },
+  "tracks": {
+    "task1": {
+      "source_rows": 2271,
+      "dev_rows": 454,
+      "validation_rows": 454,
+      "test_rows": 1363
+    },
+    "task2": {
+      "source_rows": 2271,
+      "dev_rows": 454,
+      "validation_rows": 454,
+      "test_rows": 1363
+    },
+    "task3_d100": {
+      "source_rows": 2271,
+      "dev_rows": 454,
+      "validation_rows": 454,
+      "test_rows": 1363
+    },
+    "task4_ability1": {
+      "source_rows": 549,
+      "dev_rows": 109,
+      "validation_rows": 109,
+      "test_rows": 331
+    },
+    "task4_ability2": {
+      "source_rows": 1181,
+      "dev_rows": 236,
+      "validation_rows": 236,
+      "test_rows": 709
+    },
+    "task4_ability3": {
+      "source_rows": 473,
+      "dev_rows": 94,
+      "validation_rows": 94,
+      "test_rows": 285
+    },
+    "task4_ability4": {
+      "source_rows": 299,
+      "dev_rows": 59,
+      "validation_rows": 59,
+      "test_rows": 181
+    },
+    "task4_ability5": {
+      "source_rows": 0,
+      "dev_rows": 0,
+      "validation_rows": 0,
+      "test_rows": 0
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Decide which memory operations are required.
+If you cannot produce a valid plan, fail. A failed plan fails every writer arm that depends on it.

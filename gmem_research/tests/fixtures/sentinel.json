@@ -1,0 +1,17 @@
+{
+  "provenance": "fixture",
+  "split": "dev",
+  "task": "T2",
+  "benchmark_id": "fixture-sentinel",
+  "session_id": "fixture-session",
+  "input": {
+    "memory": [],
+    "old_dialogue": "",
+    "new_dialogue": "hello"
+  },
+  "gold": {
+    "answer": [],
+    "has_answer": true,
+    "hidden_evidence": "SECRET_GOLD_SENTINEL"
+  }
+}

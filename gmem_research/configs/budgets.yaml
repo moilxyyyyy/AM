@@ -1,0 +1,13 @@
+context_cap: 2048
+search:
+  old_cap: [8, 12, 16]
+  insert_cap: [4, 6, 8]
+  slot_width: [64, 96, 128]
+  plan_width: [48, 80]
+  full_width: [384, 512, 768, 1024]
+fit_ratio: 0.90
+source_token_reserve: 384
+t2_new_dialogue_fraction: 0.75
+t2_old_dialogue_fraction: 0.25
+selection_rule: smallest_total_width_among_configs_that_meet_fit_ratio
+uses_target_length: false

@@ -1,0 +1,16 @@
+stage: E2
+dataset: AlpsBench
+tasks: [T1, T2]
+writers: [dream, qwen]
+formal_seed: 42
+smoke_max_steps: 80
+discard_smoke_adapters: true
+decode_selection_split: inner_dev
+validation_sealed_until: G2
+methods:
+  - ODJ
+  - ODS
+  - AD
+  - AA
+primary_metric: T2_n_add_ge_2_strict_new_f1
+secondary_metric: T2_changed_strict_delta_f1

@@ -1,0 +1,10 @@
+{
+  "human_review": "pending",
+  "known_conflicts": 0,
+  "replay_ok": true,
+  "t1_coverage": 0.9272727272727272,
+  "t2_coverage": 0.9558441558441558,
+  "visibility_counted": true,
+  "visibility_method": "automatic_substring_proxy",
+  "visibility_rate": 0.8040847201210287
+}

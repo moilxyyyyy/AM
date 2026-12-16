@@ -1,0 +1,31 @@
+=== remaining start 2026-12-16T07:28:36+00:00 ===
+Cloning into '/data/lxy/agent_memory/gmem_research/vendor/multiwoz-2.4'...
+error: RPC failed; curl 56 Recv failure: Connection reset by peer
+error: 15 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
+fatal: fetch-pack: invalid index-pack output
+clone retry 1 multiwoz-2.4
+Cloning into '/data/lxy/agent_memory/gmem_research/vendor/multiwoz-2.4'...
+fatal: unable to access 'https://github.com/smartyfh/MultiWOZ2.4.git/': GnuTLS recv error (-110): The TLS connection was non-properly terminated.
+clone retry 2 multiwoz-2.4
+Cloning into '/data/lxy/agent_memory/gmem_research/vendor/multiwoz-2.4'...
+fatal: unable to access 'https://github.com/smartyfh/MultiWOZ2.4.git/': Failed to connect to github.com port 443 after 135580 ms: Couldn't connect to server
+clone retry 3 multiwoz-2.4
+Cloning into '/data/lxy/agent_memory/gmem_research/vendor/multiwoz-2.4'...
+HEAD is now at 6807c1d Update README.md
+PINNED multiwoz-2.4 6807c1d85f547fcaae10494d26991d2d37c90a63
+Cloning into '/data/lxy/agent_memory/gmem_research/vendor/dllm'...
+HEAD is now at ca17675 Refactor GRPO pipeline and add RL training examples for LLaDA and A2D (#108)
+PINNED dllm ca176752fbceec49c6b4777a2c18ae88e4eb10ed
+Cloning into '/data/lxy/agent_memory/gmem_research/vendor/dream-official'...
+error: RPC failed; curl 56 Recv failure: Connection timed out
+error: 8257 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
+fatal: fetch-pack: invalid index-pack output
+clone retry 1 dream-official
+Cloning into '/data/lxy/agent_memory/gmem_research/vendor/dream-official'...
+HEAD is now at 31f94a6 Merge pull request #76 from ZimengXiong/mps
+PINNED dream-official 31f94a60d187e3fd481fee3bbc2c732eb94a879c
+=== remaining done 2026-12-16T07:54:59+00:00 ===

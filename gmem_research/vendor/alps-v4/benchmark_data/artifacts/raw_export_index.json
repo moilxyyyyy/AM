@@ -1,0 +1,6 @@
+{
+  "status": "public-layout",
+  "dataset_version": "v4",
+  "source_bundle": "Alps_data_final_v4",
+  "note": "The committed public layout was generated from the cleaned v4 source bundle. The annotation audit file is intentionally excluded because it contains test-reference information."
+}

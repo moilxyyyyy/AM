@@ -1,23 +1,23 @@
-# 只忽略仓库根目录里的基座权重和词表。不要写成 models/，否则 src/models 和 dLLM 的模型源码也会被排除。
-# 权重目录里随仓库附带的 .py 仍是代码，单独放行。
+# 旧版归档整目录不提交。
+/Research_v1/
+
+# 只忽略仓库根目录下的模型权重。不要写成 models/，否则 gmem_research/src/gmem/models 会被排除。
+# 根目录 models 里已经入库的 .py 仍保留。
 /models/**
 !/models/**/
 !/models/**/*.py
-.cache/
-.tmp/
 
-# LoRA 权重单文件 154MB，超过 Gitee 普通仓库 100MB 单文件限制。
+# 单文件权重超过 Gitee 100MB 限制，且不属于这次要交的代码和数据。
 **/*.safetensors
-
-# 只忽略名为 checkpoint-* 的训练目录（含 checkpoint-final 和中间步）。
-# 不要写成 outputs/ 或 checkpoint，否则评测结果和源码也会被排除。
-# 同目录下的 run_manifest.json、train.log、trainer_state.json 仍然提交。
 **/checkpoint-*/
 
-# 缓存与第三方演示动图，不参与实验复现。
+.cache/
+.tmp/
+**/.venv/
+**/.tools/
+**/.vendor-git/
 **/__pycache__/
 **/.pytest_cache/
 **/*.pyc
 **/*.egg-info/
-**/*.gif
-**/.lock
+**/wandb/

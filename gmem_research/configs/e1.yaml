@@ -1,0 +1,8 @@
+stage: E1
+dataset: MultiWOZ2.4
+role: probe_only
+not_formal_sft: true
+metrics:
+  - state_change_rate
+  - extraction_agreement
+  - token_length

@@ -1,0 +1,6 @@
+# The current public benchmark surface under `scripts/` and `src/benchmark/`
+# uses only the Python standard library at runtime.
+#
+# Optional developer and baseline dependencies live in:
+# - requirements-dev.txt
+# - requirements-baselines.txt

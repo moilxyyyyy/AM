@@ -1,0 +1,64 @@
+{
+  "capacity": {
+    "best": {
+      "canvas": 384,
+      "config": {
+        "full_width": 384,
+        "insert_cap": 6,
+        "old_cap": 8,
+        "plan_width": 48,
+        "slot_width": 64
+      },
+      "coverage": {
+        "T1": 0.9272727272727272,
+        "T2": 0.9558441558441558
+      }
+    },
+    "legal_configs": 216
+  },
+  "conflict_pairs": [],
+  "counts": {
+    "dev_T1": {
+      "inputs": 454,
+      "references": 454
+    },
+    "dev_T2": {
+      "inputs": 454,
+      "references": 454
+    },
+    "examples_T1": {
+      "inputs": 2,
+      "references": 2
+    },
+    "examples_T2": {
+      "inputs": 2,
+      "references": 2
+    },
+    "validation_T1": {
+      "inputs": 454,
+      "references": 454
+    },
+    "validation_T2": {
+      "inputs": 454,
+      "references": 454
+    }
+  },
+  "cross_split_conflicts": 0,
+  "dataset_version": "v4",
+  "evidence_visibility": {
+    "checked_items": 1322,
+    "counted": true,
+    "human_review": "pending",
+    "method": "automatic_substring_proxy",
+    "missing_evidence_text": 332,
+    "rate": 0.8040847201210287,
+    "visible_items": 1063
+  },
+  "n_fit": 770,
+  "n_inner_dev": 138,
+  "n_isolated": 0,
+  "replay_checked": 908,
+  "replay_failures": [],
+  "status": "PASS",
+  "template_tokens": 25
+}

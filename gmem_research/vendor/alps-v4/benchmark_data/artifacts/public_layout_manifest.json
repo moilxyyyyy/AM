@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "dataset_version": "v4",
+  "created_dirs": [
+    "benchmark_data/artifacts",
+    "benchmark_data/dev/task1",
+    "benchmark_data/dev/task2",
+    "benchmark_data/dev/task3/d100",
+    "benchmark_data/dev/task4_ability1",
+    "benchmark_data/dev/task4_ability2",
+    "benchmark_data/dev/task4_ability3",
+    "benchmark_data/dev/task4_ability4",
+    "benchmark_data/dev/task4_ability5",
+    "benchmark_data/examples/task1",
+    "benchmark_data/examples/task2",
+    "benchmark_data/examples/task3/d100",
+    "benchmark_data/examples/task4_ability1",
+    "benchmark_data/examples/task4_ability2",
+    "benchmark_data/examples/task4_ability3",
+    "benchmark_data/examples/task4_ability4",
+    "benchmark_data/examples/task4_ability5",
+    "benchmark_data/test/task1",
+    "benchmark_data/test/task2",
+    "benchmark_data/test/task3/d100",
+    "benchmark_data/test/task4_ability1",
+    "benchmark_data/test/task4_ability2",
+    "benchmark_data/test/task4_ability3",
+    "benchmark_data/test/task4_ability4",
+    "benchmark_data/test/task4_ability5",
+    "benchmark_data/validation/task1",
+    "benchmark_data/validation/task2",
+    "benchmark_data/validation/task3/d100",
+    "benchmark_data/validation/task4_ability1",
+    "benchmark_data/validation/task4_ability2",
+    "benchmark_data/validation/task4_ability3",
+    "benchmark_data/validation/task4_ability4",
+    "benchmark_data/validation/task4_ability5"
+  ],
+  "public_data_is_canonical": true,
+  "task1_authoritative_sync": {
+    "status": "synced",
+    "source": "authoritative_task1_pool",
+    "examples_rows": 2,
+    "dev_rows": 454,
+    "validation_rows": 454,
+    "test_rows": 1363
+  },
+  "task2_authoritative_sync": {
+    "status": "synced",
+    "source": "authoritative_task2_dataset",
+    "examples_rows": 2,
+    "dev_rows": 454,
+    "validation_rows": 454,
+    "test_rows": 1363
+  },
+  "task3_authoritative_sync": {
+    "status": "synced",
+    "source": "authoritative_task3_datasets",
+    "tracks": {
+      "task3_d100": {
+        "examples_rows": 2,
+        "dev_rows": 454,
+        "validation_rows": 454,
+        "test_rows": 1363
+      }
+    }
+  },
+  "task4_authoritative_sync": {
+    "status": "synced",
+    "source": "authoritative_task4_datasets",
+    "tracks": {
+      "task4_ability1": {
+        "examples_rows": 2,
+        "dev_rows": 109,
+        "validation_rows": 109,
+        "test_rows": 331
+      },
+      "task4_ability2": {
+        "examples_rows": 2,
+        "dev_rows": 236,
+        "validation_rows": 236,
+        "test_rows": 709
+      },
+      "task4_ability3": {
+        "examples_rows": 2,
+        "dev_rows": 94,
+        "validation_rows": 94,
+        "test_rows": 285
+      },
+      "task4_ability4": {
+        "examples_rows": 2,
+        "dev_rows": 59,
+        "validation_rows": 59,
+        "test_rows": 181
+      },
+      "task4_ability5": {
+        "examples_rows": 0,
+        "dev_rows": 0,
+        "validation_rows": 0,
+        "test_rows": 0
+      }
+    }
+  },
+  "source_bundle_manifest": "benchmark_data/artifacts/source_bundle_manifest.json"
+}

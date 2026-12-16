@@ -1,0 +1,10 @@
+=== fetch start 2026-12-16T07:05:35+00:00 ===
+git-lfs/3.6.1 (GitHub; linux amd64; go 1.23.3; git ea47a34b)
+Cloning into '/data/lxy/agent_memory/gmem_research/vendor/alps-v4'...
+HEAD is now at 9930dc7 Restore Task 1 extraction prompt and API adapter
+PINNED alps-v4 9930dc7c86aefc17b6833838b87453368807789c
+Cloning into '/data/lxy/agent_memory/gmem_research/vendor/multiwoz-2.4'...
+fatal: unable to access 'https://github.com/smartyfh/MultiWOZ2.4.git/': Failed to connect to github.com port 443 after 135588 ms: Couldn't connect to server
+=== fetch start 2026-12-16T07:11:50+00:00 ===
+git-lfs/3.6.1 (GitHub; linux amd64; go 1.23.3; git ea47a34b)
+PINNED alps-v4 9930dc7c86aefc17b6833838b87453368807789c

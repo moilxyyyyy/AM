@@ -1,0 +1,33 @@
+first_round:
+  - name: AlpsBench
+    url: https://github.com/AlpsBench/AlpsBench.git
+    sha: 9930dc7c86aefc17b6833838b87453368807789c
+    role: sft_and_eval
+  - name: MultiWOZ2.4
+    url: https://github.com/smartyfh/MultiWOZ2.4.git
+    sha: 6807c1d85f547fcaae10494d26991d2d37c90a63
+    role: e1_probe_only
+  - name: dllm
+    url: https://github.com/ZHZisZZ/dllm.git
+    sha: ca176752fbceec49c6b4777a2c18ae88e4eb10ed
+    role: dream_training
+  - name: Dream
+    url: https://github.com/DreamLM/Dream.git
+    sha: 31f94a60d187e3fd481fee3bbc2c732eb94a879c
+    role: generation_notes
+forbidden:
+  - hidden
+  - private_gold
+later_round:
+  - name: MAB
+    sha: 538026089d1a8a8eff05121d0db89b388f360eba
+  - name: LongMemEval
+    sha: 9e0b455f4ef0e2ab8f2e582289761153549043fc
+  - name: HaluMem
+    sha: d653749586bfc7d13f5b68e8851f52155b5b1650
+  - name: AMA
+    sha: ddfd319e0be33424288c13806f1eafc63e625b59
+  - name: MemoryArena
+    sha: 6cd9de14b71915e39ac742a20dc33785e14b6aab
+  - name: LME-V2
+    sha: 2cc8c540bdb87fe6761629b585e727e1c4704520

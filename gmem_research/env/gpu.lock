@@ -1,0 +1,6 @@
+torch==2.6.0+cu124
+transformers==4.57.0
+peft==0.17.1
+accelerate==1.11.0
+cuda=12.4
+shared_site_packages=visible_not_modified

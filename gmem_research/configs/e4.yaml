@@ -1,0 +1,3 @@
+stage: E4
+status: dry_run_interface
+description: Downstream comparison. No official result until the protocol is locked.

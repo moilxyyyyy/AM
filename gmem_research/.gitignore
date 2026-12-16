@@ -1,0 +1,12 @@
+# 环境、工具缓存不提交。vendor 和 runs 要提交，里面是固定来源和实验结果。
+.venv/
+.tools/
+.tmp/
+.vendor-git/
+wandb/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/

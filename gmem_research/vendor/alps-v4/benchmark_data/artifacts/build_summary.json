@@ -1,0 +1,135 @@
+{
+  "status": "ok",
+  "dataset_version": "v4",
+  "source": "public_layout",
+  "splits": {
+    "examples": {
+      "task1": {
+        "model_input_rows": 2,
+        "reference_output_rows": 2
+      },
+      "task2": {
+        "model_input_rows": 2,
+        "reference_output_rows": 2
+      },
+      "task3_d100": {
+        "model_input_rows": 2,
+        "reference_output_rows": 2
+      },
+      "task4_ability1": {
+        "model_input_rows": 2,
+        "reference_output_rows": 2
+      },
+      "task4_ability2": {
+        "model_input_rows": 2,
+        "reference_output_rows": 2
+      },
+      "task4_ability3": {
+        "model_input_rows": 2,
+        "reference_output_rows": 2
+      },
+      "task4_ability4": {
+        "model_input_rows": 2,
+        "reference_output_rows": 2
+      },
+      "task4_ability5": {
+        "model_input_rows": 0,
+        "reference_output_rows": 0
+      }
+    },
+    "dev": {
+      "task1": {
+        "model_input_rows": 454,
+        "reference_output_rows": 454
+      },
+      "task2": {
+        "model_input_rows": 454,
+        "reference_output_rows": 454
+      },
+      "task3_d100": {
+        "model_input_rows": 454,
+        "reference_output_rows": 454
+      },
+      "task4_ability1": {
+        "model_input_rows": 109,
+        "reference_output_rows": 109
+      },
+      "task4_ability2": {
+        "model_input_rows": 236,
+        "reference_output_rows": 236
+      },
+      "task4_ability3": {
+        "model_input_rows": 94,
+        "reference_output_rows": 94
+      },
+      "task4_ability4": {
+        "model_input_rows": 59,
+        "reference_output_rows": 59
+      },
+      "task4_ability5": {
+        "model_input_rows": 0,
+        "reference_output_rows": 0
+      }
+    },
+    "validation": {
+      "task1": {
+        "model_input_rows": 454,
+        "reference_output_rows": 454
+      },
+      "task2": {
+        "model_input_rows": 454,
+        "reference_output_rows": 454
+      },
+      "task3_d100": {
+        "model_input_rows": 454,
+        "reference_output_rows": 454
+      },
+      "task4_ability1": {
+        "model_input_rows": 109,
+        "reference_output_rows": 109
+      },
+      "task4_ability2": {
+        "model_input_rows": 236,
+        "reference_output_rows": 236
+      },
+      "task4_ability3": {
+        "model_input_rows": 94,
+        "reference_output_rows": 94
+      },
+      "task4_ability4": {
+        "model_input_rows": 59,
+        "reference_output_rows": 59
+      },
+      "task4_ability5": {
+        "model_input_rows": 0,
+        "reference_output_rows": 0
+      }
+    },
+    "test": {
+      "task1": {
+        "model_input_rows": 1363
+      },
+      "task2": {
+        "model_input_rows": 1363
+      },
+      "task3_d100": {
+        "model_input_rows": 1363
+      },
+      "task4_ability1": {
+        "model_input_rows": 331
+      },
+      "task4_ability2": {
+        "model_input_rows": 709
+      },
+      "task4_ability3": {
+        "model_input_rows": 285
+      },
+      "task4_ability4": {
+        "model_input_rows": 181
+      },
+      "task4_ability5": {
+        "model_input_rows": 0
+      }
+    }
+  }
+}

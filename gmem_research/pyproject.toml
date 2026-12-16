@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gmem"
+version = "2.0.0"
+description = "DLM as Generative Memory, protocol gmem-2.0"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pydantic>=2",
+  "pyyaml",
+  "scipy",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+gpu = ["torch", "transformers", "peft", "accelerate", "datasets"]
+eval = ["faiss-cpu"]
+
+[project.scripts]
+gmem = "gmem.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "gpu: requires a CUDA device",
+  "external: requires fetched vendor data or a network call",
+]
