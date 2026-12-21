@@ -1,0 +1,27 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 104.62it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 109.01it/s]
+wandb: Tracking run with wandb version 0.31.3
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in runs/v3_pilot42_reaudit_private01/wandb_v3/wandb/offline-run-20261221_110158-699egbca
+wandb: View this run in the terminal with `wandb leet`
+wandb: 
+wandb: Run history:
+wandb:   alignment_ok ▁
+wandb:      canvas_ok ▁
+wandb: lora_reload_ok ▁
+wandb: 
+wandb: Run summary:
+wandb:   alignment_ok 1
+wandb:      canvas_ok 1
+wandb: lora_reload_ok 1
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync runs/v3_pilot42_reaudit_private01/wandb_v3/wandb/offline-run-20261221_110158-699egbca
+wandb: Find logs at: runs/v3_pilot42_reaudit_private01/wandb_v3/wandb/offline-run-20261221_110158-699egbca/logs
+{
+  "role": "illada",
+  "alignment_ok": true,
+  "canvas_ok": true,
+  "lora_reload_ok": true
+}

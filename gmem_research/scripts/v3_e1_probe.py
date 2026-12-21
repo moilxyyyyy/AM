@@ -186,22 +186,55 @@ def lora_check(backend: Backend, run_dir: Path) -> dict:
             hit_names.append(name)
     hit_leaves = sorted({name.split(".")[-1] for name in hit_names})
     ids = torch.tensor(backend.tokenizer.encode("LoRA gradient probe.", add_special_tokens=True), device=backend.device).unsqueeze(0)
+
+    def _grad_snapshot(tag: str) -> dict:
+        nonzero = 0
+        finite = True
+        by_module = {name: {"finite": True, "nonzero": False, "abs_sum": 0.0} for name in TARGETS}
+        lora_a = {"finite": True, "nonzero": False, "abs_sum": 0.0}
+        lora_b = {"finite": True, "nonzero": False, "abs_sum": 0.0}
+        for name, param in wrapped.named_parameters():
+            if not param.requires_grad:
+                continue
+            if param.grad is None or not torch.isfinite(param.grad).all():
+                finite = False
+                continue
+            abs_sum = float(param.grad.abs().sum().item())
+            if abs_sum > 0:
+                nonzero += 1
+            leaf = next((item for item in TARGETS if f".{item}." in f".{name}."), None)
+            if leaf:
+                by_module[leaf]["abs_sum"] += abs_sum
+                by_module[leaf]["nonzero"] = by_module[leaf]["nonzero"] or abs_sum > 0
+            if "lora_A" in name:
+                lora_a["abs_sum"] += abs_sum
+                lora_a["nonzero"] = lora_a["nonzero"] or abs_sum > 0
+            if "lora_B" in name:
+                lora_b["abs_sum"] += abs_sum
+                lora_b["nonzero"] = lora_b["nonzero"] or abs_sum > 0
+        return {
+            "tag": tag,
+            "trainable_with_nonzero_grad": nonzero,
+            "grad_finite": finite,
+            "by_module": by_module,
+            "lora_A": lora_a,
+            "lora_B": lora_b,
+        }
+
     output = wrapped(input_ids=ids, use_cache=False)
     logits = output.logits if hasattr(output, "logits") else output[0]
     before = logits.detach().float().cpu()
     loss = logits.float().pow(2).mean()
     loss.backward()
-    nonzero = 0
-    finite = True
-    for name, param in wrapped.named_parameters():
-        if not param.requires_grad:
-            continue
-        if param.grad is None or not torch.isfinite(param.grad).all() or float(param.grad.abs().sum()) == 0:
-            finite = False
-        else:
-            nonzero += 1
+    first = _grad_snapshot("first_backward")
     opt = torch.optim.AdamW([param for param in wrapped.parameters() if param.requires_grad], lr=5e-5)
     opt.step()
+    wrapped.zero_grad(set_to_none=True)
+    output = wrapped(input_ids=ids, use_cache=False)
+    logits = output.logits if hasattr(output, "logits") else output[0]
+    loss = logits.float().pow(2).mean()
+    loss.backward()
+    second = _grad_snapshot("second_backward")
     adapter_dir = run_dir / "E1" / f"tmp_lora_{backend.role}"
     adapter_dir.mkdir(parents=True, exist_ok=True)
     wrapped.save_pretrained(adapter_dir)
@@ -221,13 +254,16 @@ def lora_check(backend: Backend, run_dir: Path) -> dict:
         reload_logits = (again.logits if hasattr(again, "logits") else again[0]).detach().float().cpu()
     max_abs = float((trained_logits - reload_logits).abs().max().item())
     token_mismatch = int(trained_logits.argmax(-1).ne(reload_logits.argmax(-1)).sum().item())
+    second_ok = bool(second["grad_finite"] and second["lora_A"]["nonzero"] and second["lora_B"]["nonzero"])
     result = {
         "technical_only": True,
         "target_modules_hit": hit_leaves,
         "hit_names_count": len(hit_names),
         "missing_targets": [module for module in TARGETS if module not in hit_leaves],
-        "trainable_with_nonzero_grad": nonzero,
-        "grad_finite_nonzero": finite,
+        "first_backward": first,
+        "second_backward": second,
+        "trainable_with_nonzero_grad": second["trainable_with_nonzero_grad"],
+        "grad_finite_nonzero": second_ok,
         "logits_changed": bool((before - trained_logits).abs().max().item() > 0),
         "reload_max_abs": max_abs,
         "reload_token_mismatch": token_mismatch,

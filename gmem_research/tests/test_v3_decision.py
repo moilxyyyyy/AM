@@ -25,6 +25,7 @@ def test_old_pilot_gate_is_not_reused(tmp_path):
     decision = decide_g0(new, {"paths": {"private_reviews_root": str(tmp_path / "missing")}})
     assert decision["status"] != "PASS"
     assert "v3_pilot42_reaudit" in decision["resume_command"]
+    assert "--run v3_pilot42_reaudit" in decision["resume_command"]
     assert decision["resume_command"].endswith("v3_pilot42") is False
 
 

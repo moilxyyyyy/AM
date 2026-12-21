@@ -399,7 +399,7 @@ def run_audit(config: dict, run_dir: Path, split: str = "dev") -> dict:
 
     for row_index, row in enumerate(audit_sources):
         if row_index % 10 == 0:
-            print(f"audit views {row_index}/{len(audit_sources)} {row['task']} {row['benchmark_id']}", flush=True)
+            print(f"audit views {row_index}/{len(audit_sources)} {row['task']}", flush=True)
         built = [build_d(row)] if row["task"] == "T1" else [build_n(row), build_h(row)]
         if row["task"] == "T2" and public_tok is not None:
             view_c, view_r = build_cr(row, public_tok, config.get("max_history_extra", 1024))

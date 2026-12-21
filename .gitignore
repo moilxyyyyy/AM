@@ -1,6 +1,9 @@
 # 旧版归档整目录不提交。
 /Research_v1/
 
+# 审核原文、金标和逐行探针只放在项目内 private_reviews，不进入 Git。
+/private_reviews/
+
 # 只忽略仓库根目录下的模型目录。不要写成 models/，否则 gmem_research/src/gmem/models 会被排除。
 /models/
 

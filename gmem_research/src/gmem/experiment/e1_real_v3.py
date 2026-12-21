@@ -81,6 +81,31 @@ def fill_request_ids(tokenizer, source: dict, plan: dict, n_slots: int, mask_id:
     }
 
 
+def training_canvas_ids(tokenizer, source: dict, plan: dict, n_slots: int, mask_id: int | None, placeholder_id: int) -> dict:
+    """FILL canvas with real slot headers and W=96. AR uses a non-special placeholder, not EOS/PAD."""
+    built = fill_request_ids(tokenizer, source, plan, n_slots, mask_id)
+    if mask_id is not None:
+        return built
+    ids = list(built["ids"])
+    slots = []
+    for index in range(n_slots):
+        header = encode_text(tokenizer, f"\nSLOT {index}\n")
+        ids.extend(header)
+        start = len(ids)
+        ids.extend([placeholder_id] * W)
+        slots.append(list(range(start, start + W)))
+    return {
+        "ids": ids,
+        "prompt_ids": built["prompt_ids"],
+        "slots": slots,
+        "headers": built["headers"],
+        "token_count": len(ids),
+        "input_sha256": hashlib.sha256(dumps(ids).encode("utf-8")).hexdigest(),
+        "view": built["view"],
+        "filled_with_eos_or_pad": False,
+    }
+
+
 def measure_fit_requests(tokenizer, sources: list[dict], gold: dict, mask_id: int | None) -> list[dict]:
     measured = []
     for source in sources:

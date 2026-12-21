@@ -185,12 +185,11 @@ def main():
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
     raw_path = Path(args.raw_out).resolve()
-    repo = Path(__file__).resolve().parents[2]
+    private_root = Path("/data/lxy/agent_memory/private_reviews").resolve()
     try:
-        raw_path.relative_to(repo)
-        raise SystemExit("raw MultiWOZ rows must be written outside the git worktree")
-    except ValueError:
-        pass
+        raw_path.relative_to(private_root)
+    except ValueError as exc:
+        raise SystemExit("raw MultiWOZ rows must be written under the project private_reviews root") from exc
 
     dialogues = {str(row["dialogue_idx"]): row for row in load_dialogues(Path("data/multiwoz24/processed/dev_dials.json"))}
     selected = select_valid(list(dialogues.values()))

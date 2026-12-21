@@ -1,0 +1,27 @@
+{
+  "role": "ar",
+  "done": 192,
+  "excluded": 0,
+  "reason_counts": {
+    "ar": {
+      "json": 362,
+      "valid": 36,
+      "no_eos": 3,
+      "type": 6
+    }
+  },
+  "raw_rows_sha256": "19963bac7a853b6087d85ca76831700c4b9059832e78401b4ed9812ec2e00050",
+  "raw_row_count": 192,
+  "prefix_isolation": "target system response and future turns are excluded by transcript_prefix",
+  "ar": {
+    "all_keys": 0.08333333333333333,
+    "key_acc": 0.11024305555555554,
+    "slots": 407,
+    "reasons": {
+      "json": 362,
+      "valid": 36,
+      "no_eos": 3,
+      "type": 6
+    }
+  }
+}

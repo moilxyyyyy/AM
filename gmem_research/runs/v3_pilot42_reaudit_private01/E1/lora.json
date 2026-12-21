@@ -1,0 +1,254 @@
+{
+  "ok": true,
+  "technical_only": true,
+  "ar": {
+    "technical_only": true,
+    "target_modules_hit": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "hit_names_count": 196,
+    "missing_targets": [],
+    "first_backward": {
+      "tag": "first_backward",
+      "trainable_with_nonzero_grad": 196,
+      "grad_finite": true,
+      "by_module": {
+        "q_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 8124.584075927734
+        },
+        "k_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 4133.617027282715
+        },
+        "v_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 15486.479583740234
+        },
+        "o_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 31502.38346862793
+        },
+        "gate_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 50111.82257080078
+        },
+        "up_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 69274.19372558594
+        },
+        "down_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 26193.53207397461
+        }
+      },
+      "lora_A": {
+        "finite": true,
+        "nonzero": false,
+        "abs_sum": 0.0
+      },
+      "lora_B": {
+        "finite": true,
+        "nonzero": true,
+        "abs_sum": 204826.61252593994
+      }
+    },
+    "second_backward": {
+      "tag": "second_backward",
+      "trainable_with_nonzero_grad": 392,
+      "grad_finite": true,
+      "by_module": {
+        "q_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 8327.037510871887
+        },
+        "k_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 4011.796623945236
+        },
+        "v_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 14907.181975364685
+        },
+        "o_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 32294.085788726807
+        },
+        "gate_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 52269.87098693848
+        },
+        "up_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 70493.65046691895
+        },
+        "down_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 34823.732345581055
+        }
+      },
+      "lora_A": {
+        "finite": true,
+        "nonzero": true,
+        "abs_sum": 35244.124428510666
+      },
+      "lora_B": {
+        "finite": true,
+        "nonzero": true,
+        "abs_sum": 181883.23126983643
+      }
+    },
+    "trainable_with_nonzero_grad": 392,
+    "grad_finite_nonzero": true,
+    "logits_changed": true,
+    "reload_max_abs": 0.0,
+    "reload_token_mismatch": 0,
+    "reload_ok": true,
+    "note": "technical gradient and reload check only; not a formal G1 smoke"
+  },
+  "illada": {
+    "technical_only": true,
+    "target_modules_hit": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "hit_names_count": 224,
+    "missing_targets": [],
+    "first_backward": {
+      "tag": "first_backward",
+      "trainable_with_nonzero_grad": 224,
+      "grad_finite": true,
+      "by_module": {
+        "q_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 26942.93744659424
+        },
+        "k_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 15538.246398925781
+        },
+        "v_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 137691.96893310547
+        },
+        "o_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 150667.28387451172
+        },
+        "gate_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 109189.67694091797
+        },
+        "up_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 152465.88775634766
+        },
+        "down_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 51963.35382080078
+        }
+      },
+      "lora_A": {
+        "finite": true,
+        "nonzero": false,
+        "abs_sum": 0.0
+      },
+      "lora_B": {
+        "finite": true,
+        "nonzero": true,
+        "abs_sum": 644459.3551712036
+      }
+    },
+    "second_backward": {
+      "tag": "second_backward",
+      "trainable_with_nonzero_grad": 448,
+      "grad_finite": true,
+      "by_module": {
+        "q_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 20459.971641540527
+        },
+        "k_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 11121.139981746674
+        },
+        "v_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 103311.81916046143
+        },
+        "o_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 116755.81088256836
+        },
+        "gate_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 87045.3311882019
+        },
+        "up_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 118343.72621154785
+        },
+        "down_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 48579.48319244385
+        }
+      },
+      "lora_A": {
+        "finite": true,
+        "nonzero": true,
+        "abs_sum": 41077.45171880722
+      },
+      "lora_B": {
+        "finite": true,
+        "nonzero": true,
+        "abs_sum": 464539.83053970337
+      }
+    },
+    "trainable_with_nonzero_grad": 448,
+    "grad_finite_nonzero": true,
+    "logits_changed": true,
+    "reload_max_abs": 0.0,
+    "reload_token_mismatch": 0,
+    "reload_ok": true,
+    "note": "technical gradient and reload check only; not a formal G1 smoke"
+  }
+}

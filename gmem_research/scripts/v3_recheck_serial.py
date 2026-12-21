@@ -2,11 +2,19 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
-PRIVATE = Path("/data/lxy/private_reviews/v3_pilot42_reaudit/e1")
-RUN = Path("runs/v3_pilot42_reaudit/E1")
+import yaml
+
+from gmem.experiment.private_root import require_private_root
+
+def resolve_run_dir(raw: str) -> Path:
+    path = Path(raw)
+    if path.is_absolute() or str(path).startswith("runs/"):
+        return path
+    return Path("runs") / raw
 
 
 def future_ok(block: dict, mask_id: int) -> bool:
@@ -33,9 +41,17 @@ def future_ok(block: dict, mask_id: int) -> bool:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run", required=True)
+    parser.add_argument("--config", default="configs/v3/base.yaml")
+    args = parser.parse_args()
+    run_dir = resolve_run_dir(args.run)
+    config = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+    private = require_private_root(config, run_dir.name, create=False) / "e1"
+    public_root = run_dir / "E1"
     report = {}
     for role, mask_id in (("illada", 5), ("dream", None)):
-        path = PRIVATE / f"canvas_trace_{role}.json"
+        path = private / f"canvas_trace_{role}.json"
         if not path.is_file():
             report[role] = {"status": "missing"}
             continue
@@ -52,7 +68,7 @@ def main() -> int:
                 if not future_ok(block, mask_id):
                     bad += 1
         report[role] = {"checked": checked, "future_slot_violations": bad, "ok": bad == 0}
-        public_path = RUN / f"real_{role}.json"
+        public_path = public_root / f"real_{role}.json"
         if public_path.is_file():
             public = json.loads(public_path.read_text(encoding="utf-8"))
             public["canvas"]["serial_future_mask_recheck"] = report[role]

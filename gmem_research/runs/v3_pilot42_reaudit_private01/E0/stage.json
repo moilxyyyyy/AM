@@ -1,0 +1,11 @@
+{
+  "I_status": "DONE",
+  "protocol": "gmem-3.0",
+  "reverse_mismatch": false,
+  "review": {
+    "reason": "human review has not been imported",
+    "status": "PENDING"
+  },
+  "stage": "E0",
+  "status": "HOLD"
+}

@@ -1,0 +1,228 @@
+{
+  "technical_only": true,
+  "recovery_exhausted": true,
+  "models": {
+    "ar": {
+      "recovered_8k": true,
+      "last_failed_scheme": null,
+      "steps": [
+        {
+          "scheme": "baseline_full_base",
+          "oom": true,
+          "forward_ok": false,
+          "backward_ok": false,
+          "peak_allocated_mb": 77509.17529296875,
+          "peak_reserved_mb": 78466.0,
+          "token_count": 8189,
+          "input_sha256": "553773c9a63a4d2066bfed8c99aa8acea6f1d62f99852a1892d8ddec00a69592",
+          "loss_type": "logits_pow2",
+          "gradient_checkpointing": false,
+          "seconds": 2.4207900119945407
+        },
+        {
+          "scheme": "micro_batch",
+          "oom": true,
+          "forward_ok": false,
+          "backward_ok": false,
+          "peak_allocated_mb": 79157.27880859375,
+          "peak_reserved_mb": 80054.0,
+          "token_count": 8189,
+          "input_sha256": "553773c9a63a4d2066bfed8c99aa8acea6f1d62f99852a1892d8ddec00a69592",
+          "loss_type": "full_ce",
+          "gradient_checkpointing": false,
+          "seconds": 1.455862957984209
+        },
+        {
+          "scheme": "use_cache_false",
+          "oom": true,
+          "forward_ok": false,
+          "backward_ok": false,
+          "peak_allocated_mb": 79157.27880859375,
+          "peak_reserved_mb": 80054.0,
+          "token_count": 8189,
+          "input_sha256": "553773c9a63a4d2066bfed8c99aa8acea6f1d62f99852a1892d8ddec00a69592",
+          "loss_type": "full_ce",
+          "gradient_checkpointing": false,
+          "seconds": 1.5028212500037625
+        },
+        {
+          "scheme": "bf16",
+          "oom": true,
+          "forward_ok": false,
+          "backward_ok": false,
+          "peak_allocated_mb": 79157.27880859375,
+          "peak_reserved_mb": 80054.0,
+          "token_count": 8189,
+          "input_sha256": "553773c9a63a4d2066bfed8c99aa8acea6f1d62f99852a1892d8ddec00a69592",
+          "loss_type": "full_ce",
+          "gradient_checkpointing": false,
+          "seconds": 1.5587672880501486
+        },
+        {
+          "scheme": "gradient_checkpointing",
+          "oom": false,
+          "forward_ok": true,
+          "backward_ok": true,
+          "peak_allocated_mb": 39122.7216796875,
+          "peak_reserved_mb": 41606.0,
+          "token_count": 8189,
+          "input_sha256": "553773c9a63a4d2066bfed8c99aa8acea6f1d62f99852a1892d8ddec00a69592",
+          "loss_type": "full_ce",
+          "gradient_checkpointing": true,
+          "seconds": 6.062863471044693
+        },
+        {
+          "scheme": "sdpa",
+          "oom": false,
+          "forward_ok": true,
+          "backward_ok": true,
+          "peak_allocated_mb": 39122.7216796875,
+          "peak_reserved_mb": 41606.0,
+          "token_count": 8189,
+          "input_sha256": "553773c9a63a4d2066bfed8c99aa8acea6f1d62f99852a1892d8ddec00a69592",
+          "loss_type": "full_ce",
+          "gradient_checkpointing": true,
+          "seconds": 5.51306459098123
+        },
+        {
+          "scheme": "chunked_ce",
+          "oom": false,
+          "forward_ok": true,
+          "backward_ok": true,
+          "peak_allocated_mb": 20723.20556640625,
+          "peak_reserved_mb": 21410.0,
+          "token_count": 8189,
+          "input_sha256": "553773c9a63a4d2066bfed8c99aa8acea6f1d62f99852a1892d8ddec00a69592",
+          "loss_type": "selected_lm_head",
+          "gradient_checkpointing": true,
+          "seconds": 6.128184198983945
+        },
+        {
+          "scheme": "release_memory",
+          "oom": false,
+          "forward_ok": true,
+          "backward_ok": true,
+          "peak_allocated_mb": 20723.20556640625,
+          "peak_reserved_mb": 21410.0,
+          "token_count": 8189,
+          "input_sha256": "553773c9a63a4d2066bfed8c99aa8acea6f1d62f99852a1892d8ddec00a69592",
+          "loss_type": "selected_lm_head",
+          "gradient_checkpointing": true,
+          "seconds": 6.566544379980769
+        }
+      ]
+    },
+    "illada": {
+      "recovered_8k": true,
+      "last_failed_scheme": null,
+      "steps": [
+        {
+          "scheme": "baseline_full_base",
+          "oom": true,
+          "forward_ok": false,
+          "backward_ok": false,
+          "peak_allocated_mb": 79971.046875,
+          "peak_reserved_mb": 80588.0,
+          "token_count": 8147,
+          "input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+          "loss_type": "logits_pow2",
+          "gradient_checkpointing": false,
+          "seconds": 3.050372970988974
+        },
+        {
+          "scheme": "micro_batch",
+          "oom": true,
+          "forward_ok": false,
+          "backward_ok": false,
+          "peak_allocated_mb": 79873.11279296875,
+          "peak_reserved_mb": 80550.0,
+          "token_count": 8147,
+          "input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+          "loss_type": "full_ce",
+          "gradient_checkpointing": false,
+          "seconds": 9.44973489100812
+        },
+        {
+          "scheme": "use_cache_false",
+          "oom": true,
+          "forward_ok": false,
+          "backward_ok": false,
+          "peak_allocated_mb": 79873.11279296875,
+          "peak_reserved_mb": 80550.0,
+          "token_count": 8147,
+          "input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+          "loss_type": "full_ce",
+          "gradient_checkpointing": false,
+          "seconds": 5.26031626999611
+        },
+        {
+          "scheme": "bf16",
+          "oom": true,
+          "forward_ok": false,
+          "backward_ok": false,
+          "peak_allocated_mb": 79873.11279296875,
+          "peak_reserved_mb": 80550.0,
+          "token_count": 8147,
+          "input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+          "loss_type": "full_ce",
+          "gradient_checkpointing": false,
+          "seconds": 6.8071359129971825
+        },
+        {
+          "scheme": "gradient_checkpointing",
+          "oom": false,
+          "forward_ok": true,
+          "backward_ok": true,
+          "peak_allocated_mb": 37425.224609375,
+          "peak_reserved_mb": 39290.0,
+          "token_count": 8147,
+          "input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+          "loss_type": "full_ce",
+          "gradient_checkpointing": true,
+          "seconds": 6.2997670720214956
+        },
+        {
+          "scheme": "sdpa",
+          "oom": false,
+          "forward_ok": true,
+          "backward_ok": true,
+          "peak_allocated_mb": 37425.224609375,
+          "peak_reserved_mb": 39290.0,
+          "token_count": 8147,
+          "input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+          "loss_type": "full_ce",
+          "gradient_checkpointing": true,
+          "seconds": 5.93213263299549
+        },
+        {
+          "scheme": "chunked_ce",
+          "oom": false,
+          "forward_ok": true,
+          "backward_ok": true,
+          "peak_allocated_mb": 20556.55517578125,
+          "peak_reserved_mb": 21206.0,
+          "token_count": 8147,
+          "input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+          "loss_type": "selected_lm_head",
+          "gradient_checkpointing": true,
+          "seconds": 5.003690064011607
+        },
+        {
+          "scheme": "release_memory",
+          "oom": false,
+          "forward_ok": true,
+          "backward_ok": true,
+          "peak_allocated_mb": 20556.55517578125,
+          "peak_reserved_mb": 21206.0,
+          "token_count": 8147,
+          "input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+          "loss_type": "selected_lm_head",
+          "gradient_checkpointing": true,
+          "seconds": 4.931757143989671
+        }
+      ]
+    }
+  },
+  "ok": true,
+  "note": "8K LoRA technical load only; not formal smoke or training"
+}

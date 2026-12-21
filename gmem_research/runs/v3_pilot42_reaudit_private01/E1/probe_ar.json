@@ -1,0 +1,176 @@
+{
+  "role": "ar",
+  "device": "cuda:0",
+  "mask_id": null,
+  "eos_id": 151645,
+  "alignment": {
+    "ok": true,
+    "positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "max_abs": 0.0,
+    "bad_positions": [],
+    "n_ids": 12,
+    "input_sha256": "cc9c260b3b92251e9c054b8951b8012cd3607fd081f57c857bf9928f15016790",
+    "shift_rule": "logits[i-1]",
+    "sentinel": {
+      "ok": true,
+      "role": "ar",
+      "failures": [],
+      "rule": "p-1"
+    },
+    "model_sha": {
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    "independent_upstream": true
+  },
+  "canvas": {
+    "ok": true,
+    "skipped": "AR does not use MASK slots",
+    "role": "ar"
+  },
+  "lengths": [
+    {
+      "token_count": 13,
+      "input_sha256": "cbe856abde14c857bf06d4425cb4aabebf48e80aa0624386f23ef64ac34a937a",
+      "seconds": 0.03464976901886985,
+      "peak_allocated_mb": 14580.62109375,
+      "peak_reserved_mb": 14720.0,
+      "finite": true,
+      "filled_with_eos_or_pad": false
+    }
+  ],
+  "lora": {
+    "technical_only": true,
+    "target_modules_hit": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "hit_names_count": 196,
+    "missing_targets": [],
+    "first_backward": {
+      "tag": "first_backward",
+      "trainable_with_nonzero_grad": 196,
+      "grad_finite": true,
+      "by_module": {
+        "q_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 8124.584075927734
+        },
+        "k_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 4133.617027282715
+        },
+        "v_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 15486.479583740234
+        },
+        "o_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 31502.38346862793
+        },
+        "gate_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 50111.82257080078
+        },
+        "up_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 69274.19372558594
+        },
+        "down_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 26193.53207397461
+        }
+      },
+      "lora_A": {
+        "finite": true,
+        "nonzero": false,
+        "abs_sum": 0.0
+      },
+      "lora_B": {
+        "finite": true,
+        "nonzero": true,
+        "abs_sum": 204826.61252593994
+      }
+    },
+    "second_backward": {
+      "tag": "second_backward",
+      "trainable_with_nonzero_grad": 392,
+      "grad_finite": true,
+      "by_module": {
+        "q_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 8327.037510871887
+        },
+        "k_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 4011.796623945236
+        },
+        "v_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 14907.181975364685
+        },
+        "o_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 32294.085788726807
+        },
+        "gate_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 52269.87098693848
+        },
+        "up_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 70493.65046691895
+        },
+        "down_proj": {
+          "finite": true,
+          "nonzero": true,
+          "abs_sum": 34823.732345581055
+        }
+      },
+      "lora_A": {
+        "finite": true,
+        "nonzero": true,
+        "abs_sum": 35244.124428510666
+      },
+      "lora_B": {
+        "finite": true,
+        "nonzero": true,
+        "abs_sum": 181883.23126983643
+      }
+    },
+    "trainable_with_nonzero_grad": 392,
+    "grad_finite_nonzero": true,
+    "logits_changed": true,
+    "reload_max_abs": 0.0,
+    "reload_token_mismatch": 0,
+    "reload_ok": true,
+    "note": "technical gradient and reload check only; not a formal G1 smoke"
+  }
+}

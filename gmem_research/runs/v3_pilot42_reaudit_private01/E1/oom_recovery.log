@@ -1,0 +1,149 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 97.52it/s]
+{
+  "role": "ar",
+  "scheme": "baseline_full_base",
+  "oom": true,
+  "backward_ok": false,
+  "peak_allocated_mb": 77509.17529296875
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 97.33it/s]
+{
+  "role": "ar",
+  "scheme": "micro_batch",
+  "oom": true,
+  "backward_ok": false,
+  "peak_allocated_mb": 79157.27880859375
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 95.17it/s]
+{
+  "role": "ar",
+  "scheme": "use_cache_false",
+  "oom": true,
+  "backward_ok": false,
+  "peak_allocated_mb": 79157.27880859375
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 91.81it/s]
+{
+  "role": "ar",
+  "scheme": "bf16",
+  "oom": true,
+  "backward_ok": false,
+  "peak_allocated_mb": 79157.27880859375
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 84.08it/s]
+{
+  "role": "ar",
+  "scheme": "gradient_checkpointing",
+  "oom": false,
+  "backward_ok": true,
+  "peak_allocated_mb": 39122.7216796875
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 90.88it/s]
+{
+  "role": "ar",
+  "scheme": "sdpa",
+  "oom": false,
+  "backward_ok": true,
+  "peak_allocated_mb": 39122.7216796875
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 103.67it/s]
+{
+  "role": "ar",
+  "scheme": "chunked_ce",
+  "oom": false,
+  "backward_ok": true,
+  "peak_allocated_mb": 20723.20556640625
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 62.80it/s]
+{
+  "role": "ar",
+  "scheme": "release_memory",
+  "oom": false,
+  "backward_ok": true,
+  "peak_allocated_mb": 20723.20556640625
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 44.91it/s]
+{
+  "role": "illada",
+  "scheme": "baseline_full_base",
+  "oom": true,
+  "backward_ok": false,
+  "peak_allocated_mb": 79971.046875
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00, 28.95it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 37.29it/s]
+{
+  "role": "illada",
+  "scheme": "micro_batch",
+  "oom": true,
+  "backward_ok": false,
+  "peak_allocated_mb": 79873.11279296875
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00, 20.49it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 25.60it/s]
+{
+  "role": "illada",
+  "scheme": "use_cache_false",
+  "oom": true,
+  "backward_ok": false,
+  "peak_allocated_mb": 79873.11279296875
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 86.05it/s]
+{
+  "role": "illada",
+  "scheme": "bf16",
+  "oom": true,
+  "backward_ok": false,
+  "peak_allocated_mb": 79873.11279296875
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00, 24.17it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 30.18it/s]
+{
+  "role": "illada",
+  "scheme": "gradient_checkpointing",
+  "oom": false,
+  "backward_ok": true,
+  "peak_allocated_mb": 37425.224609375
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 93.03it/s]
+{
+  "role": "illada",
+  "scheme": "sdpa",
+  "oom": false,
+  "backward_ok": true,
+  "peak_allocated_mb": 37425.224609375
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 96.57it/s]
+{
+  "role": "illada",
+  "scheme": "chunked_ce",
+  "oom": false,
+  "backward_ok": true,
+  "peak_allocated_mb": 20556.55517578125
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 86.22it/s]
+{
+  "role": "illada",
+  "scheme": "release_memory",
+  "oom": false,
+  "backward_ok": true,
+  "peak_allocated_mb": 20556.55517578125
+}
+{
+  "ok": true,
+  "ar": true,
+  "illada": true
+}

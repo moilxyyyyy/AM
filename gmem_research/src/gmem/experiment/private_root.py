@@ -1,11 +1,14 @@
-"""Repository-external review root. Missing, in-tree, or open permissions fail closed."""
+"""Project-local review root. Missing, escaped, or open permissions fail closed."""
 
 from __future__ import annotations
 
 import os
+import re
 import stat
 import subprocess
 from pathlib import Path
+
+_RUN_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 
 class PrivateRootError(RuntimeError):
@@ -33,38 +36,103 @@ def _inside(path: Path, root: Path) -> bool:
         return False
 
 
-def operational_private_root(config: dict, run_name: str) -> Path:
+def safe_private_run_name(run_name: str) -> str:
+    if not isinstance(run_name, str) or not _RUN_NAME.fullmatch(run_name):
+        raise PrivateRootError(f"unsafe run name: {run_name!r}")
+    if ".." in run_name or "/" in run_name or "\\" in run_name:
+        raise PrivateRootError(f"unsafe run name: {run_name!r}")
+    return run_name
+
+
+def _configured_paths(config: dict) -> tuple[Path, Path]:
     paths = config.get("paths") or {}
-    raw = paths.get("private_reviews_root")
-    if not raw:
+    project_raw = paths.get("project_root")
+    private_raw = paths.get("private_reviews_root")
+    if not project_raw:
+        raise PrivateRootError("paths.project_root is missing")
+    if not private_raw:
         raise PrivateRootError("paths.private_reviews_root is missing")
-    base = Path(raw)
+    project = Path(project_raw)
+    base = Path(private_raw)
+    if not project.is_absolute():
+        raise PrivateRootError("project_root must be an absolute path")
     if not base.is_absolute():
         raise PrivateRootError("private_reviews_root must be an absolute path")
-    # v3.2 section 12.1 stores each run under the configured parent.
-    root = base if base.name == run_name else base / run_name
+    return project, base
+
+
+def expected_private_parent(project_root: Path) -> Path:
+    return Path(project_root) / "private_reviews"
+
+
+def operational_private_root(config: dict, run_name: str) -> Path:
+    project, base = _configured_paths(config)
+    run_name = safe_private_run_name(run_name)
+    expected = expected_private_parent(project)
+    # Compare unresolved configured paths first so a later resolve cannot hide a wrong root.
+    if base != expected and base.resolve() != expected.resolve():
+        raise PrivateRootError("private_reviews_root must be <project_root>/private_reviews")
+    if not _inside(base if not base.exists() else base.resolve(), project.resolve()):
+        raise PrivateRootError("private_reviews_root is outside project_root")
+    root = expected / run_name
+    resolved_parent = expected.resolve() if expected.exists() else expected
+    resolved_root = root.resolve() if root.exists() else (resolved_parent / run_name)
+    if resolved_root.name != run_name:
+        raise PrivateRootError("private root run directory name mismatch")
+    if not _inside(resolved_root, project.resolve()):
+        raise PrivateRootError("private root escaped project_root")
+    if resolved_root.parent != resolved_parent.resolve() and resolved_root.parent != resolved_parent:
+        # After resolving a symlink, the run directory must still sit under private_reviews.
+        if not _inside(resolved_root, resolved_parent if expected.exists() else expected):
+            raise PrivateRootError("private root escaped private_reviews")
     return root
 
 
-def assert_private_root(root: Path, *, create: bool = False) -> Path:
+def _repair_mode(path: Path) -> None:
+    os.chmod(path, 0o700)
+
+
+def assert_private_root(root: Path, *, create: bool = False, project_root: Path | None = None) -> Path:
     root = Path(root)
-    package = Path(__file__).resolve().parents[3]
-    worktree = git_worktree(package)
-    resolved = root if root.exists() else root.parent
-    if _inside(root, worktree) or _inside(resolved, worktree):
-        raise PrivateRootError("private_reviews_root is inside the git worktree")
+    if project_root is None:
+        raise PrivateRootError("project_root is required to validate the private root")
+    project = Path(project_root).resolve()
+    expected_parent = expected_private_parent(project)
     if create:
+        expected_parent.mkdir(parents=True, exist_ok=True)
+        _repair_mode(expected_parent)
         root.mkdir(parents=True, exist_ok=True)
-        os.chmod(root, 0o700)
-    if not root.is_dir():
+        _repair_mode(root)
+    if not root.exists():
         raise PrivateRootError("private_reviews_root does not exist")
-    mode = stat.S_IMODE(root.stat().st_mode)
-    if mode & 0o077:
+    resolved = root.resolve()
+    resolved_parent = expected_parent.resolve() if expected_parent.exists() else expected_parent
+    if not _inside(resolved, project):
+        raise PrivateRootError("private_reviews_root is outside project_root")
+    if resolved.parent != resolved_parent:
+        raise PrivateRootError("private root escaped private_reviews")
+    if resolved.name != root.name:
+        raise PrivateRootError("private root resolved name mismatch")
+    if not resolved.is_dir():
+        raise PrivateRootError("private_reviews_root does not exist")
+    mode = stat.S_IMODE(resolved.stat().st_mode)
+    if mode != 0o700:
+        _repair_mode(resolved)
+        mode = stat.S_IMODE(resolved.stat().st_mode)
+    if mode != 0o700:
         raise PrivateRootError("private_reviews_root permissions must be 0700")
-    if not os.access(root, os.R_OK | os.W_OK | os.X_OK):
+    parent_mode = stat.S_IMODE(resolved_parent.stat().st_mode) if resolved_parent.is_dir() else None
+    if parent_mode is not None and parent_mode != 0o700:
+        _repair_mode(resolved_parent)
+        parent_mode = stat.S_IMODE(resolved_parent.stat().st_mode)
+    if parent_mode is not None and parent_mode != 0o700:
+        raise PrivateRootError("private_reviews parent permissions must be 0700")
+    if not os.access(resolved, os.R_OK | os.W_OK | os.X_OK):
         raise PrivateRootError("private_reviews_root is not readable and writable")
-    return root.resolve()
+    return resolved
 
 
 def require_private_root(config: dict, run_name: str, *, create: bool = False) -> Path:
-    return assert_private_root(operational_private_root(config, run_name), create=create)
+    project, _base = _configured_paths(config)
+    root = operational_private_root(config, run_name)
+    return assert_private_root(root, create=create, project_root=project)

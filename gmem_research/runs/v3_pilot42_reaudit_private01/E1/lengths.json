@@ -1,0 +1,1033 @@
+{
+  "real_fit": true,
+  "technical_only": false,
+  "filled_with_eos_or_pad": false,
+  "missing_roles": [],
+  "models": {
+    "ar": {
+      "ok": true,
+      "real_fit": true,
+      "technical_only": false,
+      "filled_with_eos_or_pad": false,
+      "cap": 8192,
+      "longest_token_count": 51045,
+      "near_8k_natural_sample": true,
+      "rows": [
+        {
+          "target": 1024,
+          "token_count": 1025,
+          "train_token_count": 1229,
+          "input_sha256": "8a0ce241705e2cb01125a2f536145b5498accbf3d7da8c2a88fb86356c583e8f",
+          "train_input_sha256": "93d0f469e287f90dbaa43f1583de51ac1721a26f73c9b20f26e925780527b3f3",
+          "seconds": 1.1792458679992706,
+          "forwards": 1,
+          "backwards": 1,
+          "peak_allocated_mb": 16685.17724609375,
+          "peak_reserved_mb": 17138.0,
+          "finite": true,
+          "oom": false,
+          "filled_with_eos_or_pad": false,
+          "two_slot": null,
+          "ok": true,
+          "backward_ok": true,
+          "backward_oom": false,
+          "loss_finite": true,
+          "grads": {
+            "finite": true,
+            "nonzero": true,
+            "by_module": {
+              "q_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 7966.051445007324,
+                "count": 56
+              },
+              "k_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 3119.8064308166504,
+                "count": 56
+              },
+              "v_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 7501.638641357422,
+                "count": 56
+              },
+              "o_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 15930.571975708008,
+                "count": 56
+              },
+              "gate_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 25341.605895996094,
+                "count": 56
+              },
+              "up_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 36388.65158081055,
+                "count": 56
+              },
+              "down_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 8310.395370483398,
+                "count": 56
+              }
+            },
+            "lora_A": {
+              "finite": true,
+              "nonzero": false,
+              "abs_sum": 0.0
+            },
+            "lora_B": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 104558.72134017944
+            }
+          },
+          "loss_impl": "selected_lm_head",
+          "technical_only_backward": true
+        },
+        {
+          "target": 2048,
+          "token_count": 2044,
+          "train_token_count": 2248,
+          "input_sha256": "15b60f2ef9d38a95c0244afc1ab5f75e897eaa858ec638ac05f3f00324a8b9e1",
+          "train_input_sha256": "35f9cb2b51989165cc7aea6cde15271f1ba50e5c210abbeee7ba40f5c777700b",
+          "seconds": 1.2676736959838308,
+          "forwards": 1,
+          "backwards": 1,
+          "peak_allocated_mb": 18614.59033203125,
+          "peak_reserved_mb": 19510.0,
+          "finite": true,
+          "oom": false,
+          "filled_with_eos_or_pad": false,
+          "two_slot": null,
+          "ok": true,
+          "backward_ok": true,
+          "backward_oom": false,
+          "loss_finite": true,
+          "grads": {
+            "finite": true,
+            "nonzero": true,
+            "by_module": {
+              "q_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 6761.312911987305,
+                "count": 56
+              },
+              "k_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 2689.082036972046,
+                "count": 56
+              },
+              "v_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 6342.019378662109,
+                "count": 56
+              },
+              "o_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 13481.239959716797,
+                "count": 56
+              },
+              "gate_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 21740.92449951172,
+                "count": 56
+              },
+              "up_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 30251.361358642578,
+                "count": 56
+              },
+              "down_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 7144.342300415039,
+                "count": 56
+              }
+            },
+            "lora_A": {
+              "finite": true,
+              "nonzero": false,
+              "abs_sum": 0.0
+            },
+            "lora_B": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 88410.2824459076
+            }
+          },
+          "loss_impl": "selected_lm_head",
+          "technical_only_backward": true
+        },
+        {
+          "target": 4096,
+          "token_count": 4116,
+          "train_token_count": 4218,
+          "input_sha256": "ecdbb83481912a5b69c8f65d94f10c274c1a5b943b33d4ba4bac93a60f6cc7e1",
+          "train_input_sha256": "fe7b77a5728c30bd671452064866415174f19766f635325e8c875dd29e1ff837",
+          "seconds": 2.5030690130079165,
+          "forwards": 1,
+          "backwards": 1,
+          "peak_allocated_mb": 22521.2080078125,
+          "peak_reserved_mb": 26084.0,
+          "finite": true,
+          "oom": false,
+          "filled_with_eos_or_pad": false,
+          "two_slot": null,
+          "ok": true,
+          "backward_ok": true,
+          "backward_oom": false,
+          "loss_finite": true,
+          "grads": {
+            "finite": true,
+            "nonzero": true,
+            "by_module": {
+              "q_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 8163.931121826172,
+                "count": 56
+              },
+              "k_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 3230.1623039245605,
+                "count": 56
+              },
+              "v_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 7733.296539306641,
+                "count": 56
+              },
+              "o_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 16475.106872558594,
+                "count": 56
+              },
+              "gate_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 28224.56021118164,
+                "count": 56
+              },
+              "up_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 39300.23501586914,
+                "count": 56
+              },
+              "down_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 9033.025360107422,
+                "count": 56
+              }
+            },
+            "lora_A": {
+              "finite": true,
+              "nonzero": false,
+              "abs_sum": 0.0
+            },
+            "lora_B": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 112160.31742477417
+            }
+          },
+          "loss_impl": "selected_lm_head",
+          "technical_only_backward": true
+        },
+        {
+          "target": 8192,
+          "token_count": 8138,
+          "train_token_count": 8138,
+          "input_sha256": "5c594cbfec8718f4b729d4078c371bb255c3163e5d8efb5306b0d747bcacef76",
+          "train_input_sha256": "5c594cbfec8718f4b729d4078c371bb255c3163e5d8efb5306b0d747bcacef76",
+          "seconds": 5.588809663953725,
+          "forwards": 1,
+          "backwards": 1,
+          "peak_allocated_mb": 30102.73388671875,
+          "peak_reserved_mb": 35532.0,
+          "finite": true,
+          "oom": false,
+          "filled_with_eos_or_pad": false,
+          "two_slot": null,
+          "ok": true,
+          "backward_ok": true,
+          "backward_oom": false,
+          "loss_finite": true,
+          "grads": {
+            "finite": true,
+            "nonzero": true,
+            "by_module": {
+              "q_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 1781.2922172546387,
+                "count": 56
+              },
+              "k_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 713.7777791023254,
+                "count": 56
+              },
+              "v_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 1915.9138793945312,
+                "count": 56
+              },
+              "o_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 4053.7120971679688,
+                "count": 56
+              },
+              "gate_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 6891.160293579102,
+                "count": 56
+              },
+              "up_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 10264.099334716797,
+                "count": 56
+              },
+              "down_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 3010.049644470215,
+                "count": 56
+              }
+            },
+            "lora_A": {
+              "finite": true,
+              "nonzero": false,
+              "abs_sum": 0.0
+            },
+            "lora_B": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 28630.005245685577
+            }
+          },
+          "loss_impl": "selected_lm_head",
+          "technical_only_backward": true
+        }
+      ],
+      "positions": [
+        {
+          "bin": "tail",
+          "token_count": 2431,
+          "input_sha256": "cd945937e2366d5b8cd1bc0e75f8eabf6b5b2a5e2a2a7b3d9157724594185fd6",
+          "finite": true,
+          "oom": false,
+          "gold_recovery_scored": false,
+          "note": "G0 is not PASS; this is a technical position trace without label scoring",
+          "ok": true
+        },
+        {
+          "bin": "head",
+          "token_count": 3503,
+          "input_sha256": "424c18afb1d96a8b7a6ec3e402558a61e3cc2b14e962176894108d0699453015",
+          "finite": true,
+          "oom": false,
+          "gold_recovery_scored": false,
+          "note": "G0 is not PASS; this is a technical position trace without label scoring",
+          "ok": true
+        },
+        {
+          "bin": "middle",
+          "token_count": 3659,
+          "input_sha256": "51ed78cd25ae38b9c18a85f6b0a9cf81bacc8d50edb211f1e03f4670da8b87f7",
+          "finite": true,
+          "oom": false,
+          "gold_recovery_scored": false,
+          "note": "G0 is not PASS; this is a technical position trace without label scoring",
+          "ok": true
+        }
+      ],
+      "n_measured": 770,
+      "fail_count": 0,
+      "oom_count": 0,
+      "training_runtime": {
+        "checkpointing": {
+          "requested": true,
+          "enabled": true,
+          "reason": null,
+          "use_reentrant": false
+        },
+        "sdpa": {
+          "requested": true,
+          "applied": true,
+          "implementation": "sdpa",
+          "reason": null
+        }
+      },
+      "length_trace_sha256": "594e3cbda9effb718acde8f3b96148e649f8fb2e2f514dca10fbf297fe199c9b"
+    },
+    "illada": {
+      "ok": true,
+      "real_fit": true,
+      "technical_only": false,
+      "filled_with_eos_or_pad": false,
+      "cap": 8192,
+      "longest_token_count": 50370,
+      "near_8k_natural_sample": true,
+      "rows": [
+        {
+          "target": 1024,
+          "token_count": 1023,
+          "train_token_count": 1023,
+          "input_sha256": "1072af40b9ece26da7529023fd4f214f3608debfb5ed8884966ed42cc2525963",
+          "train_input_sha256": "1072af40b9ece26da7529023fd4f214f3608debfb5ed8884966ed42cc2525963",
+          "seconds": 1.5140638609882444,
+          "forwards": 1,
+          "backwards": 1,
+          "peak_allocated_mb": 16660.2177734375,
+          "peak_reserved_mb": 51654.0,
+          "finite": true,
+          "oom": false,
+          "filled_with_eos_or_pad": false,
+          "two_slot": {
+            "forwards": 32,
+            "seconds": 4.02555331599433,
+            "leftover_mask": false
+          },
+          "ok": true,
+          "backward_ok": true,
+          "backward_oom": false,
+          "loss_finite": true,
+          "grads": {
+            "finite": true,
+            "nonzero": true,
+            "by_module": {
+              "q_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 4399.309410095215,
+                "count": 64
+              },
+              "k_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 2082.030502319336,
+                "count": 64
+              },
+              "v_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 11296.936134338379,
+                "count": 64
+              },
+              "o_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 11402.261741638184,
+                "count": 64
+              },
+              "gate_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 9861.360778808594,
+                "count": 64
+              },
+              "up_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 12487.765022277832,
+                "count": 64
+              },
+              "down_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 4537.411949157715,
+                "count": 64
+              }
+            },
+            "lora_A": {
+              "finite": true,
+              "nonzero": false,
+              "abs_sum": 0.0
+            },
+            "lora_B": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 56067.075538635254
+            }
+          },
+          "loss_impl": "selected_lm_head",
+          "technical_only_backward": true
+        },
+        {
+          "target": 2048,
+          "token_count": 2048,
+          "train_token_count": 2048,
+          "input_sha256": "885f805aaa19f05e0b8b3e140ad74a210a75d14959e3e3a23773e2978da932f7",
+          "train_input_sha256": "885f805aaa19f05e0b8b3e140ad74a210a75d14959e3e3a23773e2978da932f7",
+          "seconds": 1.2545075779780746,
+          "forwards": 1,
+          "backwards": 1,
+          "peak_allocated_mb": 18639.77392578125,
+          "peak_reserved_mb": 51654.0,
+          "finite": true,
+          "oom": false,
+          "filled_with_eos_or_pad": false,
+          "two_slot": {
+            "forwards": 32,
+            "seconds": 6.568100446020253,
+            "leftover_mask": false
+          },
+          "ok": true,
+          "backward_ok": true,
+          "backward_oom": false,
+          "loss_finite": true,
+          "grads": {
+            "finite": true,
+            "nonzero": true,
+            "by_module": {
+              "q_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 4888.606342315674,
+                "count": 64
+              },
+              "k_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 2394.200107574463,
+                "count": 64
+              },
+              "v_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 12963.120384216309,
+                "count": 64
+              },
+              "o_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 11218.761352539062,
+                "count": 64
+              },
+              "gate_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 11031.38469696045,
+                "count": 64
+              },
+              "up_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 14210.681732177734,
+                "count": 64
+              },
+              "down_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 5225.881385803223,
+                "count": 64
+              }
+            },
+            "lora_A": {
+              "finite": true,
+              "nonzero": false,
+              "abs_sum": 0.0
+            },
+            "lora_B": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 61932.636001586914
+            }
+          },
+          "loss_impl": "selected_lm_head",
+          "technical_only_backward": true
+        },
+        {
+          "target": 4096,
+          "token_count": 4101,
+          "train_token_count": 4101,
+          "input_sha256": "78bfd02866571dd8161233e090643386189752afb894b71f8b18af33472b9b01",
+          "train_input_sha256": "78bfd02866571dd8161233e090643386189752afb894b71f8b18af33472b9b01",
+          "seconds": 2.354372066038195,
+          "forwards": 1,
+          "backwards": 1,
+          "peak_allocated_mb": 22588.40673828125,
+          "peak_reserved_mb": 56514.0,
+          "finite": true,
+          "oom": false,
+          "filled_with_eos_or_pad": false,
+          "two_slot": {
+            "forwards": 32,
+            "seconds": 13.059532721003052,
+            "leftover_mask": false
+          },
+          "ok": true,
+          "backward_ok": true,
+          "backward_oom": false,
+          "loss_finite": true,
+          "grads": {
+            "finite": true,
+            "nonzero": true,
+            "by_module": {
+              "q_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 4150.848724365234,
+                "count": 64
+              },
+              "k_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 1885.6567478179932,
+                "count": 64
+              },
+              "v_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 9946.982894897461,
+                "count": 64
+              },
+              "o_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 9872.63589477539,
+                "count": 64
+              },
+              "gate_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 9331.178901672363,
+                "count": 64
+              },
+              "up_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 11964.154327392578,
+                "count": 64
+              },
+              "down_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 4723.605796813965,
+                "count": 64
+              }
+            },
+            "lora_A": {
+              "finite": true,
+              "nonzero": false,
+              "abs_sum": 0.0
+            },
+            "lora_B": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 51875.063287734985
+            }
+          },
+          "loss_impl": "selected_lm_head",
+          "technical_only_backward": true
+        },
+        {
+          "target": 8192,
+          "token_count": 8147,
+          "train_token_count": 8147,
+          "input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+          "train_input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+          "seconds": 4.944113539997488,
+          "forwards": 1,
+          "backwards": 1,
+          "peak_allocated_mb": 30371.5322265625,
+          "peak_reserved_mb": 66188.0,
+          "finite": true,
+          "oom": false,
+          "filled_with_eos_or_pad": false,
+          "two_slot": {
+            "forwards": 32,
+            "seconds": 25.825523587991484,
+            "leftover_mask": false
+          },
+          "ok": true,
+          "backward_ok": true,
+          "backward_oom": false,
+          "loss_finite": true,
+          "grads": {
+            "finite": true,
+            "nonzero": true,
+            "by_module": {
+              "q_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 3481.871612548828,
+                "count": 64
+              },
+              "k_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 1529.6459369659424,
+                "count": 64
+              },
+              "v_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 8545.238189697266,
+                "count": 64
+              },
+              "o_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 9429.582504272461,
+                "count": 64
+              },
+              "gate_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 8217.619346618652,
+                "count": 64
+              },
+              "up_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 10532.615219116211,
+                "count": 64
+              },
+              "down_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 4292.053657531738,
+                "count": 64
+              }
+            },
+            "lora_A": {
+              "finite": true,
+              "nonzero": false,
+              "abs_sum": 0.0
+            },
+            "lora_B": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 46028.6264667511
+            }
+          },
+          "loss_impl": "selected_lm_head",
+          "technical_only_backward": true
+        }
+      ],
+      "positions": [
+        {
+          "bin": "tail",
+          "token_count": 2688,
+          "input_sha256": "b9e4bf08648a2ed0d4d9deeb20d56018806156e16d68287888758b814f0117b0",
+          "finite": true,
+          "oom": false,
+          "gold_recovery_scored": false,
+          "note": "G0 is not PASS; this is a technical position trace without label scoring",
+          "ok": true
+        },
+        {
+          "bin": "head",
+          "token_count": 4085,
+          "input_sha256": "d0676e5e1d56f420ebe4b085098f9a8575068b1bbb949bdbfa0080b0cee8b0f0",
+          "finite": true,
+          "oom": false,
+          "gold_recovery_scored": false,
+          "note": "G0 is not PASS; this is a technical position trace without label scoring",
+          "ok": true
+        },
+        {
+          "bin": "middle",
+          "token_count": 3958,
+          "input_sha256": "36b2eccd5cf37a0687dcbadf61329e1df861acfe571fdb98ef5e34f31324d5b3",
+          "finite": true,
+          "oom": false,
+          "gold_recovery_scored": false,
+          "note": "G0 is not PASS; this is a technical position trace without label scoring",
+          "ok": true
+        }
+      ],
+      "n_measured": 770,
+      "fail_count": 0,
+      "oom_count": 0,
+      "training_runtime": {
+        "checkpointing": {
+          "requested": true,
+          "enabled": true,
+          "reason": null,
+          "use_reentrant": false
+        },
+        "sdpa": {
+          "requested": true,
+          "applied": true,
+          "implementation": "sdpa",
+          "reason": null
+        }
+      },
+      "length_trace_sha256": "0e23bf9f936e64583440d0d27f13dda00cb24ad15aeb3116e185590647589e64"
+    },
+    "dream": {
+      "ok": true,
+      "real_fit": true,
+      "technical_only": false,
+      "filled_with_eos_or_pad": false,
+      "cap": 2048,
+      "longest_token_count": 51611,
+      "near_8k_natural_sample": true,
+      "rows": [
+        {
+          "target": 1024,
+          "token_count": 1024,
+          "train_token_count": 1024,
+          "input_sha256": "c6f19620914f5febcc2d0b4a0f6b2894ae6a9442d1ab56a98ad6d4572651ebaa",
+          "train_input_sha256": "c6f19620914f5febcc2d0b4a0f6b2894ae6a9442d1ab56a98ad6d4572651ebaa",
+          "seconds": 0.9736036829999648,
+          "forwards": 1,
+          "backwards": 1,
+          "peak_allocated_mb": 16684.03271484375,
+          "peak_reserved_mb": 24538.0,
+          "finite": true,
+          "oom": false,
+          "filled_with_eos_or_pad": false,
+          "two_slot": {
+            "forwards": 32,
+            "seconds": 4.596230806026142,
+            "leftover_mask": false
+          },
+          "ok": true,
+          "backward_ok": true,
+          "backward_oom": false,
+          "loss_finite": true,
+          "grads": {
+            "finite": true,
+            "nonzero": true,
+            "by_module": {
+              "q_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 4100.391693115234,
+                "count": 56
+              },
+              "k_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 1689.179006576538,
+                "count": 56
+              },
+              "v_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 4510.081764221191,
+                "count": 56
+              },
+              "o_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 9631.718017578125,
+                "count": 56
+              },
+              "gate_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 11238.38101196289,
+                "count": 56
+              },
+              "up_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 18830.342987060547,
+                "count": 56
+              },
+              "down_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 4520.339935302734,
+                "count": 56
+              }
+            },
+            "lora_A": {
+              "finite": true,
+              "nonzero": false,
+              "abs_sum": 0.0
+            },
+            "lora_B": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 54520.43441581726
+            }
+          },
+          "loss_impl": "selected_lm_head",
+          "technical_only_backward": true
+        },
+        {
+          "target": 2048,
+          "token_count": 2047,
+          "train_token_count": 2047,
+          "input_sha256": "5e9a36560dc275d3a689b21d38a25a8113e9d498da6fb2091040c19ef1c928e3",
+          "train_input_sha256": "5e9a36560dc275d3a689b21d38a25a8113e9d498da6fb2091040c19ef1c928e3",
+          "seconds": 1.6514807450585067,
+          "forwards": 1,
+          "backwards": 1,
+          "peak_allocated_mb": 18623.10546875,
+          "peak_reserved_mb": 26914.0,
+          "finite": true,
+          "oom": false,
+          "filled_with_eos_or_pad": false,
+          "two_slot": {
+            "forwards": 32,
+            "seconds": 6.005909594008699,
+            "leftover_mask": false
+          },
+          "ok": true,
+          "backward_ok": true,
+          "backward_oom": false,
+          "loss_finite": true,
+          "grads": {
+            "finite": true,
+            "nonzero": true,
+            "by_module": {
+              "q_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 2254.424270629883,
+                "count": 56
+              },
+              "k_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 957.0511341094971,
+                "count": 56
+              },
+              "v_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 2679.829864501953,
+                "count": 56
+              },
+              "o_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 6018.86710357666,
+                "count": 56
+              },
+              "gate_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 6707.90690612793,
+                "count": 56
+              },
+              "up_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 11490.76889038086,
+                "count": 56
+              },
+              "down_proj": {
+                "finite": true,
+                "nonzero": true,
+                "abs_sum": 2886.990882873535,
+                "count": 56
+              }
+            },
+            "lora_A": {
+              "finite": true,
+              "nonzero": false,
+              "abs_sum": 0.0
+            },
+            "lora_B": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 32995.83905220032
+            }
+          },
+          "loss_impl": "selected_lm_head",
+          "technical_only_backward": true
+        },
+        {
+          "target": 4096,
+          "ok": true,
+          "reason": "exceeds_model_cap",
+          "token_count": 4089,
+          "required_for_role": false
+        },
+        {
+          "target": 8192,
+          "ok": true,
+          "reason": "exceeds_model_cap",
+          "token_count": 8173,
+          "required_for_role": false
+        }
+      ],
+      "positions": [
+        {
+          "bin": "tail",
+          "token_count": 1658,
+          "input_sha256": "771709cae4408b79ece519c0e657784bb6a2d97f49940ad3d576ca5bb60e7745",
+          "finite": true,
+          "oom": false,
+          "gold_recovery_scored": false,
+          "note": "G0 is not PASS; this is a technical position trace without label scoring",
+          "ok": true
+        },
+        {
+          "bin": "head",
+          "token_count": 1610,
+          "input_sha256": "af62eaa3465d079a9ede6892cdd995b5852ec76e1dca2c808ec8b2e626720f70",
+          "finite": true,
+          "oom": false,
+          "gold_recovery_scored": false,
+          "note": "G0 is not PASS; this is a technical position trace without label scoring",
+          "ok": true
+        },
+        {
+          "bin": "middle",
+          "token_count": 1602,
+          "input_sha256": "0c5f1ecd1d5e546f9f6466fa889b29f2e411d4491bb7ab45a3bbc98c0f014b31",
+          "finite": true,
+          "oom": false,
+          "gold_recovery_scored": false,
+          "note": "G0 is not PASS; this is a technical position trace without label scoring",
+          "ok": true
+        }
+      ],
+      "n_measured": 770,
+      "fail_count": 0,
+      "oom_count": 0,
+      "training_runtime": {
+        "checkpointing": {
+          "requested": true,
+          "enabled": true,
+          "reason": null,
+          "use_reentrant": false
+        },
+        "sdpa": {
+          "requested": true,
+          "applied": true,
+          "implementation": "sdpa",
+          "reason": null
+        }
+      },
+      "length_trace_sha256": "d9b8965a7baf14840b09f635f1cca495e8376a6f3f10288661c8ec58d37d13ac"
+    }
+  },
+  "ok": true,
+  "fail_count": 0,
+  "oom_count": 0,
+  "dream_ok": true
+}

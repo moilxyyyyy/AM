@@ -1,0 +1,17 @@
+{
+  "CONFLICT": 0,
+  "NO": 0,
+  "UNCLEAR": 0,
+  "YES": 0,
+  "arbitration_pending": 0,
+  "batch_id": "inner-dev",
+  "content_sha256": "2d8d825df9c43a00502d84449ee8d3b14237eea1cedd935dd66ace24b51ffc7f",
+  "decision_count": 0,
+  "double_review_complete": 0,
+  "kind": "evidence",
+  "receipt_sha256": "d574d47ca34154ab6f682dc72a98bc50183b395952e88e0ce186b570f40c8754",
+  "row_count": 743,
+  "signed_by_agent": false,
+  "split": "dev",
+  "status": "PENDING"
+}

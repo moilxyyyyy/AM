@@ -1,0 +1,8 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 99.78it/s]
+{
+  "role": "illada",
+  "canvas_ok": false,
+  "lengths_ok": true,
+  "longest": 50370
+}

@@ -1,0 +1,40 @@
+{
+  "role": "dream",
+  "done": 192,
+  "excluded": 0,
+  "reason_counts": {
+    "joint": {
+      "no_eos": 211,
+      "json": 195,
+      "type": 1
+    },
+    "serial": {
+      "no_eos": 215,
+      "json": 191,
+      "type": 1
+    }
+  },
+  "raw_rows_sha256": "373c6f7ed5e6bb0f0f524bd781f9a4dec963dd176041fe6314e100323489f210",
+  "raw_row_count": 192,
+  "prefix_isolation": "target system response and future turns are excluded by transcript_prefix",
+  "joint": {
+    "all_keys": 0.0,
+    "key_acc": 0.0,
+    "slots": 407,
+    "reasons": {
+      "no_eos": 211,
+      "json": 195,
+      "type": 1
+    }
+  },
+  "serial": {
+    "all_keys": 0.0,
+    "key_acc": 0.0,
+    "slots": 407,
+    "reasons": {
+      "no_eos": 215,
+      "json": 191,
+      "type": 1
+    }
+  }
+}

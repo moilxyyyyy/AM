@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "technical_only": true,
+  "ar_max_abs": 0.0,
+  "ar_token_mismatch": 0,
+  "illada_max_abs": 0.0,
+  "illada_token_mismatch": 0
+}

@@ -1,6 +1,5 @@
 import json
 import os
-import tempfile
 from pathlib import Path
 
 import pytest
@@ -59,14 +58,20 @@ def test_export_without_private_root_fails_closed(tmp_path):
         export_batch(config, "demo", tmp_path, "fit-pilot-60", [], "dev")
 
 
-def _outside_private() -> Path:
-    root = Path(tempfile.mkdtemp(prefix="gmem_private_", dir="/tmp"))
+def _project_private(tmp_path: Path) -> Path:
+    root = tmp_path / "private_reviews"
+    root.mkdir(parents=True, exist_ok=True)
     os.chmod(root, 0o700)
     return root
 
 
-def _config(root: Path) -> dict:
-    return {"paths": {"private_reviews_root": str(root)}}
+def _config(project: Path) -> dict:
+    return {
+        "paths": {
+            "project_root": str(project),
+            "private_reviews_root": str(project / "private_reviews"),
+        }
+    }
 
 
 def _row():
@@ -99,14 +104,14 @@ def _decision(key, reviewer, decision, round_id=1):
 
 
 def test_import_rejects_bad_signature_and_pending_is_not_no(tmp_path):
-    private = _outside_private()
-    config = _config(private)
+    _project_private(tmp_path)
+    config = _config(tmp_path)
     run_dir = tmp_path / "run"
     receipt = export_batch(config, "reaudit", run_dir, "batch", [_row()], "dev")
     assert receipt["status"] == "PENDING"
     assert "uid" not in receipt
     key = row_key("u1", "h1", "evidence", "ADD:0", 1)
-    inbox = private / "reaudit" / "inbox" / "batch"
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch"
     inbox.mkdir(parents=True)
     bad = _decision(key, "r1", "YES")
     bad["signature"] = "0" * 64
@@ -118,8 +123,8 @@ def test_import_rejects_bad_signature_and_pending_is_not_no(tmp_path):
 
 
 def test_double_review_requires_two_reviewers_per_locked_row(tmp_path):
-    private = _outside_private()
-    config = _config(private)
+    _project_private(tmp_path)
+    config = _config(tmp_path)
     run_dir = tmp_path / "run"
     rows = []
     for index in range(5):
@@ -129,8 +134,8 @@ def test_double_review_requires_two_reviewers_per_locked_row(tmp_path):
         row["visible_hash"] = f"h{index}"
         rows.append(row)
     export_batch(config, "reaudit", run_dir, "batch", rows, "dev")
-    manifest = json.loads((private / "reaudit" / "outbox" / "batch" / "manifest.json").read_text())
-    inbox = private / "reaudit" / "inbox" / "batch"
+    manifest = json.loads((tmp_path / "private_reviews" / "reaudit" / "outbox" / "batch" / "manifest.json").read_text())
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch"
     inbox.mkdir(parents=True)
     lines = []
     for key in manifest["ordered_row_keys"]:

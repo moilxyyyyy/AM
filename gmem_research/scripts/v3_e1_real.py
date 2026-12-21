@@ -14,7 +14,6 @@ import yaml
 from gmem.experiment.e1_real_v3 import (
     SLOT_COUNTS,
     W,
-    evidence_position_bin,
     fill_request_ids,
     fixed_plan,
     group_hash,
@@ -24,8 +23,17 @@ from gmem.experiment.e1_real_v3 import (
     nearest_length_rows,
     select_fit_groups,
     select_position_rows,
+    training_canvas_ids,
 )
 from gmem.experiment.private_root import require_private_root
+from gmem.experiment.train_load_v3 import (
+    build_supervision,
+    disable_cache,
+    enable_checkpointing,
+    enable_sdpa,
+    run_training_step,
+    wrap_lora,
+)
 from gmem.models.adapters import Backend
 from gmem.models.sampler_v3 import schedule
 from gmem.state.wire import dumps
@@ -42,6 +50,13 @@ def ordinary(backend: Backend, token_id: int) -> bool:
     if isinstance(pad, int):
         special.add(pad)
     return token_id not in special
+
+
+def placeholder_id(backend: Backend) -> int:
+    for token in range(100, 500):
+        if ordinary(backend, token):
+            return token
+    raise RuntimeError("no ordinary placeholder token")
 
 
 def choose_row(backend: Backend, row: torch.Tensor):
@@ -136,14 +151,17 @@ def right_context(backend: Backend, ids: list[int], slots: list[list[int]]) -> d
     base = backend.aligned_logits(torch.tensor(ids, dtype=torch.long))[left].float()
     alt = backend.aligned_logits(torch.tensor(changed, dtype=torch.long))[left].float()
     delta = float((base - alt).abs().max().item())
+    special = {backend.mask_id, backend.eos_id, backend.tokenizer.pad_token_id}
     return {
         "ok": True,
         "right_context_index": right,
         "right_context_max_abs": delta,
         "right_context_sensitive": delta > 1e-5,
-        "changed_mask_eos_pad": False,
+        "changed_mask_eos_pad": any((ids[i] in special) != (changed[i] in special) for i in range(len(ids))),
         "same_length": len(changed) == len(ids),
         "same_mask_count": changed.count(backend.mask_id) == ids.count(backend.mask_id),
+        "same_eos_count": changed.count(backend.eos_id) == ids.count(backend.eos_id),
+        "perturbed": changed[right] != ids[right],
     }
 
 
@@ -175,7 +193,7 @@ def canvas_one(backend: Backend, source: dict, gold_row: dict, cap: int) -> dict
             and not serial["leftover_mask"]
             and serial["serial_future_mask_ok"]
             and n1_equal
-            and (n_slots == 1 or right.get("ok"))
+            and (n_slots == 1 or (right.get("ok") and right.get("right_context_sensitive") and right.get("perturbed")))
         )
         ok = ok and item_ok
         rows.append(
@@ -196,59 +214,98 @@ def canvas_one(backend: Backend, source: dict, gold_row: dict, cap: int) -> dict
                 "right_context": {k: right[k] for k in right if k != "reason" or not right.get("ok")},
             }
         )
-        raw.append({"n_slots": n_slots, "input_ids": built["ids"], "joint": joint, "serial": serial, "slots": built["slots"]})
+        raw.append(
+            {
+                "n_slots": n_slots,
+                "input_ids": built["ids"],
+                "joint": joint,
+                "serial": serial,
+                "slots": built["slots"],
+                "right_context": right,
+            }
+        )
     return {"ok": ok, "rows": rows, "raw": raw, "plan_n": plan["n"], "view": main_view(source)["kind"]}
 
 
-def length_one(backend: Backend, ids: list[int], backward: bool) -> dict:
+def length_forward(backend: Backend, ids: list[int]) -> dict:
     if backend.tokenizer.eos_token_id in ids and len(set(ids)) <= 3:
         raise RuntimeError("length probe refused EOS/PAD filler")
     tensor = torch.tensor(ids, dtype=torch.long, device=backend.device)
+    backend.model.eval()
     torch.cuda.reset_peak_memory_stats(backend.device)
     torch.cuda.synchronize(backend.device)
     started = time.perf_counter()
     oom = False
     finite = False
-    forwards = 0
-    backwards = 0
     try:
-        if backward:
-            backend.model.train()
-            if backend.role == "dream":
-                output = backend.model(input_ids=tensor.unsqueeze(0), attention_mask=None)
-            else:
-                output = backend.model(input_ids=tensor.unsqueeze(0), use_cache=False)
-            logits = output.logits if hasattr(output, "logits") else output[0]
-            loss = logits.float().pow(2).mean()
-            loss.backward()
-            forwards += 1
-            backwards += 1
-            finite = bool(torch.isfinite(logits.float()).all().item() and torch.isfinite(loss).item())
-            backend.model.zero_grad(set_to_none=True)
-            backend.model.eval()
-        else:
-            logits = backend.raw_logits(tensor)
-            forwards += 1
-            finite = bool(torch.isfinite(logits.float()).all().item())
-            del logits
+        logits = backend.raw_logits(tensor)
+        finite = bool(torch.isfinite(logits.float()).all().item())
+        del logits
     except torch.cuda.OutOfMemoryError:
         oom = True
         torch.cuda.empty_cache()
-        backend.model.eval()
     torch.cuda.synchronize(backend.device)
     return {
         "token_count": len(ids),
         "input_sha256": hashlib.sha256(dumps(ids).encode("utf-8")).hexdigest(),
         "seconds": time.perf_counter() - started,
-        "forwards": forwards,
-        "backwards": backwards,
+        "forwards": 0 if oom else 1,
         "peak_allocated_mb": torch.cuda.max_memory_allocated(backend.device) / 1024 / 1024,
         "peak_reserved_mb": torch.cuda.max_memory_reserved(backend.device) / 1024 / 1024,
         "finite": finite,
         "oom": oom,
         "filled_with_eos_or_pad": False,
-        "recovered_after_oom": oom,
     }
+
+
+def prepare_training_model(backend: Backend):
+    disable_cache(backend.model)
+    wrapped = wrap_lora(backend.model)
+    disable_cache(wrapped)
+    ckpt = enable_checkpointing(wrapped)
+    sdpa = enable_sdpa(wrapped)
+    if not ckpt.get("enabled"):
+        raise RuntimeError(f"gradient checkpointing could not be enabled: {ckpt}")
+    backend.model = wrapped
+    return {"checkpointing": ckpt, "sdpa": sdpa}
+
+
+def length_backward(backend: Backend, ids: list[int], slots: list[list[int]]) -> dict:
+    supervision = build_supervision(ids, slots, backend.eos_id, W)
+    result = run_training_step(
+        backend.model,
+        ids,
+        supervision,
+        backend.role,
+        chunked=True,
+        selected_lm_head=True,
+        backward=True,
+    )
+    grads = result.get("grads") or {}
+    ok = (
+        not result["oom"]
+        and result.get("loss_finite")
+        and result.get("backwards") == 1
+        and grads.get("finite")
+        and grads.get("nonzero")
+    )
+    result["backward_ok"] = bool(ok)
+    result["technical_only"] = True
+    result["gold_used"] = False
+    return result
+
+
+def resolve_run_dir(raw: str) -> Path:
+    path = Path(raw)
+    if path.is_absolute() or str(path).startswith("runs/"):
+        return path
+    return Path("runs") / raw
+
+
+def write_trace(path: Path, payload: dict) -> str:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main() -> int:
@@ -256,12 +313,12 @@ def main() -> int:
     parser.add_argument("--role", required=True, choices=["ar", "illada", "dream"])
     parser.add_argument("--device", required=True)
     parser.add_argument("--config", default="configs/v3/base.yaml")
-    parser.add_argument("--run", default="runs/v3_pilot42_reaudit")
+    parser.add_argument("--run", required=True)
     parser.add_argument("--part", default="all", choices=["all", "lengths"])
     args = parser.parse_args()
     config = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-    run_dir = Path(args.run)
-    private = require_private_root(config, "v3_pilot42_reaudit", create=True)
+    run_dir = resolve_run_dir(args.run)
+    private = require_private_root(config, run_dir.name, create=True)
     model_key = {"ar": "qwen", "illada": "illada", "dream": "dream"}[args.role]
     backend = Backend(args.role, config["paths"][model_key], args.device).load()
     cap = 2048 if args.role == "dream" else 8192
@@ -283,16 +340,20 @@ def main() -> int:
 
     canvas_public = []
     canvas_raw = []
+    public_path = run_dir / "E1" / f"real_{args.role}.json"
+    previous = json.loads(public_path.read_text(encoding="utf-8")) if public_path.is_file() else {}
     if args.part == "lengths":
-        canvas_summary = {"ok": True, "skipped": "lengths-only rerun", "real_fit": True}
+        canvas_summary = previous.get("canvas", {"ok": True, "skipped": "lengths-only rerun", "real_fit": True})
     elif backend.mask_id is None:
         canvas_summary = {"ok": True, "skipped": "AR does not use MASK slots", "role": "ar", "real_fit": True}
     else:
         canvas_ok = True
+        overflow = 0
         for chosen in selected:
             source = by_uid[chosen["uid"]]
             result = canvas_one(backend, source, gold[source["uid"]], cap)
             canvas_ok = canvas_ok and result["ok"]
+            overflow += sum(1 for row in result["rows"] if row.get("reason") == "overflow")
             canvas_public.append(
                 {
                     "group_hash": group_hash(source["group_key"]),
@@ -308,67 +369,95 @@ def main() -> int:
             "real_fit": True,
             "technical_only": False,
             "n_groups": len(selected),
+            "n_unique_groups": len({item["group_hash"] for item in canvas_public}),
+            "overflow_rows": overflow,
             "slot_counts": list(SLOT_COUNTS),
             "width": W,
             "steps": STEPS,
             "groups": canvas_public,
         }
 
+    fill_id = placeholder_id(backend)
     length_pick = nearest_length_rows(measured)
-    length_rows = []
-    length_raw = []
+    prepared = []
     source_by_uid = by_uid
     for item in length_pick["chosen"]:
         source = source_by_uid[item["uid"]]
         plan = fixed_plan(source, gold[source["uid"]])
         n_slots = min(6, max(1, plan["n"]))
         built = fill_request_ids(backend.tokenizer, source, plan, n_slots, backend.mask_id)
-        if built["token_count"] > cap or item["target"] > cap:
-            length_rows.append({"target": item["target"], "ok": item["target"] > cap, "reason": "exceeds_model_cap", "token_count": built["token_count"], "required_for_role": item["target"] <= cap})
-            continue
-        traced = length_one(backend, built["ids"], backward=False)
-        backward = length_one(backend, built["ids"], backward=True)
-        traced["backwards"] = backward["backwards"]
-        traced["backward_oom"] = backward["oom"]
-        traced["backward_finite"] = backward["finite"]
-        traced["peak_allocated_mb"] = max(traced["peak_allocated_mb"], backward["peak_allocated_mb"])
-        traced["peak_reserved_mb"] = max(traced["peak_reserved_mb"], backward["peak_reserved_mb"])
+        train_built = training_canvas_ids(backend.tokenizer, source, plan, n_slots, backend.mask_id, fill_id)
         two_slot = None
         if backend.mask_id is not None and built["token_count"] <= cap:
             two = fill_request_ids(backend.tokenizer, source, plan, 2, backend.mask_id)
             if two["token_count"] <= cap:
-                two_slot = traced_infill(backend, two["ids"], two["slots"], "joint")
-                two_slot = {"forwards": two_slot["forwards"], "seconds": two_slot["seconds"], "leftover_mask": two_slot["leftover_mask"]}
+                traced_two = traced_infill(backend, two["ids"], two["slots"], "joint")
+                two_slot = {"forwards": traced_two["forwards"], "seconds": traced_two["seconds"], "leftover_mask": traced_two["leftover_mask"]}
+        prepared.append({"item": item, "source": source, "plan": plan, "built": built, "train_built": train_built, "two_slot": two_slot})
+
+    train_meta = prepare_training_model(backend)
+    length_rows = []
+    length_raw = []
+    fail_count = 0
+    oom_count = 0
+    for packed in prepared:
+        item = packed["item"]
+        built = packed["built"]
+        train_built = packed["train_built"]
+        two_slot = packed["two_slot"]
+        source = packed["source"]
+        if built["token_count"] > cap or item["target"] > cap:
+            length_rows.append({"target": item["target"], "ok": item["target"] > cap, "reason": "exceeds_model_cap", "token_count": built["token_count"], "required_for_role": item["target"] <= cap})
+            continue
+        traced = length_forward(backend, built["ids"])
+        backward_ids = train_built["ids"] if train_built["token_count"] <= cap else built["ids"]
+        backward_slots = train_built["slots"] if train_built["token_count"] <= cap else []
+        if not backward_slots:
+            # Keep a single synthetic supervised span if the training canvas exceeds cap.
+            backward_slots = [list(range(max(1, len(backward_ids) - W), len(backward_ids)))]
+        backward = length_backward(backend, backward_ids, backward_slots)
+        row_ok = traced["finite"] and not traced["oom"] and backward.get("backward_ok")
+        if not row_ok:
+            fail_count += 1
+        if traced["oom"] or backward.get("oom"):
+            oom_count += 1
         length_rows.append(
             {
                 "target": item["target"],
                 "token_count": traced["token_count"],
+                "train_token_count": len(backward_ids),
                 "input_sha256": traced["input_sha256"],
-                "seconds": traced["seconds"],
+                "train_input_sha256": hashlib.sha256(dumps(backward_ids).encode("utf-8")).hexdigest(),
+                "seconds": traced["seconds"] + backward.get("seconds", 0.0),
                 "forwards": traced["forwards"],
-                "backwards": traced["backwards"],
-                "peak_allocated_mb": traced["peak_allocated_mb"],
-                "peak_reserved_mb": traced["peak_reserved_mb"],
+                "backwards": backward.get("backwards", 0),
+                "peak_allocated_mb": max(traced["peak_allocated_mb"], backward.get("peak_allocated_mb") or 0.0),
+                "peak_reserved_mb": max(traced["peak_reserved_mb"], backward.get("peak_reserved_mb") or 0.0),
                 "finite": traced["finite"],
                 "oom": traced["oom"],
                 "filled_with_eos_or_pad": False,
                 "two_slot": two_slot,
                 "ok": traced["finite"] and not traced["oom"],
-                "backward_ok": bool(traced.get("backward_finite")) and not traced.get("backward_oom"),
-                "backward_oom": traced.get("backward_oom"),
+                "backward_ok": bool(backward.get("backward_ok")),
+                "backward_oom": bool(backward.get("oom")),
+                "loss_finite": backward.get("loss_finite"),
+                "grads": backward.get("grads"),
+                "loss_impl": backward.get("loss_impl"),
+                "technical_only_backward": True,
             }
         )
-        length_raw.append({"uid": source["uid"], "ids": built["ids"], "trace": traced})
+        length_raw.append({"uid": source["uid"], "ids": built["ids"], "train_ids": backward_ids, "trace": traced, "backward": {k: backward[k] for k in backward if k != "grads"}})
 
     positions = []
     fit_cap_uids = {row["uid"] for row in measured if row["token_count"] <= cap}
+    backend.model.eval()
     for label, source in select_position_rows(sources, fit_cap_uids).items():
         plan = fixed_plan(source, gold[source["uid"]])
         built = fill_request_ids(backend.tokenizer, source, plan, min(6, max(1, plan["n"])), backend.mask_id)
         if built["token_count"] > cap:
             positions.append({"bin": label, "ok": False, "reason": "exceeds_model_cap", "token_count": built["token_count"]})
             continue
-        traced = length_one(backend, built["ids"], backward=False)
+        traced = length_forward(backend, built["ids"])
         positions.append(
             {
                 "bin": label,
@@ -383,8 +472,9 @@ def main() -> int:
         )
 
     longest = length_pick["longest"]
+    required_rows = [row for row in length_rows if row.get("required_for_role", True)]
     length_summary = {
-        "ok": bool(length_rows) and all(row.get("ok") for row in length_rows if row.get("required_for_role", True)) and all(row.get("ok") for row in positions),
+        "ok": bool(required_rows) and all(row.get("ok") and row.get("backward_ok") for row in required_rows) and all(row.get("ok") for row in positions),
         "real_fit": True,
         "technical_only": False,
         "filled_with_eos_or_pad": False,
@@ -394,18 +484,29 @@ def main() -> int:
         "rows": length_rows,
         "positions": positions,
         "n_measured": len(measured),
+        "fail_count": fail_count,
+        "oom_count": oom_count,
+        "training_runtime": train_meta,
     }
 
     private_e1 = private / "e1"
     private_e1.mkdir(parents=True, exist_ok=True)
-    raw_path = private_e1 / (f"length_trace_{args.role}.json" if args.part == "lengths" else f"canvas_trace_{args.role}.json")
-    previous = {}
-    public_path = run_dir / "E1" / f"real_{args.role}.json"
-    if args.part == "lengths" and public_path.is_file():
-        previous = json.loads(public_path.read_text(encoding="utf-8"))
-        canvas_summary = previous.get("canvas", canvas_summary)
-    raw_path.write_text(json.dumps({"role": args.role, "canvas": canvas_raw, "lengths": length_raw}, ensure_ascii=False), encoding="utf-8")
-    public = {"role": args.role, "canvas": canvas_summary, "lengths": length_summary, "raw_trace_sha256": hashlib.sha256(raw_path.read_bytes()).hexdigest()}
+    canvas_sha = previous.get("canvas_trace_sha256")
+    if args.part != "lengths" and canvas_raw:
+        canvas_sha = write_trace(private_e1 / f"canvas_trace_{args.role}.json", {"role": args.role, "canvas": canvas_raw})
+    elif args.part != "lengths" and backend.mask_id is None:
+        canvas_sha = write_trace(private_e1 / f"canvas_trace_{args.role}.json", {"role": args.role, "canvas": [], "skipped": "AR does not use MASK slots"})
+    length_sha = write_trace(private_e1 / f"length_trace_{args.role}.json", {"role": args.role, "lengths": length_raw})
+    canvas_summary["canvas_trace_sha256"] = canvas_sha
+    length_summary["length_trace_sha256"] = length_sha
+    public = {
+        "role": args.role,
+        "canvas": canvas_summary,
+        "lengths": length_summary,
+        "canvas_trace_sha256": canvas_sha,
+        "length_trace_sha256": length_sha,
+        "raw_trace_sha256": length_sha,
+    }
     out = run_dir / "E1" / f"real_{args.role}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(public, indent=2), encoding="utf-8")

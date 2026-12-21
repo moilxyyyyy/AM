@@ -1,4 +1,4 @@
-"""Evidence review export and import. Raw packets stay outside the git worktree."""
+"""Evidence review export and import. Raw packets stay in the project private_reviews root."""
 
 from __future__ import annotations
 

@@ -8,10 +8,9 @@ from pathlib import Path
 
 from gmem.experiment.private_root import PrivateRootError, require_private_root
 from gmem.manifests import write_json
+from gmem.report.g1_trace import check_lengths, load_json, sha256_file, verify_canvas_trace, verify_trace_hashes
 from gmem.types import Status
 
-RESUME_G0 = "python -m gmem review --kind evidence --split dev --action import --config configs/v3/base.yaml --run v3_pilot42_reaudit"
-RESUME_G1 = "python -m gmem probe --stage E1 --models ar,illada,dream --config configs/v3/base.yaml --run v3_pilot42_reaudit --resume"
 THRESHOLDS = {
     "fit_unrepresentable_max": 0.10,
     "T2_N": 120,
@@ -20,6 +19,20 @@ THRESHOLDS = {
     "NH_pair": 40,
     "inner_T2_N_multi": 20,
 }
+
+
+def resume_g0(run_name: str) -> str:
+    return (
+        "python -m gmem review --kind evidence --split dev --action import "
+        f"--config configs/v3/base.yaml --run {run_name}"
+    )
+
+
+def resume_g1(run_name: str) -> str:
+    return (
+        "python -m gmem probe --stage E1 --models ar,illada,dream "
+        f"--config configs/v3/base.yaml --run {run_name} --resume"
+    )
 
 
 def _read(path: Path):
@@ -232,7 +245,7 @@ def decide_g0(run_dir: Path, config: dict | None = None) -> dict:
                 if path.name != "stage.json"
             },
         },
-        "resume_command": RESUME_G0,
+        "resume_command": resume_g0(run_dir.name),
         "protocol": "gmem-3.0",
         "note": "Pending human review is not a NO. Certified counts are independent source groups.",
     }
@@ -253,6 +266,7 @@ def decide_g1(run_dir: Path, config: dict | None = None) -> dict:
     reasons = []
     measured = {}
     artifacts = []
+    blocked = False
     g0 = _read(run_dir / "decisions" / "G0.json")
     if not g0 or g0.get("status") != Status.PASS.value:
         reasons.append("G0")
@@ -277,6 +291,7 @@ def decide_g1(run_dir: Path, config: dict | None = None) -> dict:
         "lora": run_dir / "E1" / "lora.json",
         "reload": run_dir / "E1" / "reload.json",
         "multiwoz": run_dir / "E1" / "multiwoz_summary.json",
+        "oom_recovery": run_dir / "E1" / "oom_recovery.json",
     }
     loaded = {}
     for label, path in required.items():
@@ -288,28 +303,64 @@ def decide_g1(run_dir: Path, config: dict | None = None) -> dict:
                 reasons.append(f"{label}_technical_only")
             if label in {"canvas", "lengths"} and not payload.get("real_fit"):
                 reasons.append(f"{label}_not_real_fit")
-            if payload.get("ok") is False:
+            if payload.get("ok") is False and label not in {"lengths", "canvas", "oom_recovery"}:
                 reasons.append(label)
     # summary.json is display only.
     summary = _read(run_dir / "E1" / "summary.json")
     measured["summary_ignored_for_pass"] = True
     measured["summary_present"] = summary is not None
+
+    length_reasons = check_lengths(loaded.get("lengths"))
+    reasons.extend(length_reasons)
+    measured["length_reasons"] = length_reasons
+
+    canvas = loaded.get("canvas") or {}
+    if canvas:
+        illada = (canvas.get("models") or {}).get("illada") or {}
+        if illada.get("ok") is False:
+            reasons.append("canvas")
+        overflow_groups = [
+            group
+            for group in (illada.get("groups") or [])
+            if any((row.get("reason") == "overflow") for row in (group.get("rows") or []))
+        ]
+        if overflow_groups:
+            reasons.append("canvas_overflow")
+            measured["canvas_overflow_groups"] = len(overflow_groups)
+
     if private is not None:
-        trace = private / "e1" / "canvas_trace_illada.json"
-        if not trace.is_file():
-            missing.append("private_canvas_trace")
-            reasons.append("canvas_trace")
-        else:
-            measured["canvas_trace_sha256"] = _sha(trace)
-            public_canvas = loaded.get("canvas") or {}
-            illada = (public_canvas.get("models") or {}).get("illada") or {}
-            expected = None
-            real_illada = _read(run_dir / "E1" / "real_illada.json") or {}
-            expected = real_illada.get("raw_trace_sha256")
-            # lengths-only reruns rewrite the public raw hash; accept the canvas trace if the file exists and canvas is real.
-            if expected and expected != _sha(trace) and not (private / "e1" / "length_trace_illada.json").is_file():
-                reasons.append("canvas_trace_hash")
-            measured["illada_canvas_real_fit"] = bool(illada.get("real_fit"))
+        for role in ("ar", "illada"):
+            reasons.extend(verify_trace_hashes(run_dir, private, loaded.get("canvas"), "canvas", role))
+            reasons.extend(verify_trace_hashes(run_dir, private, loaded.get("lengths"), "length", role))
+        canvas_trace = load_json(private / "e1" / "canvas_trace_illada.json")
+        canvas_trace_reasons = verify_canvas_trace(canvas_trace, loaded.get("canvas"))
+        reasons.extend(canvas_trace_reasons)
+        measured["canvas_trace_reasons"] = canvas_trace_reasons
+        if canvas_trace is not None:
+            measured["canvas_trace_sha256"] = sha256_file(private / "e1" / "canvas_trace_illada.json")
+        length_trace = private / "e1" / "length_trace_illada.json"
+        if length_trace.is_file():
+            measured["length_trace_sha256"] = sha256_file(length_trace)
+
+    oom = loaded.get("oom_recovery")
+    if oom is not None:
+        measured["oom_recovery"] = {
+            "exhausted": oom.get("recovery_exhausted"),
+            "ar_8k_ok": ((oom.get("models") or {}).get("ar") or {}).get("recovered_8k"),
+            "illada_8k_ok": ((oom.get("models") or {}).get("illada") or {}).get("recovered_8k"),
+        }
+        if oom.get("recovery_exhausted") and not (
+            ((oom.get("models") or {}).get("ar") or {}).get("recovered_8k")
+            and ((oom.get("models") or {}).get("illada") or {}).get("recovered_8k")
+        ):
+            reasons.append("oom_8k")
+            blocked = True
+        elif not (
+            ((oom.get("models") or {}).get("ar") or {}).get("recovered_8k")
+            and ((oom.get("models") or {}).get("illada") or {}).get("recovered_8k")
+        ):
+            reasons.append("oom_8k")
+
     smoke = _read(run_dir / "E1" / "smoke.json")
     if smoke is None:
         reasons.append("smoke")
@@ -317,8 +368,13 @@ def decide_g1(run_dir: Path, config: dict | None = None) -> dict:
     elif smoke.get("status") != "PASS" or smoke.get("technical_only"):
         reasons.append("smoke")
     measured["artifacts_ok"] = {key: bool(value and value.get("ok", True)) for key, value in loaded.items()}
+    # Deduplicate while preserving order.
+    reasons = list(dict.fromkeys(reasons))
+    missing = list(dict.fromkeys(missing))
     if "private_root" in reasons or any(item.startswith("alignment") or item in {"config"} for item in missing):
         status = Status.BLOCKED if "private_root" in reasons else Status.HOLD
+    elif blocked:
+        status = Status.BLOCKED
     elif reasons:
         status = Status.HOLD
     else:
@@ -335,7 +391,7 @@ def decide_g1(run_dir: Path, config: dict | None = None) -> dict:
         "input_sha256": None,
         "artifacts": artifacts,
         "artifact_sha256": {name: _sha(run_dir / name) for name in artifacts if (run_dir / name).is_file()},
-        "resume_command": RESUME_G1,
+        "resume_command": resume_g1(run_dir.name),
         "protocol": "gmem-3.0",
         "note": "Dream, MultiWOZ zero-shot scores, synthetic length forwards, and technical LoRA checks cannot pass G1.",
     }

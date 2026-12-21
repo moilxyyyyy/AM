@@ -1,0 +1,66 @@
+{
+  "artifact_sha256": {
+    "E1/alignment_ar.json": "b1c47b5123cff9f05d47fab5ed212e119461d3822d8e11b0c8f0aa3e3895343f",
+    "E1/alignment_illada.json": "fe9842909d8ab374399581df13894b5f1db11ab6471c80d6a4005a62f576685e",
+    "E1/canvas.json": "f4ed8ad206987909f010868c6fe32a0534752f126e4d96ef0f3a043ae5835d0f",
+    "E1/lengths.json": "6e85dd398d55cabab3020c4299f71d8ed3b4aa28be182e05b8cb3a0789fa3518",
+    "E1/lora.json": "a8a555dc6ad9ba13c8aa49921c8ae16906f723e8570db913b31112ed816f67ad",
+    "E1/multiwoz_summary.json": "5a574464d5be233019c956d161d98317434a3f3de0f5132f869a8c8fbd99bb46",
+    "E1/oom_recovery.json": "db79e82dac2fe581518a58d95b0f2dfb264ce28d3f3e3d11a32bd62417b0a913",
+    "E1/reload.json": "a869c4e886eb8ad7583e3fc8f8ce4dde2c474651f4831ff5e5f2eb522e2e122f",
+    "E1/sentinel.json": "3ab950e042a2e92270a23c4a27e99728129cb0a4ec82e76a7d220d72033dc787"
+  },
+  "artifacts": [
+    "E1/alignment_ar.json",
+    "E1/alignment_illada.json",
+    "E1/sentinel.json",
+    "E1/canvas.json",
+    "E1/lengths.json",
+    "E1/lora.json",
+    "E1/reload.json",
+    "E1/multiwoz_summary.json",
+    "E1/oom_recovery.json"
+  ],
+  "denominators": null,
+  "gate": "G1",
+  "input_sha256": null,
+  "measured": {
+    "artifacts_ok": {
+      "alignment_ar": true,
+      "alignment_illada": true,
+      "canvas": false,
+      "lengths": true,
+      "lora": true,
+      "multiwoz": true,
+      "oom_recovery": true,
+      "reload": true,
+      "sentinel": true
+    },
+    "canvas_overflow_groups": 2,
+    "canvas_trace_reasons": [
+      "canvas_overflow"
+    ],
+    "canvas_trace_sha256": "4313a4b39b40e3f42a746d6a5f9af094d2428b3e10b8a96ddc3f419f8829a81e",
+    "length_reasons": [],
+    "length_trace_sha256": "0e23bf9f936e64583440d0d27f13dda00cb24ad15aeb3116e185590647589e64",
+    "oom_recovery": {
+      "ar_8k_ok": true,
+      "exhausted": true,
+      "illada_8k_ok": true
+    },
+    "summary_ignored_for_pass": true,
+    "summary_present": false
+  },
+  "missing": [],
+  "note": "Dream, MultiWOZ zero-shot scores, synthetic length forwards, and technical LoRA checks cannot pass G1.",
+  "protocol": "gmem-3.0",
+  "reason_code": "pending:G0,lora_technical_only,reload_technical_only,canvas,canvas_overflow,smoke",
+  "resume_command": "python -m gmem probe --stage E1 --models ar,illada,dream --config configs/v3/base.yaml --run v3_pilot42_reaudit_private01 --resume",
+  "status": "HOLD",
+  "thresholds": {
+    "primary_pair": [
+      "ar",
+      "illada"
+    ]
+  }
+}

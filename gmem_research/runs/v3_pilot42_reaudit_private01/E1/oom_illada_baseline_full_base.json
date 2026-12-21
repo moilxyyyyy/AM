@@ -1,0 +1,54 @@
+{
+  "scheme": "baseline_full_base",
+  "oom": true,
+  "forward_ok": false,
+  "backward_ok": false,
+  "finite_logits": false,
+  "loss_finite": false,
+  "forwards": 0,
+  "backwards": 0,
+  "optimizer_steps": 0,
+  "peak_allocated_mb": 79971.046875,
+  "peak_reserved_mb": 80588.0,
+  "seconds": 3.050372970988974,
+  "micro_batch": 1,
+  "grad_accum": 16,
+  "bf16": true,
+  "gradient_checkpointing": false,
+  "sdpa": null,
+  "loss_type": "logits_pow2",
+  "chunk_size": null,
+  "use_cache": false,
+  "technical_only": true,
+  "note": "historical full-base diagnostic; not the formal LoRA training load",
+  "role": "illada",
+  "token_count": 8147,
+  "input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+  "model_sha": {
+    "config.json": "0f5e568f30c8ec82e873a375e95e58d90ef820288602aeccf781336a08dcc797",
+    "tokenizer_config.json": "2cfba70a90cd68fbc9a6f6db9837cd4bd09d9dd2e370eb2235dc73d9a787ee79",
+    "modeling_illada.py": "8b8edfb29e201d057c98521432f5f6f024e39e1bf6c5072a152f2d6c8a2dfc39"
+  },
+  "model_fingerprint": {
+    "config.json": "0f5e568f30c8ec82e873a375e95e58d90ef820288602aeccf781336a08dcc797",
+    "tokenizer_config.json": "2cfba70a90cd68fbc9a6f6db9837cd4bd09d9dd2e370eb2235dc73d9a787ee79",
+    "modeling_illada.py": "8b8edfb29e201d057c98521432f5f6f024e39e1bf6c5072a152f2d6c8a2dfc39",
+    "weight_files": {
+      "model-00001-of-00004.safetensors": "e52af019b8efaffbe1822e198b9f7b78c16eab1184828780a08332899fe3f6b5",
+      "model-00002-of-00004.safetensors": "d4865d9ab8093bcf4dcdfc72fa9b5ee311fc67c4f4afee29d2196e8e4384ce22",
+      "model-00003-of-00004.safetensors": "714c3e95bb4ad642e6c0d51555c8f47668325b82b7d41bbf6300d36576a39be2",
+      "model-00004-of-00004.safetensors": "1946922b274b94b5a74476d9beefd9e72854eaddc80d2c8173a47f3cbf59cfa0"
+    }
+  },
+  "tokenizer_sha256": "92d336f681a9677ace53f863c41ab80914bf9cd38b15d5bcf339a41b3b63fada",
+  "gpu": {
+    "device": "cuda:0",
+    "name": "NVIDIA A100-SXM4-80GB",
+    "total_memory_mb": 81155.75,
+    "allocated_mb": 14532.63330078125,
+    "reserved_mb": 75574.0
+  },
+  "raw_trace_sha256": "b619e53b8252b7f07a8900ccaa9b4679379a3b5aefe6b39060d635525ba07d77",
+  "seconds_total": 46.97196499200072,
+  "filled_with_eos_or_pad": false
+}

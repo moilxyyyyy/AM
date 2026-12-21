@@ -1,0 +1,109 @@
+{
+  "ar": {
+    "role": "ar",
+    "done": 192,
+    "excluded": 0,
+    "reason_counts": {
+      "ar": {
+        "json": 362,
+        "valid": 36,
+        "no_eos": 3,
+        "type": 6
+      }
+    },
+    "raw_rows_sha256": "19963bac7a853b6087d85ca76831700c4b9059832e78401b4ed9812ec2e00050",
+    "raw_row_count": 192,
+    "prefix_isolation": "target system response and future turns are excluded by transcript_prefix",
+    "ar": {
+      "all_keys": 0.08333333333333333,
+      "key_acc": 0.11024305555555554,
+      "slots": 407,
+      "reasons": {
+        "json": 362,
+        "valid": 36,
+        "no_eos": 3,
+        "type": 6
+      }
+    }
+  },
+  "illada": {
+    "role": "illada",
+    "done": 192,
+    "excluded": 0,
+    "reason_counts": {
+      "joint": {
+        "no_eos": 324,
+        "type": 52,
+        "json": 31
+      },
+      "serial": {
+        "no_eos": 309,
+        "json": 44,
+        "type": 54
+      }
+    },
+    "raw_rows_sha256": "4d81d5739b1e1c451f489ad133a57a4c7601d33121b605d6c49b8dee0d05684f",
+    "raw_row_count": 192,
+    "prefix_isolation": "target system response and future turns are excluded by transcript_prefix",
+    "joint": {
+      "all_keys": 0.0,
+      "key_acc": 0.0,
+      "slots": 407,
+      "reasons": {
+        "no_eos": 324,
+        "type": 52,
+        "json": 31
+      }
+    },
+    "serial": {
+      "all_keys": 0.0,
+      "key_acc": 0.0,
+      "slots": 407,
+      "reasons": {
+        "no_eos": 309,
+        "json": 44,
+        "type": 54
+      }
+    }
+  },
+  "dream": {
+    "role": "dream",
+    "done": 192,
+    "excluded": 0,
+    "reason_counts": {
+      "joint": {
+        "no_eos": 211,
+        "json": 195,
+        "type": 1
+      },
+      "serial": {
+        "no_eos": 215,
+        "json": 191,
+        "type": 1
+      }
+    },
+    "raw_rows_sha256": "373c6f7ed5e6bb0f0f524bd781f9a4dec963dd176041fe6314e100323489f210",
+    "raw_row_count": 192,
+    "prefix_isolation": "target system response and future turns are excluded by transcript_prefix",
+    "joint": {
+      "all_keys": 0.0,
+      "key_acc": 0.0,
+      "slots": 407,
+      "reasons": {
+        "no_eos": 211,
+        "json": 195,
+        "type": 1
+      }
+    },
+    "serial": {
+      "all_keys": 0.0,
+      "key_acc": 0.0,
+      "slots": 407,
+      "reasons": {
+        "no_eos": 215,
+        "json": 191,
+        "type": 1
+      }
+    }
+  }
+}

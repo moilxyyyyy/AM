@@ -1,0 +1,17 @@
+{
+  "CONFLICT": 0,
+  "NO": 0,
+  "UNCLEAR": 0,
+  "YES": 0,
+  "arbitration_pending": 0,
+  "batch_id": "fit-pilot-60",
+  "content_sha256": "2efed9c4a18c7cac70ecc8c104dc0c159a989cd856178ba7751e54c75d0d0302",
+  "decision_count": 0,
+  "double_review_complete": 0,
+  "kind": "evidence",
+  "receipt_sha256": "31785c743c5266b79a30f659a9522e9378455812e2c4abfc7930671b0e430ce7",
+  "row_count": 671,
+  "signed_by_agent": false,
+  "split": "dev",
+  "status": "PENDING"
+}

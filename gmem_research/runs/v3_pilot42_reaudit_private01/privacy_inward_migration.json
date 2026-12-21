@@ -1,0 +1,22 @@
+{
+  "source": "/data/lxy/private_reviews/v3_pilot42_reaudit",
+  "dest": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit",
+  "backup": "/data/lxy/agent_memory/private_reviews/_migration_backup/v3_pilot42_reaudit_from_external",
+  "conflicts": [],
+  "source_links": [],
+  "dest_preexisting": false,
+  "compare": {
+    "source_count": 65,
+    "dest_count": 65,
+    "ok": true,
+    "missing_count": 0,
+    "extra_count": 0,
+    "mismatch_count": 0
+  },
+  "dest_mode": "0o700",
+  "parent_mode": "0o700",
+  "source_moved_to_backup": true,
+  "status": "DONE",
+  "file_sha256_count": 65,
+  "manifest_sha256": "2cd38cf6e23a0f9a2d0200fc4a214b1b2c0d1eeb449225a35149731627e9631d"
+}

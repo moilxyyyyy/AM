@@ -1,0 +1,1121 @@
+{
+  "role": "illada",
+  "canvas": {
+    "ok": false,
+    "real_fit": true,
+    "technical_only": false,
+    "n_groups": 8,
+    "n_unique_groups": 8,
+    "overflow_rows": 8,
+    "slot_counts": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "width": 96,
+    "steps": 32,
+    "groups": [
+      {
+        "group_hash": "d5562e4cb17d2c3af45b85c09531968e37286c08af03a3b499a70aca1e82470d",
+        "task": "T1",
+        "token_count": 1809,
+        "ok": true,
+        "rows": [
+          {
+            "n_slots": 1,
+            "ok": true,
+            "token_count": 1708,
+            "input_sha256": "2a8cbd82b5c3adac5207cdae2fd8ee0c839acafcd4fa0756990674bc4ddeee50",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 6.619885613035876,
+            "serial_seconds": 5.4988809960195795,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.0,
+            "right_context": {
+              "ok": false,
+              "reason": "need_two_slots_for_right_visible_token"
+            }
+          },
+          {
+            "n_slots": 2,
+            "ok": true,
+            "token_count": 1809,
+            "input_sha256": "6eaaddca2110f2fcb8b9f7a65568e6c537d5640e4c8bd2c438a59572e0a1ab7e",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 6.231210511003155,
+            "serial_seconds": 5.688631814962719,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.625,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 1708,
+              "right_context_max_abs": 4.6953125,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 3,
+            "ok": true,
+            "token_count": 1910,
+            "input_sha256": "e6025af0890a2efe1c7ed48d0638e0b8c2bfc9aaae71a706a22f25eb1861cc7b",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 6.8890096740215085,
+            "serial_seconds": 5.810150942008477,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.96875,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 1708,
+              "right_context_max_abs": 4.2890625,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 6,
+            "ok": true,
+            "token_count": 2213,
+            "input_sha256": "87ddf00cfa46a555f2b467be7074cf1aa3fa95bb7d68a92ac791c53711a2497f",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 9.470299850974698,
+            "serial_seconds": 6.805863042012788,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 1.0,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 1708,
+              "right_context_max_abs": 5.5546875,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          }
+        ]
+      },
+      {
+        "group_hash": "fc83d3c38ddd96f9b2cd62bc2045272cedd53adafc59a1b6d5b789a26c74c304",
+        "task": "T1",
+        "token_count": 3035,
+        "ok": true,
+        "rows": [
+          {
+            "n_slots": 1,
+            "ok": true,
+            "token_count": 2530,
+            "input_sha256": "fbe2482e829a844d201581bd8f9f835037707b41fa382eefcc2beb934a5c9171",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 7.319472518982366,
+            "serial_seconds": 7.326961643004324,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.0,
+            "right_context": {
+              "ok": false,
+              "reason": "need_two_slots_for_right_visible_token"
+            }
+          },
+          {
+            "n_slots": 2,
+            "ok": true,
+            "token_count": 2631,
+            "input_sha256": "cb347503ca511217234f0d6fdea2a78fc7d5b25e149ce120ca85a4af6d384b05",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 8.458392871019896,
+            "serial_seconds": 7.933376571978442,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.09375,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 2530,
+              "right_context_max_abs": 4.53515625,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 3,
+            "ok": true,
+            "token_count": 2732,
+            "input_sha256": "37b77b17c458d35f712f69c92fcd1726855133061edb1fb6022a8b3c8800323c",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 9.294210203981493,
+            "serial_seconds": 8.218352080031764,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 1.0,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 2530,
+              "right_context_max_abs": 4.05810546875,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 6,
+            "ok": true,
+            "token_count": 3035,
+            "input_sha256": "8e9c0ec9c2671308f40dbe5d9bab4188ab96b41b07c3b185009e7bae8a892f12",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 11.638148944010027,
+            "serial_seconds": 9.027146693028044,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.90625,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 2530,
+              "right_context_max_abs": 3.9765625,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          }
+        ]
+      },
+      {
+        "group_hash": "e8004e4291d006e420a4348bce9e66bb804ff44a47926a9738720c886735dd55",
+        "task": "T1",
+        "token_count": 14612,
+        "ok": false,
+        "rows": [
+          {
+            "n_slots": 1,
+            "ok": false,
+            "reason": "overflow",
+            "token_count": 14410
+          },
+          {
+            "n_slots": 2,
+            "ok": false,
+            "reason": "overflow",
+            "token_count": 14511
+          },
+          {
+            "n_slots": 3,
+            "ok": false,
+            "reason": "overflow",
+            "token_count": 14612
+          },
+          {
+            "n_slots": 6,
+            "ok": false,
+            "reason": "overflow",
+            "token_count": 14915
+          }
+        ]
+      },
+      {
+        "group_hash": "b4fe8a6eb5d7765486cd6a3caded2634ec479236004a54ef080160da1e5f2871",
+        "task": "T1",
+        "token_count": 2167,
+        "ok": true,
+        "rows": [
+          {
+            "n_slots": 1,
+            "ok": true,
+            "token_count": 1864,
+            "input_sha256": "688e3552a5cf60ac6c3736bff774fbcbf1e6b04ae6f5761fa3f3ee679932534e",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 5.763096736976877,
+            "serial_seconds": 5.766339271969628,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.0,
+            "right_context": {
+              "ok": false,
+              "reason": "need_two_slots_for_right_visible_token"
+            }
+          },
+          {
+            "n_slots": 2,
+            "ok": true,
+            "token_count": 1965,
+            "input_sha256": "c8ef214dd655c57db728af7ebf50c7c8e0fa5be558a4fb86933731a23e6b3ebd",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 6.586960963031743,
+            "serial_seconds": 6.074853780970443,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.1875,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 1864,
+              "right_context_max_abs": 2.62890625,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 3,
+            "ok": true,
+            "token_count": 2066,
+            "input_sha256": "0e2cc40d71d0b46907bd16255d1a816c75ef064a14bc340e82e9b06e083eaa8b",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 7.493706203997135,
+            "serial_seconds": 6.436744596983772,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.40625,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 1864,
+              "right_context_max_abs": 3.09375,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 6,
+            "ok": true,
+            "token_count": 2369,
+            "input_sha256": "761f1f589f3fa5710ae3e1eaca48b4f00cbe202e847f63382bf107afbc990ffb",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 9.69767199002672,
+            "serial_seconds": 7.062496797996573,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 1.0,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 1864,
+              "right_context_max_abs": 2.20703125,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          }
+        ]
+      },
+      {
+        "group_hash": "abda000ab326ac706cdc5d986faa48c5a9e3f63bff2dedeabfd5810743ac816a",
+        "task": "T1",
+        "token_count": 4235,
+        "ok": true,
+        "rows": [
+          {
+            "n_slots": 1,
+            "ok": true,
+            "token_count": 3730,
+            "input_sha256": "f72d8408840a8f3062e59163f59c2c57c1ea85577a4d4ddb18968584326351ec",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 11.265119755989872,
+            "serial_seconds": 11.263595277967397,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.0,
+            "right_context": {
+              "ok": false,
+              "reason": "need_two_slots_for_right_visible_token"
+            }
+          },
+          {
+            "n_slots": 2,
+            "ok": true,
+            "token_count": 3831,
+            "input_sha256": "e7cab11558e629c60c97e38ab8cdd3d6d0f4ab878f9405e2be47b0bb60563cbb",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 11.881591073004529,
+            "serial_seconds": 11.37627408298431,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.1875,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 3730,
+              "right_context_max_abs": 4.984375,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 3,
+            "ok": true,
+            "token_count": 3932,
+            "input_sha256": "6386298a4b91258c0f91a81be6d519dc7903475acc2028c3f69c02afce58f8ec",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 12.855598086956888,
+            "serial_seconds": 11.801093364018016,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.8125,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 3730,
+              "right_context_max_abs": 3.97802734375,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 6,
+            "ok": true,
+            "token_count": 4235,
+            "input_sha256": "d55790b7be1482c515d0b1c4beba2d8006c7ec677468a0ae8e0e75c34faeb799",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 15.703757643990684,
+            "serial_seconds": 13.068741406023037,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 1.0,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 3730,
+              "right_context_max_abs": 5.19580078125,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          }
+        ]
+      },
+      {
+        "group_hash": "ea1a49a7ef46104ee5f94df21850a81ae69c7e28fc897306bc02d23bc0622c76",
+        "task": "T1",
+        "token_count": 23769,
+        "ok": false,
+        "rows": [
+          {
+            "n_slots": 1,
+            "ok": false,
+            "reason": "overflow",
+            "token_count": 23264
+          },
+          {
+            "n_slots": 2,
+            "ok": false,
+            "reason": "overflow",
+            "token_count": 23365
+          },
+          {
+            "n_slots": 3,
+            "ok": false,
+            "reason": "overflow",
+            "token_count": 23466
+          },
+          {
+            "n_slots": 6,
+            "ok": false,
+            "reason": "overflow",
+            "token_count": 23769
+          }
+        ]
+      },
+      {
+        "group_hash": "0f5d33a0fbc301594cfbfe410e1c6c01741e0f16bc1de2ca293cb3862b395ddc",
+        "task": "T1",
+        "token_count": 4910,
+        "ok": true,
+        "rows": [
+          {
+            "n_slots": 1,
+            "ok": true,
+            "token_count": 4607,
+            "input_sha256": "e41da4c9e11d34cb218798bb15c0eadfc32915fc5c70276d98897bcd48d3fe10",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 13.695836664002854,
+            "serial_seconds": 13.695041739963926,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.0,
+            "right_context": {
+              "ok": false,
+              "reason": "need_two_slots_for_right_visible_token"
+            }
+          },
+          {
+            "n_slots": 2,
+            "ok": true,
+            "token_count": 4708,
+            "input_sha256": "58eccd4787eca3090a4c3874f8abcc1abf162ee2f7796efad802ef96c319ebd7",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 14.593056229990907,
+            "serial_seconds": 14.081103220989462,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.9375,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 4607,
+              "right_context_max_abs": 5.2265625,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 3,
+            "ok": true,
+            "token_count": 4809,
+            "input_sha256": "2a35b6bf778724e8c51986b44fe3244bcfd0216893b3d370d8b6823980e0ed74",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 15.391759437974542,
+            "serial_seconds": 14.36359734897269,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 1.0,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 4607,
+              "right_context_max_abs": 3.55859375,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 6,
+            "ok": true,
+            "token_count": 5112,
+            "input_sha256": "9d9928e93d4282264a87f90e6c0abee47e375a0e601a03e00e43ef49fb821c90",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 17.67728070303565,
+            "serial_seconds": 15.025314831000287,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.96875,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 4607,
+              "right_context_max_abs": 4.09375,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          }
+        ]
+      },
+      {
+        "group_hash": "14dfd4a1f3de8d1613cef1e71a9cf4c8177f6d64a69420d4d08b90bfc47ae098",
+        "task": "T1",
+        "token_count": 1769,
+        "ok": true,
+        "rows": [
+          {
+            "n_slots": 1,
+            "ok": true,
+            "token_count": 1668,
+            "input_sha256": "ff62a40019e0b768f23361fa907905ca1f4b83ce8ff720972997a4a83345f2d5",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 5.527180869015865,
+            "serial_seconds": 5.533181439968757,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.0,
+            "right_context": {
+              "ok": false,
+              "reason": "need_two_slots_for_right_visible_token"
+            }
+          },
+          {
+            "n_slots": 2,
+            "ok": true,
+            "token_count": 1769,
+            "input_sha256": "3909e2c147f088730a802e511ac93faabfa9271ec62441ce52c7d088c45dd67e",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 6.151959113019984,
+            "serial_seconds": 5.621847819013055,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.1875,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 1668,
+              "right_context_max_abs": 3.546875,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 3,
+            "ok": true,
+            "token_count": 1870,
+            "input_sha256": "9fc676b7e650e8805edadbb886d8c4334668155284749930023a6d9a30b0c6de",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 6.859724332985934,
+            "serial_seconds": 5.790325712994672,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 0.78125,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 1668,
+              "right_context_max_abs": 3.5234375,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          },
+          {
+            "n_slots": 6,
+            "ok": true,
+            "token_count": 2173,
+            "input_sha256": "26e8fe1191cf1e1f3584628030fd9adf8de1e7c7c3e1c0d1f33f29d70afcb345",
+            "init_mask": true,
+            "overlap": false,
+            "joint_forwards": 32,
+            "serial_forwards": 32,
+            "joint_seconds": 9.189234995981678,
+            "serial_seconds": 6.568705886951648,
+            "n1_joint_equals_serial": true,
+            "serial_future_mask_ok": true,
+            "cross_slot_step_ratio": 1.0,
+            "right_context": {
+              "ok": true,
+              "right_context_index": 1668,
+              "right_context_max_abs": 3.9453125,
+              "right_context_sensitive": true,
+              "changed_mask_eos_pad": false,
+              "same_length": true,
+              "same_mask_count": true,
+              "same_eos_count": true,
+              "perturbed": true
+            }
+          }
+        ]
+      }
+    ],
+    "canvas_trace_sha256": "4313a4b39b40e3f42a746d6a5f9af094d2428b3e10b8a96ddc3f419f8829a81e",
+    "serial_future_mask_recheck": {
+      "checked": 24,
+      "future_slot_violations": 0,
+      "ok": true
+    }
+  },
+  "lengths": {
+    "ok": true,
+    "real_fit": true,
+    "technical_only": false,
+    "filled_with_eos_or_pad": false,
+    "cap": 8192,
+    "longest_token_count": 50370,
+    "near_8k_natural_sample": true,
+    "rows": [
+      {
+        "target": 1024,
+        "token_count": 1023,
+        "train_token_count": 1023,
+        "input_sha256": "1072af40b9ece26da7529023fd4f214f3608debfb5ed8884966ed42cc2525963",
+        "train_input_sha256": "1072af40b9ece26da7529023fd4f214f3608debfb5ed8884966ed42cc2525963",
+        "seconds": 1.5140638609882444,
+        "forwards": 1,
+        "backwards": 1,
+        "peak_allocated_mb": 16660.2177734375,
+        "peak_reserved_mb": 51654.0,
+        "finite": true,
+        "oom": false,
+        "filled_with_eos_or_pad": false,
+        "two_slot": {
+          "forwards": 32,
+          "seconds": 4.02555331599433,
+          "leftover_mask": false
+        },
+        "ok": true,
+        "backward_ok": true,
+        "backward_oom": false,
+        "loss_finite": true,
+        "grads": {
+          "finite": true,
+          "nonzero": true,
+          "by_module": {
+            "q_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 4399.309410095215,
+              "count": 64
+            },
+            "k_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 2082.030502319336,
+              "count": 64
+            },
+            "v_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 11296.936134338379,
+              "count": 64
+            },
+            "o_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 11402.261741638184,
+              "count": 64
+            },
+            "gate_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 9861.360778808594,
+              "count": 64
+            },
+            "up_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 12487.765022277832,
+              "count": 64
+            },
+            "down_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 4537.411949157715,
+              "count": 64
+            }
+          },
+          "lora_A": {
+            "finite": true,
+            "nonzero": false,
+            "abs_sum": 0.0
+          },
+          "lora_B": {
+            "finite": true,
+            "nonzero": true,
+            "abs_sum": 56067.075538635254
+          }
+        },
+        "loss_impl": "selected_lm_head",
+        "technical_only_backward": true
+      },
+      {
+        "target": 2048,
+        "token_count": 2048,
+        "train_token_count": 2048,
+        "input_sha256": "885f805aaa19f05e0b8b3e140ad74a210a75d14959e3e3a23773e2978da932f7",
+        "train_input_sha256": "885f805aaa19f05e0b8b3e140ad74a210a75d14959e3e3a23773e2978da932f7",
+        "seconds": 1.2545075779780746,
+        "forwards": 1,
+        "backwards": 1,
+        "peak_allocated_mb": 18639.77392578125,
+        "peak_reserved_mb": 51654.0,
+        "finite": true,
+        "oom": false,
+        "filled_with_eos_or_pad": false,
+        "two_slot": {
+          "forwards": 32,
+          "seconds": 6.568100446020253,
+          "leftover_mask": false
+        },
+        "ok": true,
+        "backward_ok": true,
+        "backward_oom": false,
+        "loss_finite": true,
+        "grads": {
+          "finite": true,
+          "nonzero": true,
+          "by_module": {
+            "q_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 4888.606342315674,
+              "count": 64
+            },
+            "k_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 2394.200107574463,
+              "count": 64
+            },
+            "v_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 12963.120384216309,
+              "count": 64
+            },
+            "o_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 11218.761352539062,
+              "count": 64
+            },
+            "gate_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 11031.38469696045,
+              "count": 64
+            },
+            "up_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 14210.681732177734,
+              "count": 64
+            },
+            "down_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 5225.881385803223,
+              "count": 64
+            }
+          },
+          "lora_A": {
+            "finite": true,
+            "nonzero": false,
+            "abs_sum": 0.0
+          },
+          "lora_B": {
+            "finite": true,
+            "nonzero": true,
+            "abs_sum": 61932.636001586914
+          }
+        },
+        "loss_impl": "selected_lm_head",
+        "technical_only_backward": true
+      },
+      {
+        "target": 4096,
+        "token_count": 4101,
+        "train_token_count": 4101,
+        "input_sha256": "78bfd02866571dd8161233e090643386189752afb894b71f8b18af33472b9b01",
+        "train_input_sha256": "78bfd02866571dd8161233e090643386189752afb894b71f8b18af33472b9b01",
+        "seconds": 2.354372066038195,
+        "forwards": 1,
+        "backwards": 1,
+        "peak_allocated_mb": 22588.40673828125,
+        "peak_reserved_mb": 56514.0,
+        "finite": true,
+        "oom": false,
+        "filled_with_eos_or_pad": false,
+        "two_slot": {
+          "forwards": 32,
+          "seconds": 13.059532721003052,
+          "leftover_mask": false
+        },
+        "ok": true,
+        "backward_ok": true,
+        "backward_oom": false,
+        "loss_finite": true,
+        "grads": {
+          "finite": true,
+          "nonzero": true,
+          "by_module": {
+            "q_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 4150.848724365234,
+              "count": 64
+            },
+            "k_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 1885.6567478179932,
+              "count": 64
+            },
+            "v_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 9946.982894897461,
+              "count": 64
+            },
+            "o_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 9872.63589477539,
+              "count": 64
+            },
+            "gate_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 9331.178901672363,
+              "count": 64
+            },
+            "up_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 11964.154327392578,
+              "count": 64
+            },
+            "down_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 4723.605796813965,
+              "count": 64
+            }
+          },
+          "lora_A": {
+            "finite": true,
+            "nonzero": false,
+            "abs_sum": 0.0
+          },
+          "lora_B": {
+            "finite": true,
+            "nonzero": true,
+            "abs_sum": 51875.063287734985
+          }
+        },
+        "loss_impl": "selected_lm_head",
+        "technical_only_backward": true
+      },
+      {
+        "target": 8192,
+        "token_count": 8147,
+        "train_token_count": 8147,
+        "input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+        "train_input_sha256": "4077f20d47ecd0fd41d0b309d2fa107bb600a399369c0559f8d6f3275f7166de",
+        "seconds": 4.944113539997488,
+        "forwards": 1,
+        "backwards": 1,
+        "peak_allocated_mb": 30371.5322265625,
+        "peak_reserved_mb": 66188.0,
+        "finite": true,
+        "oom": false,
+        "filled_with_eos_or_pad": false,
+        "two_slot": {
+          "forwards": 32,
+          "seconds": 25.825523587991484,
+          "leftover_mask": false
+        },
+        "ok": true,
+        "backward_ok": true,
+        "backward_oom": false,
+        "loss_finite": true,
+        "grads": {
+          "finite": true,
+          "nonzero": true,
+          "by_module": {
+            "q_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 3481.871612548828,
+              "count": 64
+            },
+            "k_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 1529.6459369659424,
+              "count": 64
+            },
+            "v_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 8545.238189697266,
+              "count": 64
+            },
+            "o_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 9429.582504272461,
+              "count": 64
+            },
+            "gate_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 8217.619346618652,
+              "count": 64
+            },
+            "up_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 10532.615219116211,
+              "count": 64
+            },
+            "down_proj": {
+              "finite": true,
+              "nonzero": true,
+              "abs_sum": 4292.053657531738,
+              "count": 64
+            }
+          },
+          "lora_A": {
+            "finite": true,
+            "nonzero": false,
+            "abs_sum": 0.0
+          },
+          "lora_B": {
+            "finite": true,
+            "nonzero": true,
+            "abs_sum": 46028.6264667511
+          }
+        },
+        "loss_impl": "selected_lm_head",
+        "technical_only_backward": true
+      }
+    ],
+    "positions": [
+      {
+        "bin": "tail",
+        "token_count": 2688,
+        "input_sha256": "b9e4bf08648a2ed0d4d9deeb20d56018806156e16d68287888758b814f0117b0",
+        "finite": true,
+        "oom": false,
+        "gold_recovery_scored": false,
+        "note": "G0 is not PASS; this is a technical position trace without label scoring",
+        "ok": true
+      },
+      {
+        "bin": "head",
+        "token_count": 4085,
+        "input_sha256": "d0676e5e1d56f420ebe4b085098f9a8575068b1bbb949bdbfa0080b0cee8b0f0",
+        "finite": true,
+        "oom": false,
+        "gold_recovery_scored": false,
+        "note": "G0 is not PASS; this is a technical position trace without label scoring",
+        "ok": true
+      },
+      {
+        "bin": "middle",
+        "token_count": 3958,
+        "input_sha256": "36b2eccd5cf37a0687dcbadf61329e1df861acfe571fdb98ef5e34f31324d5b3",
+        "finite": true,
+        "oom": false,
+        "gold_recovery_scored": false,
+        "note": "G0 is not PASS; this is a technical position trace without label scoring",
+        "ok": true
+      }
+    ],
+    "n_measured": 770,
+    "fail_count": 0,
+    "oom_count": 0,
+    "training_runtime": {
+      "checkpointing": {
+        "requested": true,
+        "enabled": true,
+        "reason": null,
+        "use_reentrant": false
+      },
+      "sdpa": {
+        "requested": true,
+        "applied": true,
+        "implementation": "sdpa",
+        "reason": null
+      }
+    },
+    "length_trace_sha256": "0e23bf9f936e64583440d0d27f13dda00cb24ad15aeb3116e185590647589e64"
+  },
+  "canvas_trace_sha256": "4313a4b39b40e3f42a746d6a5f9af094d2428b3e10b8a96ddc3f419f8829a81e",
+  "length_trace_sha256": "0e23bf9f936e64583440d0d27f13dda00cb24ad15aeb3116e185590647589e64",
+  "raw_trace_sha256": "0e23bf9f936e64583440d0d27f13dda00cb24ad15aeb3116e185590647589e64"
+}
