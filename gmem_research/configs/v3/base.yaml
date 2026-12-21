@@ -17,6 +17,7 @@ paths:
   embedder: /data/lxy/agent_memory/models/bge-m3
   vendor: /data/lxy/agent_memory/gmem_research/vendor
   runs: /data/lxy/agent_memory/gmem_research/runs
+  private_reviews_root: /data/lxy/agent_memory/private_reviews
   split_lock: runs/pilot42_e0fix/source/split_manifest.json
 sources:
   AlpsBench: 9930dc7c86aefc17b6833838b87453368807789c

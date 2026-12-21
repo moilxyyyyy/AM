@@ -1,0 +1,5 @@
+{
+  "protocol": "gmem-3.0",
+  "reason": "private_reviews_root is inside the git worktree",
+  "status": "BLOCKED"
+}

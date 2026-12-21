@@ -1,0 +1,15 @@
+{
+  "ar": {
+    "ok": true,
+    "role": "ar",
+    "failures": [],
+    "rule": "p-1"
+  },
+  "illada": {
+    "ok": true,
+    "role": "illada",
+    "failures": [],
+    "rule": "p"
+  },
+  "ok": true
+}

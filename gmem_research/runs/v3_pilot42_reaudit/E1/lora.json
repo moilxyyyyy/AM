@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "technical_only": true,
+  "ar": {
+    "technical_only": true,
+    "target_modules_hit": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "hit_names_count": 196,
+    "missing_targets": [],
+    "trainable_with_nonzero_grad": 196,
+    "grad_finite_nonzero": false,
+    "logits_changed": true,
+    "reload_max_abs": 0.0,
+    "reload_token_mismatch": 0,
+    "reload_ok": true,
+    "note": "technical gradient and reload check only; not a formal G1 smoke"
+  },
+  "illada": {
+    "technical_only": true,
+    "target_modules_hit": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "hit_names_count": 224,
+    "missing_targets": [],
+    "trainable_with_nonzero_grad": 224,
+    "grad_finite_nonzero": false,
+    "logits_changed": true,
+    "reload_max_abs": 0.0,
+    "reload_token_mismatch": 0,
+    "reload_ok": true,
+    "note": "technical gradient and reload check only; not a formal G1 smoke"
+  }
+}

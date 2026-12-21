@@ -1,0 +1,7 @@
+{
+  "protocol": "gmem-3.0",
+  "primary_status": "HOLD",
+  "smoke_status": "PENDING",
+  "reason_code": "private_root_blocked_and_formal_g1_incomplete",
+  "note": "summary is display only"
+}

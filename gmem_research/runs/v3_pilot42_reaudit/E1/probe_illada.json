@@ -1,0 +1,81 @@
+{
+  "role": "illada",
+  "device": "cuda:1",
+  "mask_id": 5,
+  "eos_id": 2,
+  "alignment": {
+    "ok": true,
+    "positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "max_abs": 0.0,
+    "bad_positions": [],
+    "n_ids": 13,
+    "input_sha256": "24474917213ef82c116f9a9f7817b6d54ddd7ff868a7198a78693ad9998e3fcd",
+    "shift_rule": "logits[i]",
+    "sentinel": {
+      "ok": true,
+      "role": "illada",
+      "failures": [],
+      "rule": "p"
+    },
+    "model_sha": {
+      "config.json": "0f5e568f30c8ec82e873a375e95e58d90ef820288602aeccf781336a08dcc797",
+      "tokenizer_config.json": "2cfba70a90cd68fbc9a6f6db9837cd4bd09d9dd2e370eb2235dc73d9a787ee79",
+      "modeling_illada.py": "8b8edfb29e201d057c98521432f5f6f024e39e1bf6c5072a152f2d6c8a2dfc39"
+    },
+    "independent_upstream": true
+  },
+  "canvas": {
+    "ok": true,
+    "fixed_ok": true,
+    "filled": true,
+    "forwards": 8,
+    "right_context_index": 17,
+    "right_context_max_abs": 5.6552734375,
+    "right_context_sensitive": true,
+    "right_context_changed_mask_or_eos": false,
+    "n1_joint_equals_serial": true,
+    "serial_forwards": 4,
+    "note": "synthetic canvas retained only as a CPU-adjacent technical check; real-fit canvas is recorded separately"
+  },
+  "lengths": [
+    {
+      "token_count": 13,
+      "input_sha256": "cd2108e8e99323091cca4eea7c6929f92d5d07a24a4a0b3f345ed2a63f80aa49",
+      "seconds": 0.03406057198299095,
+      "peak_allocated_mb": 14536.7353515625,
+      "peak_reserved_mb": 14718.0,
+      "finite": true,
+      "filled_with_eos_or_pad": false
+    }
+  ],
+  "lora": {
+    "technical_only": true,
+    "target_modules_hit": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "hit_names_count": 224,
+    "missing_targets": [],
+    "trainable_with_nonzero_grad": 224,
+    "grad_finite_nonzero": false,
+    "logits_changed": true,
+    "reload_max_abs": 0.0,
+    "reload_token_mismatch": 0,
+    "reload_ok": true,
+    "note": "technical gradient and reload check only; not a formal G1 smoke"
+  }
+}

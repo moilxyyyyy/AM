@@ -1,0 +1,36 @@
+{
+  "artifact_sha256": {},
+  "artifacts": [
+    "review_receipts/"
+  ],
+  "denominators": null,
+  "gate": "G0",
+  "input_sha256": null,
+  "measured": {
+    "certified": {
+      "D": 0,
+      "NH_pair": 0,
+      "T2_N": 0,
+      "T2_N_multi": 0,
+      "inner_T2_N_multi": 0
+    },
+    "private_root_error": "private_reviews_root is inside the git worktree"
+  },
+  "missing": [
+    "E0/audit.json",
+    "private_reviews_root"
+  ],
+  "note": "Pending human review is not a NO. Certified counts are independent source groups.",
+  "protocol": "gmem-3.0",
+  "reason_code": "blocked:private_root,S,T2_N,T2_N_multi,D,NH_pair,inner_T2_N_multi",
+  "resume_command": "python -m gmem review --kind evidence --split dev --action import --config configs/v3/base.yaml --run v3_pilot42_reaudit",
+  "status": "BLOCKED",
+  "thresholds": {
+    "D": 80,
+    "NH_pair": 40,
+    "T2_N": 120,
+    "T2_N_multi": 60,
+    "fit_unrepresentable_max": 0.1,
+    "inner_T2_N_multi": 20
+  }
+}

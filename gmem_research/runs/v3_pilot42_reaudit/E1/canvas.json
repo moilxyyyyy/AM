@@ -1,0 +1,23 @@
+{
+  "ok": false,
+  "reason": "real fit 1/2/3/6 slot traces were not executed; synthetic canvas is technical only",
+  "ar": {
+    "ok": true,
+    "skipped": "AR does not use MASK slots",
+    "role": "ar"
+  },
+  "illada": {
+    "ok": true,
+    "fixed_ok": true,
+    "filled": true,
+    "forwards": 8,
+    "right_context_index": 17,
+    "right_context_max_abs": 5.6552734375,
+    "right_context_sensitive": true,
+    "right_context_changed_mask_or_eos": false,
+    "n1_joint_equals_serial": true,
+    "serial_forwards": 4,
+    "note": "synthetic canvas retained only as a CPU-adjacent technical check; real-fit canvas is recorded separately"
+  },
+  "technical_only": true
+}

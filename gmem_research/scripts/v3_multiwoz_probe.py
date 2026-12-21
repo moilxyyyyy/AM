@@ -9,6 +9,7 @@ from pathlib import Path
 
 import torch
 
+from gmem.experiment.multiwoz_prefix import transcript_prefix
 from gmem.experiment.multiwoz_v3 import fold, load_dialogues, select_valid
 from gmem.models.adapters import Backend
 from gmem.models.prompt_v3 import chat_ids, encode_text
@@ -18,24 +19,6 @@ from gmem.state.wire import dumps, escape_model_json
 PROMPT = Path(__file__).resolve().parents[1] / "prompts" / "v3" / "multiwoz.txt"
 WIDTH = 32
 STEPS = 32
-
-
-def transcript_prefix(dialogue: list[dict], turn_idx: int) -> list[list[str]]:
-    turns = []
-    for turn in dialogue:
-        if turn["turn_idx"] > turn_idx:
-            break
-        system = turn.get("system_transcript") or ""
-        user = turn.get("transcript") or ""
-        if turn["turn_idx"] < turn_idx and system:
-            turns.append(["system", system])
-        elif turn["turn_idx"] == turn_idx and system:
-            turns.append(["system", system])
-        if user:
-            turns.append(["user", user])
-        if turn["turn_idx"] == turn_idx:
-            break
-    return turns
 
 
 def build_example(dialogues: dict, picked: dict) -> dict:
@@ -106,18 +89,53 @@ def choose_factory(backend: Backend):
     return choose_row
 
 
-def parse_slot(backend: Backend, token_ids: list[int]) -> dict:
-    if backend.eos_id not in token_ids:
-        return {"ok": False, "reason": "no_eos", "value": None}
-    cut = token_ids.index(backend.eos_id)
-    text = backend.tokenizer.decode(token_ids[:cut], skip_special_tokens=False)
+def parse_slot(backend: Backend, token_ids: list[int], gold: str | None = None) -> dict:
+    raw_ids = [int(token) for token in token_ids]
+    full_text = backend.tokenizer.decode(raw_ids, skip_special_tokens=False)
+    eos_present = backend.eos_id in raw_ids
+    cut = raw_ids.index(backend.eos_id) if eos_present else None
+    before_ids = raw_ids if cut is None else raw_ids[:cut]
+    after_ids = [] if cut is None else raw_ids[cut + 1 :]
+    before_text = backend.tokenizer.decode(before_ids, skip_special_tokens=False)
+    after_text = backend.tokenizer.decode(after_ids, skip_special_tokens=False) if after_ids else ""
+    parsed = None
+    parse_ok = False
     try:
-        value = json.loads(text)
+        parsed = json.loads(before_text)
+        parse_ok = True
     except json.JSONDecodeError:
-        return {"ok": False, "reason": "json", "value": None, "text": text}
-    if not isinstance(value, str):
-        return {"ok": False, "reason": "type", "value": None, "text": text}
-    return {"ok": True, "reason": "", "value": value, "text": text}
+        parsed = None
+    type_ok = isinstance(parsed, str)
+    value = parsed if type_ok else None
+    if not eos_present:
+        reason = "no_eos"
+        ok = False
+    elif not parse_ok:
+        reason = "json"
+        ok = False
+    elif not type_ok:
+        reason = "type"
+        ok = False
+    else:
+        reason = ""
+        ok = True
+    gold_match = bool(ok and gold is not None and fold(value) == fold(gold))
+    return {
+        "ok": ok,
+        "reason": reason,
+        "value": value if ok else None,
+        "raw_token_ids": raw_ids,
+        "full_text": full_text,
+        "eos_present": eos_present,
+        "eos_index": cut,
+        "text_before_eos": before_text,
+        "residual_token_ids": after_ids,
+        "residual_text": after_text,
+        "json_parse_ok": parse_ok,
+        "type_ok": type_ok,
+        "normalized_value": None if value is None else fold(value),
+        "gold_match": gold_match,
+    }
 
 
 def generate_dlm(backend: Backend, prompt: list[int], n: int, mode: str):
@@ -128,8 +146,8 @@ def generate_dlm(backend: Backend, prompt: list[int], n: int, mode: str):
         return backend.aligned_logits(torch.tensor(current, dtype=torch.long))
 
     out, trace = run_infill(ids, slots, backend.mask_id, STEPS, mode, aligned, choose)
-    parsed = [parse_slot(backend, [out[i] for i in slot]) for slot in slots]
-    return parsed, len(trace), len(ids)
+    raw_slots = [[out[i] for i in slot] for slot in slots]
+    return raw_slots, len(trace), len(ids), out
 
 
 def generate_ar(backend: Backend, prompt: list[int], n: int):
@@ -152,7 +170,7 @@ def generate_ar(backend: Backend, prompt: list[int], n: int):
             ids.append(token)
             if token == backend.eos_id:
                 break
-        parsed.append(parse_slot(backend, produced))
+        parsed.append(produced)
     return parsed, forwards, len(ids)
 
 
@@ -163,6 +181,7 @@ def main():
     parser.add_argument("--model", required=True)
     parser.add_argument("--cap", type=int, required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--raw-out", default=None)
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
 
@@ -192,46 +211,59 @@ def main():
                 rows.append(record)
                 continue
             started = time.perf_counter()
+            gold = picked["gold"]
             if args.role == "ar":
-                parsed, forwards, _ = generate_ar(backend, prompt, n)
-                record["modes"] = {"ar": parsed}
+                raw_slots, forwards, _ = generate_ar(backend, prompt, n)
+                raw_modes = {"ar": raw_slots}
             else:
-                joint, jf, _ = generate_dlm(backend, prompt, n, "joint")
-                serial, sf, _ = generate_dlm(backend, prompt, n, "serial")
-                record["modes"] = {"joint": joint, "serial": serial}
+                joint, jf, _, _ = generate_dlm(backend, prompt, n, "joint")
+                serial, sf, _, _ = generate_dlm(backend, prompt, n, "serial")
+                raw_modes = {"joint": joint, "serial": serial}
                 forwards = jf + sf
+            parsed_modes = {}
+            scores = {}
+            for mode, raw_slots in raw_modes.items():
+                parsed = [parse_slot(backend, slot, gold[key]) for key, slot in zip(picked["keys"], raw_slots)]
+                parsed_modes[mode] = parsed
+                key_ok = [bool(slot["gold_match"]) for slot in parsed]
+                scores[mode] = {"key_acc": sum(key_ok) / len(key_ok), "all_keys": all(key_ok), "invalid": sum(not slot["ok"] for slot in parsed)}
+            record["modes"] = parsed_modes
             record["forwards"] = forwards
             record["seconds"] = time.perf_counter() - started
             record["status"] = "done"
-            gold = picked["gold"]
-            scores = {}
-            for mode, parsed in record["modes"].items():
-                key_ok = []
-                for key, slot in zip(picked["keys"], parsed):
-                    hit = bool(slot["ok"] and fold(slot["value"]) == fold(gold[key]))
-                    key_ok.append(hit)
-                scores[mode] = {"key_acc": sum(key_ok) / len(key_ok), "all_keys": all(key_ok), "invalid": sum(not slot["ok"] for slot in parsed)}
             record["scores"] = scores
-            # gold stays out of the model input; stored only in the scorer record
             record["gold"] = gold
             rows.append(record)
-            print(json.dumps({"done": sum(1 for row in rows if row["status"] == "done"), "dialogue_id": record["dialogue_id"], "seconds": record.get("seconds")}), flush=True)
+            print(json.dumps({"done": sum(1 for row in rows if row["status"] == "done"), "seconds": record.get("seconds")}), flush=True)
             if args.limit and sum(1 for row in rows if row["status"] == "done") >= args.limit:
                 break
         if args.limit and sum(1 for row in rows if row["status"] == "done") >= args.limit:
             break
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"role": args.role, "cap": args.cap, "rows": rows}, ensure_ascii=False), encoding="utf-8")
+    if args.raw_out:
+        raw_path = Path(args.raw_out)
+        raw_path.parent.mkdir(parents=True, exist_ok=True)
+        raw_path.write_text(json.dumps({"role": args.role, "cap": args.cap, "rows": rows}, ensure_ascii=False), encoding="utf-8")
     done = [row for row in rows if row["status"] == "done"]
-    summary = {"role": args.role, "done": len(done), "excluded": len(rows) - len(done)}
+    summary = {"role": args.role, "done": len(done), "excluded": len(rows) - len(done), "reason_counts": {}}
     for mode in ({"ar"} if args.role == "ar" else {"joint", "serial"}):
         if not done:
             continue
+        reasons = {}
+        slots = 0
+        for row in done:
+            for slot in row["modes"][mode]:
+                slots += 1
+                reasons[slot["reason"] or "valid"] = reasons.get(slot["reason"] or "valid", 0) + 1
         summary[mode] = {
             "all_keys": sum(row["scores"][mode]["all_keys"] for row in done) / len(done),
             "key_acc": sum(row["scores"][mode]["key_acc"] for row in done) / len(done),
+            "slots": slots,
+            "reasons": reasons,
         }
+        summary["reason_counts"][mode] = reasons
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 

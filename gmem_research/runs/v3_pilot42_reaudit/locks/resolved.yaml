@@ -1,0 +1,109 @@
+active_store_tokens: 8192
+allow_external_api: false
+allow_test_tuning: false
+bootstrap_seed: 2701
+confirmatory: false
+context_cap: 8192
+data_seed: 20261216
+decode:
+  batch_size: 1
+  cfg_scale: 0
+  probe_steps: 32
+  steps:
+  - 16
+  - 32
+  - 64
+  stochastic: false
+  temperature: 0
+full_width: 640
+insert_cap: 6
+max_history_extra: 1024
+max_page_items: 8
+n_boot: 5000
+n_permutation: 10000
+old_cap: 8
+paths:
+  dream: /data/lxy/agent_memory/models/Dream-v0-Instruct-7B
+  embedder: /data/lxy/agent_memory/models/bge-m3
+  illada: /data/lxy/agent_memory/models/iLLaDA-8B-Instruct
+  models_root: /data/lxy/agent_memory/models
+  package_root: /data/lxy/agent_memory/gmem_research
+  private_reviews_root: /data/lxy/agent_memory/private_reviews
+  project_root: /data/lxy/agent_memory
+  qwen: /data/lxy/agent_memory/models/Qwen2.5-7B-Instruct
+  runs: /data/lxy/agent_memory/gmem_research/runs
+  split_lock: runs/pilot42_e0fix/source/split_manifest.json
+  vendor: /data/lxy/agent_memory/gmem_research/vendor
+permutation_seed: 2702
+pilot_seed: 42
+plan_width: 96
+primary_schema: value_label_time_scope
+protocol: gmem-3.0
+reader_budget: 1024
+reader_top_k: 8
+replication_seeds:
+- 123
+- 3407
+retrieval_depth_per_index: 20
+rrf_k: 60
+runtime:
+  external_gpu_hours: null
+  gpus:
+  - 0
+  - 1
+  tmux_required_for_train: true
+schema_arms:
+- value_only
+- value_label_time_scope
+short_cap: 2048
+slot_width: 96
+sources:
+  AlpsBench: 9930dc7c86aefc17b6833838b87453368807789c
+  Dream: 31f94a60d187e3fd481fee3bbc2c732eb94a879c
+  MultiWOZ2.4: 6807c1d85f547fcaae10494d26991d2d37c90a63
+  dllm: ca176752fbceec49c6b4777a2c18ae88e4eb10ed
+  iLLaDA: GSAI-ML/iLLaDA-8B-Instruct
+training:
+  betas:
+  - 0.9
+  - 0.999
+  dtype: bfloat16
+  effective_batch_size: 16
+  epochs: 3
+  eps: 1.0e-08
+  full_mask_p: 0.25
+  grad_accum_ddp: 8
+  grad_accum_single: 16
+  grad_clip: 1.0
+  gradient_checkpointing: true
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_r: 16
+  lr: 5.0e-05
+  mask_floor: 0.05
+  micro_batch_size: 1
+  optimizer: adamw
+  scheduler: cosine
+  seed: 42
+  serial_p: 0.25
+  smoke_max_steps: 80
+  tail_cap: 0.2
+  tail_weight: 0.05
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+validation_panel_groups: 128
+wandb:
+  dir: /data/lxy/agent_memory/gmem_research/runs/wandb_v3
+  mode: offline
+  project: gmem-3.0
+writer_pair:
+- ar
+- illada

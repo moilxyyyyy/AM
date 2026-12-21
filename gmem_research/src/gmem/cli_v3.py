@@ -12,7 +12,8 @@ import yaml
 
 from gmem.datasets.alps_v3 import load_gold, load_inputs, load_split_lock
 from gmem.experiment.e0_v3 import run_audit
-from gmem.experiment.review import actions_for, double_subset, export_batch, group_order, import_batch
+from gmem.experiment.private_root import PrivateRootError, require_private_root
+from gmem.experiment.review import actions_for, export_batch, group_order, import_batch
 from gmem.manifests import write_json
 from gmem.models.common import cuda_available
 from gmem.report.decision_v3 import decide_g0, decide_g1
@@ -87,7 +88,12 @@ def audit(config: dict, run_dir: Path, split: str) -> int:
     if split != "dev":
         write_json(run_dir / "E0" / "stage.json", {"status": "BLOCKED", "reason": "v3 audit currently materializes split dev and locks the validation panel from inputs"})
         return ExitCode.PROTOCOL
-    audit_payload = run_audit(config, run_dir, split=split)
+    try:
+        audit_payload = run_audit(config, run_dir, split=split)
+    except PrivateRootError as exc:
+        write_json(run_dir / "E0" / "stage.json", {"status": "BLOCKED", "reason": str(exc), "protocol": "gmem-3.0"})
+        print(json.dumps({"status": "BLOCKED", "reason": str(exc)}, indent=2))
+        return ExitCode.MISSING
     status = Status.HOLD if audit_payload["review_status"]["status"] != "COMPLETE" else Status.DONE
     write_json(
         run_dir / "E0" / "stage.json",
@@ -115,6 +121,8 @@ def audit(config: dict, run_dir: Path, split: str) -> int:
 
 def _load_views(run_dir: Path) -> list[dict]:
     path = run_dir / "E0" / "views.jsonl"
+    if not path.is_file():
+        return []
     rows = []
     with path.open(encoding="utf-8") as handle:
         for line in handle:
@@ -125,19 +133,31 @@ def _load_views(run_dir: Path) -> list[dict]:
 
 def review(config: dict, run_dir: Path, kind: str, split: str, action: str) -> int:
     if kind != "evidence" or split != "dev":
-        write_json(run_dir / "reviews" / "stage.json", {"status": "BLOCKED", "reason": "this round exports dev evidence review only"})
+        write_json(run_dir / "review_receipts" / "stage.json", {"status": "BLOCKED", "reason": "this round exports dev evidence review only"})
         return ExitCode.PROTOCOL
+    try:
+        private = require_private_root(config, run_dir.name, create=True)
+    except PrivateRootError as exc:
+        write_json(run_dir / "review_receipts" / "stage.json", {"status": "BLOCKED", "reason": str(exc), "signed_by_agent": False})
+        print(json.dumps({"status": "BLOCKED", "reason": str(exc)}, indent=2))
+        return ExitCode.MISSING
     if action == "import":
         results = []
-        outbox = run_dir / "reviews" / "outbox"
+        outbox = private / "outbox"
         if outbox.is_dir():
             for batch in sorted(path.name for path in outbox.iterdir() if path.is_dir()):
-                results.append(import_batch(run_dir, batch))
-        write_json(run_dir / "reviews" / "import.json", {"results": results, "signed_by_agent": False})
+                results.append(import_batch(config, run_dir.name, run_dir, batch))
         pending = (not results) or any(item.get("status") != "IMPORTED" for item in results)
+        print(json.dumps({"imported_batches": len(results), "pending": pending, "signed_by_agent": False}, indent=2))
         return ExitCode.MISSING if pending else ExitCode.OK
 
-    views = _load_views(run_dir)
+    views_path = private / "e0" / "views.jsonl"
+    views = []
+    if views_path.is_file():
+        with views_path.open(encoding="utf-8") as handle:
+            for line in handle:
+                if line.strip():
+                    views.append(json.loads(line))
     if not views:
         return ExitCode.MISSING
     package = Path(config["paths"]["package_root"])
@@ -208,31 +228,18 @@ def review(config: dict, run_dir: Path, kind: str, split: str, action: str) -> i
                     "visible_text": text,
                 }
             )
-    manifests = {}
+    receipts = {}
     for batch_id, rows in batches.items():
-        manifests[batch_id] = export_batch(run_dir, batch_id, rows, split)
-        groups = sorted({row["group_key"] for row in rows})
-        manifests[batch_id]["double_review_groups"] = double_subset(groups)
-        write_json(run_dir / "reviews" / "outbox" / batch_id / "manifest.json", manifests[batch_id])
-    write_json(
-        run_dir / "reviews" / "export.json",
-        {
-            "status": "PENDING",
-            "batches": {key: {"n_rows": value["n_rows"], "double_review_groups": value["double_review_groups"]} for key, value in manifests.items()},
-            "skipped": skipped,
-            "resume_command": "python -m gmem review --kind evidence --split dev --action import --config configs/v3/base.yaml --run v3_pilot42",
-            "signed_by_agent": False,
-        },
-    )
-    print(json.dumps({"exported": {key: value["n_rows"] for key, value in manifests.items()}, "skipped": skipped}, indent=2))
+        receipts[batch_id] = export_batch(config, run_dir.name, run_dir, batch_id, rows, split)
+    print(json.dumps({"exported": {key: value["row_count"] for key, value in receipts.items()}, "skipped": skipped, "signed_by_agent": False}, indent=2))
     return ExitCode.OK
 
 
 def decide(config: dict, run_dir: Path, gate: str) -> int:
     if gate == "G0":
-        decision = decide_g0(run_dir)
+        decision = decide_g0(run_dir, config)
     elif gate == "G1":
-        decision = decide_g1(run_dir)
+        decision = decide_g1(run_dir, config)
     else:
         return ExitCode.PROTOCOL
     print(json.dumps(decision, ensure_ascii=False, indent=2))
@@ -258,6 +265,16 @@ def dispatch(args, config: dict, run_dir: Path) -> int:
         from gmem.experiment.e1_v3 import run_probe
 
         return run_probe(config, run_dir, models=args.models or "ar,illada,dream", resume=bool(args.resume))
+    if args.cmd == "smoke":
+        g0 = run_dir / "decisions" / "G0.json"
+        status = None
+        if g0.is_file():
+            status = json.loads(g0.read_text(encoding="utf-8")).get("status")
+        if status != Status.PASS.value:
+            write_json(run_dir / "E1" / "smoke.json", {"status": "HOLD", "reason": "G0 has not passed; formal smoke refused", "technical_only": False})
+            return ExitCode.MISSING
+        write_json(run_dir / "E1" / "smoke.json", {"status": "HOLD", "reason": "formal smoke is not started in this repair handler", "technical_only": False})
+        return ExitCode.MISSING
     if args.cmd == "train":
         write_json(run_dir / "E2F" / "stage.json", {"status": "BLOCKED", "reason": "formal training requires G0 and G1 PASS"})
         return ExitCode.PROTOCOL

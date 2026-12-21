@@ -7,8 +7,16 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from gmem.datasets.alps_v3 import file_sha256, load_gold, load_inputs, load_split_lock
+from gmem.datasets.alps_v3 import load_gold, load_inputs, load_split_lock
+from gmem.experiment.delta_oracle_v3 import (
+    conservation_ok,
+    input_hashes,
+    load_dev_pairs,
+    oracle_code_sha256,
+    summarize,
+)
 from gmem.experiment.evidence_v3 import legacy_fragment_check, locate_item, mark_omitted
+from gmem.experiment.private_root import require_private_root
 from gmem.manifests import write_json
 from gmem.models.length_guard import measure_view, target_representable
 from gmem.models.prompt_v3 import prompt_hashes
@@ -16,15 +24,22 @@ from gmem.models.views_v3 import build_b2, build_cr, build_d, build_h, build_n
 from gmem.state.schema_v3 import SchemaDrift, canon_v3, plan_and_new, replay_ok
 from gmem.state.wire import dumps
 
+# Frozen only after the independent oracle, per-uid comparison, and conservation checks.
 EXPECTED = {
-    "dev_n": {"0": 2, "1": 18, "2": 402, "3": 28, "4": 3, "8": 1},
-    "fit_n": {"0": 2, "1": 17, "2": 342, "3": 21, "4": 2, "8": 1},
-    "dev_add": 926,
-    "dev_retire": 388,
-    "dev_add_only": 164,
-    "dev_mixed": 288,
+    "dev_n": {"0": 2, "1": 18, "2": 409, "3": 23, "4": 1, "8": 1},
+    "fit_n": {"0": 2, "1": 17, "2": 346, "3": 19, "4": 0, "8": 1},
+    "inner_dev_n": {"0": 0, "1": 1, "2": 63, "3": 4, "4": 1, "8": 0},
+    "dev_add": 917,
+    "dev_retire": 379,
+    "dev_add_only": 168,
+    "dev_mixed": 284,
     "dev_noop": 2,
-    "legacy": {"n_all": 666, "union_only": 31, "still_missing": 17, "no_fragment": 212},
+    "fit_add": 774,
+    "fit_retire": 323,
+    "inner_add": 143,
+    "inner_retire": 56,
+    "legacy": {"n_all": 666, "union_only": 26, "still_missing": 14, "no_fragment": 211},
+    "legacy_fit": {"n_all": 565, "union_only": 23, "still_missing": 11, "no_fragment": 175},
 }
 
 
@@ -115,6 +130,53 @@ def _hist_match(actual: dict, expected: dict) -> bool:
     return all(int(actual.get(key, 0)) == int(expected.get(key, 0)) for key in keys)
 
 
+def _panel_hash(group_key: str) -> str:
+    return hashlib.sha256(("v3-panel|" + group_key).encode("utf-8")).hexdigest()
+
+
+def _reconcile_oracle(vendor: Path, lock_rows: list[dict], inputs_t2: list[dict], gold_t2: dict) -> dict:
+    pairs = load_dev_pairs(vendor, lock_rows)
+    by_id = {row["benchmark_id"]: row for row in pairs}
+    mismatches = 0
+    for row in inputs_t2:
+        plan, new = plan_and_new(row["old_items"], gold_t2[row["uid"]]["items"], "value_label_time_scope")
+        oracle = by_id[row["benchmark_id"]]["delta"]
+        same = (
+            list(plan["drop"]) == list(oracle["drop"])
+            and int(plan["n"]) == int(oracle["n"])
+            and [canon_v3(item) for item in new] == [canon_v3(item) for item in oracle["new"]]
+        )
+        if not same:
+            mismatches += 1
+    dev = summarize(pairs)
+    fit = summarize([row for row in pairs if row["placement"] == "fit"])
+    inner = summarize([row for row in pairs if row["placement"] == "inner_dev"])
+    checks = conservation_ok(dev, fit, inner)
+    expected_ok = (
+        _hist_match(dev["n_hist"], EXPECTED["dev_n"])
+        and _hist_match(fit["n_hist"], EXPECTED["fit_n"])
+        and _hist_match(inner["n_hist"], EXPECTED["inner_dev_n"])
+        and dev["added"] == EXPECTED["dev_add"]
+        and dev["retired"] == EXPECTED["dev_retire"]
+        and fit["added"] == EXPECTED["fit_add"]
+        and inner["added"] == EXPECTED["inner_add"]
+        and dev["dialogue_mismatch"] == 0
+        and dev["memory_mismatch"] == 0
+        and fit["dialogue_mismatch"] == 0
+        and fit["memory_mismatch"] == 0
+    )
+    return {
+        "uid_mismatch": mismatches,
+        "dev": dev,
+        "fit": fit,
+        "inner_dev": inner,
+        "conservation": checks,
+        "expected_ok": expected_ok,
+        "oracle_code_sha256": oracle_code_sha256(),
+        "ok": mismatches == 0 and checks["ok"] and expected_ok,
+    }
+
+
 def _six_field_diagnostic(vendor: Path) -> dict:
     """Historical six-field counts, recorded only to explain the listed reverse check."""
     from collections import defaultdict, deque
@@ -148,6 +210,9 @@ def run_audit(config: dict, run_dir: Path, split: str = "dev") -> dict:
     vendor = Path(config["paths"]["vendor"])
     lock_path = package / config["paths"]["split_lock"]
     lock_rows = load_split_lock(lock_path)
+    private_root = require_private_root(config, run_dir.name, create=True)
+    private_e0 = private_root / "e0"
+    private_e0.mkdir(parents=True, exist_ok=True)
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "source").mkdir(parents=True, exist_ok=True)
     (run_dir / "E0").mkdir(parents=True, exist_ok=True)
@@ -224,18 +289,26 @@ def run_audit(config: dict, run_dir: Path, split: str = "dev") -> dict:
     fit_pair["same_source_ids"] = fit_pair["n_ids"] == 385 and fit_pair["dialogue_mismatch"] == 0
     dev_stats = _delta_stats(inputs[("dev", "T2")], gold[("dev", "T2")])
     fit_stats = _delta_stats(fit_t2, gold[("dev", "T2")])
+    inner_t2 = [row for row in inputs[("dev", "T2")] if row["placement"] == "inner_dev"]
+    inner_stats = _delta_stats(inner_t2, gold[("dev", "T2")])
+    oracle = _reconcile_oracle(vendor, lock_rows, inputs[("dev", "T2")], gold[("dev", "T2")])
     six_field_diagnostic = _six_field_diagnostic(vendor)
     reverse_mismatch = not (
         reverse["same_source_ids"]
         and reverse["dialogue_mismatch"] == 0
         and reverse["memory_mismatch"] == 0
+        and fit_pair["dialogue_mismatch"] == 0
+        and fit_pair["memory_mismatch"] == 0
+        and oracle["ok"]
         and _hist_match(dev_stats["n_hist"], EXPECTED["dev_n"])
         and _hist_match(fit_stats["n_hist"], EXPECTED["fit_n"])
+        and _hist_match(inner_stats["n_hist"], EXPECTED["inner_dev_n"])
         and dev_stats["added"] == EXPECTED["dev_add"]
         and dev_stats["retired"] == EXPECTED["dev_retire"]
         and dev_stats["add_only"] == EXPECTED["dev_add_only"]
         and dev_stats["mixed"] == EXPECTED["dev_mixed"]
         and dev_stats["noop"] == EXPECTED["dev_noop"]
+        and oracle["uid_mismatch"] == 0
     )
 
     replay_failures = []
@@ -294,12 +367,18 @@ def run_audit(config: dict, run_dir: Path, split: str = "dev") -> dict:
         "no_fragment": legacy["no_fragment"],
         "fit": dict(legacy_fit),
         "expected": EXPECTED["legacy"],
+        "fit_expected": EXPECTED["legacy_fit"],
         "matches_expected": (
-            legacy["n_all"] == 666
-            and legacy["union_only"] == 31
-            and legacy["still_missing"] == 17
-            and legacy["no_fragment"] == 212
+            legacy["n_all"] == EXPECTED["legacy"]["n_all"]
+            and legacy["union_only"] == EXPECTED["legacy"]["union_only"]
+            and legacy["still_missing"] == EXPECTED["legacy"]["still_missing"]
+            and legacy["no_fragment"] == EXPECTED["legacy"]["no_fragment"]
+            and legacy_fit["n_all"] == EXPECTED["legacy_fit"]["n_all"]
+            and legacy_fit["union_only"] == EXPECTED["legacy_fit"]["union_only"]
+            and legacy_fit["still_missing"] == EXPECTED["legacy_fit"]["still_missing"]
+            and legacy_fit["no_fragment"] == EXPECTED["legacy_fit"]["no_fragment"]
         ),
+        "note": "legacy fragment counts are a substring diagnostic, not S=YES and not a G0 gate",
     }
 
     tokenizers, missing_tok = _load_tokenizers(config)
@@ -395,14 +474,24 @@ def run_audit(config: dict, run_dir: Path, split: str = "dev") -> dict:
         key=lambda key: hashlib.sha256(("v3-panel|" + key).encode("utf-8")).hexdigest(),
     )[: int(config.get("validation_panel_groups", 128))]
 
-    views_path = run_dir / "E0" / "views.jsonl"
+    views_path = private_e0 / "views.jsonl"
     with views_path.open("w", encoding="utf-8") as handle:
         for record in views:
             handle.write(dumps(record) + "\n")
-    evidence_path = run_dir / "E0" / "evidence_L.jsonl"
+    evidence_path = private_e0 / "evidence_L.jsonl"
     with evidence_path.open("w", encoding="utf-8") as handle:
         for record in evidence_rows:
             handle.write(dumps(record) + "\n")
+    label_path = private_e0 / "label_null_review.json"
+    write_json(label_path, {"rows": label_null, "n": len(label_null)})
+    row_hashes = {
+        "views_sha256": _sha_bytes(views_path),
+        "evidence_L_sha256": _sha_bytes(evidence_path),
+        "label_null_sha256": _sha_bytes(label_path),
+        "n_views": len(views),
+        "n_evidence_rows": len(evidence_rows),
+        "label_null_count": len(label_null),
+    }
 
     audit = {
         "protocol": "gmem-3.0",
@@ -415,15 +504,23 @@ def run_audit(config: dict, run_dir: Path, split: str = "dev") -> dict:
         "fit_pair": {k: fit_pair[k] for k in ("n_ids", "dialogue_mismatch", "memory_mismatch")},
         "dev_stats": dev_stats,
         "fit_stats": fit_stats,
+        "inner_dev_stats": inner_stats,
+        "oracle": {
+            "uid_mismatch": oracle["uid_mismatch"],
+            "dev": oracle["dev"],
+            "fit": oracle["fit"],
+            "inner_dev": oracle["inner_dev"],
+            "conservation_ok": oracle["conservation"]["ok"],
+            "expected_ok": oracle["expected_ok"],
+            "oracle_code_sha256": oracle["oracle_code_sha256"],
+            "ok": oracle["ok"],
+        },
         "reverse_mismatch": reverse_mismatch,
-        "reverse_note": (
-            "Listed reverse-check counts match the historical six-field key. "
-            "The v3 three-field key is the research key; a difference is reported and the listed expectations are not rewritten."
-        ),
+        "reverse_note": "V3 reverse check requires the independent oracle, per-uid agreement, and conservation.",
         "six_field_diagnostic": six_field_diagnostic,
         "replay_failures": replay_failures,
         "schema_drift": schema_drift,
-        "label_null_review": label_null,
+        "label_null_review": {"count": len(label_null), "sha256": row_hashes["label_null_sha256"]},
         "legacy_dev_fragment_check": legacy_report,
         "prompt_hashes": prompt_hashes(),
         "tokenizer_missing": missing_tok,
@@ -433,20 +530,26 @@ def run_audit(config: dict, run_dir: Path, split: str = "dev") -> dict:
         "fit_unrepresentable_counts": {"fail": fit_fail, "total": fit_total},
         "review_status": {"status": "PENDING", "reason": "human review has not been imported"},
         "certified": {"T2_N": 0, "T2_N_multi": 0, "D": 0, "NH_pair": 0, "inner_T2_N_multi": 0},
-        "validation_panel_groups": panel_groups,
+        "validation_panel_group_hashes": [_panel_hash(key) for key in panel_groups],
         "validation_reference_opened": False,
         "old_g0_source": "runs/pilot42_e0fix G0=HOLD is a source record only",
         "denominators": {"dev_t2": 454, "fit_t1": 385, "fit_t2": 385, "inner_dev": 69},
-        "input_sha256": {
-            "split_lock": _sha_bytes(lock_path),
-            "dev_t1_input": file_sha256(vendor / "alps-v4/benchmark_data/dev/task1/model_input.jsonl"),
-            "dev_t2_input": file_sha256(vendor / "alps-v4/benchmark_data/dev/task2/model_input.jsonl"),
-        },
+        "input_sha256": input_hashes(vendor, lock_path),
+        "row_artifact_sha256": row_hashes,
         "n_views": len(views),
         "n_evidence_rows": len(evidence_rows),
     }
+    write_json(private_e0 / "validation_panel_groups.json", {"groups": panel_groups, "rule": "sha256(v3-panel|group_key)"})
     write_json(run_dir / "E0" / "audit.json", audit)
-    write_json(run_dir / "locks" / "validation_panel.json", {"groups": panel_groups, "rule": "sha256(v3-panel|group_key)", "reference_opened": False})
+    write_json(
+        run_dir / "locks" / "validation_panel.json",
+        {
+            "group_hashes": audit["validation_panel_group_hashes"],
+            "rule": "sha256(v3-panel|group_key)",
+            "reference_opened": False,
+            "n": len(panel_groups),
+        },
+    )
     write_json(
         run_dir / "source" / "resolved_note.json",
         {"protocol": "gmem-3.0", "split_lock": str(lock_path), "prompt_hashes": audit["prompt_hashes"]},

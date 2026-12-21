@@ -4,6 +4,12 @@
 data/multiwoz24/
 # 一次性梯度自测的临时 adapter。权重超过 100MB，且不是正式训练产物。
 runs/**/tmp_lora_*/
+# Raw review packets and row-level model outputs stay outside git.
+runs/**/reviews/outbox/
+runs/**/reviews/inbox/
+runs/**/reviews/imported_raw/
+runs/**/multiwoz_rows/
+runs/**/raw_rows/
 .venv/
 .tools/
 .tmp/
