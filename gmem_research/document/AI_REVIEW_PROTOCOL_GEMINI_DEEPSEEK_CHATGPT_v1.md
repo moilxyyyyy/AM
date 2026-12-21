@@ -59,7 +59,7 @@ inbox 文件：
 | chatgpt_packet.jsonl | 工具 | 两份独立输出完整后自动生成 |
 | chatgpt.jsonl | ChatGPT | packet 全部 row_key |
 
-每条队列记录至少含 row_key、task、view、action_id、item、visible_text、visible_hash、round。row_key 沿用现有确定性公式：sha256(canonical_json([uid, visible_hash, kind, action_id, round]))；本轮不得更换已有 row_key 语义。item 是 [value,label,time_scope] 三字段数组，NO_CHANGE 为 null。
+每条队列记录至少含 row_key、task、view、action_id、item、visible_text、visible_hash、round。item 是 [value,label,time_scope] 三字段数组，NO_CHANGE 为 null。
 
 visible_text 中旧项必须逐项显示 O:000000、O:000001 等；对话保留真实 D/H/N ref、role 和原文。O 引用只用 ref；对话引用使用 ref、begin、end，begin 为 0-based，end-exclusive Unicode 字符偏移。只允许引用当前视图实际显示的 ref 和文本。
 
