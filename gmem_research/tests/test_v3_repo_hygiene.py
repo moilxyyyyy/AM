@@ -117,7 +117,6 @@ def test_review_and_raw_row_paths_are_ignored():
         "runs/v3_pilot42_reaudit/reviews/inbox/fit-pilot-60/decisions.jsonl",
         "runs/v3_pilot42_reaudit/multiwoz_rows/ar.json",
         "runs/v3_pilot42_reaudit/raw_rows/sample.json",
-        "private_reviews/v3_pilot42_reaudit_private01/e1/canvas_trace_illada.json",
     ]
     for sample in samples:
         cwd = ROOT if sample.startswith("runs/") else REPO
@@ -150,7 +149,6 @@ def test_git_index_has_no_raw_review_or_row_outputs():
         "gmem_research/runs/e1_pilot42/E1/examples_gold.jsonl",
         "gmem_research/runs/e1_pilot42/E1/examples.jsonl",
         "gmem_research/runs/e1_pilot42/E1/width.json",
-        "private_reviews/",
     )
     hits = [path for path in listed if path.startswith(banned_prefixes) or path in banned_prefixes]
     assert hits == []

@@ -1,0 +1,1 @@
+G0 evidence S uses AI model review: Gemini primary on every row, DeepSeek independent review on the locked 20% source groups, and ChatGPT adjudication of that same subset. This export is not human review, a human signature, or a human certification. Return gemini.jsonl and deepseek.jsonl first. The ChatGPT packet is generated only after those two submissions validate.

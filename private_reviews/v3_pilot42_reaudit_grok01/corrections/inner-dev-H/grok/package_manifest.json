@@ -1,0 +1,30 @@
+{
+  "batch_id": "inner-dev-H",
+  "correction_prompt_file": "grok_span_correction.md",
+  "correction_prompt_sha256": "59c77c186513a281a172c09395372b19dea98677be1d2cee495a8dfa1057d95a",
+  "human_signed": false,
+  "import_prompt_sha256_must_remain": "bc63077108f79767e605d222432de7f9e36fff4f09235b7dad5f52551c7501ab",
+  "import_queue_sha256_must_remain": "caed5d2d9aa1a07697d0a03f9f4143112156a1991aac56eda463fae59a04b4ef",
+  "import_round_must_remain": 1,
+  "manifest_sha256": "210ca275f57b15061f8bb380816dda1f442af651d7f39cfba215b18e5b9d7c91",
+  "n_rows": 8,
+  "note": "Correction prompt SHA is for audit only. Returned records that will later be merged for import must keep the original prompt_sha256, queue_sha256, and round=1.",
+  "original_complete_submission_sha256": "ac695b3144f050f4880c586181c5ef7d8197578ce72bbfed41cd8dae30f4ccb6",
+  "original_prompt_file": "grok_secondary.md",
+  "original_prompt_sha256": "bc63077108f79767e605d222432de7f9e36fff4f09235b7dad5f52551c7501ab",
+  "original_queue_sha256": "caed5d2d9aa1a07697d0a03f9f4143112156a1991aac56eda463fae59a04b4ef",
+  "purpose": "evidence_span_correction_only",
+  "reviewer": "grok_cursor_ask",
+  "row_keys": [
+    "cb9bc21d538cbadd3dcc636d27868fdf8047870e0b1060e97eeeef185f46be50",
+    "c8a8a572ba50adbd070151c2c15e95367204c9b372e67e204cad85be5d3a857d",
+    "7f5b61d77aa172a7489a3500015c6a85ac29945d351f62cc4fb19a9548094d33",
+    "b60fb8cbc781ba14ee947e20044d7f05df021d69aaf4bda773cccf3f2d42baa8",
+    "0c48556d2e3df6ca2130bdee4b0e848c1187693f8341dc85010abd3fbc970a88",
+    "d899c56ca321ae1a43f7e4f703b2a64235721d41f0e334ffcedd8edf56106812",
+    "3565bbc6249d979dc4ec1e65445c2ebecc7dda6883dc16512835b5a993d1c4dd",
+    "c669df15c3dcf896885c5f33c3c05a24e9a65cc19ed4649914653af0ff1852cb"
+  ],
+  "run": "v3_pilot42_reaudit_grok01",
+  "signed_by_agent": false
+}

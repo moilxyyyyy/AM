@@ -1,0 +1,36 @@
+[
+  {
+    "action_id": "REMOVE:1",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "path_index": 0,
+        "ref": "N:000010",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 238,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 238,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "24ce9372162f11408b1d4fc4923188ecfa543167f5cefcad6558a0ad2eb9f030",
+    "submission_line": 19,
+    "validation_error": "dialogue begin/end is out of range"
+  }
+]

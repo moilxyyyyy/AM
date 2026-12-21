@@ -1,0 +1,45 @@
+{
+  "n": 5,
+  "rows": [
+    {
+      "item": [
+        "User is working on survival endpoint sample size/event number calculations and comparing gsDesign vs rpact outputs under a specified log-rank design setup.",
+        "null",
+        "unknown"
+      ],
+      "uid": "8c48a6df565c3b5958d65181680fb7c154e57577d44895f3021da6fe6c95fe90"
+    },
+    {
+      "item": [
+        "Typically no one is at the user's apartment during daytime, causing delivery issues.",
+        "null",
+        "long_term"
+      ],
+      "uid": "b25fb3efcb9def5908a02482d7b068075474cec8c3c58706f58fd1f04b4cd71c"
+    },
+    {
+      "item": [
+        "Requests updates on available payment options for purchasing subscription services",
+        "null",
+        "unknown"
+      ],
+      "uid": "a49f51422aed06d70415e9e6efd321c0f65bddb25965b2a40b05d90d64318c45"
+    },
+    {
+      "item": [
+        "Repeated requests for structured personal/medical letter creation assistance",
+        "null",
+        "unknown"
+      ],
+      "uid": "71f55daf224bed7a0f66d46f71b53ecac518a823e181dda11d10a63a97d55e06"
+    },
+    {
+      "item": [
+        "최근 밤에 잠들기 어렵고 새벽에 휴대폰을 보며 시간을 보내는 경향이 있어 아침에 멍해진다.",
+        "null",
+        "short_term"
+      ],
+      "uid": "66ff30febb80bf1cf608a8fce952069253d9c4ed9f69bba0b0f71e9d3213ac6e"
+    }
+  ]
+}

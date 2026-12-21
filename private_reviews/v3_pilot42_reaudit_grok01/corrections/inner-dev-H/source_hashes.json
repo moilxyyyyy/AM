@@ -1,0 +1,16 @@
+{
+  "batch_id": "inner-dev-H",
+  "note": "Original queues, manifest, prompts, and complete submissions must remain unchanged.",
+  "review_protocol": "gmem-ai-gemini-grok-chatgpt-v2",
+  "run": "v3_pilot42_reaudit_grok01",
+  "sha256": {
+    "gemini.jsonl": "57c1a138966a936b2f7a2d9ed15cba86f7a0f5c1deb7935decc72bbeeca1bfd9",
+    "gemini_primary.md": "e395902412038e2722385acb9bbb4bb9d90cae16ad8d77c10a9f46c0f043e253",
+    "gemini_queue.jsonl": "1be5e9a454ac7bba89472f15a55717ca4799537452096c086bd95e56661a1fdc",
+    "grok.jsonl": "ac695b3144f050f4880c586181c5ef7d8197578ce72bbfed41cd8dae30f4ccb6",
+    "grok_queue.jsonl": "caed5d2d9aa1a07697d0a03f9f4143112156a1991aac56eda463fae59a04b4ef",
+    "grok_secondary.md": "bc63077108f79767e605d222432de7f9e36fff4f09235b7dad5f52551c7501ab",
+    "manifest.json": "210ca275f57b15061f8bb380816dda1f442af651d7f39cfba215b18e5b9d7c91",
+    "queue.jsonl": "1be5e9a454ac7bba89472f15a55717ca4799537452096c086bd95e56661a1fdc"
+  }
+}

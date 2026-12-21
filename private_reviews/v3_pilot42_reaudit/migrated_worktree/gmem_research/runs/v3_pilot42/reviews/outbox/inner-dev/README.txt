@@ -1,0 +1,1 @@
+Return one JSON object per row_key with decision YES/NO/UNCLEAR/CONFLICT, reason, support_paths, scope, dependency, reviewer, and round. A second reviewer is required for the locked double subset. This export is not a signed review.

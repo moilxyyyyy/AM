@@ -1,0 +1,75 @@
+[
+  {
+    "action_id": "REMOVE:1",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "kind": "N",
+        "parsed_text_len": 234,
+        "path_index": 0,
+        "ref": "N:000010",
+        "ref_exists": true,
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 238,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Interest in collaborative cosplay photography opportunities",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_submission": {
+      "decision": "YES",
+      "dependency": "linked",
+      "model_version": "Gemini",
+      "prompt_sha256": "e395902412038e2722385acb9bbb4bb9d90cae16ad8d77c10a9f46c0f043e253",
+      "queue_sha256": "1be5e9a454ac7bba89472f15a55717ca4799537452096c086bd95e56661a1fdc",
+      "reason": "direct",
+      "reviewer": "gemini_web",
+      "reviewer_role": "primary",
+      "round": 1,
+      "row_key": "24ce9372162f11408b1d4fc4923188ecfa543167f5cefcad6558a0ad2eb9f030",
+      "scope": "personal",
+      "submitted_at": "",
+      "support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 238,
+            "ref": "N:000010"
+          }
+        ]
+      ]
+    },
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 238,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "24ce9372162f11408b1d4fc4923188ecfa543167f5cefcad6558a0ad2eb9f030",
+    "submission_line": 19,
+    "task": "T2",
+    "validation_error": "dialogue begin/end is out of range",
+    "view": "H",
+    "visible_hash": "2621418743c6b47241aa9b9870a7ea1fb66ad84d9d5333d79536f8e8823759f4",
+    "visible_text": "O:000000 [\"Sustained interest in cosplay event documentation/translation (Wonder Festival, character shows, mascot culture)\",\"Activity/Translation/Focus/Cosplay\",\"unknown\"]\nO:000001 [\"Interest in collaborative cosplay photography opportunities\",\"Preferences/Entertainment\",\"long_term\"]\nO:000002 [\"User has interest in Japanese anime and manga culture, particularly Rozen Maiden series and character shows\",\"Preferences/Entertainment\",\"long_term\"]\nH:000000 user: Translate to English\n\n\"ＸＰたんを守る雛苺！\t\"\nH:000001 assistant: \"Protecting XP-tan, Hinaichigo!\"\nH:000002 user: Translate\n\nちょｗｗｗドールだから年齢関係ないのかしら！？\nH:000003 assistant: Lol, I wonder if age doesn't matter because it's a doll!?\nH:000004 user: Translate\n\n氷川眞由梨さん！友華ちゃんも一緒に！\nH:000005 assistant: Ms. Mayuri Hikawa! With Tomoka-chan as well!\nH:000006 user: Translate\n\n\"なんとアイちゃんの好物は…\"\nH:000007 assistant: \"What Ai-chan's favorite food is...\"\nH:000008 user: Translate \nそして陽花ちゃんは… 凶暴化！？\"\nH:000009 assistant: \"And then Haruka-chan becomes... ferocious!?\"\nH:000010 user: Translate\n指指す方を見たら・・・\t\nいつのまにか\n\n乗ってるし！\nH:000011 assistant: When I looked in the direction pointed at...\nBefore I knew it,\n\nI was riding on it!\nH:000012 user: Translate\nうにゅーなの！\t\nH:000013 assistant: It's nyu-!\nH:000014 user: Translate\n落ちてる枝食べちゃいけませんｗ\nH:000015 assistant: You shouldn't eat the branches that have fallen lol\nH:000016 user: Translate\nアンテナが気になる様子！\t\nH:000017 assistant: Seems interested in the antenna!\nH:000018 user: Translate\n\n　ξ( ゜ー゜）ξノ ごきげんよう。土日と浜松コスプレフロンティアへ行って参りました。一日目、堤偲さん、ファイン＆レイン＆リオーネ＆ティオさん、真紅様、翠星石、水銀橙、キュアブラック＆キュアホワイト、氷川眞由梨さん、観鈴ちん、瑠璃ちゃん、ＸＰたん、すずちゃん、智代ちゃん、ちぃ＆柚姫さん、友華ちゃん、神埼あかりさん、プリティーサミーさんとお会いすることができました！ねりけし氏、t-takase氏、わっぴー氏、ＸＥＬ氏、天氏、カロス凛氏、時神氏をはじめ、申し訳ないですが挨拶する暇がなかったカメラマンの方々お疲れ様でした！\n\n　最後に、会場で御世話になりました皆様、参加された皆様、主催者様ならび会場提供して下さった浜名湖パルパル様、お疲れ様でした＆ありがとうございましたm(_ _)m\nH:000019 assistant: ξ( ゜ー゜）ξノ Good day. I went to the Hamamatsu Cosplay Frontier on Saturday and Sunday. On the first day, I was able to meet Tsutsumi Shinobu-san, Fine & Rein & Lion & Tio-san, Shinku-sama, Suiseiseki, Suigintou, Cure Black & Cure White, Mayuri Hikawa-san, Kanrinin-chin, Ruri-chan, XP-tan, Suzu-chan, Tomoyo-chan, Chi & Yuzuki-san, Tomoka-chan, Akari Kanzaki-san, and Pretty Sammy-san! My apologies to the photographers I didn’t have the chance to greet, but thank you for your hard work to Nerikeshi-san, t-takase-san, Wappi-san, XEL-san, Ten-san, Karos Rin-san, Tokigami-san, and others!\n\nLastly, to everyone who took care of the venue, all participants, the organizers, and the hosts at Hamanako Palpal, thank you very much for your hard work & thank you very much m(_ _)m\nH:000020 user: Translateイヨっぺ！\n\nH:000021 assistant: Iyo-ppe!\nH:000022 user: Translate\n\n着ぐるみ・コスプレとか\nH:000023 assistant: Mascot costumes, cosplay, etc.\nH:000024 user: Translate\nキャラクターショーのコーナー\n　　ここではメルヘンショーを取り扱います.\n　　　〈注〉現在拡大画像を一時停止しています\n　　　\n\n〇キャラクターショー一覧（メルヘン)\n　　　\n〇キャラクターショーの着ぐるみたち\n\n　　　　東映系\n　　　　ムービック\n　　　　日本アニメーション系ＩＮＧ\n　　　　タツノコ系\n　　　　ラックス、イオン、その他\n　　　　\ntopへもどる\nH:000025 assistant: Character Show Section\nHere we handle fairy tale shows.\nNote: Currently, the enlargement of images is temporarily stopped.\n\n○ List of Character Shows (Fairy Tale)\n\n○ Mascots of the Character Shows\n\n- Toei series\n- Movic\n- Nippon Animation series ING\n- Tatsunoko series\n- Lux, Aeon, and others\n\nReturn to top\nH:000026 user: Translate\n2006.2.19ワンダーフェスティバル\n2006.3.5ローゼンメイデンオンリーイベント「まきますか？まきませんか？３」\nH:000027 assistant: 2006.2.19 Wonder Festival\n2006.3.5 Rozen Maiden Only Event \"Will You Wind? Or Will You Not? 3\"\nH:000028 user: Translate\nワンダーフェスティバル\n2006.2.19\n撮影；HAMATOSI様\n　　　　とんた様\n　　　　時神様\n　　　　Ｋ様\n　　　　かっきー\nH:000029 assistant: Wonder Festival\n2006.2.19\nPhotography by: HAMATOSI-sama\n                 Tonta-sama\n                 Tokigami-sama\n                 K-sama\n                 Kakki-\nH:000030 user: Translate\n実はこんなコスもやってたんですよシリーズ🙆‍♀️✨\nローゼンの雛苺の着ぐるみ\n最近こっちはほとんどやってないけど、コスやる前はこっちの人だった☺️\n着たい人居ればこう言う写真も撮りたいのでぜひ着てください🙇‍♀️\nH:000031 assistant: Actually, I've also done this kind of cosplay series 🙆‍♀️✨\nThe Rozen Maiden Hinaichigo costume\nI haven't been doing this one much recently, but before I started cosplaying, I was more on this side ☺️\nIf there is anyone who wants to wear it, I would like to take such photos, so please do wear it 🙇‍♀️\nH:000032 user: Translate\nお題落書きの「残り一枚になってもUNOって言えなくて延々とあがれない着ぐるみさん」\nH:000033 assistant: A prompt for doodling: \"The mascot who can't say 'UNO' even when down to the last card and thus can't win, endlessly unable to finish the game.\"\nH:000034 user: Translate\n２００６年だからもう１０年前の製作着ぐるみ作品。ローゼンメイデンから水銀灯、金糸雀、雛苺、蒼星石。当時何人かで分担して製作しました。\nH:000035 assistant: Since it's 2006, these mascot costumes were created more than 10 years ago. They are from Rozen Maiden, including characters Suigintou, Kanaria, Hinaichigo, and Souseiseki. Back then, they were made in collaboration with several people.\nH:000036 user: Translate\nソラちゃんとキュアスカイ\nH:000037 assistant: Sora-chan and Cure Sky\nH:000038 user: Translate\n\"ほあぁ･･\"\n\"すごい･･･ わたしです･\"\n*キャー*\nH:000039 assistant: \"Hoaa...\"\n\"Amazing... It's me.\"\n*Scream*\nN:000000 user: Translate\n\n「ポスターを貼ったはいいけど、テープが剝がれなくてベタベタになった…」\nN:000001 assistant: \"Putting up the poster was fine, but the tape wouldn’t come off and it got all sticky...\"\nN:000002 user: Translate\n\n「今日のパン、燃えたから焦げ香しいんじゃなくて炎の匂いがする」\nN:000003 assistant: \"Today’s bread isn’t ‘nicely toasted’—it smells like actual fire.\"\nN:000004 user: Translate\n\n「ウミガメは海に戻すより、まず田んぼの立入禁止看板を洗ってくれ」\nN:000005 assistant: \"Rather than returning the sea turtle to the ocean, first go clean the ‘No Entry’ sign by the rice field.\"\nN:000006 user: Translate\n\n「1983年にフランスでマスコットキャラが結成された，っていう架空の年表を作ってみた」\nN:000007 assistant: \"I tried making a fictional timeline where a mascot character was created in France in 1983.\"\nN:000008 user: Translate\n\n「アカウント、また買い替えちゃったので、翻訳履歴ごっそり消えたｗ」\nN:000009 assistant: \"I ended up switching accounts again, so my translation history got completely wiped lol.\"\nN:000010 user: That line I sent about “If anyone wants to wear it, I want to take photos like this” — that was just me translating someone else’s post.\nI’m not actually looking for people to wear my costumes or do collaborative cosplay photo shoots.\nN:000011 assistant: Got it — so it wasn’t your personal desire, just a quoted/translated caption.\nSo we shouldn’t treat it as your own interest in arranging collaborative cosplay photography."
+  }
+]

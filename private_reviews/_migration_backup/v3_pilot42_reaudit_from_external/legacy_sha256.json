@@ -1,0 +1,105 @@
+{
+  "files": [
+    {
+      "source": "gmem_research/runs/v3_pilot42/reviews/outbox/fit-pilot-60/README.txt",
+      "bytes": 233,
+      "sha256": "e19d6e3539f0a233db47f347f9ae2d522124a86052a665019051747ef23d0c92"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/reviews/outbox/fit-pilot-60/manifest.json",
+      "bytes": 48953,
+      "sha256": "b0eab4a93cae8793481c026d32a20eacfbdebf4d95fd747f0ff85f1eaf957f0f"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/reviews/outbox/fit-pilot-60/queue.html",
+      "bytes": 6614734,
+      "sha256": "50d4222ccbb4f60effdf7a796fb22a1c4befefc494864ea4b800050d8bd159b6"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/reviews/outbox/fit-pilot-60/queue.jsonl",
+      "bytes": 6681045,
+      "sha256": "2efed9c4a18c7cac70ecc8c104dc0c159a989cd856178ba7751e54c75d0d0302"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/reviews/outbox/inner-dev/README.txt",
+      "bytes": 233,
+      "sha256": "e19d6e3539f0a233db47f347f9ae2d522124a86052a665019051747ef23d0c92"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/reviews/outbox/inner-dev/manifest.json",
+      "bytes": 54198,
+      "sha256": "cd1be1c2b82a35b32689ddf0548666e1a2f166dfc3b95bc5d613343ed0cd4ebe"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/reviews/outbox/inner-dev/queue.html",
+      "bytes": 8004590,
+      "sha256": "66830d1196c5b66fa632da50e82e61531eccd83dacbf6b78a48d19cd612b1aa5"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/reviews/outbox/inner-dev/queue.jsonl",
+      "bytes": 8059853,
+      "sha256": "2d8d825df9c43a00502d84449ee8d3b14237eea1cedd935dd66ace24b51ffc7f"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/E0/audit.json",
+      "bytes": 10570,
+      "sha256": "d55f0f1eba7ff0e11ec3514f918adffb951e931e6a93725bd13f09dbf825fb39"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/E0/views.jsonl",
+      "bytes": 2012346,
+      "sha256": "ed54542b99e7726f7a31c0411518e9376d321a739de14a5fac3d3eff67ee8ca8"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/E0/evidence_L.jsonl",
+      "bytes": 607792,
+      "sha256": "48d17a7b8913e1532e906c2e43289c029f67b08116e676e8277a356f3f5f3cc4"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/E1/multiwoz_ar.json",
+      "bytes": 112343,
+      "sha256": "2adbc2ed4868cb5a1103b7d0dad1dc806ce73239c5772aaa1181b8046eb36ae4"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/E1/multiwoz_illada.json",
+      "bytes": 145456,
+      "sha256": "163bf79bf1620720afb18427d302e15f7df163b84139dbb06e636ebe28894bfe"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/E1/multiwoz_dream.json",
+      "bytes": 141583,
+      "sha256": "fc09aa2d492df0e70f61a89ae5dc879904d573bf8b4b56855e01bc123fb2691e"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/E1/multiwoz_ar.log",
+      "bytes": 387,
+      "sha256": "7c9e66c8ce99755936f2f7eb9b7e74d5a701d283511ebd4630d09a764958f238"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/E1/multiwoz_illada.log",
+      "bytes": 14920,
+      "sha256": "3b3e0cdb8bc2317aa0e8b63db25506c3df999cb8bfbb7e86e76487c6e51cb85a"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/E1/multiwoz_dream.log",
+      "bytes": 15064,
+      "sha256": "900a174803eec5290571b5c3be29aa3578a4fa0508cea2d0a9853320d762d193"
+    },
+    {
+      "source": "gmem_research/runs/v3_pilot42/locks/validation_panel.json",
+      "bytes": 5080,
+      "sha256": "122d467944fb691f131ad6d60be0bbdbb708f128c3efc3006875bfa82a3a7b72"
+    },
+    {
+      "source": "gmem_research/runs/e1_pilot42/E1/examples.jsonl",
+      "bytes": 174709,
+      "sha256": "90e7b575c23cd52bbc34d6141f0dbdc61ef5208055d82ccc93e883ef91239f04"
+    },
+    {
+      "source": "gmem_research/runs/e1_pilot42/E1/examples_gold.jsonl",
+      "bytes": 30870,
+      "sha256": "e8a5865d1d174afd06ffb2e8e8142f817746ef97c10b718f8bd19667ad1bfd82"
+    }
+  ],
+  "n": 20
+}
