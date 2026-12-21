@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from gmem.experiment.private_root import PrivateRootError, require_private_root
+from gmem.experiment.review import REVIEW_PROTOCOL, verify_imported_batch
 from gmem.manifests import write_json
 from gmem.report.g1_trace import check_lengths, load_json, sha256_file, verify_canvas_trace, verify_trace_hashes
 from gmem.types import Status
@@ -181,33 +182,47 @@ def decide_g0(run_dir: Path, config: dict | None = None) -> dict:
             views = _load_jsonl(views_path)
             accepted = {}
             pending_receipt = False
+            protocol_ok = True
             if not receipts:
                 pending_receipt = True
-            for receipt_path in receipts:
+            review_receipts = [path for path in receipts if path.name != "stage.json"]
+            if not review_receipts:
+                pending_receipt = True
+            for receipt_path in review_receipts:
                 receipt = _read(receipt_path) or {}
-                if receipt.get("status") != "IMPORTED":
-                    pending_receipt = True
-                ledger = private / "imported" / f"{receipt.get('batch_id')}.json"
-                if not ledger.is_file():
+                batch_id = receipt.get("batch_id") or receipt_path.stem
+                if receipt.get("review_protocol") != REVIEW_PROTOCOL:
+                    protocol_ok = False
                     pending_receipt = True
                     continue
-                payload = _read(ledger) or {}
-                accepted.update(payload.get("accepted") or {})
-            # Action membership is reconstructed only inside the private root.
+                verified = verify_imported_batch(config, private, run_dir, batch_id)
+                if not verified.get("ok"):
+                    pending_receipt = True
+                    continue
+                accepted.update(verified.get("accepted") or {})
             actions_by_view = {}
             outbox = private / "outbox"
             if outbox.is_dir():
                 for batch in outbox.iterdir():
-                    queue = batch / "queue.jsonl"
-                    if not queue.is_file():
+                    index_path = batch / "row_index.json"
+                    if not index_path.is_file():
+                        pending_receipt = True
                         continue
-                    for row in _load_jsonl(queue):
-                        actions_by_view.setdefault((row["uid"], row["view"]), []).append(row["row_key"])
-            if pending_receipt or not accepted:
+                    index = (_read(index_path) or {}).get("rows") or {}
+                    for key, meta in index.items():
+                        actions_by_view.setdefault((meta["uid"], meta["view"]), []).append(key)
+            label_null = audit.get("label_null_review") or {}
+            measured["label_null_status"] = label_null.get("status") or "PENDING"
+            measured["validation_semantic_status"] = "PENDING"
+            measured["e4_qa_status"] = "PENDING"
+            measured["review_protocol"] = REVIEW_PROTOCOL
+            if pending_receipt or not accepted or not protocol_ok:
                 reasons.append("S")
             else:
                 certified = _view_certified(views, accepted, actions_by_view)
                 review_complete = True
+            if measured["label_null_status"] != "PENDING":
+                reasons.append("label_null")
             measured["certified"] = certified
             measured["review_complete"] = review_complete
     else:
@@ -247,7 +262,7 @@ def decide_g0(run_dir: Path, config: dict | None = None) -> dict:
         },
         "resume_command": resume_g0(run_dir.name),
         "protocol": "gmem-3.0",
-        "note": "Pending human review is not a NO. Certified counts are independent source groups.",
+        "note": "Pending AI model review is not a NO. Certified counts are independent source groups. This gate is not human review.",
     }
     return _write_gate(run_dir, decision)
 

@@ -1,11 +1,17 @@
-"""Evidence review export and import. Raw packets stay in the project private_reviews root."""
+"""G0 evidence S review: Gemini primary, DeepSeek 20% double review, ChatGPT adjudication.
+
+Raw queues, packets, and submissions stay in the project private_reviews root.
+This workflow is AI model review, not human review or a human signature.
+"""
 
 from __future__ import annotations
 
 import hashlib
-import html
 import json
 import math
+import re
+import zipfile
+from datetime import datetime
 from pathlib import Path
 
 from gmem.experiment.private_root import PrivateRootError, require_private_root
@@ -13,39 +19,61 @@ from gmem.manifests import atomic_write, write_json
 from gmem.state.schema_v3 import plan_and_new
 from gmem.state.wire import dumps, dumps_sorted
 
+REVIEW_PROTOCOL = "gmem-ai-web-ensemble-v1"
+REVIEW_MODE = "ai_web_ensemble"
+VIEWS = ("D", "N", "H")
 DECISIONS = {"YES", "NO", "UNCLEAR", "CONFLICT"}
-NO_REASONS = {
-    "missing_ref",
-    "missing_change",
-    "missing_scope",
-    "missing_time",
-    "other",
-    "direct",
-    "reannotation",
-    "history_recovery",
+REASONS = {
+    "YES": {"direct", "contextual", "history_recovery", "no_change"},
+    "NO": {"missing_ref", "missing_change", "missing_scope", "missing_time", "other"},
+    "UNCLEAR": {
+        "ambiguous",
+        "insufficient_context",
+        "uncertain_scope",
+        "uncertain_time",
+        "uncertain_reference",
+        "reannotation",
+    },
+    "CONFLICT": {"explicit_contradiction", "annotation_conflict"},
 }
-FORBIDDEN_REVIEWERS = {"", "cursor", "model", "agent", "assistant", "gpt", "llm"}
-RECEIPT_KEYS = {
-    "batch_id",
-    "kind",
-    "split",
-    "row_count",
-    "decision_count",
-    "YES",
-    "NO",
-    "UNCLEAR",
-    "CONFLICT",
-    "double_review_complete",
-    "arbitration_pending",
-    "content_sha256",
-    "receipt_sha256",
-    "status",
-    "signed_by_agent",
+SCOPES = {"personal", "project", "unknown"}
+DEPENDENCIES = {"linked", "independent_same_subject", "unrelated", "unknown"}
+REVIEWERS = {
+    "gemini_web": {"role": "primary", "round": 1, "prompt": "gemini_primary.md", "queue": "gemini_queue.jsonl"},
+    "deepseek_web": {"role": "secondary", "round": 1, "prompt": "deepseek_secondary.md", "queue": "deepseek_queue.jsonl"},
+    "chatgpt_web": {"role": "adjudicator", "round": 2, "prompt": "chatgpt_adjudication.md", "queue": "queue.jsonl"},
 }
+PROMPT_FILES = {
+    "gemini_web": "gemini_primary.md",
+    "deepseek_web": "deepseek_secondary.md",
+    "chatgpt_web": "chatgpt_adjudication.md",
+}
+CANDIDATE_KEYS = ("decision", "reason", "support_paths", "scope", "dependency")
+PACKET_FORBIDDEN = {
+    "reviewer",
+    "reviewer_role",
+    "model_version",
+    "submitted_at",
+    "prompt_sha256",
+    "queue_sha256",
+    "packet_sha256",
+    "adjudication_note",
+    "round",
+}
+_REF_LINE = re.compile(r"^(O|D|H|N):(\d{6})(?: (.*))?$")
+_ACTION = re.compile(r"^(KEEP|REMOVE|ADD):(\d+)$")
 
 
 def sha_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def sha_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha_file(path: Path) -> str:
+    return sha_bytes(Path(path).read_bytes())
 
 
 def group_order(group_key: str, prefix: str) -> str:
@@ -56,8 +84,8 @@ def row_key(uid: str, view_hash: str, kind: str, action_id: str, round_id: int) 
     return sha_text(dumps([uid, view_hash, kind, action_id, round_id]))
 
 
-def signature(reviewer: str, submitted_at: str, content_sha256: str) -> str:
-    return sha_text(dumps([reviewer, submitted_at, content_sha256]))
+def view_batch_id(logical_batch_id: str, view: str) -> str:
+    return f"{logical_batch_id}-{view}"
 
 
 def actions_for(source: dict, gold_items: list, view_kind: str) -> list[dict]:
@@ -81,12 +109,35 @@ def actions_for(source: dict, gold_items: list, view_kind: str) -> list[dict]:
 
 def _visible_blocks(view: dict) -> str:
     parts = []
-    if view["O"]:
-        parts.append("O " + dumps(view["O"]))
+    for index, item in enumerate(view.get("O") or []):
+        parts.append(f"O:{index:06d} {dumps(item)}")
     for section in ("H", "N", "D"):
-        for turn in view[section]:
+        for turn in view.get(section) or []:
             parts.append(f"{turn['ref']} {turn['role']}: {turn['text']}")
     return "\n".join(parts) if parts else "(empty view)"
+
+
+def parse_visible_text(text: str) -> dict[str, dict]:
+    blocks: dict[str, dict] = {}
+    current = None
+    for line in (text or "").splitlines():
+        match = _REF_LINE.match(line)
+        if match:
+            kind, index, rest = match.group(1), match.group(2), match.group(3) or ""
+            ref = f"{kind}:{index}"
+            if kind == "O":
+                blocks[ref] = {"kind": "O", "role": None, "text": rest}
+                current = None
+            else:
+                if ": " in rest:
+                    role, body = rest.split(": ", 1)
+                else:
+                    role, body = "", rest
+                blocks[ref] = {"kind": kind, "role": role, "text": body}
+                current = ref
+        elif current is not None:
+            blocks[current]["text"] += "\n" + line
+    return blocks
 
 
 def double_subset(group_keys: list[str]) -> list[str]:
@@ -95,104 +146,258 @@ def double_subset(group_keys: list[str]) -> list[str]:
     return ordered[:take]
 
 
+def prompt_dir(config: dict | None = None) -> Path:
+    if config and (config.get("paths") or {}).get("package_root"):
+        return Path(config["paths"]["package_root"]) / "review_prompts"
+    return Path(__file__).resolve().parents[3] / "review_prompts"
+
+
+def prompt_hashes(config: dict | None = None) -> dict[str, str]:
+    root = prompt_dir(config)
+    hashes = {}
+    for reviewer, name in PROMPT_FILES.items():
+        path = root / name
+        if not path.is_file():
+            raise FileNotFoundError(f"review prompt missing: {path}")
+        hashes[reviewer] = sha_file(path)
+    return hashes
+
+
 def _roots(config: dict, run_name: str) -> Path:
     return require_private_root(config, run_name, create=True)
 
 
-def export_batch(config: dict, run_name: str, run_dir: Path, batch_id: str, rows: list[dict], split: str) -> dict:
+def _reviewer_row(row: dict, key: str) -> dict:
+    return {
+        "row_key": key,
+        "task": row["task"],
+        "view": row["view"],
+        "action_id": row["action_id"],
+        "item": row["item"],
+        "visible_text": row["visible_text"],
+        "visible_hash": row["visible_hash"],
+        "round": 1,
+    }
+
+
+def _write_jsonl(path: Path, rows: list[dict]) -> str:
+    text = "".join(dumps(row) + "\n" for row in rows)
+    atomic_write(path, text)
+    return sha_text(text)
+
+
+def _write_zip(path: Path, members: dict[str, bytes]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, payload in members.items():
+            archive.writestr(name, payload)
+    temporary.replace(path)
+
+
+def _zip_names(path: Path) -> list[str]:
+    with zipfile.ZipFile(path) as archive:
+        return sorted(archive.namelist())
+
+
+def export_view_batch(
+    config: dict,
+    run_name: str,
+    run_dir: Path,
+    logical_batch_id: str,
+    view: str,
+    rows: list[dict],
+    split: str,
+    logical_groups: list[str],
+    double_groups: list[str] | None = None,
+) -> dict:
+    if view not in VIEWS:
+        raise ValueError(f"unsupported review view: {view}")
+    if any(row.get("view") != view for row in rows):
+        raise ValueError("view batch contains mixed views")
     private = _roots(config, run_name)
+    batch_id = view_batch_id(logical_batch_id, view)
     outbox = private / "outbox" / batch_id
+    inbox = private / "inbox" / batch_id
     outbox.mkdir(parents=True, exist_ok=True)
-    jsonl_path = outbox / "queue.jsonl"
-    lines = []
-    html_rows = []
+    inbox.mkdir(parents=True, exist_ok=True)
+    locked = list(double_groups) if double_groups is not None else double_subset(logical_groups)
+    expected_lock = double_subset(logical_groups)
+    if locked != expected_lock:
+        raise ValueError("double_review_groups must match the logical-batch lock")
+    hashes = prompt_hashes(config)
+    queue_rows = []
     ordered = []
     row_groups = {}
+    row_index = {}
     for row in rows:
         key = row_key(row["uid"], row["visible_hash"], "evidence", row["action_id"], 1)
-        payload = {
-            "row_key": key,
-            "uid": row["uid"],
-            "group_key": row["group_key"],
-            "view": row["view"],
-            "visible_hash": row["visible_hash"],
-            "action_id": row["action_id"],
-            "item": row["item"],
-            "visible_text": row["visible_text"],
-            "round": 1,
-        }
-        lines.append(dumps(payload))
+        payload = _reviewer_row(row, key)
+        queue_rows.append(payload)
         ordered.append(key)
         row_groups[key] = row["group_key"]
-        item_text = "" if row["item"] is None else dumps(row["item"])
-        html_rows.append(
-            "<article><h2>"
-            + html.escape(row["action_id"])
-            + "</h2><pre>"
-            + html.escape(row["visible_text"])
-            + "</pre><p>待核查："
-            + html.escape(item_text)
-            + "</p><p>row_key "
-            + html.escape(key)
-            + "</p></article>"
-        )
-    atomic_write(jsonl_path, "\n".join(lines) + ("\n" if lines else ""))
-    page = (
-        "<!doctype html><html><head><meta charset='utf-8'><title>evidence review</title></head><body>"
-        "<p>只根据本页可见原文判断。不要参考模型输出。判定写入 inbox，不要在本页自动提交。</p>"
-        + "\n".join(html_rows)
-        + "</body></html>\n"
-    )
-    atomic_write(outbox / "queue.html", page)
-    atomic_write(
-        outbox / "README.txt",
-        "Return one JSON object per row_key with decision YES/NO/UNCLEAR/CONFLICT, "
-        "reason, support_paths, scope, dependency, reviewer, round, submitted_at, and signature. "
-        "A second reviewer is required for the locked double subset. "
-        "This export is not a signed review.\n",
-    )
-    content_sha = sha_text(jsonl_path.read_text(encoding="utf-8"))
-    groups = sorted({row["group_key"] for row in rows})
+        row_index[key] = {
+            "uid": row["uid"],
+            "group_key": row["group_key"],
+            "view": view,
+            "task": row["task"],
+            "action_id": row["action_id"],
+        }
+    deepseek_rows = [row for row in queue_rows if row_groups[row["row_key"]] in set(locked)]
+    queue_sha = _write_jsonl(outbox / "queue.jsonl", queue_rows)
+    gemini_sha = _write_jsonl(outbox / "gemini_queue.jsonl", queue_rows)
+    deepseek_sha = _write_jsonl(outbox / "deepseek_queue.jsonl", deepseek_rows)
+    if gemini_sha != queue_sha:
+        raise RuntimeError("gemini queue must match the full view queue")
+    view_groups = sorted({row["group_key"] for row in rows})
     manifest = {
+        "review_protocol": REVIEW_PROTOCOL,
+        "review_mode": REVIEW_MODE,
+        "logical_batch_id": logical_batch_id,
         "batch_id": batch_id,
         "kind": "evidence",
+        "view": view,
         "split": split,
         "ordered_row_keys": ordered,
-        "content_sha256": content_sha,
         "n_rows": len(ordered),
-        "double_review_groups": double_subset(groups),
-        "signed": False,
+        "n_groups": len(view_groups),
+        "n_logical_groups": len(set(logical_groups)),
+        "n_action_rows": len(ordered),
+        "n_source_groups": len(view_groups),
+        "double_review_groups": locked,
+        "n_double_review_groups": len(locked),
+        "n_double_review_rows": len(deepseek_rows),
+        "prompt_sha256": hashes,
+        "reviewer_queue_sha256": {
+            "gemini_web": gemini_sha,
+            "deepseek_web": deepseek_sha,
+            "chatgpt_web": queue_sha,
+        },
+        "content_sha256": queue_sha,
+        "reviewer_roles": {name: spec["role"] for name, spec in REVIEWERS.items()},
+        "signed_by_agent": False,
+        "human_signed": False,
     }
     write_json(outbox / "manifest.json", manifest)
-    # Private sidecar keeps the row_key to group map. The repository receipt does not.
     write_json(outbox / "row_groups.json", {"row_groups": row_groups})
-    receipt =public_receipt(batch_id, "evidence", split, manifest, status="PENDING")
+    write_json(outbox / "row_index.json", {"rows": row_index})
+    atomic_write(
+        outbox / "README.txt",
+        "G0 evidence S uses AI model review: Gemini primary on every row, "
+        "DeepSeek independent review on the locked 20% source groups, and "
+        "ChatGPT adjudication of that same subset. This export is not human "
+        "review, a human signature, or a human certification. Return gemini.jsonl "
+        "and deepseek.jsonl first. The ChatGPT packet is generated only after "
+        "those two submissions validate.\n",
+    )
+    prompt_root = prompt_dir(config)
+    manifest_bytes = (outbox / "manifest.json").read_bytes()
+    _write_zip(
+        outbox / "gemini.zip",
+        {
+            "gemini_queue.jsonl": (outbox / "gemini_queue.jsonl").read_bytes(),
+            "manifest.json": manifest_bytes,
+            "gemini_primary.md": (prompt_root / "gemini_primary.md").read_bytes(),
+        },
+    )
+    _write_zip(
+        outbox / "deepseek.zip",
+        {
+            "deepseek_queue.jsonl": (outbox / "deepseek_queue.jsonl").read_bytes(),
+            "manifest.json": manifest_bytes,
+            "deepseek_secondary.md": (prompt_root / "deepseek_secondary.md").read_bytes(),
+        },
+    )
+    packet = inbox / "chatgpt_packet.jsonl"
+    if packet.exists():
+        packet.unlink()
+    chatgpt_zip = outbox / "chatgpt.zip"
+    if chatgpt_zip.exists():
+        chatgpt_zip.unlink()
+    receipt = public_receipt(manifest, status="PENDING")
     write_receipt(run_dir, receipt)
     return receipt
 
 
-def public_receipt(batch_id, kind, split, manifest, status, counts=None, double_complete=0, arbitration_pending=0) -> dict:
-    counts = counts or {"YES": 0, "NO": 0, "UNCLEAR": 0, "CONFLICT": 0}
+def export_batch(config: dict, run_name: str, run_dir: Path, batch_id: str, rows: list[dict], split: str) -> dict:
+    """Export one logical batch as isolated D/N/H view sub-batches."""
+    logical_groups = sorted({row["group_key"] for row in rows})
+    locked = double_subset(logical_groups)
+    receipts = {}
+    for view in VIEWS:
+        view_rows = [row for row in rows if row.get("view") == view]
+        receipts[view] = export_view_batch(
+            config,
+            run_name,
+            run_dir,
+            batch_id,
+            view,
+            view_rows,
+            split,
+            logical_groups,
+            locked,
+        )
+    return receipts
+
+
+def _empty_counts() -> dict[str, int]:
+    return {"YES": 0, "NO": 0, "UNCLEAR": 0, "CONFLICT": 0}
+
+
+def public_receipt(
+    manifest: dict,
+    status: str,
+    counts: dict | None = None,
+    extra: dict | None = None,
+) -> dict:
+    counts = counts or _empty_counts()
+    required = {
+        "gemini_web": int(manifest.get("n_rows") or 0),
+        "deepseek_web": int(manifest.get("n_double_review_rows") or 0),
+        "chatgpt_web": int(manifest.get("n_double_review_rows") or 0),
+    }
     receipt = {
-        "batch_id": batch_id,
-        "kind": kind,
-        "split": split,
+        "batch_id": manifest.get("batch_id"),
+        "logical_batch_id": manifest.get("logical_batch_id"),
+        "kind": manifest.get("kind", "evidence"),
+        "split": manifest.get("split", "dev"),
+        "view": manifest.get("view"),
+        "review_protocol": REVIEW_PROTOCOL,
+        "review_mode": REVIEW_MODE,
         "row_count": manifest.get("n_rows", 0),
+        "n_action_rows": manifest.get("n_action_rows", manifest.get("n_rows", 0)),
+        "n_source_groups": manifest.get("n_source_groups", manifest.get("n_groups", 0)),
+        "n_double_review_groups": manifest.get("n_double_review_groups", 0),
+        "n_double_review_rows": manifest.get("n_double_review_rows", 0),
         "decision_count": sum(counts.values()),
         "YES": counts.get("YES", 0),
         "NO": counts.get("NO", 0),
         "UNCLEAR": counts.get("UNCLEAR", 0),
         "CONFLICT": counts.get("CONFLICT", 0),
-        "double_review_complete": double_complete,
-        "arbitration_pending": arbitration_pending,
+        "final_decision_counts": dict(counts),
+        "reviewer_counts": {"gemini_web": 0, "deepseek_web": 0, "chatgpt_web": 0},
+        "required_reviewer_counts": required,
+        "model_versions": {},
+        "prompt_sha256": manifest.get("prompt_sha256") or {},
+        "reviewer_queue_sha256": manifest.get("reviewer_queue_sha256") or {},
         "content_sha256": manifest.get("content_sha256"),
+        "chatgpt_packet_sha256": None,
+        "submission_sha256": {},
+        "gemini_deepseek_agree": 0,
+        "gemini_deepseek_disagree": 0,
+        "gemini_deepseek_kappa": None,
+        "gemini_deepseek_kappa_name": "Gemini-DeepSeek model-to-model agreement kappa",
+        "chatgpt_coverage": 0,
+        "chatgpt_changed": 0,
+        "double_review_complete": 0,
+        "arbitration_pending": required["chatgpt_web"],
         "status": status,
         "signed_by_agent": False,
+        "human_signed": False,
     }
-    receipt["receipt_sha256"] = sha_text(dumps_sorted({k: receipt[k] for k in receipt if k != "receipt_sha256"}))
-    extra = set(receipt) - RECEIPT_KEYS
     if extra:
-        raise RuntimeError(f"receipt contains forbidden keys: {sorted(extra)}")
+        receipt.update(extra)
+    receipt["receipt_sha256"] = sha_text(dumps_sorted({k: receipt[k] for k in receipt if k != "receipt_sha256"}))
     return receipt
 
 
@@ -200,7 +405,7 @@ def write_receipt(run_dir: Path, receipt: dict) -> None:
     write_json(Path(run_dir) / "review_receipts" / f"{receipt['batch_id']}.json", receipt)
 
 
-def _load_submission_rows(path: Path) -> list[dict]:
+def _load_jsonl(path: Path) -> list[dict]:
     rows = []
     with path.open(encoding="utf-8") as handle:
         for line in handle:
@@ -209,33 +414,260 @@ def _load_submission_rows(path: Path) -> list[dict]:
     return rows
 
 
-def _validate_row(row: dict, expected: set[str]) -> None:
+def _parse_submitted_at(value) -> datetime:
+    if not isinstance(value, str) or not value or "OPERATOR_FILL" in value:
+        raise ValueError("submitted_at is missing or still a placeholder")
+    text = value[:-1] + "+00:00" if value.endswith("Z") else value
+    try:
+        parsed = datetime.fromisoformat(text)
+    except ValueError as exc:
+        raise ValueError("submitted_at is not ISO-8601") from exc
+    if parsed.tzinfo is None:
+        raise ValueError("submitted_at must include a timezone")
+    return parsed
+
+
+def _model_version_ok(value) -> None:
+    if not isinstance(value, str) or not value.strip() or "OPERATOR_FILL" in value:
+        raise ValueError("model_version is missing or still a placeholder")
+
+
+def _validate_support_paths(row: dict, queue_row: dict) -> None:
+    paths = row.get("support_paths")
+    if not isinstance(paths, list):
+        raise ValueError("support_paths must be a list")
+    blocks = parse_visible_text(queue_row.get("visible_text") or "")
+    view = queue_row.get("view")
+    allowed_dialogue = {"D": {"D"}, "N": {"N"}, "H": {"H", "N"}}.get(view, set())
+    cited = []
+    for path in paths:
+        if not isinstance(path, list) or not path:
+            raise ValueError("support path must be a non-empty AND list")
+        for span in path:
+            if not isinstance(span, dict) or not isinstance(span.get("ref"), str):
+                raise ValueError("support span is missing ref")
+            ref = span["ref"]
+            block = blocks.get(ref)
+            if block is None:
+                raise ValueError("support ref is not visible in this view")
+            if block["kind"] == "O":
+                if "begin" in span or "end" in span:
+                    raise ValueError("O refs must not include begin/end")
+            else:
+                if block["kind"] not in allowed_dialogue:
+                    raise ValueError("support ref belongs to another view")
+                begin, end = span.get("begin"), span.get("end")
+                if not isinstance(begin, int) or not isinstance(end, int):
+                    raise ValueError("dialogue refs require integer begin/end")
+                text = block["text"]
+                if begin < 0 or end < begin or end > len(text):
+                    raise ValueError("dialogue begin/end is out of range")
+            cited.append(ref)
+    action_id = queue_row.get("action_id")
+    decision = row.get("decision")
+    if decision == "YES" and action_id != "NO_CHANGE" and not paths:
+        raise ValueError("YES requires a support path")
+    if decision == "YES" and action_id == "NO_CHANGE":
+        if row.get("reason") != "no_change":
+            raise ValueError("NO_CHANGE YES must use reason no_change")
+        if not (queue_row.get("visible_text") or "").strip():
+            raise ValueError("NO_CHANGE requires the complete visible view")
+    if decision == "YES" and action_id != "NO_CHANGE":
+        match = _ACTION.match(action_id or "")
+        if not match:
+            raise ValueError("action_id is not recognized")
+        kind, index = match.group(1), int(match.group(2))
+        refs = set(cited)
+        if kind in {"KEEP", "REMOVE"} and f"O:{index:06d}" not in refs:
+            raise ValueError("KEEP/REMOVE YES must cite the corresponding O item")
+        if kind == "REMOVE" and not any(ref[0] in {"D", "N", "H"} for ref in refs):
+            raise ValueError("REMOVE YES must cite current-view change evidence")
+        if kind == "ADD":
+            task = queue_row.get("task")
+            if view == "D" and not any(ref.startswith("D:") for ref in refs):
+                raise ValueError("T1/D ADD YES must cite D evidence")
+            if view == "N" and not any(ref.startswith("N:") for ref in refs):
+                raise ValueError("T2/N ADD YES must cite N evidence")
+            if view == "H":
+                has_n = any(ref.startswith("N:") for ref in refs)
+                has_h = any(ref.startswith("H:") for ref in refs)
+                if not has_n and not (has_h and row.get("reason") == "history_recovery"):
+                    raise ValueError("T2/H ADD YES must cite N or history_recovery H")
+            if view == "N" and any(ref.startswith("H:") for ref in refs):
+                raise ValueError("N must not cite H")
+            if task == "T1" and view != "D":
+                raise ValueError("T1 evidence review uses view D")
+
+
+def _validate_decision_row(
+    row: dict,
+    expected: set[str],
+    reviewer: str,
+    manifest: dict,
+    queue_by_key: dict[str, dict],
+    packet_sha: str | None = None,
+) -> None:
+    spec = REVIEWERS[reviewer]
     key = row.get("row_key")
     if key not in expected:
-        raise ValueError("unknown row_key")
+        raise ValueError("unknown or extra row_key")
     if row.get("decision") not in DECISIONS:
         raise ValueError("decision is not an allowed label")
-    reviewer = row.get("reviewer")
-    if not isinstance(reviewer, str) or reviewer.strip().casefold() in FORBIDDEN_REVIEWERS:
-        raise ValueError("reviewer identity is missing or not a human account")
-    if not isinstance(row.get("round"), int):
-        raise ValueError("round must be an integer")
-    if not isinstance(row.get("submitted_at"), str) or not row["submitted_at"]:
-        raise ValueError("submitted_at is missing")
-    if not isinstance(row.get("support_paths"), list):
-        raise ValueError("support_paths must be a list")
-    if row.get("scope") in (None, ""):
-        raise ValueError("scope is missing")
-    if row.get("dependency") not in {"linked", "independent_same_subject", "unrelated", "unknown"}:
+    if row.get("reason") not in REASONS[row["decision"]]:
+        raise ValueError("reason is not allowed for this decision")
+    if row.get("reviewer") != reviewer:
+        raise ValueError("reviewer ID does not match the required model role")
+    if row.get("reviewer_role") != spec["role"]:
+        raise ValueError("reviewer_role does not match the required model role")
+    if row.get("round") != spec["round"]:
+        raise ValueError("round does not match the required model role")
+    _model_version_ok(row.get("model_version"))
+    _parse_submitted_at(row.get("submitted_at"))
+    if row.get("scope") not in SCOPES:
+        raise ValueError("scope is not an allowed label")
+    if row.get("dependency") not in DEPENDENCIES:
         raise ValueError("dependency is not an allowed label")
-    if row.get("decision") == "NO" and row.get("reason") not in NO_REASONS:
-        raise ValueError("NO decision is missing an allowed reason")
-    content = sha_text(dumps_sorted({k: row[k] for k in row if k != "signature"}))
-    expected_sig = signature(reviewer, row["submitted_at"], content)
-    if row.get("signature") != expected_sig:
-        raise ValueError("signature mismatch")
-    if row.get("decision") == "YES" and not row.get("support_paths") and row.get("action_id") != "NO_CHANGE":
-        raise ValueError("YES requires a support path")
+    if row.get("prompt_sha256") != (manifest.get("prompt_sha256") or {}).get(reviewer):
+        raise ValueError("prompt SHA mismatch")
+    if row.get("queue_sha256") != (manifest.get("reviewer_queue_sha256") or {}).get(reviewer):
+        raise ValueError("queue SHA mismatch")
+    if reviewer == "chatgpt_web":
+        if not packet_sha or row.get("packet_sha256") != packet_sha:
+            raise ValueError("packet SHA mismatch")
+        note = row.get("adjudication_note")
+        if not isinstance(note, str) or not note.strip():
+            raise ValueError("ChatGPT adjudication_note is required")
+    _validate_support_paths(row, queue_by_key[key])
+
+
+def _index_submission(rows: list[dict], expected: set[str], reviewer: str, manifest: dict, queue_by_key: dict, packet_sha=None) -> dict[str, dict]:
+    indexed = {}
+    for row in rows:
+        _validate_decision_row(row, expected, reviewer, manifest, queue_by_key, packet_sha)
+        key = row["row_key"]
+        if key in indexed:
+            raise ValueError("duplicate row_key")
+        indexed[key] = row
+    missing = expected - set(indexed)
+    extra = set(indexed) - expected
+    if extra:
+        raise ValueError("extra row_key")
+    if missing:
+        raise ValueError("missing row_key")
+    return indexed
+
+
+def _candidate(row: dict) -> dict:
+    return {key: row.get(key) for key in CANDIDATE_KEYS}
+
+
+def _ab_order(row_key_value: str) -> tuple[str, str]:
+    digest = sha_text(row_key_value)
+    if int(digest[-1], 16) % 2 == 0:
+        return "gemini", "deepseek"
+    return "deepseek", "gemini"
+
+
+def build_chatgpt_packet(queue_rows: list[dict], gemini: dict[str, dict], deepseek: dict[str, dict], double_keys: list[str]) -> list[dict]:
+    queue_by_key = {row["row_key"]: row for row in queue_rows}
+    packet = []
+    for key in double_keys:
+        source = queue_by_key[key]
+        first, second = _ab_order(key)
+        mapped = {"gemini": gemini[key], "deepseek": deepseek[key]}
+        packet.append(
+            {
+                "row_key": source["row_key"],
+                "task": source["task"],
+                "view": source["view"],
+                "action_id": source["action_id"],
+                "item": source["item"],
+                "visible_text": source["visible_text"],
+                "visible_hash": source["visible_hash"],
+                "candidate_A": _candidate(mapped[first]),
+                "candidate_B": _candidate(mapped[second]),
+            }
+        )
+    return packet
+
+
+def _assert_packet_anonymous(packet: list[dict]) -> None:
+    for row in packet:
+        blob = dumps(row)
+        for token in ("gemini_web", "deepseek_web", "chatgpt_web", "reviewer_role", "model_version", "submitted_at"):
+            if token in blob:
+                raise ValueError("ChatGPT packet leaked reviewer identity")
+        for side in ("candidate_A", "candidate_B"):
+            candidate = row.get(side) or {}
+            if set(candidate) - set(CANDIDATE_KEYS):
+                raise ValueError("ChatGPT candidate contains forbidden fields")
+            if PACKET_FORBIDDEN & set(candidate):
+                raise ValueError("ChatGPT candidate contains identity fields")
+
+
+def _cohen_kappa(pairs: list[tuple[str, str]]) -> float | None:
+    if not pairs:
+        return None
+    labels = sorted(DECISIONS)
+    total = len(pairs)
+    observed = sum(1 for left, right in pairs if left == right) / total
+    left_counts = {label: 0 for label in labels}
+    right_counts = {label: 0 for label in labels}
+    for left, right in pairs:
+        left_counts[left] += 1
+        right_counts[right] += 1
+    expected = sum((left_counts[label] / total) * (right_counts[label] / total) for label in labels)
+    if expected == 1:
+        return 1.0 if observed == 1 else 0.0
+    return (observed - expected) / (1 - expected)
+
+
+def _clustered_agreement(pairs_by_group: dict[str, list[tuple[str, str]]]) -> dict:
+    group_rates = []
+    for group, pairs in sorted(pairs_by_group.items()):
+        if not pairs:
+            continue
+        group_rates.append(sum(1 for left, right in pairs if left == right) / len(pairs))
+    if not group_rates:
+        return {"n_groups": 0, "mean_group_agreement": None}
+    return {
+        "n_groups": len(group_rates),
+        "mean_group_agreement": sum(group_rates) / len(group_rates),
+    }
+
+
+def _current_prompt_hashes(config: dict) -> dict[str, str]:
+    return prompt_hashes(config)
+
+
+def _verify_export_hashes(config: dict, outbox: Path, manifest: dict) -> None:
+    current = _current_prompt_hashes(config)
+    if current != manifest.get("prompt_sha256"):
+        raise ValueError("prompt files changed after export")
+    queue = outbox / "queue.jsonl"
+    gemini_queue = outbox / "gemini_queue.jsonl"
+    deepseek_queue = outbox / "deepseek_queue.jsonl"
+    if sha_file(queue) != manifest.get("content_sha256"):
+        raise ValueError("outbox content hash mismatch")
+    expected = manifest.get("reviewer_queue_sha256") or {}
+    if sha_file(gemini_queue) != expected.get("gemini_web"):
+        raise ValueError("gemini queue hash mismatch")
+    if sha_file(deepseek_queue) != expected.get("deepseek_web"):
+        raise ValueError("deepseek queue hash mismatch")
+    if sha_file(queue) != expected.get("chatgpt_web"):
+        raise ValueError("chatgpt queue hash mismatch")
+
+
+def _write_chatgpt_zip(config: dict, outbox: Path, inbox: Path) -> None:
+    prompt_root = prompt_dir(config)
+    _write_zip(
+        outbox / "chatgpt.zip",
+        {
+            "chatgpt_packet.jsonl": (inbox / "chatgpt_packet.jsonl").read_bytes(),
+            "manifest.json": (outbox / "manifest.json").read_bytes(),
+            "chatgpt_adjudication.md": (prompt_root / "chatgpt_adjudication.md").read_bytes(),
+        },
+    )
 
 
 def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> dict:
@@ -246,83 +678,235 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
     if not manifest_path.is_file():
         raise PrivateRootError("outbox manifest is absent")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    queue = outbox / "queue.jsonl"
-    if sha_text(queue.read_text(encoding="utf-8")) != manifest.get("content_sha256"):
-        raise ValueError("outbox content hash mismatch")
-    submission = inbox / "decisions.jsonl"
-    if not submission.is_file():
-        receipt =public_receipt(batch_id, manifest.get("kind", "evidence"), manifest.get("split", "dev"), manifest, "PENDING")
-        write_receipt(run_dir, receipt)
-        return receipt
-    expected = set(manifest["ordered_row_keys"])
+    if manifest.get("review_protocol") != REVIEW_PROTOCOL:
+        raise ValueError("old or unknown review protocol cannot be imported")
+    _verify_export_hashes(config, outbox, manifest)
+    queue_rows = _load_jsonl(outbox / "queue.jsonl")
+    queue_by_key = {row["row_key"]: row for row in queue_rows}
+    expected = list(manifest["ordered_row_keys"])
+    expected_set = set(expected)
     row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
     double_groups = set(manifest.get("double_review_groups") or [])
-    grouped: dict[str, list[dict]] = {}
-    seen_pairs = set()
-    for row in _load_submission_rows(submission):
-        _validate_row(row, expected)
-        pair = (row["row_key"], row["reviewer"], row["round"])
-        if pair in seen_pairs:
-            raise ValueError("duplicate submission")
-        seen_pairs.add(pair)
-        grouped.setdefault(row["row_key"], []).append(row)
-    missing = sorted(expected - set(grouped))
-    counts = {"YES": 0, "NO": 0, "UNCLEAR": 0, "CONFLICT": 0}
-    double_complete = 0
-    arbitration_pending = 0
-    accepted = {}
-    pending = bool(missing)
-    for key in manifest["ordered_row_keys"]:
-        rows = grouped.get(key) or []
-        primary = [row for row in rows if row.get("round") == 1]
-        reviewers = {row["reviewer"] for row in primary}
-        needs_double = row_groups.get(key) in double_groups
-        if needs_double:
-            if len(reviewers) < 2:
-                pending = True
-                continue
-            decisions = {row["decision"] for row in primary}
-            if len(decisions) > 1:
-                arbiters = [row for row in rows if row.get("round") == 2]
-                arb_reviewers = {row["reviewer"] for row in arbiters}
-                if not arbiters or arb_reviewers & reviewers or len(arb_reviewers) != 1:
-                    arbitration_pending += 1
-                    pending = True
-                    continue
-                accepted[key] = arbiters[0]["decision"]
-            else:
-                accepted[key] = primary[0]["decision"]
-            double_complete += 1
-        else:
-            if not primary:
-                pending = True
-                continue
-            if len(reviewers) != 1 and len({row["decision"] for row in primary}) > 1:
-                pending = True
-                continue
-            accepted[key] = primary[0]["decision"]
-        counts[accepted[key]] += 1
-    status = "PENDING" if pending or len(accepted) != len(expected) else "IMPORTED"
-    # Automatic localization never upgrades a decision. Imported labels stay as submitted.
-    private_ledger = private / "imported" / f"{batch_id}.json"
+    double_keys = [key for key in expected if row_groups.get(key) in double_groups]
+    gemini_path = inbox / "gemini.jsonl"
+    deepseek_path = inbox / "deepseek.jsonl"
+    chatgpt_path = inbox / "chatgpt.jsonl"
+    packet_path = inbox / "chatgpt_packet.jsonl"
+    pending_receipt = public_receipt(manifest, "PENDING")
+    gemini = {}
+    deepseek = {}
+    if gemini_path.is_file():
+        gemini = _index_submission(_load_jsonl(gemini_path), expected_set, "gemini_web", manifest, queue_by_key)
+    if deepseek_path.is_file():
+        deepseek = _index_submission(_load_jsonl(deepseek_path), set(double_keys), "deepseek_web", manifest, queue_by_key)
+    if not gemini_path.is_file() or (double_keys and not deepseek_path.is_file()):
+        write_receipt(run_dir, pending_receipt)
+        _write_pending_ledger(private, batch_id, manifest)
+        return pending_receipt
+    packet_rows = build_chatgpt_packet(queue_rows, gemini, deepseek, double_keys)
+    _assert_packet_anonymous(packet_rows)
+    packet_sha = _write_jsonl(packet_path, packet_rows)
     write_json(
-        private_ledger,
+        inbox / "chatgpt_packet_meta.json",
         {
             "batch_id": batch_id,
-            "status": status,
-            "accepted": accepted,
-            "signed_by_agent": False,
+            "chatgpt_packet_sha256": packet_sha,
+            "n_rows": len(packet_rows),
+            "review_protocol": REVIEW_PROTOCOL,
         },
     )
-    receipt =public_receipt(
-        batch_id,
-        manifest.get("kind", "evidence"),
-        manifest.get("split", "dev"),
-        manifest,
-        status,
-        counts=counts,
-        double_complete=double_complete,
-        arbitration_pending=arbitration_pending,
-    )
+    _write_chatgpt_zip(config, outbox, inbox)
+    if double_keys and not chatgpt_path.is_file():
+        extra = {
+            "reviewer_counts": {
+                "gemini_web": len(gemini),
+                "deepseek_web": len(deepseek),
+                "chatgpt_web": 0,
+            },
+            "model_versions": {
+                "gemini_web": sorted({row["model_version"] for row in gemini.values()}),
+                "deepseek_web": sorted({row["model_version"] for row in deepseek.values()}),
+            },
+            "chatgpt_packet_sha256": packet_sha,
+            "submission_sha256": {
+                "gemini.jsonl": sha_file(gemini_path),
+                "deepseek.jsonl": sha_file(deepseek_path) if deepseek_path.is_file() else None,
+            },
+            "arbitration_pending": len(double_keys),
+        }
+        receipt = public_receipt(manifest, "PENDING", extra=extra)
+        write_receipt(run_dir, receipt)
+        _write_pending_ledger(private, batch_id, manifest, extra={"chatgpt_packet_sha256": packet_sha})
+        return receipt
+    chatgpt_rows = _load_jsonl(chatgpt_path) if chatgpt_path.is_file() else []
+    chatgpt = _index_submission(chatgpt_rows, set(double_keys), "chatgpt_web", manifest, queue_by_key, packet_sha)
+    accepted = {}
+    row_audit = {}
+    counts = _empty_counts()
+    pairs = []
+    pairs_by_group: dict[str, list[tuple[str, str]]] = {}
+    changed = 0
+    for key in expected:
+        gemini_row = gemini[key]
+        if key in double_keys:
+            deepseek_row = deepseek[key]
+            chatgpt_row = chatgpt[key]
+            accepted[key] = chatgpt_row["decision"]
+            pairs.append((gemini_row["decision"], deepseek_row["decision"]))
+            group = row_groups[key]
+            pairs_by_group.setdefault(group, []).append((gemini_row["decision"], deepseek_row["decision"]))
+            if chatgpt_row["decision"] != gemini_row["decision"]:
+                changed += 1
+            row_audit[key] = {
+                "gemini": gemini_row["decision"],
+                "deepseek": deepseek_row["decision"],
+                "chatgpt": chatgpt_row["decision"],
+                "final": chatgpt_row["decision"],
+                "double_review": True,
+            }
+        else:
+            accepted[key] = gemini_row["decision"]
+            row_audit[key] = {
+                "gemini": gemini_row["decision"],
+                "final": gemini_row["decision"],
+                "double_review": False,
+            }
+        counts[accepted[key]] += 1
+    agree = sum(1 for left, right in pairs if left == right)
+    disagree = len(pairs) - agree
+    extra = {
+        "reviewer_counts": {
+            "gemini_web": len(gemini),
+            "deepseek_web": len(deepseek),
+            "chatgpt_web": len(chatgpt),
+        },
+        "model_versions": {
+            "gemini_web": sorted({row["model_version"] for row in gemini.values()}),
+            "deepseek_web": sorted({row["model_version"] for row in deepseek.values()}),
+            "chatgpt_web": sorted({row["model_version"] for row in chatgpt.values()}),
+        },
+        "chatgpt_packet_sha256": packet_sha,
+        "submission_sha256": {
+            "gemini.jsonl": sha_file(gemini_path),
+            "deepseek.jsonl": sha_file(deepseek_path) if deepseek_path.is_file() else None,
+            "chatgpt.jsonl": sha_file(chatgpt_path) if chatgpt_path.is_file() else None,
+        },
+        "gemini_deepseek_agree": agree,
+        "gemini_deepseek_disagree": disagree,
+        "gemini_deepseek_kappa": _cohen_kappa(pairs),
+        "gemini_deepseek_clustered": _clustered_agreement(pairs_by_group),
+        "chatgpt_coverage": len(chatgpt),
+        "chatgpt_changed": changed,
+        "double_review_complete": len(double_keys),
+        "arbitration_pending": 0,
+    }
+    status = "IMPORTED" if len(accepted) == len(expected) else "PENDING"
+    ledger = {
+        "batch_id": batch_id,
+        "logical_batch_id": manifest.get("logical_batch_id"),
+        "view": manifest.get("view"),
+        "review_protocol": REVIEW_PROTOCOL,
+        "review_mode": REVIEW_MODE,
+        "status": status,
+        "accepted": accepted,
+        "row_audit": row_audit,
+        "final_decision_counts": counts,
+        "reviewer_counts": extra["reviewer_counts"],
+        "required_reviewer_counts": pending_receipt["required_reviewer_counts"],
+        "model_versions": extra["model_versions"],
+        "prompt_sha256": manifest.get("prompt_sha256"),
+        "reviewer_queue_sha256": manifest.get("reviewer_queue_sha256"),
+        "content_sha256": manifest.get("content_sha256"),
+        "chatgpt_packet_sha256": packet_sha,
+        "submission_sha256": extra["submission_sha256"],
+        "gemini_deepseek_agree": agree,
+        "gemini_deepseek_disagree": disagree,
+        "gemini_deepseek_kappa": extra["gemini_deepseek_kappa"],
+        "gemini_deepseek_kappa_name": "Gemini-DeepSeek model-to-model agreement kappa",
+        "chatgpt_coverage": extra["chatgpt_coverage"],
+        "chatgpt_changed": changed,
+        "n_action_rows": manifest.get("n_action_rows"),
+        "n_source_groups": manifest.get("n_source_groups"),
+        "signed_by_agent": False,
+        "human_signed": False,
+    }
+    write_json(private / "imported" / f"{batch_id}.json", ledger)
+    receipt = public_receipt(manifest, status, counts=counts, extra=extra)
     write_receipt(run_dir, receipt)
     return receipt
+
+
+def _write_pending_ledger(private: Path, batch_id: str, manifest: dict, extra: dict | None = None) -> None:
+    payload = {
+        "batch_id": batch_id,
+        "review_protocol": REVIEW_PROTOCOL,
+        "review_mode": REVIEW_MODE,
+        "status": "PENDING",
+        "accepted": {},
+        "signed_by_agent": False,
+        "human_signed": False,
+    }
+    if extra:
+        payload.update(extra)
+    write_json(private / "imported" / f"{batch_id}.json", payload)
+
+
+def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: str) -> dict:
+    """Recompute whether a view batch can contribute accepted S labels."""
+    result = {"ok": False, "accepted": {}, "reason": "missing"}
+    receipt_path = Path(run_dir) / "review_receipts" / f"{batch_id}.json"
+    outbox = private / "outbox" / batch_id
+    ledger_path = private / "imported" / f"{batch_id}.json"
+    manifest_path = outbox / "manifest.json"
+    if not receipt_path.is_file() or not manifest_path.is_file() or not ledger_path.is_file():
+        result["reason"] = "missing_artifact"
+        return result
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    if receipt.get("review_protocol") != REVIEW_PROTOCOL or manifest.get("review_protocol") != REVIEW_PROTOCOL:
+        result["reason"] = "old_protocol"
+        return result
+    if ledger.get("review_protocol") != REVIEW_PROTOCOL:
+        result["reason"] = "old_protocol"
+        return result
+    if receipt.get("status") != "IMPORTED" or ledger.get("status") != "IMPORTED":
+        result["reason"] = "pending"
+        return result
+    try:
+        _verify_export_hashes(config, outbox, manifest)
+    except ValueError as exc:
+        result["reason"] = str(exc)
+        return result
+    if receipt.get("content_sha256") != manifest.get("content_sha256"):
+        result["reason"] = "receipt_hash"
+        return result
+    if ledger.get("content_sha256") != manifest.get("content_sha256"):
+        result["reason"] = "ledger_hash"
+        return result
+    if receipt.get("reviewer_counts") != receipt.get("required_reviewer_counts"):
+        result["reason"] = "reviewer_counts"
+        return result
+    if ledger.get("reviewer_counts") != ledger.get("required_reviewer_counts"):
+        result["reason"] = "ledger_reviewer_counts"
+        return result
+    if receipt.get("signed_by_agent") is not False or receipt.get("human_signed") is not False:
+        result["reason"] = "signature_claim"
+        return result
+    accepted = ledger.get("accepted") or {}
+    expected = set(manifest.get("ordered_row_keys") or [])
+    if set(accepted) != expected:
+        result["reason"] = "coverage"
+        return result
+    if any(value not in DECISIONS for value in accepted.values()):
+        result["reason"] = "invalid_decision"
+        return result
+    packet = private / "inbox" / batch_id / "chatgpt_packet.jsonl"
+    if manifest.get("n_double_review_rows") and not packet.is_file():
+        result["reason"] = "packet_missing"
+        return result
+    if packet.is_file() and ledger.get("chatgpt_packet_sha256") != sha_file(packet):
+        result["reason"] = "packet_hash"
+        return result
+    result.update({"ok": True, "accepted": accepted, "reason": "ok", "manifest": manifest})
+    return result

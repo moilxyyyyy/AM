@@ -87,3 +87,17 @@ runtime:
   external_gpu_hours: null
 allow_external_api: false
 allow_test_tuning: false
+review:
+  protocol: gmem-ai-web-ensemble-v1
+  mode: ai_web_ensemble
+  allow_model_api: false
+  reviewers:
+    gemini_web:
+      role: primary
+      round: 1
+    deepseek_web:
+      role: secondary
+      round: 1
+    chatgpt_web:
+      role: adjudicator
+      round: 2

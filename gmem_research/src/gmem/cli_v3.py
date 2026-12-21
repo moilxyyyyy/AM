@@ -13,7 +13,15 @@ import yaml
 from gmem.datasets.alps_v3 import load_gold, load_inputs, load_split_lock
 from gmem.experiment.e0_v3 import run_audit
 from gmem.experiment.private_root import PrivateRootError, require_private_root
-from gmem.experiment.review import actions_for, export_batch, group_order, import_batch
+from gmem.experiment.review import (
+    VIEWS,
+    actions_for,
+    double_subset,
+    export_view_batch,
+    group_order,
+    import_batch,
+    view_batch_id,
+)
 from gmem.manifests import write_json
 from gmem.models.common import cuda_available
 from gmem.report.decision_v3 import decide_g0, decide_g1
@@ -221,6 +229,7 @@ def review(config: dict, run_dir: Path, kind: str, split: str, action: str) -> i
                 {
                     "uid": source["uid"],
                     "group_key": source["group_key"],
+                    "task": source["task"],
                     "view": view_row["kind"],
                     "visible_hash": view_row["visible_hash"],
                     "action_id": action_row["action_id"],
@@ -228,10 +237,35 @@ def review(config: dict, run_dir: Path, kind: str, split: str, action: str) -> i
                     "visible_text": text,
                 }
             )
+    logical_groups = {
+        "fit-pilot-60": list(fit_groups[:60]),
+        "inner-dev": sorted(inner_groups),
+    }
     receipts = {}
-    for batch_id, rows in batches.items():
-        receipts[batch_id] = export_batch(config, run_dir.name, run_dir, batch_id, rows, split)
-    print(json.dumps({"exported": {key: value["row_count"] for key, value in receipts.items()}, "skipped": skipped, "signed_by_agent": False}, indent=2))
+    exported = {}
+    for logical_id, rows in batches.items():
+        locked = double_subset(logical_groups[logical_id])
+        for view in VIEWS:
+            view_rows = [row for row in rows if row["view"] == view]
+            batch_id = view_batch_id(logical_id, view)
+            receipts[batch_id] = export_view_batch(
+                config,
+                run_dir.name,
+                run_dir,
+                logical_id,
+                view,
+                view_rows,
+                split,
+                logical_groups[logical_id],
+                locked,
+            )
+            exported[batch_id] = {
+                "row_count": receipts[batch_id]["row_count"],
+                "n_source_groups": receipts[batch_id]["n_source_groups"],
+                "n_double_review_groups": receipts[batch_id]["n_double_review_groups"],
+                "n_double_review_rows": receipts[batch_id]["n_double_review_rows"],
+            }
+    print(json.dumps({"exported": exported, "skipped": skipped, "signed_by_agent": False, "human_signed": False}, indent=2))
     return ExitCode.OK
 
 

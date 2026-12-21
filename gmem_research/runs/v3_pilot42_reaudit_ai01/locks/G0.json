@@ -1,0 +1,74 @@
+{
+  "artifact_sha256": {
+    "E0/audit.json": "5399ba4802b6aa6de50687c6bc3cdfe0a3e520cd332643686e55ad759e87fc1d",
+    "review_receipts/fit-pilot-60-D.json": "872eb67ec443e706529bdcaafa4a7ec7fb3fbd2e9f8f0b003377b16a650a446a",
+    "review_receipts/fit-pilot-60-H.json": "563a9ec14aa204455ee53ce8b15e3244e862570d6b603144d2892e3f120b9c9d",
+    "review_receipts/fit-pilot-60-N.json": "c99c040b5683fb9634d79557a400b52d647769657d23a7288900152c4531d420",
+    "review_receipts/inner-dev-D.json": "02d3d3604562df3507c3c3cfbcc60645808fe6863cfa198cf2fca73c14072035",
+    "review_receipts/inner-dev-H.json": "98f3f72bffeb5e3c11c069ed5aff03efdf6bb47ea47b6f8eb18c196a2b371dc9",
+    "review_receipts/inner-dev-N.json": "63ece81bd173aae550d18f00ffbb37a964cadb5088270e5a271802d61a67ff11"
+  },
+  "artifacts": [
+    "E0/audit.json",
+    "review_receipts/"
+  ],
+  "denominators": {
+    "dev_t2": 454,
+    "fit_t1": 385,
+    "fit_t2": 385,
+    "inner_dev": 69
+  },
+  "gate": "G0",
+  "input_sha256": {
+    "dev_t1_input": "acff03a053f507bf6a65c804a24507b8a50b58bc2cf48024b1cf4723e1d75a37",
+    "dev_t1_reference": "270a3605b947fe9c0970a4db3d861e864b7a65ad5ca1a32e1426b7f8a26d517a",
+    "dev_t2_input": "552373af949e6799143c35f8ed3720dbe640ef8da1d34a5d8104df3e80b89d5a",
+    "dev_t2_reference": "7715db9e88b5e02291c142cb11a22b1f2d41ca72fad5d295b28abb5c2c5238c9",
+    "oracle_code": "00ccda37cb3e7065155a38f982273ff6d5cd2bce65dc205ceacd7ea69409f3dd",
+    "split_lock": "edfd4d15b5316ec0275739dd36cb0ba5770180ecc030b78d784f813279b98c09"
+  },
+  "measured": {
+    "I_status": "DONE",
+    "certified": {
+      "D": 0,
+      "NH_pair": 0,
+      "T2_N": 0,
+      "T2_N_multi": 0,
+      "inner_T2_N_multi": 0
+    },
+    "e4_qa_status": "PENDING",
+    "fit_unrepresentable": {
+      "T1": 0.05454545454545454,
+      "T2": 0.0025974025974025974
+    },
+    "label_null_status": "PENDING",
+    "oracle_ok": true,
+    "prompt_hashes": {
+      "common.txt": "8da2be973cd18f85b586bf4ed6012729871c58a7482c8dc60434d2243e29a771",
+      "fill.txt": "7fa9b768dc70f18d8eadbbb98434730575a24c82f51c5d8c8ec9bab82a11849f",
+      "full.txt": "d21ae5252ff433cad6074153b10c9e31523d0f6324c956bff2519f20cdcc655d",
+      "plan.txt": "47f9e886e48d7d9db3940b9184c4b23f80d14ed0a1142b534a4341cf37c7460b"
+    },
+    "replay_failures": 0,
+    "reverse_mismatch": false,
+    "review_complete": false,
+    "review_protocol": "gmem-ai-web-ensemble-v1",
+    "schema_drift": [],
+    "split_ok": true,
+    "validation_semantic_status": "PENDING"
+  },
+  "missing": [],
+  "note": "Pending AI model review is not a NO. Certified counts are independent source groups. This gate is not human review.",
+  "protocol": "gmem-3.0",
+  "reason_code": "pending:S,T2_N,T2_N_multi,D,NH_pair,inner_T2_N_multi",
+  "resume_command": "python -m gmem review --kind evidence --split dev --action import --config configs/v3/base.yaml --run v3_pilot42_reaudit_ai01",
+  "status": "HOLD",
+  "thresholds": {
+    "D": 80,
+    "NH_pair": 40,
+    "T2_N": 120,
+    "T2_N_multi": 60,
+    "fit_unrepresentable_max": 0.1,
+    "inner_T2_N_multi": 20
+  }
+}

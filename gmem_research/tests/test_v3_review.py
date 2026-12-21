@@ -1,5 +1,7 @@
 import json
 import os
+import shutil
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -7,14 +9,19 @@ import pytest
 from gmem.experiment.evidence_v3 import locate_item
 from gmem.experiment.private_root import PrivateRootError
 from gmem.experiment.review import (
+    REVIEW_PROTOCOL,
+    _visible_blocks,
     actions_for,
     double_subset,
-    export_batch,
+    export_view_batch,
     import_batch,
-    row_key,
-    signature,
+    parse_visible_text,
+    prompt_hashes,
+    view_batch_id,
 )
-from gmem.state.wire import dumps_sorted
+from gmem.report.decision_v3 import THRESHOLDS
+
+PACKAGE = Path(__file__).resolve().parents[1]
 
 
 def test_same_turn_number_in_history_and_new_dialogue_stay_distinct():
@@ -52,10 +59,28 @@ def test_double_review_subset_is_ceil_twenty_percent():
     assert chosen == double_subset(list(reversed(groups)))
 
 
+def test_visible_blocks_index_old_items_and_keep_dialogue_refs():
+    text = _visible_blocks(
+        {
+            "O": [["tea", "Food", None], ["coffee", "Food", "long_term"]],
+            "H": [],
+            "N": [{"ref": "N:000000", "role": "user", "text": "I like tea"}],
+            "D": [],
+        }
+    )
+    assert "O:000000" in text
+    assert "O:000001" in text
+    assert "N:000000 user: I like tea" in text
+    assert not text.startswith("O [")
+    blocks = parse_visible_text(text)
+    assert blocks["O:000000"]["kind"] == "O"
+    assert blocks["N:000000"]["text"] == "I like tea"
+
+
 def test_export_without_private_root_fails_closed(tmp_path):
     config = {"paths": {}}
     with pytest.raises(PrivateRootError):
-        export_batch(config, "demo", tmp_path, "fit-pilot-60", [], "dev")
+        export_view_batch(config, "demo", tmp_path, "fit-pilot-60", "N", [], "dev", ["g1"])
 
 
 def _project_private(tmp_path: Path) -> Path:
@@ -65,82 +90,310 @@ def _project_private(tmp_path: Path) -> Path:
     return root
 
 
-def _config(project: Path) -> dict:
+def _config(project: Path, package: Path | None = None) -> dict:
     return {
         "paths": {
             "project_root": str(project),
             "private_reviews_root": str(project / "private_reviews"),
-        }
+            "package_root": str(package or PACKAGE),
+        },
+        "review": {"protocol": REVIEW_PROTOCOL, "mode": "ai_web_ensemble", "allow_model_api": False},
     }
 
 
-def _row():
+def _n_text() -> str:
+    return 'O:000000 ["tea","Food",null]\nN:000000 user: I like tea'
+
+
+def _row(uid="u1", group="g1", view="N", action="ADD:0", text=None):
     return {
-        "uid": "u1",
-        "group_key": "g1",
-        "view": "N",
-        "visible_hash": "h1",
-        "action_id": "ADD:0",
-        "item": ["tea", "Food", None],
-        "visible_text": "I like tea",
+        "uid": uid,
+        "group_key": group,
+        "task": "T2" if view != "D" else "T1",
+        "view": view,
+        "visible_hash": f"h-{uid}-{view}",
+        "action_id": action,
+        "item": ["tea", "Food", None] if action != "NO_CHANGE" else None,
+        "visible_text": text or (_n_text() if view == "N" else f"{view}:000000 user: I like tea"),
     }
 
 
-def _decision(key, reviewer, decision, round_id=1):
+def _decision(key, reviewer, decision="YES", reason="direct", **overrides):
+    spec = {
+        "gemini_web": ("primary", 1),
+        "deepseek_web": ("secondary", 1),
+        "chatgpt_web": ("adjudicator", 2),
+    }[reviewer]
     row = {
         "row_key": key,
         "decision": decision,
-        "reason": "direct",
-        "support_paths": [[{"ref": "N:000000", "begin": 0, "end": 4}]],
+        "reason": reason if decision == "YES" else overrides.pop("reason", reason),
+        "support_paths": [[{"ref": "N:000000", "begin": 0, "end": 1}]],
         "scope": "personal",
         "dependency": "unknown",
         "reviewer": reviewer,
-        "round": round_id,
+        "reviewer_role": spec[0],
+        "model_version": "web-ui-label",
+        "round": spec[1],
         "submitted_at": "2026-12-21T00:00:00Z",
     }
-    content = __import__("hashlib").sha256(dumps_sorted(row).encode("utf-8")).hexdigest()
-    row["signature"] = signature(reviewer, row["submitted_at"], content)
+    if decision == "NO":
+        row["reason"] = "missing_ref"
+        row["support_paths"] = []
+    if decision == "UNCLEAR":
+        row["reason"] = "ambiguous"
+        row["support_paths"] = []
+    if decision == "CONFLICT":
+        row["reason"] = "explicit_contradiction"
+        row["support_paths"] = []
+    row.update(overrides)
     return row
 
 
-def test_import_rejects_bad_signature_and_pending_is_not_no(tmp_path):
+def _fill_hashes(row, manifest, packet_sha=None):
+    reviewer = row["reviewer"]
+    row["prompt_sha256"] = manifest["prompt_sha256"][reviewer]
+    row["queue_sha256"] = manifest["reviewer_queue_sha256"][reviewer]
+    if reviewer == "chatgpt_web":
+        row["packet_sha256"] = packet_sha
+        row.setdefault("adjudication_note", "Independently rechecked the visible evidence and A/B paths.")
+    return row
+
+
+def _write_jsonl(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+
+
+def _export_n(tmp_path, rows, groups=None):
     _project_private(tmp_path)
     config = _config(tmp_path)
     run_dir = tmp_path / "run"
-    receipt = export_batch(config, "reaudit", run_dir, "batch", [_row()], "dev")
-    assert receipt["status"] == "PENDING"
-    assert "uid" not in receipt
-    key = row_key("u1", "h1", "evidence", "ADD:0", 1)
-    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch"
-    inbox.mkdir(parents=True)
-    bad = _decision(key, "r1", "YES")
-    bad["signature"] = "0" * 64
-    (inbox / "decisions.jsonl").write_text(json.dumps(bad) + "\n", encoding="utf-8")
-    with pytest.raises(ValueError):
-        import_batch(config, "reaudit", run_dir, "batch")
-    with pytest.raises(PrivateRootError):
-        import_batch(config, "reaudit", run_dir, "absent")
+    logical = groups or sorted({row["group_key"] for row in rows})
+    receipt = export_view_batch(config, "reaudit", run_dir, "batch", "N", rows, "dev", logical)
+    outbox = tmp_path / "private_reviews" / "reaudit" / "outbox" / "batch-N"
+    manifest = json.loads((outbox / "manifest.json").read_text(encoding="utf-8"))
+    return config, run_dir, receipt, manifest, outbox
 
 
-def test_double_review_requires_two_reviewers_per_locked_row(tmp_path):
-    _project_private(tmp_path)
-    config = _config(tmp_path)
-    run_dir = tmp_path / "run"
-    rows = []
-    for index in range(5):
-        row = _row()
-        row["uid"] = f"u{index}"
-        row["group_key"] = f"g{index}"
-        row["visible_hash"] = f"h{index}"
-        rows.append(row)
-    export_batch(config, "reaudit", run_dir, "batch", rows, "dev")
-    manifest = json.loads((tmp_path / "private_reviews" / "reaudit" / "outbox" / "batch" / "manifest.json").read_text())
-    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch"
-    inbox.mkdir(parents=True)
-    lines = []
-    for key in manifest["ordered_row_keys"]:
-        lines.append(json.dumps(_decision(key, "r1", "YES")))
-    (inbox / "decisions.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    receipt = import_batch(config, "reaudit", run_dir, "batch")
-    assert receipt["status"] == "PENDING"
+def test_gemini_covers_all_rows_and_deepseek_covers_locked_groups(tmp_path):
+    rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(5)]
+    _config_obj, _run, receipt, manifest, outbox = _export_n(tmp_path, rows)
+    gemini = [json.loads(line) for line in (outbox / "gemini_queue.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    deepseek = [json.loads(line) for line in (outbox / "deepseek_queue.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    assert receipt["review_protocol"] == REVIEW_PROTOCOL
+    assert len(gemini) == 5
+    assert {row["row_key"] for row in gemini} == set(manifest["ordered_row_keys"])
+    locked = set(manifest["double_review_groups"])
+    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+    assert {row["row_key"] for row in deepseek} == {key for key, group in row_groups.items() if group in locked}
+    assert all("group_key" not in row and "uid" not in row for row in gemini)
     assert receipt["signed_by_agent"] is False
+    assert receipt["human_signed"] is False
+
+
+def test_view_isolation_and_shared_double_lock(tmp_path):
+    _project_private(tmp_path)
+    config = _config(tmp_path)
+    run_dir = tmp_path / "run"
+    groups = [f"g{i}" for i in range(10)]
+    locked = double_subset(groups)
+    receipts = {}
+    for view in ("D", "N", "H"):
+        rows = []
+        for index, group in enumerate(groups):
+            text = {
+                "D": "D:000000 user: I like tea",
+                "N": _n_text(),
+                "H": 'O:000000 ["tea","Food",null]\nH:000000 user: old tea\nN:000000 user: I like tea',
+            }[view]
+            rows.append(_row(uid=f"{view}{index}", group=group, view=view, text=text))
+        receipts[view] = export_view_batch(config, "reaudit", run_dir, "fit-pilot-60", view, rows, "dev", groups, locked)
+    private = tmp_path / "private_reviews" / "reaudit" / "outbox"
+    manifests = {
+        view: json.loads((private / view_batch_id("fit-pilot-60", view) / "manifest.json").read_text(encoding="utf-8"))
+        for view in ("D", "N", "H")
+    }
+    assert manifests["D"]["double_review_groups"] == manifests["N"]["double_review_groups"] == manifests["H"]["double_review_groups"] == locked
+    n_queue = (private / "fit-pilot-60-N" / "queue.jsonl").read_text(encoding="utf-8")
+    assert "H:000000" not in n_queue
+    assert "D:000000" not in n_queue
+    d_queue = (private / "fit-pilot-60-D" / "queue.jsonl").read_text(encoding="utf-8")
+    assert "N:000000" not in d_queue
+    assert "H:000000" not in d_queue
+    for view in ("D", "N", "H"):
+        batch = private / view_batch_id("fit-pilot-60", view)
+        with zipfile.ZipFile(batch / "gemini.zip") as archive:
+            assert sorted(archive.namelist()) == ["gemini_primary.md", "gemini_queue.jsonl", "manifest.json"]
+        with zipfile.ZipFile(batch / "deepseek.zip") as archive:
+            assert sorted(archive.namelist()) == ["deepseek_queue.jsonl", "deepseek_secondary.md", "manifest.json"]
+        assert not (batch / "chatgpt.zip").exists()
+        assert not (tmp_path / "private_reviews" / "reaudit" / "inbox" / view_batch_id("fit-pilot-60", view) / "chatgpt_packet.jsonl").exists()
+    assert receipts["N"]["n_double_review_groups"] == 2
+
+
+def test_missing_model_results_stay_pending_and_unclear_is_not_no(tmp_path):
+    rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(5)]
+    config, run_dir, _receipt, manifest, outbox = _export_n(tmp_path, rows)
+    pending = import_batch(config, "reaudit", run_dir, "batch-N")
+    assert pending["status"] == "PENDING"
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    gemini_rows = []
+    for key in manifest["ordered_row_keys"]:
+        decision = "UNCLEAR" if key == manifest["ordered_row_keys"][0] else "YES"
+        gemini_rows.append(_fill_hashes(_decision(key, "gemini_web", decision), manifest))
+    _write_jsonl(inbox / "gemini.jsonl", gemini_rows)
+    still = import_batch(config, "reaudit", run_dir, "batch-N")
+    assert still["status"] == "PENDING"
+    assert not (inbox / "chatgpt_packet.jsonl").exists() or still["reviewer_counts"]["chatgpt_web"] == 0
+    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+    deepseek_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    _write_jsonl(inbox / "deepseek.jsonl", [_fill_hashes(_decision(key, "deepseek_web", "CONFLICT"), manifest) for key in deepseek_keys])
+    after_two = import_batch(config, "reaudit", run_dir, "batch-N")
+    assert after_two["status"] == "PENDING"
+    assert (inbox / "chatgpt_packet.jsonl").is_file()
+    packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    assert packet
+    blob = json.dumps(packet)
+    assert "gemini_web" not in blob and "deepseek_web" not in blob
+    packet_again = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    assert packet_again == packet
+    packet_sha = after_two["chatgpt_packet_sha256"]
+    chatgpt_rows = []
+    for item in packet:
+        chatgpt_rows.append(_fill_hashes(_decision(item["row_key"], "chatgpt_web", "UNCLEAR"), manifest, packet_sha))
+    _write_jsonl(inbox / "chatgpt.jsonl", chatgpt_rows)
+    imported = import_batch(config, "reaudit", run_dir, "batch-N")
+    assert imported["status"] == "IMPORTED"
+    ledger = json.loads((tmp_path / "private_reviews" / "reaudit" / "imported" / "batch-N.json").read_text(encoding="utf-8"))
+    assert "NO" not in ledger["accepted"].values()
+    assert set(ledger["accepted"].values()) <= {"UNCLEAR", "YES", "CONFLICT"}
+    assert imported["human_signed"] is False
+
+
+def test_chatgpt_required_for_agreeing_and_disagreeing_rows(tmp_path):
+    rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(10)]
+    config, run_dir, _receipt, manifest, outbox = _export_n(tmp_path, rows)
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    _write_jsonl(inbox / "gemini.jsonl", [_fill_hashes(_decision(key, "gemini_web", "YES"), manifest) for key in manifest["ordered_row_keys"]])
+    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+    deepseek_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    deepseek_rows = []
+    for index, key in enumerate(deepseek_keys):
+        decision = "YES" if index == 0 else "NO"
+        deepseek_rows.append(_fill_hashes(_decision(key, "deepseek_web", decision), manifest))
+    _write_jsonl(inbox / "deepseek.jsonl", deepseek_rows)
+    pending = import_batch(config, "reaudit", run_dir, "batch-N")
+    assert pending["status"] == "PENDING"
+    packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    assert len(packet) == len(deepseek_keys)
+    packet_sha = pending["chatgpt_packet_sha256"]
+    incomplete = [_fill_hashes(_decision(packet[0]["row_key"], "chatgpt_web", "YES"), manifest, packet_sha)]
+    _write_jsonl(inbox / "chatgpt.jsonl", incomplete)
+    with pytest.raises(ValueError, match="missing row_key"):
+        import_batch(config, "reaudit", run_dir, "batch-N")
+
+
+@pytest.mark.parametrize(
+    "mutator,match",
+    [
+        (lambda row: row.update(reviewer="other_web"), "reviewer ID"),
+        (lambda row: row.update(reviewer_role="secondary"), "reviewer_role"),
+        (lambda row: row.update(round=2), "round"),
+        (lambda row: row.update(model_version="OPERATOR_FILL_FROM_WEB_UI"), "model_version"),
+        (lambda row: row.update(submitted_at="2026-12-21T00:00:00"), "timezone"),
+        (lambda row: row.update(prompt_sha256="0" * 64), "prompt SHA"),
+        (lambda row: row.update(queue_sha256="0" * 64), "queue SHA"),
+    ],
+)
+def test_import_rejects_identity_placeholder_time_and_hash_errors(tmp_path, mutator, match):
+    config, run_dir, _receipt, manifest, _outbox = _export_n(tmp_path, [_row()])
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    row = _fill_hashes(_decision(manifest["ordered_row_keys"][0], "gemini_web"), manifest)
+    mutator(row)
+    _write_jsonl(inbox / "gemini.jsonl", [row])
+    with pytest.raises(ValueError, match=match):
+        import_batch(config, "reaudit", run_dir, "batch-N")
+
+
+def test_import_rejects_missing_duplicate_extra_and_bad_support(tmp_path):
+    rows = [_row(uid="u1", group="g1"), _row(uid="u2", group="g2")]
+    config, run_dir, _receipt, manifest, _outbox = _export_n(tmp_path, rows, groups=["g1", "g2"])
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    keys = manifest["ordered_row_keys"]
+    good = [_fill_hashes(_decision(key, "gemini_web"), manifest) for key in keys]
+    _write_jsonl(inbox / "gemini.jsonl", good[:1])
+    with pytest.raises(ValueError, match="missing row_key"):
+        import_batch(config, "reaudit", run_dir, "batch-N")
+    _write_jsonl(inbox / "gemini.jsonl", good + [good[0]])
+    with pytest.raises(ValueError, match="duplicate row_key"):
+        import_batch(config, "reaudit", run_dir, "batch-N")
+    extra = _fill_hashes(_decision("0" * 64, "gemini_web"), manifest)
+    extra["row_key"] = "0" * 64
+    _write_jsonl(inbox / "gemini.jsonl", good + [extra])
+    with pytest.raises(ValueError, match="unknown or extra row_key"):
+        import_batch(config, "reaudit", run_dir, "batch-N")
+    bad_ref = _fill_hashes(_decision(keys[0], "gemini_web"), manifest)
+    bad_ref["support_paths"] = [[{"ref": "H:000000", "begin": 0, "end": 1}]]
+    _write_jsonl(inbox / "gemini.jsonl", [bad_ref, good[1]])
+    with pytest.raises(ValueError, match="not visible|another view"):
+        import_batch(config, "reaudit", run_dir, "batch-N")
+    bad_span = _fill_hashes(_decision(keys[0], "gemini_web"), manifest)
+    bad_span["support_paths"] = [[{"ref": "N:000000", "begin": 0, "end": 999}]]
+    _write_jsonl(inbox / "gemini.jsonl", [bad_span, good[1]])
+    with pytest.raises(ValueError, match="out of range"):
+        import_batch(config, "reaudit", run_dir, "batch-N")
+
+
+def test_prompt_change_after_export_rejects_import(tmp_path):
+    package = tmp_path / "pkg"
+    shutil.copytree(PACKAGE / "review_prompts", package / "review_prompts")
+    _project_private(tmp_path)
+    config = _config(tmp_path, package)
+    run_dir = tmp_path / "run"
+    export_view_batch(config, "reaudit", run_dir, "batch", "N", [_row()], "dev", ["g1"])
+    prompt = package / "review_prompts" / "gemini_primary.md"
+    prompt.write_bytes(prompt.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="prompt files changed"):
+        import_batch(config, "reaudit", run_dir, "batch-N")
+
+
+def test_packet_sha_mismatch_is_rejected(tmp_path):
+    rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(5)]
+    config, run_dir, _receipt, manifest, outbox = _export_n(tmp_path, rows)
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    _write_jsonl(inbox / "gemini.jsonl", [_fill_hashes(_decision(key, "gemini_web"), manifest) for key in manifest["ordered_row_keys"]])
+    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+    deepseek_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    _write_jsonl(inbox / "deepseek.jsonl", [_fill_hashes(_decision(key, "deepseek_web"), manifest) for key in deepseek_keys])
+    pending = import_batch(config, "reaudit", run_dir, "batch-N")
+    packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    bad = [_fill_hashes(_decision(item["row_key"], "chatgpt_web"), manifest, "0" * 64) for item in packet]
+    _write_jsonl(inbox / "chatgpt.jsonl", bad)
+    with pytest.raises(ValueError, match="packet SHA"):
+        import_batch(config, "reaudit", run_dir, "batch-N")
+    assert pending["status"] == "PENDING"
+
+
+def test_g0_thresholds_unchanged():
+    assert THRESHOLDS == {
+        "fit_unrepresentable_max": 0.10,
+        "T2_N": 120,
+        "T2_N_multi": 60,
+        "D": 80,
+        "NH_pair": 40,
+        "inner_T2_N_multi": 20,
+    }
+
+
+def test_absent_batch_fails_closed(tmp_path):
+    _project_private(tmp_path)
+    config = _config(tmp_path)
+    with pytest.raises(PrivateRootError):
+        import_batch(config, "reaudit", tmp_path / "run", "absent")
+
+
+def test_prompt_hashes_use_raw_file_bytes():
+    hashes = prompt_hashes(_config(Path("/tmp")))
+    assert set(hashes) == {"gemini_web", "deepseek_web", "chatgpt_web"}
+    assert all(len(value) == 64 for value in hashes.values())

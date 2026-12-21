@@ -1,0 +1,11 @@
+{
+  "I_status": "DONE",
+  "protocol": "gmem-3.0",
+  "reverse_mismatch": false,
+  "review": {
+    "reason": "G0 AI model review is PENDING",
+    "status": "PENDING"
+  },
+  "stage": "E0",
+  "status": "HOLD"
+}
