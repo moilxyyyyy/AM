@@ -252,7 +252,7 @@ D/N/H 的共同可装入条件为第 4 节真实输入的三种最坏模式都�
 3. 先用 1,024 上限各自打包，再取二者实耗较小值为共同上限，从头各重打包一次。报告差额。主比较限制实耗差≤16 tokens 且确有可选历史的配对行，其他行单列全量策略结果。未取到任何旧文时记录 zero_extra；若选中了相同片段，仍保留且报告 identical_rate。保存实际 spans 与排名，禁止按金标重取。
 4. B2 在同一对 8K 模型上运行，只有输入发生变化。D 按最近轮优先，T2 先尝试完整 O，再从最新 N₀ 向前填，最后从最新 H₀ 向前填。整轮失败仅补最后可放的后缀，保留原顺序。若 O 单独都放不下，标记 old_overflow，不把它当短视图能力行。B2 只用于诊断，不复刻 v2 的错位定位或再搜索窗口。
 
-### 3.2 自动定位 L 与AI 模型判定 S
+### 3.2 自动定位 L 与 AI 模型审核 S
 
 **自动层。** 从原始条目分别读 evidence.text、evidence.turns[].text、evidence_text 和字符串形式的 evidence。保留候选的 session_id、turn_id、utterance_index、index、turn_indices 和 role。先按原始完整文本匹配，再映射到当前视图 spans。用 NFKC、casefold 和空白折叠建立可逆的字符偏移映射，保存原始命中区。角色已知时不跨说话人自动确认。索引只给候选加提示，不能把相同数字当作证据。归一化后少于 4 个非空白字符或跨段多命中记 ambiguous，只有 ID、无有效文本且无 ID 分别记 id_only、missing，未定位记 unlocated，已定位但完全被裁记 omitted。对所有 item 输出审计行，禁止无片段时因 for-loop 为空而消失。O 只按实际三字段判断，不取被隐藏的旧 evidence。
 
@@ -261,7 +261,7 @@ D/N/H 的共同可装入条件为第 4 节真实输入的三种最坏模式都�
 **审核对象。** 每一条完整视图按规范化匹配构造 KEEP、ADD、REMOVE。KEEP 用旧项索引，REMOVE 同样指向该旧项，ADD 用排序后的新项序号。区分项目/个人、临时/长期、本人/转述、偏好/事实以及数值单位。审核界面只显示该视图真实信息、待核查的旧项或参考三字段内容，隐藏其他输入、模型身份、预测、分数、自动匹配结论、金标内部 reasoning 和隐藏证据。先只看可见原文独立判断，再允许查看本视图中的候选位置。
 
 ```json
-{"uid":"opaque","group_key":"g","view":"N","visible_hash":"h","action_id":"ADD:0","decision":"YES","reason":"direct","support_paths":[[{"ref":"N:000003","begin":12,"end":24}],[{"ref":"O:000001"},{"ref":"N:000004","begin":0,"end":9}]],"scope":"project","dependency":"linked","reviewer":"gemini_web","reviewer_role":"primary","model_version":"网页端显示值","prompt_sha256":"manifest 对应值","queue_sha256":"manifest 对应值","round":1,"submitted_at":"ISO-8601 UTC"}
+{"row_key":"<64位sha256>","decision":"YES","reason":"direct","support_paths":[[{"ref":"N:000003","begin":12,"end":24}]],"scope":"project","dependency":"linked","reviewer":"gemini_web","reviewer_role":"primary","model_version":"网页端实际显示值","prompt_sha256":"manifest 对应值","queue_sha256":"manifest 对应值","round":1,"submitted_at":"ISO-8601 UTC"}
 ```
 
 上例只说明格式。support_paths 外层为 OR，内层为 AND。每条路径必须独立足够，至少一条完整路径才可 YES。对旧项引用检查索引范围，对原文确认区间和角色。决策如下。
@@ -598,7 +598,7 @@ done
 严格多重集无法识别同义改写。不得让完全同词成为唯一语义判断。审核面板中按预登记哈希顺序，从 CERT 变化 N 选前 60 个独立来源，可用不足全取，选择不读任何模型分数。对 OA、ODJ、ODS、AA、AD、预选 AR 和 Diff 生成实际新增内容集合，按同一输入及相同预测哈希去重，失败项仍保留。根据固定 seed=2703 打乱方法和条目，审核模型不见方法名、分数和 P★。额外挑选错误示例须放在单独表，不参与总体估计。
 
 1. 参考单位为 gold−O，自由输出单位为 P−O。AI 审核模型逐对确认两者是否表达同一主体、事实、极性、时间和适用范围，且新项确有实际输入支持。边的枚举是 MATCH、PARTIAL、CONTRADICT、UNSUPPORTED、UNRELATED、UNCLEAR。只有 MATCH 为 1。未匹配预测还须判是否确有依据但参考未收录。标签路径不同但语义完整可 MATCH，写反否定或把临时变永久不能 MATCH。
-2. 用最大基数二分图匹配求 TP，一个预测最多命中一条。语义 New-F1=2TP/(参考数+预测数)。非法执行为 0。语义联合成功要求全部新增被命中、无遗漏和多出项、应退休项处理正确、未产生明确矛盾。整条成功的判定另由AI 审核确认对旧值的保留、退休和作用域，不能仅以三字段完全相等替代。无支持率=无输入支持预测项数/所有新增预测项数，另报每样本无支持写入事件率与非法率，禁止零产出获益。对同一来源的多方法，未来按 Gemini 全量主审、DeepSeek 20% 来源组双评、ChatGPT 对双评子集逐行仲裁；本 v1 不实现该语义审核 schema，当前保持 PENDING。
+2. 用最大基数二分图匹配求 TP，一个预测最多命中一条。语义 New-F1=2TP/(参考数+预测数)。非法执行为 0。语义联合成功要求全部新增被命中、无遗漏和多出项、应退休项处理正确、未产生明确矛盾。整条成功的判定另由 AI 审核确认对旧值的保留、退休和作用域，不能仅以三字段完全相等替代。无支持率=无输入支持预测项数/所有新增预测项数，另报每样本无支持写入事件率与非法率，禁止零产出获益。对同一来源的多方法，未来按 Gemini 全量主审、DeepSeek 20% 来源组双评、ChatGPT 对双评子集逐行仲裁；本 v1 不实现该语义审核 schema，当前保持 PENDING。
 3. 输出 reviewer_id、view_hash、匿名候选码、边、旧项处理、证据 refs、裁决和缺失。未来按 20% 来源组双盲，ChatGPT 对双评子集逐行仲裁；报告 Gemini/DeepSeek 模型间一致率与 κ，不称为人类评审信度。本 v1 未实现语义审核 schema，未完成前不得计入 G3。严格分和语义分相反时结果标 metric_sensitive，不能自动改主指标或放大结论。
 
 ### 8.3 预注册对比及反事实诊断
