@@ -214,6 +214,48 @@ def test_revised_rows_revalidate_spans_fields_and_original_submitted_at(tmp_path
     merged = _load(tmp_path / "merged-empty-time" / "gemini.jsonl")
     assert merged[0]["submitted_at"] == ""
     assert audit["submitted_at_policy"] == "preserve_original_values"
+    grok_placeholder = "由操作者按真实提交时间填写的 ISO-8601 UTC"
+    for row in fixture["grok_rows"]:
+        row["submitted_at"] = grok_placeholder
+    _write_jsonl(fixture["originals"] / "grok.jsonl", fixture["grok_rows"])
+    prepared = _prepare_merge_inputs(tmp_path, fixture)
+    grok_corr = [_valid_correction(row, fixture["manifest"]) for row in fixture["grok_rows"]]
+    _write_jsonl(prepared["grok_corr"], grok_corr)
+    audit = _merge(tmp_path, fixture, prepared, output_dir=tmp_path / "merged-grok-placeholder")
+    merged_grok = _load(tmp_path / "merged-grok-placeholder" / "grok.jsonl")
+    assert all(row["submitted_at"] == grok_placeholder for row in merged_grok)
+    inbox = fixture["inbox"]
+    inbox.mkdir(parents=True, exist_ok=True)
+    merged_root = tmp_path / "merged-grok-placeholder"
+    for name in ("gemini.jsonl", "grok.jsonl", "correction_audit.json"):
+        (inbox / name).write_bytes((merged_root / name).read_bytes())
+    (inbox / "originals").mkdir(exist_ok=True)
+    (inbox / "corrections").mkdir(exist_ok=True)
+    for name in ("gemini.jsonl", "grok.jsonl"):
+        (inbox / "originals" / name).write_bytes((merged_root / "originals" / name).read_bytes())
+    for name in ("gemini_correction.jsonl", "grok_correction.jsonl"):
+        (inbox / "corrections" / name).write_bytes((merged_root / "corrections" / name).read_bytes())
+    pending = import_batch(fixture["config"], "reaudit", fixture["run_dir"], "batch-N")
+    assert pending["status"] == "PENDING"
+    packet = _load(inbox / "chatgpt_packet.jsonl")
+    packet_sha = pending["chatgpt_packet_sha256"]
+    _write_jsonl(
+        inbox / "chatgpt.jsonl",
+        [_fill_hashes(_decision(item["row_key"], "chatgpt_web", "UNCLEAR"), fixture["manifest"], packet_sha) for item in packet],
+    )
+    imported = import_batch(fixture["config"], "reaudit", fixture["run_dir"], "batch-N")
+    assert imported["status"] == "IMPORTED"
+    verified = verify_imported_batch(
+        fixture["config"],
+        tmp_path / "private_reviews" / "reaudit",
+        fixture["run_dir"],
+        "batch-N",
+    )
+    assert verified["ok"] is True
+    kept_gemini = _load(inbox / "gemini.jsonl")
+    kept_grok = _load(inbox / "grok.jsonl")
+    assert kept_gemini[0]["submitted_at"] == ""
+    assert all(row["submitted_at"] == grok_placeholder for row in kept_grok)
 
 
 def test_merge_refuses_to_overwrite_original_files(tmp_path):

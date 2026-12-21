@@ -11,7 +11,6 @@ import json
 import math
 import re
 import zipfile
-from datetime import datetime
 from pathlib import Path
 
 from gmem.experiment.private_root import PrivateRootError, require_private_root
@@ -426,17 +425,11 @@ def _load_jsonl(path: Path) -> list[dict]:
     return rows
 
 
-def _parse_submitted_at(value) -> datetime:
-    if not isinstance(value, str) or not value or "OPERATOR_FILL" in value:
-        raise ValueError("submitted_at is missing or still a placeholder")
-    text = value[:-1] + "+00:00" if value.endswith("Z") else value
-    try:
-        parsed = datetime.fromisoformat(text)
-    except ValueError as exc:
-        raise ValueError("submitted_at is not ISO-8601") from exc
-    if parsed.tzinfo is None:
-        raise ValueError("submitted_at must include a timezone")
-    return parsed
+def _keep_submitted_at(row: dict):
+    """Keep the original submitted_at value. Format and placeholder text are ignored."""
+    if "submitted_at" not in row:
+        raise ValueError("submitted_at is missing")
+    return row["submitted_at"]
 
 
 def _model_version_ok(value, reviewer: str | None = None) -> None:
@@ -536,7 +529,7 @@ def _validate_decision_row(
     if row.get("round") != spec["round"]:
         raise ValueError("round does not match the required model role")
     _model_version_ok(row.get("model_version"), reviewer)
-    _parse_submitted_at(row.get("submitted_at"))
+    _keep_submitted_at(row)
     if row.get("scope") not in SCOPES:
         raise ValueError("scope is not an allowed label")
     if row.get("dependency") not in DEPENDENCIES:

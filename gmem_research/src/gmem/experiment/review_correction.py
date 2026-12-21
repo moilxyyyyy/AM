@@ -19,6 +19,7 @@ from gmem.experiment.review import (
     REVIEW_PROTOCOL,
     REVIEWERS,
     SCOPES,
+    _keep_submitted_at,
     _load_jsonl,
     _model_version_ok,
     _validate_support_paths,
@@ -99,8 +100,7 @@ def validate_correction_row(
         raise ValueError("queue SHA mismatch")
     if key not in queue_by_key:
         raise ValueError("correction row_key is not in the original queue")
-    if "submitted_at" not in row:
-        raise ValueError("correction row is missing submitted_at")
+    _keep_submitted_at(row)
     _validate_support_paths(row, queue_by_key[key])
 
 

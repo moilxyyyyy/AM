@@ -303,12 +303,12 @@ def test_chatgpt_required_for_agreeing_and_disagreeing_rows(tmp_path):
         (lambda row: row.update(reviewer_role="secondary"), "reviewer_role"),
         (lambda row: row.update(round=2), "round"),
         (lambda row: row.update(model_version="OPERATOR_FILL_FROM_WEB_UI"), "model_version"),
-        (lambda row: row.update(submitted_at="2026-12-21T00:00:00"), "timezone"),
+        (lambda row: row.pop("submitted_at"), "submitted_at is missing"),
         (lambda row: row.update(prompt_sha256="0" * 64), "prompt SHA"),
         (lambda row: row.update(queue_sha256="0" * 64), "queue SHA"),
     ],
 )
-def test_import_rejects_identity_placeholder_time_and_hash_errors(tmp_path, mutator, match):
+def test_import_rejects_identity_placeholder_and_hash_errors(tmp_path, mutator, match):
     config, run_dir, _receipt, manifest, _outbox = _export_n(tmp_path, [_row()])
     inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
     row = _fill_hashes(_decision(manifest["ordered_row_keys"][0], "gemini_web"), manifest)
@@ -316,6 +316,59 @@ def test_import_rejects_identity_placeholder_time_and_hash_errors(tmp_path, muta
     _write_jsonl(inbox / "gemini.jsonl", [row])
     with pytest.raises(ValueError, match=match):
         import_batch(config, "reaudit", run_dir, "batch-N")
+
+
+def _write_reviewer_submissions(inbox, manifest, outbox, gemini_time, grok_time):
+    gemini_rows = []
+    for key in manifest["ordered_row_keys"]:
+        row = _fill_hashes(_decision(key, "gemini_web"), manifest)
+        row["submitted_at"] = gemini_time
+        gemini_rows.append(row)
+    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+    grok_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    grok_rows = []
+    for key in grok_keys:
+        row = _fill_hashes(_decision(key, "grok_cursor_ask"), manifest)
+        row["submitted_at"] = grok_time
+        grok_rows.append(row)
+    _write_jsonl(inbox / "gemini.jsonl", gemini_rows)
+    _write_jsonl(inbox / "grok.jsonl", grok_rows)
+    return gemini_rows, grok_rows
+
+
+@pytest.mark.parametrize(
+    "gemini_time,grok_time",
+    [
+        ("", "由操作者按真实提交时间填写的 ISO-8601 UTC"),
+        ("2026-12-21T00:00:00Z", "2026-12-21T00:00:00Z"),
+    ],
+)
+def test_import_keeps_original_submitted_at_values(tmp_path, gemini_time, grok_time):
+    rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(5)]
+    config, run_dir, _receipt, manifest, outbox = _export_n(tmp_path, rows)
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    gemini_rows, grok_rows = _write_reviewer_submissions(inbox, manifest, outbox, gemini_time, grok_time)
+    pending = import_batch(config, "reaudit", run_dir, "batch-N")
+    assert pending["status"] == "PENDING"
+    kept_gemini = [json.loads(line) for line in (inbox / "gemini.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    kept_grok = [json.loads(line) for line in (inbox / "grok.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    assert [row["submitted_at"] for row in kept_gemini] == [gemini_time] * len(gemini_rows)
+    assert [row["submitted_at"] for row in kept_grok] == [grok_time] * len(grok_rows)
+    packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    packet_sha = pending["chatgpt_packet_sha256"]
+    chatgpt_rows = [
+        _fill_hashes(_decision(item["row_key"], "chatgpt_web", "UNCLEAR"), manifest, packet_sha)
+        for item in packet
+    ]
+    _write_jsonl(inbox / "chatgpt.jsonl", chatgpt_rows)
+    imported = import_batch(config, "reaudit", run_dir, "batch-N")
+    assert imported["status"] == "IMPORTED"
+    verified = verify_imported_batch(config, tmp_path / "private_reviews" / "reaudit", run_dir, "batch-N")
+    assert verified["ok"] is True
+    kept_gemini = [json.loads(line) for line in (inbox / "gemini.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    kept_grok = [json.loads(line) for line in (inbox / "grok.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    assert all(row["submitted_at"] == gemini_time for row in kept_gemini)
+    assert all(row["submitted_at"] == grok_time for row in kept_grok)
 
 
 def test_import_rejects_missing_duplicate_extra_and_bad_support(tmp_path):
