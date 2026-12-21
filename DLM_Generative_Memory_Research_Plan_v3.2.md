@@ -1,6 +1,6 @@
 # DLM as Generative Memory｜研究总设计 v3.2
 
-> **审核制度更新（2026-12-21）**：G0 dev evidence S 使用 Gemini 全量主审、DeepSeek 锁定 20% 来源组独立双评、ChatGPT 对双评子集逐行复核并最终仲裁。该流程是 AI 模型联合审核，不是AI 模型审核。D/N/H 视图分别隔离。本轮代码实现范围仅为 G0 dev evidence S；label-null、validation 语义审核和 E4 QA 均须专用 schema，当前保持 PENDING。证据标准、数据划分、20% 来源组比例及 G0/G1/G2/G3/G4 数值门槛不变。详见配套 AI Review Protocol。
+> **审核制度更新（2026-12-21）**：G0 dev evidence S 使用 Gemini 全量主审、DeepSeek 锁定 20% 来源组独立双评、ChatGPT 对双评子集逐行复核并最终仲裁。该流程是 AI 模型联合审核，不是人工审核。D/N/H 视图分别隔离。本轮代码实现范围仅为 G0 dev evidence S；label-null、validation 语义审核和 E4 QA 均须专用 schema，当前保持 PENDING。证据标准、数据划分、20% 来源组比例及 G0/G1/G2/G3/G4 数值门槛不变。详见配套 AI Review Protocol。
 
 ## Changelog
 - 将全研究记忆表示统一为三字段 `value`、`label`、`time_scope`，不再使用六字段内部表示。

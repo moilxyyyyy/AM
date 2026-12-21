@@ -31,7 +31,7 @@ export PIP_CACHE_DIR=/data/lxy/agent_memory/gmem_research/.tmp/pip
 长任务放在 tmux 里。训练配置里的 WandB 是离线项目 `gmem-3.0`，目录 `runs/wandb`。不要设置 `WANDB_BASE_URL`。
 
 ```bash
-run_gmem() { .venv/bin/python -m gmem "$@" --config configs/base.yaml --run pilot42; }
+run_gmem() { .venv/bin/python -m gmem "$@" --config configs/v3/base.yaml --run v3_pilot42_reaudit_ai01; }
 run_gmem doctor
 run_gmem decide --gate G0
 ```
