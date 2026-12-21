@@ -273,14 +273,14 @@ D/N/H 的共同可装入条件为第 4 节真实输入的三种最坏模式都�
 | UNCLEAR | 多解、无法确定、纯推测，或审核模型不能可靠判断。不得默认 YES |
 | CONFLICT | 参考与可见信息明确矛盾或明显标注问题。记录冲突位置，不能让模型“修复参考” |
 
-- KEEP 必须有 O 且新证据不否定该范围；REMOVE 必须有 O 及 N 中否定、替换或撤回证据；若仅三字段重标而缺乏真实撤回，记 UNCLEAR 并标 reannotation。T1 的 ADD 至少有 D 证据。T2 ADD 至少有 N 证据，若纯粹补回旧历史漏项、没有新事件，H 可用 H 证据并标 history_recovery，N 不能用 H。旧项永远不能独自证明变更。C/R/B2 使用同一准则且只能引用实际露出的 H、N 段。对于空目标的 NO_CHANGE，审核者须确认完整输入中没有可写事实；无事实时允许 YES 使用整段核查记录代替非空支持路径。
+- KEEP 必须有 O 且新证据不否定该范围；REMOVE 必须有 O 及当前视图中的否定、替换或撤回证据；若仅三字段重标而缺乏真实撤回，记 UNCLEAR/reannotation。T1 ADD 至少有 D 证据；T2/N ADD 至少有 N 证据；T2/H ADD 可由 N 支持，或在纯历史恢复且无新事件时由 H 支持并标 history_recovery，N 不得引用 H。NO_CHANGE 必须检查完整输入确无可写事实；空目标不得自动通过。
 - 视图 S=YES 当且仅当每个必要动作 YES 且没有遗漏的重大冲突。其余按 CONFLICT、NO、UNCLEAR 优先级汇总，另存各动作。若旧库与目标同时为空，增加 NO_CHANGE 判断，禁止空集合自动通过。dependency 用 linked、independent_same_subject、unrelated、unknown，数目多不自动归为 linked。
 - 先评 N 并封存，再评 H；同一来源的 N 审核模型在提交前不得看到 D、H 或 T1 参考。C/R/B2 在不知方法身份条件下显示各自真实内容。已确认的证据路径可供复核定位，不能从一个视图直接复制 YES。H 新增的内容也可能引入反证。
-- 合格审核为一次独立人工评审，加每个 split 的每个实际发放批次按 `sha256("double|"+group_key)` 升序前 ceil(20%×组数) 的第二人独立复核，分歧交第三人仲裁。缺少第二人或仲裁则状态 PENDING。报告四类混淆、原始一致率与 Gemini–DeepSeek 模型间 Cohen κ，常数标签使 κ 无定义时记 NA。保存审核清单与签名哈希，禁用自动代签。复核行不因分歧被丢弃。
+- 合格审核采用 Gemini 全量主审、DeepSeek 对锁定的 20% 来源组独立双评、ChatGPT 对双评子集每行复核并最终仲裁。D/N/H 必须分成独立视图队列和独立网页会话；同一逻辑批次的双评来源组锁在三个视图间复用。缺少任一模型结果均为 PENDING。报告 Gemini/DeepSeek 模型间四类混淆、原始一致率与 Cohen κ（仅称模型间一致性 κ）；ChatGPT 仲裁覆盖率和改判数单独报告。SHA 只校验内容完整性，不认证模型身份。
 
 **队列与模型审核量控制。** fit 先按 `sha256("fit-review|"+group_key)` 升序发 60 组作先导，随后按相同顺序每批 60 组，直到累计至少 180 个充分、F=1 的 N 和 120 个同条件 D、60 对同条件 N/H，或用完 fit。每批所有可装入 D/N/H 均须完成，禁止看模型结果才决定标哪条。未入批的组不训练。inner_dev 所有自然可装入 D/N/H 均按独立视图队列交由模型审核。训练最小组数按 G0；目标量与最低放行量分开记录。交集可能小于目标，不允许补造或移用验证数据。
 
-validation 在冻结前用 `sha256("v3-panel|"+group_key)` 升序预登记前 128 组，只读输入清单。全部非特权预测封存后才打开参考并发 D/N/H。C/R/B2 对这 128 组中哈希顺序前 40 组独立发审，其他只报策略效果而不推断 S。既定面板不得按是否成功或可装入补抽。证据审核与结果语义判定分两套文件。只要确实需要的人审没有完成，保留原始自动结果和 PENDING。
+validation 在冻结前用 `sha256("v3-panel|"+group_key)` 升序预登记前 128 组，只读输入清单。全部非特权预测封存后才打开参考。该 validation 面板及 C/R/B2 审核不属于本 v1 的 G0 dev evidence importer；必须另建专用 schema、prompt 和导入器，当前保持 PENDING，不得借用 G0 receipt 计为完成。
 
 ## 4　Prompt 原文、真实序列和输入输出
 
@@ -513,12 +513,12 @@ APPEND 将可见新对话作为 D，O 置空，使用同一 AF adapter；只对�
 ### 7.2 开发集选型与锁
 
 - 唯一正式调节项是 DLM 总步数，inner_dev 在 S=16、32、64 按固定顺序各跑 AD，重用预测 P-A，衡量全部 I=1 且 S_cert=YES 的变化 T2 的平均 ΔF1。距最高≤0.01 时先取含规划实际 GPU 秒最低，再取步数低。S_cert 表示证据审核，区别步数 S。实际应用顺序是先缓存 P-A，再比较三个 AD 步数并锁定，之后才运行其余方法。固定步数后运行表内其余方法，D-FULL/D-PLAN/D-FILL、DF0 同步使用所选 S。若候选因环境中断缺失，恢复后再锁，不选 validation。
-- 同一 inner_dev 人群，按 ΔF1 预选 AR∈{AF,AA}，Diff∈{DF,AD,DD}，分数相同时依次取低 GPU 秒、ID 字典序。若选择 AD，必须在标题和结论中写 hybrid，不能称纯 DLM。H1、H2 对比不随选型改变。共享预测计划 P-A/P-D 必须将解析后的规范串分别在两个 tokenizer 上验证长度不超过 95，任一不合格即两侧共享失败，禁止为某一个后端简写。确认性运行预先登记时以 seed42 完成开发选型，复用同一配置训练其余两对模型，所有运行在首个验证调用前锁定。仅 seed42 跑扩展输入干预和人工盲审，主对比按各已登记种子完整配对。
+- 同一 inner_dev 人群，按 ΔF1 预选 AR∈{AF,AA}，Diff∈{DF,AD,DD}，分数相同时依次取低 GPU 秒、ID 字典序。若选择 AD，必须在标题和结论中写 hybrid，不能称纯 DLM。H1、H2 对比不随选型改变。共享预测计划 P-A/P-D 必须将解析后的规范串分别在两个 tokenizer 上验证长度不超过 95，任一不合格即两侧共享失败，禁止为某一个后端简写。确认性运行预先登记时以 seed42 完成开发选型，复用同一配置训练其余两对模型，所有运行在首个验证调用前锁定。仅 seed42 跑扩展输入干预和适用任务 schema 的 AI 多模型盲审；未实现的审核任务保持 PENDING，主对比按各已登记种子完整配对。
 - `locks/e2v.json` 保存源码、模型、tokenizer、adapter、协议、输入选择器、计划与渲染、证据审核版本、人群、方法矩阵、预算、评分与阈值哈希。先生成锁、写锁 SHA256 再启用 input-only 评测。同一 run 锁定后禁止修改。若必须修复错误，派生新 run、新锁、保存原因，同步重算受影响方法并标记事后修复。
 
 ### 7.3 验证的固定次序与干预
 
-1. **非特权阶段。** T1 的 D 和全量系统输出先完成、落盘并写哈希。T2 之后独立加载 O。对完整 N 运行所列非特权方法，不能访问隐藏参考或筛掉预测 n=0。保留可执行计划与原始失败。形成封存清单，禁止覆写。对照或人审面板使用预注册 group_key。
+1. **非特权阶段。** T1 的 D 和全量系统输出先完成、落盘并写哈希。T2 之后独立加载 O。对完整 N 运行所列非特权方法，不能访问隐藏参考或筛掉预测 n=0。保留可执行计划与原始失败。形成封存清单，禁止覆写。对照或 AI 模型审核面板使用预注册 group_key。
 2. **输入干预。** 在 128 组面板中对 H、C、R、B2 的 T2 运行 AA 与 AD。各视图独立生成 P-A，视图内两种 Writer 共用。T1 B2 跑 AF、DF。记录 N/H 共同 I 的同题差、R/C 共同 I 的近似等输入成本差、B2 与 N/H 在相应共同人群的改变。为严格分离计划，额外在共同 N/H 上将 **N 的 P-A 原样重放给 H 的两种 FILL**，位置索引必须一致。N 计划失败两边都失败，不改用 H 计划。只用这一对估计固定计划下增加历史对实际填充的影响。
 3. **Chain。** 在面板中计算预选 AR、Diff 的 SYS-T1 输出 O′，按各自 SYS-T2 流程生成。对每个第二阶段 Writer 同时运行 O、AR 的 O′、Diff 的 O′，形成 2×3；禁用 gold 纠偏。若 T1 完全失败，从空状态继续并记录 prior_failed。分块部分失败按第 10 节执行。对 O′ 使用预测计划，禁止套用基于 O 的 P★。统一对原始 T2 最终目标评分，主要比较最终态 F1 与预选 O 条件的下降，另报按实际前态算的变化指标，不能把不同 O′ 的 ΔF1 当成同一任务。
 4. **打开评分。** 原始非特权预测、系统全量文件、干预输出均封存并验证 ID 与校验和后，允许独立 scorer 读取 validation 参考并导出 P★、标注包。P★ 严格限于 {drop,n}，不能将文字、键名或目标长度交给 Writer。若无法表示，评分侧写失败行，不能通过剩余行推断答案。特权运行命名空间不允许其他轨道读取。同一面板的完整 H 另跑 OA、ODJ，N/H 使用完全相同的 P★。C/R 中的规划变化不称为纯填充效应。
@@ -616,7 +616,7 @@ done
 主对比输出差值、有效组数、原始 p、校正 p、均值区间与实际成本。只在预注册、语义复核一致、三 seed 方向一致、区间排零且校正 p<0.05 时宣称稳定优势。单种子标 exploratory。非劣界限 −0.02，单侧下界必须严格大于界限。配对诊断单列：
 
 - H−N：在共同完整输入上，按两边均 YES、N=NO 且 H=YES、其他三层给出固定计划和重新规划的效果。N=UNCLEAR 不归到缺失。将非空同题的提高与降低分别计数。
-- R−C：先报共享输入上的 AA、AD 策略差，再算两差之差。仅在有相应 S 人审的行分析缺证恢复。B2−H 取 H 完整的同一来源，D 对应 B2−D。记录语义移除及输入位置。
+- R−C：先报共享输入上的 AA、AD 策略差，再算两差之差。仅在有相应 S AI 模型审核的行分析缺证恢复。B2−H 取 H 完整的同一来源，D 对应 B2−D。记录语义移除及输入位置。
 - P★−预测、预测前态−参考前态分报。所有解释保留多标签。若只看到不同策略均分，禁止推导单个错误的因果。
 - 结果文件至少有 population_counts.csv、write_metrics.csv、pairwise.csv、counterfactuals.csv、semantic.csv、cost_frontier.csv、errors.jsonl、predictions.jsonl、review_packet.jsonl 与脱敏图。图为样本流失与四种分母、各槽提交热图、N/H/R/C 配对点、按写入 GPU 秒绘制的质量成本图。附构建命令，图中标样本量及灰色未知项。
 
@@ -714,7 +714,7 @@ E5A 默认以 20 条 pilot 检查适配，按轨迹平均，E5B 仅在 G4 通过
 | test_v3_data.py | 真值回放、重复 ID、跨任务同 ID、T2 缺 gold.answer、空库、空白和重复多重集、旧项顺序、缺少参考拒绝训练、换 split 锁失败 |
 | test_v3_delta_reconciliation.py | 独立 oracle 不调用正式 delta/canonical 函数；逐 uid drop/new 一致；dev/fit/inner_dev 频数、加权新增数、add_only/mixed/noop 守恒；V3 legacy 定位诊断 dev/fit 预期正确且不参与 G0；三字段与隔离六字段诊断不串用；错误摘要中的 n=8=8 必须失败 |
 | test_v3_firewall.py | 将 validation 参考设为不可读仍可完成所有普通预测。T1 进程读 T2 文件即失败。更换参考、未来问题、证据字段和 has_answer 后输入与缓存键不变。去掉 T2 的 O 时输入哈希应变 |
-| test_v3_review.py | 同 turn_id 不同 H/N、同义改写、仅 O 中可证的 KEEP、旧值不能支持撤回、NO_CHANGE、标注内容变更、缺少第二人及冲突仲裁、自动命中不得升格 YES |
+| test_v3_review.py | 同 turn_id 不同 H/N、同义改写、仅 O 中可证的 KEEP、旧值不能支持撤回、NO_CHANGE、标注内容变更、缺少 DeepSeek 双评及 ChatGPT 仲裁、自动命中不得升格 YES |
 | test_v3_repo_hygiene.py | 原文审核 outbox/inbox、回传标注、原始对话/金标不得被 git add；private_reviews_root 必须在仓库外；`git ls-files` 不得包含审核队列；脱敏 manifest 不含 uid/group_key 到原文的映射 |
 | test_v3_budget.py | 两种 tokenizer 边界 cap−1/cap/cap+1、固定最坏 PLAN、真实 n 可变、Unicode 分段可逆、R/C 预算、无额外历史、B2 旧库超限、特殊符、计划文本确实出现且仅一次 |
 | test_v3_codec.py | 模型返回重复键、布尔索引、乱序、空数组、无 EOS、首 EOS 后残余、正文出现 MASK、FULL 与 FILL 层数、零槽跳过、错误事务不污染状态 |
@@ -756,7 +756,7 @@ gmem_v3 probe --stage E1 --models ar,illada,dream
 python -m pytest -q -m gpu -k "not smoke"
 ```
 
-doctor 的职责是输出依赖图和缺项，缺 iLLaDA 时不阻断数据结构测试。audit 只生成 dev 的真实视图、定位和可表达性表，另以 validation 输入索引锁定面板。probe 的 Dream 独立失败不能使已通过验收的主模型失效。缺 iLLaDA 先做可用模型技术测试，主线不得 PASS。review export 按批次写入 `/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit/outbox`，附不含方法身份的 HTML、JSONL、字段说明和应回传清单；回传写入同一仓库外根目录的 inbox。run_dir 仅保存批次 ID、计数、内容哈希和审核 receipt，不保存原文或逐行动作。import 只读取对应 private inbox 中的提交，验证审核者、行号、审核对象哈希、枚举、引用范围和签名后一并入账，冲突导出仲裁批。人审是明确的外部依赖，不由 Cursor 猜测。
+doctor 的职责是输出依赖图和缺项，缺 iLLaDA 时不阻断数据结构测试。audit 只生成 dev 的真实视图、定位和可表达性表，另以 validation 输入索引锁定面板。probe 的 Dream 独立失败不能使已通过验收的主模型失效。缺 iLLaDA 先做可用模型技术测试，主线不得 PASS。review export 按批次写入 `/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit/outbox`，附不含方法身份的 HTML、JSONL、字段说明和应回传清单；回传写入同一仓库外根目录的 inbox。run_dir 仅保存批次 ID、计数、内容哈希和审核 receipt，不保存原文或逐行动作。import 只读取对应 private inbox 中的提交，验证固定 reviewer ID/role、model_version、round、row_key、prompt/queue/packet SHA、枚举和证据引用；Gemini 与 DeepSeek 完整后生成匿名 ChatGPT packet，ChatGPT 对双评子集全部行仲裁。Gemini/DeepSeek/ChatGPT 网页端审核是明确的外部步骤，不由 Cursor 伪造。
 
 ```bash
 gmem_v3 review --kind evidence --split dev --action import
@@ -840,7 +840,7 @@ E4 pilot 只生成描述性表，G4 应为 HOLD。已冻结配置且未调整时
 | E0/、review_receipts/ | dev 数字反向校验、I/L/S/F 交叉表、仅含计数与哈希的审核 receipt、仲裁状态、遗漏及无目标泄漏证明；原文审核包在仓库外 |
 | E1/、E2F/ | 真多孔 trace、位置、显存、梯度、重载、适配器、样本权重、逐轮与 inner_dev 结果和预选方法 ID |
 | E2V/ordinary、E2V/privileged、E2V/scorer | 物理隔离，逐方法逐 ID 可追溯，官方输出、反事实对照、分层、语义结果和成本完整 |
-| E3/ 至 E5B/ | 事件回放、索引、检索、作答、故障分解、裁判、人审和预算。未启用时写明实际状态 |
+| E3/ 至 E5B/ | 事件回放、索引、检索、作答、故障分解、AI 裁判和预算。未启用时写明实际状态 |
 | report/、decisions/、REPRODUCE.md | 逐假设结论、样本流失、原始和校正统计、所有失败、复现命令、下一步可执行命令、已知限制 |
 
 每次回复研究者时只列已改的代码、实际运行的命令、可复核数字、未验收项和首个真实阻塞点。完成设计或单元测试不能写成训练成功。即使最终发现联合填充没有优势，也保留原始负结果、完整分母和停止原因。
