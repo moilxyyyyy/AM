@@ -698,7 +698,7 @@ Question: {question}
 
 ### 10.6 下游放行边界
 
-默认关闭 HaluMem、LME-V2、X1、变预算和混合检索。E3 必跑 Raw、Latest+Raw、预选 AR、预选 Diff；Latest 仅在原文存在明确结构化 subject/relation/value 且能从查询唯一定位同键、无历史时间条件时以末次值所在块作为首条，其余按 Raw 补足。无可靠结构全部回退，明示适用率，不用模型临时发明解析器。E4 主分计划采用任务专用 AI 多模型审核的逐题平均，20% 来源双判、分歧仲裁，裁判不见方法名，未裁定不进 G4。自动裁判仅诊断。未配置上游裁判不冒称官方榜单分。
+默认关闭 HaluMem、LME-V2、X1、变预算和混合检索。E3 必跑 Raw、Latest+Raw、预选 AR、预选 Diff；Latest 仅在原文存在明确结构化 subject/relation/value 且能从查询唯一定位同键、无历史时间条件时以末次值所在块作为首条，其余按 Raw 补足。无可靠结构全部回退，明示适用率，不用模型临时发明解析器。E4 主分计划采用任务专用 Gemini 全量主审、DeepSeek 20% 来源组双评、ChatGPT 对双评子集逐行复核与最终仲裁。当前 v1 未实现 QA schema/importer，E4 QA 在专用实现完成前保持 PENDING；不得使用 G0 evidence importer 冒充 QA 审核。该内部 AI 裁判结果不得冒称官方上游榜单分。
 
 E5A 默认以 20 条 pilot 检查适配，按轨迹平均，E5B 仅在 G4 通过且预算已登记时使用全 test。动作环境锁定上游固定提交默认配置并导出展开值，模型固定本地 Reader，seed=42，动作上限按该配置，若不存在则上限 10，每步生成上限 512，greedy。NoMem、Raw、AR、Diff 共用相同动作模板。任何上游依赖要求外部密钥、缺少许可或无法本地受控执行则 BLOCKED，不能用模拟成功替代。X1 不在本版正式运行范围。
 
