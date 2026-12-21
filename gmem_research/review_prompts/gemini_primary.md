@@ -14,7 +14,6 @@
 ## 决策
 
 - YES：当前视图足以支持主体、事实、极性、值、时间和作用域；reason 只能为 direct、contextual、history_recovery、no_change。
-- YES：当前视图足以支持主体、事实、极性、值、时间和作用域。
 - NO：必要信息明确缺失；reason 只能为 missing_ref、missing_change、missing_scope、missing_time、other。NO 表示当前视图不支持，不表示现实中事实为假。
 - UNCLEAR：多解或无法可靠判断；reason 使用 ambiguous、insufficient_context、uncertain_scope、uncertain_time、uncertain_reference、reannotation。
 - CONFLICT：动作与可见证据明确矛盾；reason 使用 explicit_contradiction 或 annotation_conflict。
