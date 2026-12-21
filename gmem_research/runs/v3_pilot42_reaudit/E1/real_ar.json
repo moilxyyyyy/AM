@@ -1,0 +1,122 @@
+{
+  "role": "ar",
+  "canvas": {
+    "ok": true,
+    "skipped": "AR does not use MASK slots",
+    "role": "ar",
+    "real_fit": true
+  },
+  "lengths": {
+    "ok": true,
+    "real_fit": true,
+    "technical_only": false,
+    "filled_with_eos_or_pad": false,
+    "cap": 8192,
+    "longest_token_count": 51045,
+    "near_8k_natural_sample": true,
+    "rows": [
+      {
+        "target": 1024,
+        "token_count": 1025,
+        "input_sha256": "8a0ce241705e2cb01125a2f536145b5498accbf3d7da8c2a88fb86356c583e8f",
+        "seconds": 0.4895872729830444,
+        "forwards": 1,
+        "backwards": 1,
+        "peak_allocated_mb": 31074.98974609375,
+        "peak_reserved_mb": 35654.0,
+        "finite": true,
+        "oom": false,
+        "filled_with_eos_or_pad": false,
+        "two_slot": null,
+        "ok": true,
+        "backward_ok": true,
+        "backward_oom": false
+      },
+      {
+        "target": 2048,
+        "token_count": 2044,
+        "input_sha256": "15b60f2ef9d38a95c0244afc1ab5f75e897eaa858ec638ac05f3f00324a8b9e1",
+        "seconds": 0.18501245696097612,
+        "forwards": 1,
+        "backwards": 1,
+        "peak_allocated_mb": 34365.19775390625,
+        "peak_reserved_mb": 41588.0,
+        "finite": true,
+        "oom": false,
+        "filled_with_eos_or_pad": false,
+        "two_slot": null,
+        "ok": true,
+        "backward_ok": true,
+        "backward_oom": false
+      },
+      {
+        "target": 4096,
+        "token_count": 4116,
+        "input_sha256": "ecdbb83481912a5b69c8f65d94f10c274c1a5b943b33d4ba4bac93a60f6cc7e1",
+        "seconds": 0.398816152010113,
+        "forwards": 1,
+        "backwards": 1,
+        "peak_allocated_mb": 54865.16748046875,
+        "peak_reserved_mb": 59504.0,
+        "finite": true,
+        "oom": false,
+        "filled_with_eos_or_pad": false,
+        "two_slot": null,
+        "ok": true,
+        "backward_ok": true,
+        "backward_oom": false
+      },
+      {
+        "target": 8192,
+        "token_count": 8138,
+        "input_sha256": "5c594cbfec8718f4b729d4078c371bb255c3163e5d8efb5306b0d747bcacef76",
+        "seconds": 0.9259711769991554,
+        "forwards": 1,
+        "backwards": 0,
+        "peak_allocated_mb": 77099.03076171875,
+        "peak_reserved_mb": 80084.0,
+        "finite": true,
+        "oom": false,
+        "filled_with_eos_or_pad": false,
+        "two_slot": null,
+        "ok": true,
+        "backward_ok": false,
+        "backward_oom": true
+      }
+    ],
+    "positions": [
+      {
+        "bin": "tail",
+        "token_count": 2431,
+        "input_sha256": "cd945937e2366d5b8cd1bc0e75f8eabf6b5b2a5e2a2a7b3d9157724594185fd6",
+        "finite": true,
+        "oom": false,
+        "gold_recovery_scored": false,
+        "note": "G0 is not PASS; this is a technical position trace without label scoring",
+        "ok": true
+      },
+      {
+        "bin": "head",
+        "token_count": 3503,
+        "input_sha256": "424c18afb1d96a8b7a6ec3e402558a61e3cc2b14e962176894108d0699453015",
+        "finite": true,
+        "oom": false,
+        "gold_recovery_scored": false,
+        "note": "G0 is not PASS; this is a technical position trace without label scoring",
+        "ok": true
+      },
+      {
+        "bin": "middle",
+        "token_count": 3659,
+        "input_sha256": "51ed78cd25ae38b9c18a85f6b0a9cf81bacc8d50edb211f1e03f4670da8b87f7",
+        "finite": true,
+        "oom": false,
+        "gold_recovery_scored": false,
+        "note": "G0 is not PASS; this is a technical position trace without label scoring",
+        "ok": true
+      }
+    ],
+    "n_measured": 770
+  },
+  "raw_trace_sha256": "529bc1e747d51194c1d80ef055131f777dff32f145b4e2a2daae0fba652e9204"
+}

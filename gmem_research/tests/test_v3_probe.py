@@ -42,3 +42,13 @@ def test_no_eos_parser_keeps_raw_tokens():
     assert "raw_token_ids" in text
     assert "text_before_eos" in text
     assert 'return {"ok": False, "reason": "no_eos", "value": None}' not in text
+
+
+def test_real_length_probe_forbids_eos_pad_fill():
+    text = (ROOT / "scripts" / "v3_e1_real.py").read_text(encoding="utf-8")
+    assert "filled_with_eos_or_pad" in text
+    assert "torch.full" not in text
+    assert "pad_token" in text or "PAD" in text
+    real = (ROOT / "src" / "gmem" / "experiment" / "e1_real_v3.py").read_text(encoding="utf-8")
+    assert "filled_with_eos_or_pad" in real
+    assert "eos_token_id" not in real or "W = 96" in real

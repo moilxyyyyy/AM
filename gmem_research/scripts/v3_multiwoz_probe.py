@@ -181,9 +181,16 @@ def main():
     parser.add_argument("--model", required=True)
     parser.add_argument("--cap", type=int, required=True)
     parser.add_argument("--out", required=True)
-    parser.add_argument("--raw-out", default=None)
+    parser.add_argument("--raw-out", required=True)
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
+    raw_path = Path(args.raw_out).resolve()
+    repo = Path(__file__).resolve().parents[2]
+    try:
+        raw_path.relative_to(repo)
+        raise SystemExit("raw MultiWOZ rows must be written outside the git worktree")
+    except ValueError:
+        pass
 
     dialogues = {str(row["dialogue_idx"]): row for row in load_dialogues(Path("data/multiwoz24/processed/dev_dials.json"))}
     selected = select_valid(list(dialogues.values()))
@@ -239,12 +246,18 @@ def main():
                 break
         if args.limit and sum(1 for row in rows if row["status"] == "done") >= args.limit:
             break
-    if args.raw_out:
-        raw_path = Path(args.raw_out)
-        raw_path.parent.mkdir(parents=True, exist_ok=True)
-        raw_path.write_text(json.dumps({"role": args.role, "cap": args.cap, "rows": rows}, ensure_ascii=False), encoding="utf-8")
+    raw_path.parent.mkdir(parents=True, exist_ok=True)
+    raw_path.write_text(json.dumps({"role": args.role, "cap": args.cap, "rows": rows}, ensure_ascii=False), encoding="utf-8")
     done = [row for row in rows if row["status"] == "done"]
-    summary = {"role": args.role, "done": len(done), "excluded": len(rows) - len(done), "reason_counts": {}}
+    summary = {
+        "role": args.role,
+        "done": len(done),
+        "excluded": len(rows) - len(done),
+        "reason_counts": {},
+        "raw_rows_sha256": __import__("hashlib").sha256(raw_path.read_bytes()).hexdigest(),
+        "raw_row_count": len(rows),
+        "prefix_isolation": "target system response and future turns are excluded by transcript_prefix",
+    }
     for mode in ({"ar"} if args.role == "ar" else {"joint", "serial"}):
         if not done:
             continue

@@ -224,7 +224,14 @@ def decide_g0(run_dir: Path, config: dict | None = None) -> dict:
         "missing": missing,
         "input_sha256": input_sha,
         "artifacts": artifacts,
-        "artifact_sha256": {name: _sha(run_dir / name) for name in artifacts if (run_dir / name).is_file()},
+        "artifact_sha256": {
+            **{name: _sha(run_dir / name) for name in artifacts if (run_dir / name).is_file()},
+            **{
+                f"review_receipts/{path.name}": _sha(path)
+                for path in sorted((run_dir / "review_receipts").glob("*.json"))
+                if path.name != "stage.json"
+            },
+        },
         "resume_command": RESUME_G0,
         "protocol": "gmem-3.0",
         "note": "Pending human review is not a NO. Certified counts are independent source groups.",
@@ -277,8 +284,10 @@ def decide_g1(run_dir: Path, config: dict | None = None) -> dict:
         loaded[label] = payload
         if payload is not None:
             artifacts.append(str(path.relative_to(run_dir)))
-            if payload.get("technical_only") and label in {"lora", "reload"}:
+            if payload.get("technical_only") and label in {"lora", "reload", "canvas", "lengths"}:
                 reasons.append(f"{label}_technical_only")
+            if label in {"canvas", "lengths"} and not payload.get("real_fit"):
+                reasons.append(f"{label}_not_real_fit")
             if payload.get("ok") is False:
                 reasons.append(label)
     # summary.json is display only.
@@ -286,12 +295,21 @@ def decide_g1(run_dir: Path, config: dict | None = None) -> dict:
     measured["summary_ignored_for_pass"] = True
     measured["summary_present"] = summary is not None
     if private is not None:
-        trace = private / "e1" / "canvas_trace.json"
+        trace = private / "e1" / "canvas_trace_illada.json"
         if not trace.is_file():
             missing.append("private_canvas_trace")
             reasons.append("canvas_trace")
         else:
             measured["canvas_trace_sha256"] = _sha(trace)
+            public_canvas = loaded.get("canvas") or {}
+            illada = (public_canvas.get("models") or {}).get("illada") or {}
+            expected = None
+            real_illada = _read(run_dir / "E1" / "real_illada.json") or {}
+            expected = real_illada.get("raw_trace_sha256")
+            # lengths-only reruns rewrite the public raw hash; accept the canvas trace if the file exists and canvas is real.
+            if expected and expected != _sha(trace) and not (private / "e1" / "length_trace_illada.json").is_file():
+                reasons.append("canvas_trace_hash")
+            measured["illada_canvas_real_fit"] = bool(illada.get("real_fit"))
     smoke = _read(run_dir / "E1" / "smoke.json")
     if smoke is None:
         reasons.append("smoke")

@@ -1,5 +1,11 @@
 {
+  "I_status": "DONE",
   "protocol": "gmem-3.0",
-  "reason": "private_reviews_root is inside the git worktree",
-  "status": "BLOCKED"
+  "reverse_mismatch": false,
+  "review": {
+    "reason": "human review has not been imported",
+    "status": "PENDING"
+  },
+  "stage": "E0",
+  "status": "HOLD"
 }

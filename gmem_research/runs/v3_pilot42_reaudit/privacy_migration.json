@@ -1,0 +1,51 @@
+{
+  "private_root_outside_worktree": true,
+  "mode": "0700",
+  "copied_files": 20,
+  "untracked": [
+    "gmem_research/runs/e1_pilot42/E1/examples.jsonl",
+    "gmem_research/runs/e1_pilot42/E1/examples_gold.jsonl",
+    "gmem_research/runs/v3_pilot42/E0/audit.json",
+    "gmem_research/runs/v3_pilot42/E0/evidence_L.jsonl",
+    "gmem_research/runs/v3_pilot42/E0/views.jsonl",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_ar.json",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_ar.log",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_dream.json",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_dream.log",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_illada.json",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_illada.log",
+    "gmem_research/runs/v3_pilot42/locks/validation_panel.json",
+    "gmem_research/runs/v3_pilot42/reviews/outbox/fit-pilot-60/README.txt",
+    "gmem_research/runs/v3_pilot42/reviews/outbox/fit-pilot-60/manifest.json",
+    "gmem_research/runs/v3_pilot42/reviews/outbox/fit-pilot-60/queue.html",
+    "gmem_research/runs/v3_pilot42/reviews/outbox/fit-pilot-60/queue.jsonl",
+    "gmem_research/runs/v3_pilot42/reviews/outbox/inner-dev/README.txt",
+    "gmem_research/runs/v3_pilot42/reviews/outbox/inner-dev/manifest.json",
+    "gmem_research/runs/v3_pilot42/reviews/outbox/inner-dev/queue.html",
+    "gmem_research/runs/v3_pilot42/reviews/outbox/inner-dev/queue.jsonl"
+  ],
+  "moved": [
+    "gmem_research/runs/v3_pilot42/reviews/outbox/fit-pilot-60",
+    "gmem_research/runs/v3_pilot42/reviews/outbox/inner-dev",
+    "gmem_research/runs/v3_pilot42/E0/audit.json",
+    "gmem_research/runs/v3_pilot42/E0/views.jsonl",
+    "gmem_research/runs/v3_pilot42/E0/evidence_L.jsonl",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_ar.json",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_illada.json",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_dream.json",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_ar.log",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_illada.log",
+    "gmem_research/runs/v3_pilot42/E1/multiwoz_dream.log",
+    "gmem_research/runs/v3_pilot42/locks/validation_panel.json",
+    "gmem_research/runs/e1_pilot42/E1/examples.jsonl",
+    "gmem_research/runs/e1_pilot42/E1/examples_gold.jsonl"
+  ],
+  "index_remaining_sensitive": [],
+  "manifest_sha256": "24997b10482592530a51488822fee15e0d917a73b241858d5a1536b8eddad3d9",
+  "additional_migrated": [
+    "gmem_research/runs/e1_pilot42/E1/width.json"
+  ],
+  "width_sha256": "f73b66b4e3c49918615c8faf4ada597fe0ff31212d6ffa978f1271295fa589aa",
+  "history_rewrite": false,
+  "note": "Working copies were moved out of the git worktree after SHA256 verification. Historical commits still contain the old blobs."
+}

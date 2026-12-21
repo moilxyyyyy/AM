@@ -11,6 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 
 
+def test_configured_private_root_is_outside_worktree():
+    import yaml
+
+    config = yaml.safe_load((ROOT / "configs" / "v3" / "base.yaml").read_text(encoding="utf-8"))
+    root = Path(config["paths"]["private_reviews_root"]).resolve()
+    worktree = git_worktree(ROOT)
+    assert not root.is_relative_to(worktree)
+
+
 def test_private_root_inside_worktree_is_rejected(tmp_path):
     inside = ROOT / "runs" / "not_private"
     inside.mkdir(parents=True, exist_ok=True)
@@ -67,6 +76,10 @@ def test_git_index_has_no_raw_review_or_row_outputs():
         "gmem_research/runs/v3_pilot42/E0/audit.json",
         "gmem_research/runs/v3_pilot42/E0/views.jsonl",
         "gmem_research/runs/v3_pilot42/E0/evidence_L.jsonl",
+        "gmem_research/runs/v3_pilot42/locks/validation_panel.json",
+        "gmem_research/runs/e1_pilot42/E1/examples_gold.jsonl",
+        "gmem_research/runs/e1_pilot42/E1/examples.jsonl",
+        "gmem_research/runs/e1_pilot42/E1/width.json",
     )
     hits = [path for path in listed if path.startswith(banned_prefixes) or path in banned_prefixes]
     assert hits == []

@@ -1,0 +1,12 @@
+{
+  "exported": {
+    "fit-pilot-60": 671,
+    "inner-dev": 743
+  },
+  "skipped": {
+    "I_unknown": 0,
+    "I_zero": 168
+  },
+  "signed_by_agent": false
+}
+EXIT:0

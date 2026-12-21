@@ -1,5 +1,7 @@
 {
-  "reason": "private_reviews_root is inside the git worktree",
+  "status": "PENDING",
   "signed_by_agent": false,
-  "status": "BLOCKED"
+  "exported_batches": ["fit-pilot-60", "inner-dev"],
+  "imported_batches": 2,
+  "reason": "human review submissions are absent; pending is not NO"
 }

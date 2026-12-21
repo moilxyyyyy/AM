@@ -1,0 +1,53 @@
+{
+  "gate": "G1",
+  "status": "HOLD",
+  "reason_code": "pending:G0,canvas,lora_technical_only,lora,reload_technical_only,smoke",
+  "measured": {
+    "summary_ignored_for_pass": true,
+    "summary_present": true,
+    "canvas_trace_sha256": "e52115de0817e876bb63a550e3f94ccf7cde8ce9601042d2e2f75c14cda771be",
+    "illada_canvas_real_fit": true,
+    "artifacts_ok": {
+      "alignment_ar": true,
+      "alignment_illada": true,
+      "sentinel": true,
+      "canvas": false,
+      "lengths": true,
+      "lora": false,
+      "reload": true,
+      "multiwoz": true
+    }
+  },
+  "thresholds": {
+    "primary_pair": [
+      "ar",
+      "illada"
+    ]
+  },
+  "denominators": null,
+  "missing": [],
+  "input_sha256": null,
+  "artifacts": [
+    "E1/alignment_ar.json",
+    "E1/alignment_illada.json",
+    "E1/sentinel.json",
+    "E1/canvas.json",
+    "E1/lengths.json",
+    "E1/lora.json",
+    "E1/reload.json",
+    "E1/multiwoz_summary.json"
+  ],
+  "artifact_sha256": {
+    "E1/alignment_ar.json": "b1c47b5123cff9f05d47fab5ed212e119461d3822d8e11b0c8f0aa3e3895343f",
+    "E1/alignment_illada.json": "fe9842909d8ab374399581df13894b5f1db11ab6471c80d6a4005a62f576685e",
+    "E1/sentinel.json": "562ca9c38f6f7ee0afa0c2d1c617e1612058590e1397bd74d5d06ca1eaa89cff",
+    "E1/canvas.json": "cb613fba43df42ef8aa791bf10926dd9b4e04a2c58655b9290852ac4df225033",
+    "E1/lengths.json": "75d91f086aed55c92716ee1cbeb3c7613601a946c04314d231caeab6ad78e7ce",
+    "E1/lora.json": "73667a06d8b1f987a41ab491bd5af9520013dd042fc10e3db34f5846fea2f143",
+    "E1/reload.json": "26f42d8a8b0cf89d1002b67169ec85480f3dc17e52a379b236ba4ceb4fbaf56d",
+    "E1/multiwoz_summary.json": "eb7abce374ea355e1210afec9b414c569b6e711c489c5a2e95a12816869a69a3"
+  },
+  "resume_command": "python -m gmem probe --stage E1 --models ar,illada,dream --config configs/v3/base.yaml --run v3_pilot42_reaudit --resume",
+  "protocol": "gmem-3.0",
+  "note": "Dream, MultiWOZ zero-shot scores, synthetic length forwards, and technical LoRA checks cannot pass G1."
+}

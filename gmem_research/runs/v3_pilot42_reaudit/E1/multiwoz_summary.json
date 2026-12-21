@@ -1,0 +1,139 @@
+{
+  "ar": {
+    "role": "ar",
+    "done": 192,
+    "excluded": 0,
+    "reason_counts": {
+      "ar": {
+        "json": 362,
+        "valid": 36,
+        "no_eos": 3,
+        "type": 6
+      }
+    },
+    "raw_rows_sha256": "6cc159d9e919fd8733ae05f4e18db9ba3c604a13b3458f768f8b58dc9ae0aa23",
+    "raw_row_count": 192,
+    "prefix_isolation": "target system response and future turns are excluded by transcript_prefix",
+    "ar": {
+      "all_keys": 0.08333333333333333,
+      "key_acc": 0.11024305555555554,
+      "slots": 407,
+      "reasons": {
+        "json": 362,
+        "valid": 36,
+        "no_eos": 3,
+        "type": 6
+      }
+    }
+  },
+  "illada": {
+    "role": "illada",
+    "done": 192,
+    "excluded": 0,
+    "reason_counts": {
+      "serial": {
+        "no_eos": 309,
+        "json": 44,
+        "type": 54
+      },
+      "joint": {
+        "no_eos": 324,
+        "type": 52,
+        "json": 31
+      }
+    },
+    "raw_rows_sha256": "1513a3ee38cc7a292ed68934cc7f48405a46ce45012f9a345bf02c9cc07ee0ed",
+    "raw_row_count": 192,
+    "prefix_isolation": "target system response and future turns are excluded by transcript_prefix",
+    "serial": {
+      "all_keys": 0.0,
+      "key_acc": 0.0,
+      "slots": 407,
+      "reasons": {
+        "no_eos": 309,
+        "json": 44,
+        "type": 54
+      }
+    },
+    "joint": {
+      "all_keys": 0.0,
+      "key_acc": 0.0,
+      "slots": 407,
+      "reasons": {
+        "no_eos": 324,
+        "type": 52,
+        "json": 31
+      }
+    }
+  },
+  "dream": {
+    "role": "dream",
+    "done": 192,
+    "excluded": 0,
+    "reason_counts": {
+      "serial": {
+        "no_eos": 215,
+        "json": 191,
+        "type": 1
+      },
+      "joint": {
+        "no_eos": 211,
+        "json": 195,
+        "type": 1
+      }
+    },
+    "raw_rows_sha256": "c71b2c331dfbe0eb213c418332f04184e0317720e12791ff6099a4904edc2257",
+    "raw_row_count": 192,
+    "prefix_isolation": "target system response and future turns are excluded by transcript_prefix",
+    "serial": {
+      "all_keys": 0.0,
+      "key_acc": 0.0,
+      "slots": 407,
+      "reasons": {
+        "no_eos": 215,
+        "json": 191,
+        "type": 1
+      }
+    },
+    "joint": {
+      "all_keys": 0.0,
+      "key_acc": 0.0,
+      "slots": 407,
+      "reasons": {
+        "no_eos": 211,
+        "json": 195,
+        "type": 1
+      }
+    }
+  },
+  "ok": true,
+  "zero_shot_not_a_g1_gate": true,
+  "historical_baseline": {
+    "ar": {
+      "json": 362,
+      "type": 6,
+      "no_eos": 3,
+      "valid": 36
+    },
+    "illada_joint": {
+      "no_eos": 324,
+      "json": 31,
+      "type": 52
+    },
+    "illada_serial": {
+      "no_eos": 309,
+      "json": 44,
+      "type": 54
+    },
+    "dream_joint": {
+      "no_eos": 211,
+      "json": 195,
+      "type": 1
+    },
+    "dream_serial": {
+      "no_eos": 215,
+      "json": 191,
+      "type": 1
+    }
+  }
+}

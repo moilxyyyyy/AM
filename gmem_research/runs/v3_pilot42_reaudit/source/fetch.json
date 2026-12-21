@@ -1,0 +1,21 @@
+{
+  "requested": [
+    "alps",
+    "multiwoz",
+    "illada"
+  ],
+  "results": {
+    "alps": {
+      "note": "existing vendor snapshots are reused; this command does not re-download them",
+      "status": "LOCAL_CHECK_ONLY"
+    },
+    "illada": {
+      "path": "/data/lxy/agent_memory/models/iLLaDA-8B-Instruct",
+      "status": "PRESENT"
+    },
+    "multiwoz": {
+      "note": "existing vendor snapshots are reused; this command does not re-download them",
+      "status": "LOCAL_CHECK_ONLY"
+    }
+  }
+}

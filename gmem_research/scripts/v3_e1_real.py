@@ -1,0 +1,417 @@
+"""Real fit canvas, length, and position traces. Raw token traces stay private."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import time
+from pathlib import Path
+
+import torch
+import yaml
+
+from gmem.experiment.e1_real_v3 import (
+    SLOT_COUNTS,
+    W,
+    evidence_position_bin,
+    fill_request_ids,
+    fixed_plan,
+    group_hash,
+    load_fit_sources,
+    main_view,
+    measure_fit_requests,
+    nearest_length_rows,
+    select_fit_groups,
+    select_position_rows,
+)
+from gmem.experiment.private_root import require_private_root
+from gmem.models.adapters import Backend
+from gmem.models.sampler_v3 import schedule
+from gmem.state.wire import dumps
+
+STEPS = 32
+
+
+def ordinary(backend: Backend, token_id: int) -> bool:
+    special = set(backend.tokenizer.all_special_ids or [])
+    if backend.mask_id is not None:
+        special.add(backend.mask_id)
+    special.add(backend.eos_id)
+    pad = backend.tokenizer.pad_token_id
+    if isinstance(pad, int):
+        special.add(pad)
+    return token_id not in special
+
+
+def choose_row(backend: Backend, row: torch.Tensor):
+    scores = row.detach().float().clone()
+    banned = set(backend.tokenizer.all_special_ids or [])
+    if backend.mask_id is not None:
+        banned.add(backend.mask_id)
+    for token in banned:
+        if token != backend.eos_id and 0 <= token < scores.numel():
+            scores[token] = float("-inf")
+    log_probs = torch.log_softmax(scores, dim=-1)
+    probs = log_probs.exp()
+    finite = torch.isfinite(log_probs)
+    entropy = float(-(probs[finite] * log_probs[finite]).sum().item())
+    best = int(torch.argmax(scores).item())
+    return entropy, best
+
+
+def traced_infill(backend: Backend, ids: list[int], slots: list[list[int]], mode: str) -> dict:
+    x = list(ids)
+    trace = []
+    forwards = 0
+    started = time.perf_counter()
+    slot_of = {pos: index for index, slot in enumerate(slots) for pos in slot}
+    cross_steps = 0
+    serial_future_ok = True
+    for active, rounds in schedule(len(slots), len(slots[0]), STEPS, mode):
+        for left in range(rounds, 0, -1):
+            free = [i for j in active for i in slots[j] if x[i] == backend.mask_id]
+            if not free:
+                break
+            logits = backend.aligned_logits(torch.tensor(x, dtype=torch.long))
+            forwards += 1
+            ranked = [(*choose_row(backend, logits[i]), i) for i in free]
+            ranked.sort(key=lambda item: (item[0], item[2]))
+            k = (len(free) + left - 1) // left
+            changed = []
+            for _entropy, token, pos in ranked[:k]:
+                if x[pos] != backend.mask_id or token == backend.mask_id:
+                    raise RuntimeError("illegal commit")
+                x[pos] = token
+                changed.append(pos)
+            if mode == "serial":
+                # Future means slots that have not been reached yet. Completed earlier slots stay filled.
+                reached = max(active)
+                future = [i for j, slot in enumerate(slots) if j > reached for i in slot]
+                if any(x[i] != backend.mask_id for i in future):
+                    serial_future_ok = False
+            commit_slots = sorted({slot_of[pos] for pos in changed})
+            content_commits = [pos for pos in changed if x[pos] != backend.eos_id]
+            if len({slot_of[pos] for pos in content_commits}) >= 2:
+                cross_steps += 1
+            remaining = sum(1 for slot in slots for i in slot if x[i] == backend.mask_id)
+            trace.append(
+                {
+                    "active_slots": list(active),
+                    "remaining": remaining,
+                    "committed_positions": changed,
+                    "commit_slot_counts": {str(slot): sum(1 for pos in changed if slot_of[pos] == slot) for slot in commit_slots},
+                    "content_positions": content_commits,
+                    "eos_positions": [pos for pos in changed if x[pos] == backend.eos_id],
+                }
+            )
+    leftover = any(x[i] == backend.mask_id for slot in slots for i in slot)
+    fixed_ok = all(x[i] == ids[i] for i in range(len(ids)) if ids[i] != backend.mask_id)
+    return {
+        "ids": x,
+        "trace": trace,
+        "forwards": forwards,
+        "seconds": time.perf_counter() - started,
+        "leftover_mask": leftover,
+        "fixed_ok": fixed_ok,
+        "serial_future_mask_ok": serial_future_ok,
+        "cross_slot_steps": cross_steps,
+        "steps": len(trace),
+    }
+
+
+def right_context(backend: Backend, ids: list[int], slots: list[list[int]]) -> dict:
+    if len(slots) < 2:
+        return {"ok": False, "reason": "need_two_slots_for_right_visible_token"}
+    left = slots[0][0]
+    candidates = [i for i in range(slots[0][-1] + 1, len(ids)) if ordinary(backend, ids[i])]
+    if not candidates:
+        return {"ok": False, "reason": "no ordinary right-context token"}
+    right = candidates[0]
+    replacement = next(token for token in range(100, 500) if token != ids[right] and ordinary(backend, token))
+    changed = list(ids)
+    changed[right] = replacement
+    if changed[right] in {backend.mask_id, backend.eos_id, backend.tokenizer.pad_token_id}:
+        return {"ok": False, "reason": "replacement_was_special"}
+    base = backend.aligned_logits(torch.tensor(ids, dtype=torch.long))[left].float()
+    alt = backend.aligned_logits(torch.tensor(changed, dtype=torch.long))[left].float()
+    delta = float((base - alt).abs().max().item())
+    return {
+        "ok": True,
+        "right_context_index": right,
+        "right_context_max_abs": delta,
+        "right_context_sensitive": delta > 1e-5,
+        "changed_mask_eos_pad": False,
+        "same_length": len(changed) == len(ids),
+        "same_mask_count": changed.count(backend.mask_id) == ids.count(backend.mask_id),
+    }
+
+
+def canvas_one(backend: Backend, source: dict, gold_row: dict, cap: int) -> dict:
+    plan = fixed_plan(source, gold_row)
+    rows = []
+    raw = []
+    ok = True
+    for n_slots in SLOT_COUNTS:
+        built = fill_request_ids(backend.tokenizer, source, plan, n_slots, backend.mask_id)
+        if built["token_count"] > cap:
+            rows.append({"n_slots": n_slots, "ok": False, "reason": "overflow", "token_count": built["token_count"]})
+            ok = False
+            continue
+        init_mask = all(built["ids"][i] == backend.mask_id for slot in built["slots"] for i in slot)
+        overlap = len({i for slot in built["slots"] for i in slot}) != sum(len(slot) for slot in built["slots"])
+        joint = traced_infill(backend, built["ids"], built["slots"], "joint")
+        serial = traced_infill(backend, built["ids"], built["slots"], "serial")
+        n1_equal = True
+        if n_slots == 1:
+            n1_equal = joint["ids"] == serial["ids"]
+        right = right_context(backend, built["ids"], built["slots"])
+        item_ok = (
+            init_mask
+            and not overlap
+            and joint["fixed_ok"]
+            and serial["fixed_ok"]
+            and not joint["leftover_mask"]
+            and not serial["leftover_mask"]
+            and serial["serial_future_mask_ok"]
+            and n1_equal
+            and (n_slots == 1 or right.get("ok"))
+        )
+        ok = ok and item_ok
+        rows.append(
+            {
+                "n_slots": n_slots,
+                "ok": item_ok,
+                "token_count": built["token_count"],
+                "input_sha256": built["input_sha256"],
+                "init_mask": init_mask,
+                "overlap": overlap,
+                "joint_forwards": joint["forwards"],
+                "serial_forwards": serial["forwards"],
+                "joint_seconds": joint["seconds"],
+                "serial_seconds": serial["seconds"],
+                "n1_joint_equals_serial": n1_equal,
+                "serial_future_mask_ok": serial["serial_future_mask_ok"],
+                "cross_slot_step_ratio": (joint["cross_slot_steps"] / joint["steps"]) if joint["steps"] else 0.0,
+                "right_context": {k: right[k] for k in right if k != "reason" or not right.get("ok")},
+            }
+        )
+        raw.append({"n_slots": n_slots, "input_ids": built["ids"], "joint": joint, "serial": serial, "slots": built["slots"]})
+    return {"ok": ok, "rows": rows, "raw": raw, "plan_n": plan["n"], "view": main_view(source)["kind"]}
+
+
+def length_one(backend: Backend, ids: list[int], backward: bool) -> dict:
+    if backend.tokenizer.eos_token_id in ids and len(set(ids)) <= 3:
+        raise RuntimeError("length probe refused EOS/PAD filler")
+    tensor = torch.tensor(ids, dtype=torch.long, device=backend.device)
+    torch.cuda.reset_peak_memory_stats(backend.device)
+    torch.cuda.synchronize(backend.device)
+    started = time.perf_counter()
+    oom = False
+    finite = False
+    forwards = 0
+    backwards = 0
+    try:
+        if backward:
+            backend.model.train()
+            if backend.role == "dream":
+                output = backend.model(input_ids=tensor.unsqueeze(0), attention_mask=None)
+            else:
+                output = backend.model(input_ids=tensor.unsqueeze(0), use_cache=False)
+            logits = output.logits if hasattr(output, "logits") else output[0]
+            loss = logits.float().pow(2).mean()
+            loss.backward()
+            forwards += 1
+            backwards += 1
+            finite = bool(torch.isfinite(logits.float()).all().item() and torch.isfinite(loss).item())
+            backend.model.zero_grad(set_to_none=True)
+            backend.model.eval()
+        else:
+            logits = backend.raw_logits(tensor)
+            forwards += 1
+            finite = bool(torch.isfinite(logits.float()).all().item())
+            del logits
+    except torch.cuda.OutOfMemoryError:
+        oom = True
+        torch.cuda.empty_cache()
+        backend.model.eval()
+    torch.cuda.synchronize(backend.device)
+    return {
+        "token_count": len(ids),
+        "input_sha256": hashlib.sha256(dumps(ids).encode("utf-8")).hexdigest(),
+        "seconds": time.perf_counter() - started,
+        "forwards": forwards,
+        "backwards": backwards,
+        "peak_allocated_mb": torch.cuda.max_memory_allocated(backend.device) / 1024 / 1024,
+        "peak_reserved_mb": torch.cuda.max_memory_reserved(backend.device) / 1024 / 1024,
+        "finite": finite,
+        "oom": oom,
+        "filled_with_eos_or_pad": False,
+        "recovered_after_oom": oom,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--role", required=True, choices=["ar", "illada", "dream"])
+    parser.add_argument("--device", required=True)
+    parser.add_argument("--config", default="configs/v3/base.yaml")
+    parser.add_argument("--run", default="runs/v3_pilot42_reaudit")
+    parser.add_argument("--part", default="all", choices=["all", "lengths"])
+    args = parser.parse_args()
+    config = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+    run_dir = Path(args.run)
+    private = require_private_root(config, "v3_pilot42_reaudit", create=True)
+    model_key = {"ar": "qwen", "illada": "illada", "dream": "dream"}[args.role]
+    backend = Backend(args.role, config["paths"][model_key], args.device).load()
+    cap = 2048 if args.role == "dream" else 8192
+    sources, gold = load_fit_sources(config)
+    measured = measure_fit_requests(backend.tokenizer, sources, gold, backend.mask_id)
+    if cap >= 8192:
+        selectable = measured
+    else:
+        source_by_uid = {row["uid"]: row for row in sources}
+        selectable = []
+        for row in measured:
+            source = source_by_uid[row["uid"]]
+            plan = fixed_plan(source, gold[source["uid"]])
+            six = fill_request_ids(backend.tokenizer, source, plan, 6, backend.mask_id)
+            if six["token_count"] <= cap:
+                selectable.append(row)
+    selected = select_fit_groups(selectable, 8)
+    by_uid = {row["uid"]: row for row in sources}
+
+    canvas_public = []
+    canvas_raw = []
+    if args.part == "lengths":
+        canvas_summary = {"ok": True, "skipped": "lengths-only rerun", "real_fit": True}
+    elif backend.mask_id is None:
+        canvas_summary = {"ok": True, "skipped": "AR does not use MASK slots", "role": "ar", "real_fit": True}
+    else:
+        canvas_ok = True
+        for chosen in selected:
+            source = by_uid[chosen["uid"]]
+            result = canvas_one(backend, source, gold[source["uid"]], cap)
+            canvas_ok = canvas_ok and result["ok"]
+            canvas_public.append(
+                {
+                    "group_hash": group_hash(source["group_key"]),
+                    "task": source["task"],
+                    "token_count": chosen["token_count"],
+                    "ok": result["ok"],
+                    "rows": result["rows"],
+                }
+            )
+            canvas_raw.append({"uid": source["uid"], "group_key": source["group_key"], "result": result})
+        canvas_summary = {
+            "ok": canvas_ok,
+            "real_fit": True,
+            "technical_only": False,
+            "n_groups": len(selected),
+            "slot_counts": list(SLOT_COUNTS),
+            "width": W,
+            "steps": STEPS,
+            "groups": canvas_public,
+        }
+
+    length_pick = nearest_length_rows(measured)
+    length_rows = []
+    length_raw = []
+    source_by_uid = by_uid
+    for item in length_pick["chosen"]:
+        source = source_by_uid[item["uid"]]
+        plan = fixed_plan(source, gold[source["uid"]])
+        n_slots = min(6, max(1, plan["n"]))
+        built = fill_request_ids(backend.tokenizer, source, plan, n_slots, backend.mask_id)
+        if built["token_count"] > cap or item["target"] > cap:
+            length_rows.append({"target": item["target"], "ok": item["target"] > cap, "reason": "exceeds_model_cap", "token_count": built["token_count"], "required_for_role": item["target"] <= cap})
+            continue
+        traced = length_one(backend, built["ids"], backward=False)
+        backward = length_one(backend, built["ids"], backward=True)
+        traced["backwards"] = backward["backwards"]
+        traced["backward_oom"] = backward["oom"]
+        traced["backward_finite"] = backward["finite"]
+        traced["peak_allocated_mb"] = max(traced["peak_allocated_mb"], backward["peak_allocated_mb"])
+        traced["peak_reserved_mb"] = max(traced["peak_reserved_mb"], backward["peak_reserved_mb"])
+        two_slot = None
+        if backend.mask_id is not None and built["token_count"] <= cap:
+            two = fill_request_ids(backend.tokenizer, source, plan, 2, backend.mask_id)
+            if two["token_count"] <= cap:
+                two_slot = traced_infill(backend, two["ids"], two["slots"], "joint")
+                two_slot = {"forwards": two_slot["forwards"], "seconds": two_slot["seconds"], "leftover_mask": two_slot["leftover_mask"]}
+        length_rows.append(
+            {
+                "target": item["target"],
+                "token_count": traced["token_count"],
+                "input_sha256": traced["input_sha256"],
+                "seconds": traced["seconds"],
+                "forwards": traced["forwards"],
+                "backwards": traced["backwards"],
+                "peak_allocated_mb": traced["peak_allocated_mb"],
+                "peak_reserved_mb": traced["peak_reserved_mb"],
+                "finite": traced["finite"],
+                "oom": traced["oom"],
+                "filled_with_eos_or_pad": False,
+                "two_slot": two_slot,
+                "ok": traced["finite"] and not traced["oom"],
+                "backward_ok": bool(traced.get("backward_finite")) and not traced.get("backward_oom"),
+                "backward_oom": traced.get("backward_oom"),
+            }
+        )
+        length_raw.append({"uid": source["uid"], "ids": built["ids"], "trace": traced})
+
+    positions = []
+    fit_cap_uids = {row["uid"] for row in measured if row["token_count"] <= cap}
+    for label, source in select_position_rows(sources, fit_cap_uids).items():
+        plan = fixed_plan(source, gold[source["uid"]])
+        built = fill_request_ids(backend.tokenizer, source, plan, min(6, max(1, plan["n"])), backend.mask_id)
+        if built["token_count"] > cap:
+            positions.append({"bin": label, "ok": False, "reason": "exceeds_model_cap", "token_count": built["token_count"]})
+            continue
+        traced = length_one(backend, built["ids"], backward=False)
+        positions.append(
+            {
+                "bin": label,
+                "token_count": traced["token_count"],
+                "input_sha256": traced["input_sha256"],
+                "finite": traced["finite"],
+                "oom": traced["oom"],
+                "gold_recovery_scored": False,
+                "note": "G0 is not PASS; this is a technical position trace without label scoring",
+                "ok": traced["finite"] and not traced["oom"],
+            }
+        )
+
+    longest = length_pick["longest"]
+    length_summary = {
+        "ok": bool(length_rows) and all(row.get("ok") for row in length_rows if row.get("required_for_role", True)) and all(row.get("ok") for row in positions),
+        "real_fit": True,
+        "technical_only": False,
+        "filled_with_eos_or_pad": False,
+        "cap": cap,
+        "longest_token_count": None if longest is None else longest["token_count"],
+        "near_8k_natural_sample": bool(longest and longest["token_count"] >= 7000),
+        "rows": length_rows,
+        "positions": positions,
+        "n_measured": len(measured),
+    }
+
+    private_e1 = private / "e1"
+    private_e1.mkdir(parents=True, exist_ok=True)
+    raw_path = private_e1 / (f"length_trace_{args.role}.json" if args.part == "lengths" else f"canvas_trace_{args.role}.json")
+    previous = {}
+    public_path = run_dir / "E1" / f"real_{args.role}.json"
+    if args.part == "lengths" and public_path.is_file():
+        previous = json.loads(public_path.read_text(encoding="utf-8"))
+        canvas_summary = previous.get("canvas", canvas_summary)
+    raw_path.write_text(json.dumps({"role": args.role, "canvas": canvas_raw, "lengths": length_raw}, ensure_ascii=False), encoding="utf-8")
+    public = {"role": args.role, "canvas": canvas_summary, "lengths": length_summary, "raw_trace_sha256": hashlib.sha256(raw_path.read_bytes()).hexdigest()}
+    out = run_dir / "E1" / f"real_{args.role}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(public, indent=2), encoding="utf-8")
+    print(json.dumps({"role": args.role, "canvas_ok": canvas_summary.get("ok"), "lengths_ok": length_summary.get("ok"), "longest": length_summary["longest_token_count"]}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

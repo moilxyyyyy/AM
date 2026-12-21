@@ -1,0 +1,36 @@
+{
+  "protocol": "gmem-3.0",
+  "status": "PASS",
+  "python": "3.11.18",
+  "cuda": true,
+  "in_tmux": true,
+  "models": {
+    "qwen": {
+      "path": "/data/lxy/agent_memory/models/Qwen2.5-7B-Instruct",
+      "ready": true
+    },
+    "dream": {
+      "path": "/data/lxy/agent_memory/models/Dream-v0-Instruct-7B",
+      "ready": true
+    },
+    "illada": {
+      "path": "/data/lxy/agent_memory/models/iLLaDA-8B-Instruct",
+      "ready": true
+    },
+    "embedder": {
+      "path": "/data/lxy/agent_memory/models/bge-m3",
+      "ready": true
+    }
+  },
+  "missing": [],
+  "optional_missing": [],
+  "note": "missing iLLaDA does not block data-structure tests; the primary pair cannot PASS without it",
+  "dependency_graph": [
+    "E0",
+    "review",
+    "G0",
+    "E1",
+    "G1",
+    "E2F"
+  ]
+}

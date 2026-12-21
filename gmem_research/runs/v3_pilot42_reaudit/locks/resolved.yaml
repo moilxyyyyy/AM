@@ -28,7 +28,7 @@ paths:
   illada: /data/lxy/agent_memory/models/iLLaDA-8B-Instruct
   models_root: /data/lxy/agent_memory/models
   package_root: /data/lxy/agent_memory/gmem_research
-  private_reviews_root: /data/lxy/agent_memory/private_reviews
+  private_reviews_root: /data/lxy/private_reviews
   project_root: /data/lxy/agent_memory
   qwen: /data/lxy/agent_memory/models/Qwen2.5-7B-Instruct
   runs: /data/lxy/agent_memory/gmem_research/runs

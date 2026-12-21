@@ -2,9 +2,10 @@
   "artifact_sha256": {
     "E1/alignment_ar.json": "b1c47b5123cff9f05d47fab5ed212e119461d3822d8e11b0c8f0aa3e3895343f",
     "E1/alignment_illada.json": "fe9842909d8ab374399581df13894b5f1db11ab6471c80d6a4005a62f576685e",
-    "E1/canvas.json": "c7ebc20e71b17e4cd9c19b8b01fad5e8fbd9775e1400a393999d4f23ef22d06d",
-    "E1/lengths.json": "787bb960adf70ea88e10a21bc281859eb917e8dfe23fd3cc801009a139453c32",
+    "E1/canvas.json": "cb613fba43df42ef8aa791bf10926dd9b4e04a2c58655b9290852ac4df225033",
+    "E1/lengths.json": "75d91f086aed55c92716ee1cbeb3c7613601a946c04314d231caeab6ad78e7ce",
     "E1/lora.json": "73667a06d8b1f987a41ab491bd5af9520013dd042fc10e3db34f5846fea2f143",
+    "E1/multiwoz_summary.json": "eb7abce374ea355e1210afec9b414c569b6e711c489c5a2e95a12816869a69a3",
     "E1/reload.json": "26f42d8a8b0cf89d1002b67169ec85480f3dc17e52a379b236ba4ceb4fbaf56d",
     "E1/sentinel.json": "562ca9c38f6f7ee0afa0c2d1c617e1612058590e1397bd74d5d06ca1eaa89cff"
   },
@@ -15,7 +16,8 @@
     "E1/canvas.json",
     "E1/lengths.json",
     "E1/lora.json",
-    "E1/reload.json"
+    "E1/reload.json",
+    "E1/multiwoz_summary.json"
   ],
   "denominators": null,
   "gate": "G1",
@@ -25,25 +27,23 @@
       "alignment_ar": true,
       "alignment_illada": true,
       "canvas": false,
-      "lengths": false,
+      "lengths": true,
       "lora": false,
-      "multiwoz": false,
+      "multiwoz": true,
       "reload": true,
       "sentinel": true
     },
-    "private_root_error": "private_reviews_root is inside the git worktree",
+    "canvas_trace_sha256": "e52115de0817e876bb63a550e3f94ccf7cde8ce9601042d2e2f75c14cda771be",
+    "illada_canvas_real_fit": true,
     "summary_ignored_for_pass": true,
     "summary_present": true
   },
-  "missing": [
-    "private_reviews_root",
-    "multiwoz"
-  ],
+  "missing": [],
   "note": "Dream, MultiWOZ zero-shot scores, synthetic length forwards, and technical LoRA checks cannot pass G1.",
   "protocol": "gmem-3.0",
-  "reason_code": "blocked:G0,private_root,canvas,lengths,lora_technical_only,lora,reload_technical_only,multiwoz,smoke",
+  "reason_code": "pending:G0,canvas,lora_technical_only,lora,reload_technical_only,smoke",
   "resume_command": "python -m gmem probe --stage E1 --models ar,illada,dream --config configs/v3/base.yaml --run v3_pilot42_reaudit --resume",
-  "status": "BLOCKED",
+  "status": "HOLD",
   "thresholds": {
     "primary_pair": [
       "ar",
