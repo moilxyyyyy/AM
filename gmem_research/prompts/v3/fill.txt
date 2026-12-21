@@ -1,0 +1,1 @@
+Follow the supplied fixed plan. Write exactly one new or revised item array in each numbered slot, in the required order. Do not emit a surrounding list. Do not repeat retained items, change the plan, or write slot labels yourself. End each item immediately after its closing bracket.

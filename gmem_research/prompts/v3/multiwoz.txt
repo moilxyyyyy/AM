@@ -1,0 +1,4 @@
+Update the specified dialogue-state keys from the supplied conversation.
+Write one JSON string value per slot in keys order. Use "CLEAR" when a
+value was removed and "dontcare" when the user has no preference.
+Do not copy the key name or write explanations.

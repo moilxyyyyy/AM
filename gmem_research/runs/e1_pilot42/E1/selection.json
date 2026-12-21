@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "d4c66523614af016c1d2dafa35b4a548c96cb9ffadb71338937b60ac51272fe5",
+  "context_cap": 2048,
+  "dataset": "MultiWOZ2.4",
+  "dev_sha256": "9678f0fda3bb744dcfd57adaea6ce01334a5ad57fd88921b69054e4c682ef7be",
+  "n_examples": 224,
+  "n_train": 8420,
+  "n_truncated": 0,
+  "n_valid": 1000,
+  "selection": {
+    "fill_order": [
+      ">=3",
+      "2",
+      "1"
+    ],
+    "noop_available": 803,
+    "noop_taken": 32,
+    "reused_dialogues": 0,
+    "strata": {
+      "1": {
+        "dialogues_with_stratum": 963,
+        "eligible_when_filled": 845,
+        "taken": 64
+      },
+      "2": {
+        "dialogues_with_stratum": 840,
+        "eligible_when_filled": 785,
+        "taken": 64
+      },
+      ">=3": {
+        "dialogues_with_stratum": 618,
+        "eligible_when_filled": 618,
+        "taken": 64
+      }
+    }
+  },
+  "source": "upstream create_data.py outputs; split.py products were not read",
+  "test_file_present": true,
+  "test_split_opened": false,
+  "train_file": "train_dials.json",
+  "train_sha256": "7ea869dfb99dd0e36b6ed6b073ef13ff6d58ed9822ece8eb6aed79b6637f17c5",
+  "valid_file": "dev_dials.json"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "DOWNLOADED",
+  "repo": "GSAI-ML/iLLaDA-8B-Instruct",
+  "sha": "5769f049224b2cff61106ebce0429ede5deeb434",
+  "endpoint": "https://huggingface.co",
+  "dest": "/data/lxy/agent_memory/models/iLLaDA-8B-Instruct",
+  "files": [
+    ".cache",
+    ".gitattributes",
+    "README.md",
+    "SECURITY.md",
+    "chat_template.jinja",
+    "config.json",
+    "configuration_illada.py",
+    "generation_config.json",
+    "model-00001-of-00004.safetensors",
+    "model-00002-of-00004.safetensors",
+    "model-00003-of-00004.safetensors",
+    "model-00004-of-00004.safetensors",
+    "model.safetensors.index.json",
+    "modeling_illada.py",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ]
+}

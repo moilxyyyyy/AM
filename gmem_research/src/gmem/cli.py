@@ -34,6 +34,7 @@ RUN_COMMANDS = {
     "estimate",
     "extend",
     "pipeline",
+    "review",
 }
 
 
@@ -54,12 +55,19 @@ def _parser() -> argparse.ArgumentParser:
 
     audit = commands.add_parser("audit", parents=[common, running])
     audit.add_argument("--stage", required=True)
+    audit.add_argument("--split", default=None)
 
     decide = commands.add_parser("decide", parents=[common, running])
     decide.add_argument("--gate", required=True)
 
     probe = commands.add_parser("probe", parents=[common, running])
     probe.add_argument("--stage", required=True)
+    probe.add_argument("--models", default=None)
+
+    review = commands.add_parser("review", parents=[common, running])
+    review.add_argument("--kind", required=True)
+    review.add_argument("--split", required=True)
+    review.add_argument("--action", required=True, choices=["export", "import"])
 
     build = commands.add_parser("build", parents=[common, running])
     build.add_argument("--stage", required=True)
@@ -68,7 +76,8 @@ def _parser() -> argparse.ArgumentParser:
     smoke.add_argument("--models", default="ar,dream")
 
     train = commands.add_parser("train", parents=[common, running])
-    train.add_argument("--model", required=True, choices=["ar", "dream"])
+    train.add_argument("--model", required=True, choices=["ar", "dream", "illada"])
+    train.add_argument("--schema", default=None)
     train.add_argument("--seed", type=int, required=True)
 
     evaluate = commands.add_parser("evaluate", parents=[common, running])
@@ -247,6 +256,20 @@ def _audit_e0(config: dict, run_dir: Path, resume: bool) -> int:
     return ExitCode.OK
 
 
+def _probe_e1(config: dict, run_dir: Path, resume: bool) -> int:
+    missing = []
+    for name in ("dream", "qwen"):
+        try:
+            resolve_local_model(config.get("paths", {}).get(name))
+        except ModelPathError as exc:
+            missing.append(str(exc))
+    if missing:
+        return _blocked(run_dir, "E1", "local Dream or Qwen snapshot is missing")
+    from gmem.experiment.e1_run import execute_e1
+
+    return execute_e1(config, run_dir, resume=resume)
+
+
 def _pipeline_e0(config: dict, run_dir: Path, resume: bool) -> int:
     doctor_code = _doctor(config, run_dir)
     if doctor_code != ExitCode.OK:
@@ -263,6 +286,13 @@ def main(argv: list[str] | None = None) -> int:
         config = load_config(args.config)
         run_dir = _run_dir(config, args.run)
         run_dir.mkdir(parents=True, exist_ok=True)
+        if config.get("protocol") == "gmem-3.0":
+            from gmem.cli_v3 import dispatch
+
+            if args.cmd in RUN_COMMANDS and bool(getattr(args, "dry_run", False)):
+                _write_stage(run_dir, args.cmd, Status.PENDING, "dry-run structure check", dry_run=True)
+                return ExitCode.OK
+            return dispatch(args, config, run_dir)
         dry_run = bool(getattr(args, "dry_run", False))
         command = args.cmd
         if command in RUN_COMMANDS and dry_run:
@@ -304,6 +334,8 @@ def main(argv: list[str] | None = None) -> int:
             if not _gate_passed(run_dir, "G2"):
                 _write_stage(run_dir, "E2V", Status.BLOCKED, "G2 has not passed; validation stays sealed", False)
                 return ExitCode.PROTOCOL
+        if command == "probe" and args.stage == "E1":
+            return _probe_e1(config, run_dir, resume=bool(args.resume))
         if command in {"probe", "build", "smoke", "train", "evaluate", "audit", "fetch", "pipeline"}:
             if command != "fetch" and not _public_alps_ready(config) and command != "estimate":
                 if command == "pipeline" or args.stage if hasattr(args, "stage") else True:

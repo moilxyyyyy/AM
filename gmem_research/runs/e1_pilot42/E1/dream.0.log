@@ -1,0 +1,23 @@
+DREAM_SHARD 0/2 GPU 0 2026-12-16T14:08:33+00:00
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 125.97it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+dream 10/112
+dream 15/112
+dream 20/112
+dream 25/112
+dream 30/112
+dream 35/112
+dream 40/112
+dream 45/112
+dream 50/112
+dream 55/112
+dream 60/112
+dream 65/112
+dream 70/112
+dream 75/112
+dream 80/112
+dream 85/112
+dream 90/112
+dream 95/112
+DREAM_EXIT:0

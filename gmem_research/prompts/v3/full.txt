@@ -1,0 +1,1 @@
+Return one JSON array containing the complete active item list. Keep retained old items in their original order, then append the new or revised items. Use [] for an empty result.

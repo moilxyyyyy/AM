@@ -1,0 +1,99 @@
+{
+  "role": "illada",
+  "device": "cuda:0",
+  "mask_id": 5,
+  "eos_id": 2,
+  "alignment": {
+    "ok": true,
+    "max_abs": 0.0,
+    "positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "n_ids": 15,
+    "shift": false
+  },
+  "canvas": {
+    "ok": true,
+    "fixed_ok": true,
+    "filled": true,
+    "forwards": 8,
+    "right_context_max_abs": 2.4453125,
+    "right_context_sensitive": true,
+    "n1_joint_equals_serial": true,
+    "serial_forwards": 4
+  },
+  "lengths": [
+    {
+      "length": 1024,
+      "logits_shape": [
+        1024,
+        155136
+      ],
+      "seconds": 0.20074129197746515,
+      "peak_allocated_mb": 14844.64111328125,
+      "peak_reserved_mb": 15122.0,
+      "finite": true,
+      "vocab": 155136
+    },
+    {
+      "length": 2048,
+      "logits_shape": [
+        2048,
+        155136
+      ],
+      "seconds": 0.16694368794560432,
+      "peak_allocated_mb": 15154.64892578125,
+      "peak_reserved_mb": 16790.0,
+      "finite": true,
+      "vocab": 155136
+    },
+    {
+      "length": 4096,
+      "logits_shape": [
+        4096,
+        155136
+      ],
+      "seconds": 0.33868709701346233,
+      "peak_allocated_mb": 15776.66455078125,
+      "peak_reserved_mb": 19214.0,
+      "finite": true,
+      "vocab": 155136
+    },
+    {
+      "length": 8192,
+      "logits_shape": [
+        8192,
+        155136
+      ],
+      "seconds": 0.7389306939439848,
+      "peak_allocated_mb": 17020.69580078125,
+      "peak_reserved_mb": 24062.0,
+      "finite": true,
+      "vocab": 155136
+    }
+  ],
+  "lora": {
+    "target_modules_hit": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "missing_targets": [],
+    "trainable_with_nonzero_grad": 224,
+    "trainable_without_nonzero_grad": 224,
+    "loss": 16.670211791992188,
+    "saved": "runs/v3_pilot42/E1/tmp_lora_illada",
+    "note": "technical gradient self-test only; adapter is not a formal G1 smoke"
+  }
+}

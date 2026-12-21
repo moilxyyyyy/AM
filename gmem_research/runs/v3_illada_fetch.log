@@ -1,0 +1,9 @@
+START 2026-12-21T02:24:41+00:00
+RESOLVED https://huggingface.co 5769f049224b2cff61106ebce0429ede5deeb434
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/huggingface_hub/file_download.py:986: UserWarning: `local_dir_use_symlinks` parameter is deprecated and will be ignored. The process to download files to a local folder has been updated and do not rely on symlinks anymore. You only need to pass a destination folder as`local_dir`.
+For more details, check out https://huggingface.co/docs/huggingface_hub/main/en/guides/download#download-files-to-local-folder.
+  warnings.warn(
+Fetching 16 files:  50%|█████     | 8/16 [00:02<00:02,  3.34it/s]Fetching 16 files:  69%|██████▉   | 11/16 [00:20<00:09,  1.82s/it]Fetching 16 files:  75%|███████▌  | 12/16 [00:27<00:09,  2.33s/it]Fetching 16 files:  81%|████████▏ | 13/16 [02:42<00:37, 12.49s/it]Fetching 16 files:  88%|████████▊ | 14/16 [02:43<00:23, 11.69s/it]Fetching 16 files:  94%|█████████▍| 15/16 [03:15<00:13, 13.05s/it]Fetching 16 files: 100%|██████████| 16/16 [03:18<00:00, 12.39s/it]Fetching 16 files: 100%|██████████| 16/16 [03:18<00:00, 12.39s/it]
+shards 4 missing []
+DONE 5769f049224b2cff61106ebce0429ede5deeb434 https://huggingface.co
+END 2026-12-21T02:28:01+00:00

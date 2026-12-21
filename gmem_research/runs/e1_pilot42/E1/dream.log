@@ -1,0 +1,65 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 13.88it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 18.30it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Traceback (most recent call last):
+  File "/data/lxy/agent_memory/gmem_research/src/gmem/experiment/e1_run.py", line 524, in execute_e1
+    return _run_dream(config, run_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/agent_memory/gmem_research/src/gmem/experiment/e1_run.py", line 384, in _run_dream
+    joint = dream_fill(model, tokenizer, example, width, None, steps, vendor, serial=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/agent_memory/gmem_research/src/gmem/experiment/e1_generate.py", line 255, in dream_fill
+    full, commits, forwards = denoise_spans(
+                              ^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/agent_memory/gmem_research/src/gmem/experiment/e1_generate.py", line 163, in denoise_spans
+    output = model(input_ids=x, attention_mask=attention, use_cache=False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/modules/transformers_modules/Dream_hyphen_v0_hyphen_Instruct_hyphen_7B/modeling_dream.py", line 794, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/modules/transformers_modules/Dream_hyphen_v0_hyphen_Instruct_hyphen_7B/modeling_dream.py", line 705, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/modules/transformers_modules/Dream_hyphen_v0_hyphen_Instruct_hyphen_7B/modeling_dream.py", line 498, in forward
+    hidden_states, self_attn_weights, present_key_value = self.self_attn(
+                                                          ^^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/modules/transformers_modules/Dream_hyphen_v0_hyphen_Instruct_hyphen_7B/modeling_dream.py", line 424, in forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected attn_mask dtype to be bool or float or to match query dtype, but got attn_mask.dtype: long int and  query.dtype: c10::BFloat16 instead.
+DREAM_RESTART 2026-12-16T14:06:10+00:00
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 119.94it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+dream 5/224
+dream 10/224

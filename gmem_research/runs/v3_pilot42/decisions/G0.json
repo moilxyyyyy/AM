@@ -1,0 +1,65 @@
+{
+  "artifacts": [
+    "E0/audit.json",
+    "reviews/outbox"
+  ],
+  "denominators": {
+    "dev_t2": 454,
+    "fit_t1": 385,
+    "fit_t2": 385,
+    "inner_dev": 69
+  },
+  "gate": "G0",
+  "input_sha256": {
+    "dev_t1_input": "acff03a053f507bf6a65c804a24507b8a50b58bc2cf48024b1cf4723e1d75a37",
+    "dev_t2_input": "552373af949e6799143c35f8ed3720dbe640ef8da1d34a5d8104df3e80b89d5a",
+    "split_lock": "edfd4d15b5316ec0275739dd36cb0ba5770180ecc030b78d784f813279b98c09"
+  },
+  "measured": {
+    "I_status": "DONE",
+    "fit_unrepresentable": {
+      "T1": 0.05454545454545454,
+      "T2": 0.0025974025974025974
+    },
+    "legacy": {
+      "expected": {
+        "n_all": 666,
+        "no_fragment": 212,
+        "still_missing": 17,
+        "union_only": 31
+      },
+      "fit": {
+        "n_all": 565,
+        "no_fragment": 175,
+        "still_missing": 11,
+        "union_only": 23
+      },
+      "matches_expected": false,
+      "n_all": 666,
+      "no_fragment": 211,
+      "still_missing": 14,
+      "union_only": 26
+    },
+    "replay_failures": [],
+    "review": {
+      "reason": "human review has not been imported",
+      "status": "PENDING"
+    },
+    "schema_drift": [],
+    "split_ok": true
+  },
+  "missing": [],
+  "note": "Pending human review is not a NO. This process does not sign reviews.",
+  "protocol": "gmem-3.0",
+  "reason_code": "pending:reverse_check,S,T2_N,T2_N_multi,D,NH_pair,inner_T2_N_multi",
+  "resume_command": "python -m gmem review --kind evidence --split dev --action import --config configs/v3/base.yaml --run v3_pilot42",
+  "status": "HOLD",
+  "thresholds": {
+    "D": 80,
+    "NH_pair": 40,
+    "T2_N": 120,
+    "T2_N_multi": 60,
+    "fit_unrepresentable_max": 0.1,
+    "inner_T2_N_multi": 20
+  }
+}

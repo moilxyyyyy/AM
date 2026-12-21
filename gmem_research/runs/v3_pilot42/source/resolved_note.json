@@ -1,0 +1,10 @@
+{
+  "prompt_hashes": {
+    "common.txt": "8da2be973cd18f85b586bf4ed6012729871c58a7482c8dc60434d2243e29a771",
+    "fill.txt": "7fa9b768dc70f18d8eadbbb98434730575a24c82f51c5d8c8ec9bab82a11849f",
+    "full.txt": "d21ae5252ff433cad6074153b10c9e31523d0f6324c956bff2519f20cdcc655d",
+    "plan.txt": "47f9e886e48d7d9db3940b9184c4b23f80d14ed0a1142b534a4341cf37c7460b"
+  },
+  "protocol": "gmem-3.0",
+  "split_lock": "/data/lxy/agent_memory/gmem_research/runs/pilot42_e0fix/source/split_manifest.json"
+}

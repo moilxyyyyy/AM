@@ -1,4 +1,9 @@
 # 环境、工具缓存不提交。vendor 和 runs 要提交，里面是固定来源和实验结果。
+# MultiWOZ 解压后的 data.json 与 train_dials.json 超过 GitHub 单文件 100MB。
+# 固定来源仍是 vendor/multiwoz-2.4 里的 zip；探针样本在 runs 里。
+data/multiwoz24/
+# 一次性梯度自测的临时 adapter。权重超过 100MB，且不是正式训练产物。
+runs/**/tmp_lora_*/
 .venv/
 .tools/
 .tmp/

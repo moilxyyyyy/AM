@@ -1,0 +1,25 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 16.95it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 17.09it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 17.04it/s]
+afill 10/224
+afill 20/224
+afill 30/224
+afill 40/224
+afill 50/224
+afill 60/224
+afill 70/224
+afill 80/224
+afill 90/224
+afill 100/224
+afill 110/224
+afill 120/224
+afill 130/224
+afill 140/224
+afill 150/224
+afill 160/224
+afill 170/224
+afill 180/224
+afill 190/224
+afill 200/224
+afill 210/224
+afill 220/224
+afill 224/224

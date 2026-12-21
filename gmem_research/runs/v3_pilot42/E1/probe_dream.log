@@ -1,0 +1,98 @@
+START 2026-12-21T02:30:42+00:00
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 97.87it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+wandb: Tracking run with wandb version 0.31.3
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in runs/v3_pilot42/wandb_v3/wandb/offline-run-20261221_023055-4w8y1aua
+wandb: View this run in the terminal with `wandb leet`
+wandb: 
+wandb: Run history:
+wandb: alignment_ok ▁
+wandb:    canvas_ok ▁
+wandb: lora_nonzero ▁
+wandb: 
+wandb: Run summary:
+wandb: alignment_ok 1
+wandb:    canvas_ok 1
+wandb: lora_nonzero 196
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync runs/v3_pilot42/wandb_v3/wandb/offline-run-20261221_023055-4w8y1aua
+wandb: Find logs at: runs/v3_pilot42/wandb_v3/wandb/offline-run-20261221_023055-4w8y1aua/logs
+{
+  "role": "dream",
+  "device": "cuda:0",
+  "mask_id": 151666,
+  "eos_id": 151643,
+  "alignment": {
+    "ok": true,
+    "max_abs": 0.0,
+    "positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "n_ids": 14,
+    "shift": true
+  },
+  "canvas": {
+    "ok": true,
+    "fixed_ok": true,
+    "filled": true,
+    "forwards": 8,
+    "right_context_max_abs": 2.6640625,
+    "right_context_sensitive": true,
+    "n1_joint_equals_serial": true,
+    "serial_forwards": 4
+  },
+  "lengths": [
+    {
+      "length": 1024,
+      "logits_shape": [
+        1024,
+        152064
+      ],
+      "seconds": 0.08468143199570477,
+      "peak_allocated_mb": 14881.78271484375,
+      "peak_reserved_mb": 15230.0,
+      "finite": true,
+      "vocab": 152064
+    },
+    {
+      "length": 2048,
+      "logits_shape": [
+        2048,
+        152064
+      ],
+      "seconds": 0.15176299103768542,
+      "peak_allocated_mb": 15184.79052734375,
+      "peak_reserved_mb": 16868.0,
+      "finite": true,
+      "vocab": 152064
+    }
+  ],
+  "lora": {
+    "target_modules_hit": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "missing_targets": [],
+    "trainable_with_nonzero_grad": 196,
+    "trainable_without_nonzero_grad": 196,
+    "loss": 106.45386505126953,
+    "saved": "runs/v3_pilot42/E1/tmp_lora_dream",
+    "note": "technical gradient self-test only; adapter is not a formal G1 smoke"
+  }
+}
+EXIT:0

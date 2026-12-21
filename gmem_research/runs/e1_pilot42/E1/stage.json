@@ -1,0 +1,11 @@
+{
+  "dry_run": false,
+  "not_formal_sft": true,
+  "not_leaderboard": true,
+  "protocol": "gmem-2.0",
+  "reason": "zero-shot probe finished after the Dream mask dtype fix",
+  "role": "probe_only",
+  "stage": "E1",
+  "status": "DONE",
+  "wandb_error": null
+}

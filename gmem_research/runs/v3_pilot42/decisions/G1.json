@@ -1,0 +1,302 @@
+{
+  "artifacts": [
+    "E1/summary.json"
+  ],
+  "denominators": null,
+  "gate": "G1",
+  "input_sha256": null,
+  "measured": {
+    "alignment": {
+      "ar": {
+        "max_abs": 0.0,
+        "n_ids": 14,
+        "ok": true,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "shift": true
+      },
+      "dream": {
+        "max_abs": 0.0,
+        "n_ids": 14,
+        "ok": true,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "shift": true
+      },
+      "illada": {
+        "max_abs": 0.0,
+        "n_ids": 15,
+        "ok": true,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "shift": false
+      }
+    },
+    "canvas": {
+      "ar": {
+        "ok": true,
+        "skipped": "AR does not use MASK slots"
+      },
+      "dream": {
+        "filled": true,
+        "fixed_ok": true,
+        "forwards": 8,
+        "n1_joint_equals_serial": true,
+        "ok": true,
+        "right_context_max_abs": 2.6640625,
+        "right_context_sensitive": true,
+        "serial_forwards": 4
+      },
+      "illada": {
+        "filled": true,
+        "fixed_ok": true,
+        "forwards": 8,
+        "n1_joint_equals_serial": true,
+        "ok": true,
+        "right_context_max_abs": 2.4453125,
+        "right_context_sensitive": true,
+        "serial_forwards": 4
+      }
+    },
+    "illada_status": "READY",
+    "lengths": {
+      "ar": [
+        {
+          "finite": true,
+          "length": 1024,
+          "logits_shape": [
+            1024,
+            152064
+          ],
+          "peak_allocated_mb": 14881.76904296875,
+          "peak_reserved_mb": 15170.0,
+          "seconds": 0.09339773695683107,
+          "vocab": 152064
+        },
+        {
+          "finite": true,
+          "length": 2048,
+          "logits_shape": [
+            2048,
+            152064
+          ],
+          "peak_allocated_mb": 15184.77685546875,
+          "peak_reserved_mb": 16808.0,
+          "seconds": 0.16989035799633712,
+          "vocab": 152064
+        },
+        {
+          "finite": true,
+          "length": 4096,
+          "logits_shape": [
+            4096,
+            152064
+          ],
+          "peak_allocated_mb": 15792.79248046875,
+          "peak_reserved_mb": 19184.0,
+          "seconds": 0.3646251300233416,
+          "vocab": 152064
+        },
+        {
+          "finite": true,
+          "length": 8192,
+          "logits_shape": [
+            8192,
+            152064
+          ],
+          "peak_allocated_mb": 17008.82373046875,
+          "peak_reserved_mb": 23936.0,
+          "seconds": 0.8724250179948285,
+          "vocab": 152064
+        }
+      ],
+      "dream": [
+        {
+          "finite": true,
+          "length": 1024,
+          "logits_shape": [
+            1024,
+            152064
+          ],
+          "peak_allocated_mb": 14881.78271484375,
+          "peak_reserved_mb": 15230.0,
+          "seconds": 0.08468143199570477,
+          "vocab": 152064
+        },
+        {
+          "finite": true,
+          "length": 2048,
+          "logits_shape": [
+            2048,
+            152064
+          ],
+          "peak_allocated_mb": 15184.79052734375,
+          "peak_reserved_mb": 16868.0,
+          "seconds": 0.15176299103768542,
+          "vocab": 152064
+        }
+      ],
+      "illada": [
+        {
+          "finite": true,
+          "length": 1024,
+          "logits_shape": [
+            1024,
+            155136
+          ],
+          "peak_allocated_mb": 14844.64111328125,
+          "peak_reserved_mb": 15122.0,
+          "seconds": 0.20074129197746515,
+          "vocab": 155136
+        },
+        {
+          "finite": true,
+          "length": 2048,
+          "logits_shape": [
+            2048,
+            155136
+          ],
+          "peak_allocated_mb": 15154.64892578125,
+          "peak_reserved_mb": 16790.0,
+          "seconds": 0.16694368794560432,
+          "vocab": 155136
+        },
+        {
+          "finite": true,
+          "length": 4096,
+          "logits_shape": [
+            4096,
+            155136
+          ],
+          "peak_allocated_mb": 15776.66455078125,
+          "peak_reserved_mb": 19214.0,
+          "seconds": 0.33868709701346233,
+          "vocab": 155136
+        },
+        {
+          "finite": true,
+          "length": 8192,
+          "logits_shape": [
+            8192,
+            155136
+          ],
+          "peak_allocated_mb": 17020.69580078125,
+          "peak_reserved_mb": 24062.0,
+          "seconds": 0.7389306939439848,
+          "vocab": 155136
+        }
+      ]
+    },
+    "lora_technical": {
+      "ar": {
+        "missing_targets": [],
+        "trainable_with_nonzero_grad": 196,
+        "trainable_without_nonzero_grad": 196
+      },
+      "dream": {
+        "missing_targets": [],
+        "trainable_with_nonzero_grad": 196,
+        "trainable_without_nonzero_grad": 196
+      },
+      "illada": {
+        "missing_targets": [],
+        "trainable_with_nonzero_grad": 224,
+        "trainable_without_nonzero_grad": 224
+      }
+    },
+    "multiwoz": {
+      "ar": {
+        "ar": {
+          "all_keys": 0.08333333333333333,
+          "invalid_slots": 371,
+          "key_acc": 0.11024305555555557,
+          "slots": 407
+        },
+        "done": 192,
+        "excluded": 0,
+        "max_canvas": 636
+      },
+      "dream": {
+        "done": 192,
+        "excluded": 0,
+        "joint": {
+          "all_keys": 0.0,
+          "invalid_slots": 407,
+          "key_acc": 0.0,
+          "slots": 407
+        },
+        "max_canvas": 626,
+        "serial": {
+          "all_keys": 0.0,
+          "invalid_slots": 407,
+          "key_acc": 0.0,
+          "slots": 407
+        }
+      },
+      "illada": {
+        "done": 192,
+        "excluded": 0,
+        "joint": {
+          "all_keys": 0.0,
+          "invalid_slots": 407,
+          "key_acc": 0.0,
+          "slots": 407
+        },
+        "max_canvas": 632,
+        "serial": {
+          "all_keys": 0.0,
+          "invalid_slots": 407,
+          "key_acc": 0.0,
+          "slots": 407
+        }
+      },
+      "selection": {
+        "capacity_failures": 0,
+        "eq1": 64,
+        "eq2": 64,
+        "ge3": 64,
+        "note": "all selected rows fit both 2048 and 8192, so the 2K intersection equals the 8K set"
+      }
+    },
+    "note": "Technical probes ran. Formal G1 is not passed: human-reviewed smoke is absent, LoRA reload consistency and real-prefix position recovery were not completed, and MultiWOZ is a zero-shot diagnostic rather than official JGA.",
+    "primary_status": "HOLD",
+    "protocol": "gmem-3.0",
+    "reason_code": "formal_g1_incomplete",
+    "smoke_status": "PENDING"
+  },
+  "missing": [],
+  "protocol": "gmem-3.0",
+  "reason_code": "formal_g1_incomplete",
+  "resume_command": "python -m gmem probe --stage E1 --models ar,illada,dream --config configs/v3/base.yaml --run v3_pilot42 --resume",
+  "status": "HOLD",
+  "thresholds": {
+    "primary_pair": [
+      "ar",
+      "illada"
+    ]
+  }
+}

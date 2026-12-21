@@ -1,0 +1,259 @@
+{
+  "known_position_retention_omitted": true,
+  "methods": {
+    "afill": {
+      "1": {
+        "all_slot_accuracy": 0.828125,
+        "clear_slot_accuracy": 1.0,
+        "dontcare_slot_accuracy": 1.0,
+        "duplicate_rate": 0.0,
+        "incomplete_rate": 0.0,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 0.2147483994960785,
+        "n_examples": 64,
+        "n_slots": 64,
+        "other_slot_accuracy": 0.819672131147541,
+        "overflow_rate": 0.0,
+        "per_slot_accuracy": 0.828125
+      },
+      "2": {
+        "all_slot_accuracy": 0.0,
+        "clear_slot_accuracy": null,
+        "dontcare_slot_accuracy": 0.5,
+        "duplicate_rate": 0.0,
+        "incomplete_rate": 0.1015625,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 0.7074938583374023,
+        "n_examples": 64,
+        "n_slots": 128,
+        "other_slot_accuracy": 0.31746031746031744,
+        "overflow_rate": 0.1015625,
+        "per_slot_accuracy": 0.3203125
+      },
+      ">=3": {
+        "all_slot_accuracy": 0.0,
+        "clear_slot_accuracy": 0.0,
+        "dontcare_slot_accuracy": 0.25,
+        "duplicate_rate": 0.078125,
+        "incomplete_rate": 0.4863636363636364,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 1.535430033683777,
+        "n_examples": 64,
+        "n_slots": 220,
+        "other_slot_accuracy": 0.21256038647342995,
+        "overflow_rate": 0.4727272727272727,
+        "per_slot_accuracy": 0.21363636363636362
+      },
+      "all_changed": {
+        "all_slot_accuracy": 0.2760416666666667,
+        "clear_slot_accuracy": 0.5,
+        "dontcare_slot_accuracy": 0.375,
+        "duplicate_rate": 0.026041666666666668,
+        "incomplete_rate": 0.2912621359223301,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 0.8192240971724187,
+        "n_examples": 192,
+        "n_slots": 412,
+        "other_slot_accuracy": 0.3401015228426396,
+        "overflow_rate": 0.28398058252427183,
+        "per_slot_accuracy": 0.3422330097087379
+      }
+    },
+    "djoint": {
+      "1": {
+        "all_slot_accuracy": 0.734375,
+        "clear_slot_accuracy": 1.0,
+        "dontcare_slot_accuracy": 0.5,
+        "duplicate_rate": 0.0,
+        "incomplete_rate": 0.09375,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 0.8638001542091371,
+        "n_examples": 64,
+        "n_slots": 64,
+        "other_slot_accuracy": 0.7377049180327869,
+        "overflow_rate": 0.046875,
+        "per_slot_accuracy": 0.734375
+      },
+      "2": {
+        "all_slot_accuracy": 0.015625,
+        "clear_slot_accuracy": null,
+        "dontcare_slot_accuracy": 0.5,
+        "duplicate_rate": 0.09375,
+        "incomplete_rate": 0.671875,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 1.8778149490356446,
+        "n_examples": 64,
+        "n_slots": 128,
+        "other_slot_accuracy": 0.19047619047619047,
+        "overflow_rate": 0.671875,
+        "per_slot_accuracy": 0.1953125
+      },
+      ">=3": {
+        "all_slot_accuracy": 0.0,
+        "clear_slot_accuracy": 0.0,
+        "dontcare_slot_accuracy": 0.0,
+        "duplicate_rate": 0.09375,
+        "incomplete_rate": 0.9590909090909091,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 2.553385608673097,
+        "n_examples": 64,
+        "n_slots": 220,
+        "other_slot_accuracy": 0.024154589371980676,
+        "overflow_rate": 0.9590909090909091,
+        "per_slot_accuracy": 0.022727272727272728
+      },
+      "all_changed": {
+        "all_slot_accuracy": 0.25,
+        "clear_slot_accuracy": 0.5,
+        "dontcare_slot_accuracy": 0.125,
+        "duplicate_rate": 0.0625,
+        "incomplete_rate": 0.7354368932038835,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 1.7650002373059597,
+        "n_examples": 192,
+        "n_slots": 412,
+        "other_slot_accuracy": 0.18781725888324874,
+        "overflow_rate": 0.7281553398058253,
+        "per_slot_accuracy": 0.18689320388349515
+      }
+    },
+    "dserial_matched": {
+      "1": {
+        "all_slot_accuracy": 0.734375,
+        "clear_slot_accuracy": 1.0,
+        "dontcare_slot_accuracy": 0.5,
+        "duplicate_rate": 0.0,
+        "incomplete_rate": 0.09375,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 0.8416263322830203,
+        "n_examples": 64,
+        "n_slots": 64,
+        "other_slot_accuracy": 0.7377049180327869,
+        "overflow_rate": 0.046875,
+        "per_slot_accuracy": 0.734375
+      },
+      "2": {
+        "all_slot_accuracy": 0.0,
+        "clear_slot_accuracy": null,
+        "dontcare_slot_accuracy": 0.0,
+        "duplicate_rate": 0.109375,
+        "incomplete_rate": 0.640625,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 1.8791941471099847,
+        "n_examples": 64,
+        "n_slots": 128,
+        "other_slot_accuracy": 0.16666666666666666,
+        "overflow_rate": 0.640625,
+        "per_slot_accuracy": 0.1640625
+      },
+      ">=3": {
+        "all_slot_accuracy": 0.0,
+        "clear_slot_accuracy": 0.0,
+        "dontcare_slot_accuracy": 0.08333333333333333,
+        "duplicate_rate": 0.140625,
+        "incomplete_rate": 0.9545454545454546,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 2.5136010055541997,
+        "n_examples": 64,
+        "n_slots": 220,
+        "other_slot_accuracy": 0.00966183574879227,
+        "overflow_rate": 0.9545454545454546,
+        "per_slot_accuracy": 0.013636363636363636
+      },
+      "all_changed": {
+        "all_slot_accuracy": 0.24479166666666666,
+        "clear_slot_accuracy": 0.5,
+        "dontcare_slot_accuracy": 0.125,
+        "duplicate_rate": 0.08333333333333333,
+        "incomplete_rate": 0.7233009708737864,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 1.744807161649069,
+        "n_examples": 192,
+        "n_slots": 412,
+        "other_slot_accuracy": 0.17258883248730963,
+        "overflow_rate": 0.7160194174757282,
+        "per_slot_accuracy": 0.17233009708737865
+      }
+    },
+    "dserial_natural": {
+      "1": {
+        "all_slot_accuracy": 0.734375,
+        "clear_slot_accuracy": 1.0,
+        "dontcare_slot_accuracy": 0.5,
+        "duplicate_rate": 0.0,
+        "incomplete_rate": 0.09375,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 0.8416263322830203,
+        "n_examples": 64,
+        "n_slots": 64,
+        "other_slot_accuracy": 0.7377049180327869,
+        "overflow_rate": 0.046875,
+        "per_slot_accuracy": 0.734375
+      },
+      "2": {
+        "all_slot_accuracy": 0.0,
+        "clear_slot_accuracy": null,
+        "dontcare_slot_accuracy": 0.0,
+        "duplicate_rate": 0.109375,
+        "incomplete_rate": 0.640625,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 1.878243478775025,
+        "n_examples": 64,
+        "n_slots": 128,
+        "other_slot_accuracy": 0.16666666666666666,
+        "overflow_rate": 0.640625,
+        "per_slot_accuracy": 0.1640625
+      },
+      ">=3": {
+        "all_slot_accuracy": 0.0,
+        "clear_slot_accuracy": 0.0,
+        "dontcare_slot_accuracy": 0.0,
+        "duplicate_rate": 0.203125,
+        "incomplete_rate": 0.9409090909090909,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 4.341036407470702,
+        "n_examples": 64,
+        "n_slots": 220,
+        "other_slot_accuracy": 0.024154589371980676,
+        "overflow_rate": 0.9409090909090909,
+        "per_slot_accuracy": 0.022727272727272728
+      },
+      "all_changed": {
+        "all_slot_accuracy": 0.24479166666666666,
+        "clear_slot_accuracy": 0.5,
+        "dontcare_slot_accuracy": 0.0625,
+        "duplicate_rate": 0.10416666666666667,
+        "incomplete_rate": 0.7160194174757282,
+        "invalid_rate": 0.0,
+        "mean_gpu_seconds": 2.3536354061762483,
+        "n_examples": 192,
+        "n_slots": 412,
+        "other_slot_accuracy": 0.1802030456852792,
+        "overflow_rate": 0.7087378640776699,
+        "per_slot_accuracy": 0.17718446601941748
+      }
+    }
+  },
+  "n_predictions": 896,
+  "noop": {
+    "afill": {
+      "n": 32,
+      "pipeline_ok": 32
+    },
+    "djoint": {
+      "n": 32,
+      "pipeline_ok": 32
+    },
+    "dserial_matched": {
+      "n": 32,
+      "pipeline_ok": 32
+    },
+    "dserial_natural": {
+      "n": 32,
+      "pipeline_ok": 32
+    }
+  },
+  "not_formal_sft": true,
+  "not_leaderboard": true,
+  "role": "probe_only"
+}

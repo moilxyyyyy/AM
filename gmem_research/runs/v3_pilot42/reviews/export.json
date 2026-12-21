@@ -1,0 +1,47 @@
+{
+  "batches": {
+    "fit-pilot-60": {
+      "double_review_groups": [
+        "dev|T1|sess_27cecc624b7a",
+        "dev|T1|sess_300f8f854faa",
+        "dev|T1|sess_9c28fddb7936",
+        "dev|T1|sess_8792761f21a6",
+        "dev|T1|sess_7f532cca8725",
+        "dev|T1|sess_f9df1482e399",
+        "dev|T1|sess_c29511355282",
+        "dev|T1|sess_34ba4a4ce04c",
+        "dev|T1|sess_9d3865c4d3de",
+        "dev|T1|sess_e0b33be20901",
+        "dev|T1|sess_771b992a0b6d",
+        "dev|T1|sess_c9a388f15e65"
+      ],
+      "n_rows": 671
+    },
+    "inner-dev": {
+      "double_review_groups": [
+        "dev|T1|sess_a22d6d6836f0",
+        "dev|T1|sess_07056fd8e171",
+        "dev|T1|sess_ae73cd9fda7f",
+        "dev|T1|sess_b6de9bc88262",
+        "dev|T1|sess_67e3a8d0d22c",
+        "dev|T1|sess_98a37ad0bd04",
+        "dev|T1|sess_5ef01fcf022a",
+        "dev|T1|sess_aab6260e47c5",
+        "dev|T1|sess_abab1eae1cb9",
+        "dev|T1|sess_fa1882582cb6",
+        "dev|T1|sess_3eea1ef88916",
+        "dev|T1|sess_f627deee2950",
+        "dev|T1|sess_e93d781daac5",
+        "dev|T1|sess_061dc6b884a1"
+      ],
+      "n_rows": 743
+    }
+  },
+  "resume_command": "python -m gmem review --kind evidence --split dev --action import --config configs/v3/base.yaml --run v3_pilot42",
+  "signed_by_agent": false,
+  "skipped": {
+    "I_unknown": 0,
+    "I_zero": 168
+  },
+  "status": "PENDING"
+}

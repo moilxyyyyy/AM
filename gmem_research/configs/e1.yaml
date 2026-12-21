@@ -2,7 +2,30 @@ stage: E1
 dataset: MultiWOZ2.4
 role: probe_only
 not_formal_sft: true
+not_leaderboard: true
+# Frozen before any valid score. This is the middle of the later E2F
+# candidate set {16, 32, 64}. E1 does not sweep it on valid.
+steps: 32
+slot_width_short: 16
+slot_width_long: 32
+overflow_threshold: 0.05
+per_stratum: 64
+noop_cap: 32
+debug_train_dialogues: 32
+context_cap: 2048
+temperature: 0
+alg: entropy
+alg_temp: 0
+stochastic_transfer: false
+cfg_scale: 0
+return_dict: false
 metrics:
-  - state_change_rate
-  - extraction_agreement
-  - token_length
+  - all_slot_accuracy
+  - per_slot_accuracy
+  - incomplete_slots
+  - duplicate_values
+  - overflow
+  - invalid_output
+  - gpu_seconds
+  - clear_slot_accuracy
+  - dontcare_slot_accuracy

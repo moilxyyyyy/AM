@@ -1,0 +1,29 @@
+Fill each listed slot with exactly one value for this dialogue state update.
+Write only the value. Use CLEAR when a previously present key is gone.
+Use dontcare when the speaker does not care.
+No commentary.
+
+Previous state:
+attraction-name: cherry hinton hall and grounds
+restaurant-area: south
+restaurant-food: modern european
+restaurant-pricerange: moderate
+
+Dialogue:
+user: i am looking for a particular attraction , could you assist ?
+system: i would be happy to find the attraction . what is the name of the attraction ?
+user: do you have information on cherry hinton hall and grounds ?
+system: yes , i have the cherry hinton hall and grounds located in the east area . would you like more information on it ?
+user: yes , please . could you give me the address and the entrance fee ?
+system: the address is cherry hinton road but it does not show if there is an entrance fee . may i help with anything else today ?
+user: i would like to find a restaurant that serves modern european food in the moderate price range .
+system: i have 3 restaurant -s matching your request , 2 in the center and on in the south . what area do you prefer ?
+user: i would like to be in the south .
+system: i suggest restaurant alimentum , would you like me to make a reservation for you ?
+user: book a table for 7 people at 11:30 on monday .
+
+Slots:
+[0] restaurant-book day
+[1] restaurant-book people
+[2] restaurant-book time
+[3] restaurant-name

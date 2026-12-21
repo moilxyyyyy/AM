@@ -1,0 +1,287 @@
+START 2026-12-21T02:28:58+00:00
+{
+  "protocol": "gmem-3.0",
+  "status": "PASS",
+  "python": "3.11.18",
+  "cuda": true,
+  "in_tmux": true,
+  "models": {
+    "qwen": {
+      "path": "/data/lxy/agent_memory/models/Qwen2.5-7B-Instruct",
+      "ready": true
+    },
+    "dream": {
+      "path": "/data/lxy/agent_memory/models/Dream-v0-Instruct-7B",
+      "ready": true
+    },
+    "illada": {
+      "path": "/data/lxy/agent_memory/models/iLLaDA-8B-Instruct",
+      "ready": true
+    },
+    "embedder": {
+      "path": "/data/lxy/agent_memory/models/bge-m3",
+      "ready": true
+    }
+  },
+  "missing": [],
+  "optional_missing": [],
+  "note": "missing iLLaDA does not block data-structure tests; the primary pair cannot PASS without it",
+  "dependency_graph": [
+    "E0",
+    "review",
+    "G0",
+    "E1",
+    "G1",
+    "E2F"
+  ]
+}
+RESTART 2026-12-21T04:59:59+00:00
+audit views 0/908 T1 sess_00235a1a88f2
+audit views 20/908 T1 sess_0ac9552f8546
+audit views 40/908 T1 sess_17c7e38ce6d3
+audit views 60/908 T1 sess_230253b86a0c
+audit views 80/908 T1 sess_2ea3578eb6e7
+audit views 100/908 T1 sess_3916fe8e8339
+audit views 120/908 T1 sess_46eb58820e51
+audit views 140/908 T1 sess_4fe7dc6c00b5
+audit views 160/908 T1 sess_5c31007c4996
+audit views 180/908 T1 sess_687782060f59
+audit views 200/908 T1 sess_76441482e62c
+audit views 220/908 T1 sess_8421d6c29d54
+audit views 240/908 T1 sess_8de1df4039f4
+audit views 260/908 T1 sess_96772e0333d7
+audit views 280/908 T1 sess_a1242f77b51f
+audit views 300/908 T1 sess_aab6260e47c5
+RESTART2 2026-12-21T05:54:43+00:00
+audit views 0/908 T1 sess_00235a1a88f2
+audit views 10/908 T1 sess_07056fd8e171
+audit views 20/908 T1 sess_0ac9552f8546
+audit views 30/908 T1 sess_117408817a27
+audit views 40/908 T1 sess_17c7e38ce6d3
+audit views 50/908 T1 sess_1d6ad13c679e
+audit views 60/908 T1 sess_230253b86a0c
+audit views 70/908 T1 sess_28114dfb6f7f
+audit views 80/908 T1 sess_2ea3578eb6e7
+audit views 90/908 T1 sess_3379a24737b1
+audit views 100/908 T1 sess_3916fe8e8339
+audit views 110/908 T1 sess_41e470068ec2
+audit views 120/908 T1 sess_46eb58820e51
+audit views 130/908 T1 sess_4c2e3738a9fa
+audit views 140/908 T1 sess_4fe7dc6c00b5
+audit views 150/908 T1 sess_55c06674708e
+audit views 160/908 T1 sess_5c31007c4996
+audit views 170/908 T1 sess_62106606147b
+audit views 180/908 T1 sess_687782060f59
+audit views 190/908 T1 sess_7066e7e0f25c
+audit views 200/908 T1 sess_76441482e62c
+audit views 210/908 T1 sess_7b185e0fd960
+audit views 220/908 T1 sess_8421d6c29d54
+audit views 230/908 T1 sess_8762630c00fa
+audit views 240/908 T1 sess_8de1df4039f4
+audit views 250/908 T1 sess_91aeb0a55691
+audit views 260/908 T1 sess_96772e0333d7
+audit views 270/908 T1 sess_9c28fddb7936
+audit views 280/908 T1 sess_a1242f77b51f
+audit views 290/908 T1 sess_a594a948381c
+audit views 300/908 T1 sess_aab6260e47c5
+audit views 310/908 T1 sess_aecaf8807581
+audit views 320/908 T1 sess_b48423105c15
+audit views 330/908 T1 sess_bc1882d5f979
+audit views 340/908 T1 sess_c1c5ccec0630
+audit views 350/908 T1 sess_c57d084466b2
+audit views 360/908 T1 sess_ca497c62d3df
+audit views 370/908 T1 sess_d16edd206063
+audit views 380/908 T1 sess_d8ab1737fb18
+audit views 390/908 T1 sess_dd9c49081648
+audit views 400/908 T1 sess_e6d6d0edd52b
+audit views 410/908 T1 sess_ec1db4f6be53
+audit views 420/908 T1 sess_f1470e22aec3
+audit views 430/908 T1 sess_f4a6ca9529c4
+audit views 440/908 T1 sess_f96d71de6b7d
+audit views 450/908 T1 sess_fe739a1abf8b
+audit views 460/908 T2 sess_04adacb6d4f5
+audit views 470/908 T2 sess_09309bf7fe89
+audit views 480/908 T2 sess_0f4284c91ec1
+audit views 490/908 T2 sess_130e5c5fe197
+audit views 500/908 T2 sess_1ae7d0037522
+audit views 510/908 T2 sess_203e469f50b5
+audit views 520/908 T2 sess_2692f56d00fe
+audit views 530/908 T2 sess_2cf4e33f71c4
+audit views 540/908 T2 sess_32187235ef60
+audit views 550/908 T2 sess_362077be5ffc
+audit views 560/908 T2 sess_3dd9bc9844f0
+audit views 570/908 T2 sess_46548cd98958
+audit views 580/908 T2 sess_4a6f0b95d3b9
+audit views 590/908 T2 sess_4ea79f044ce1
+audit views 600/908 T2 sess_549c566a5ccd
+audit views 610/908 T2 sess_5a3c41bfbf0d
+audit views 620/908 T2 sess_5ecffd3589d5
+audit views 630/908 T2 sess_664e5b7e5f0c
+audit views 640/908 T2 sess_6bdb23e2d41d
+audit views 650/908 T2 sess_73cc65ebccb1
+audit views 660/908 T2 sess_78fd5c1e02b2
+audit views 670/908 T2 sess_7fb5b6d41c9d
+audit views 680/908 T2 sess_8584d91930db
+audit views 690/908 T2 sess_89b73873afaa
+audit views 700/908 T2 sess_8f6f50a75f0d
+audit views 710/908 T2 sess_9369fb296f52
+audit views 720/908 T2 sess_9951841867fa
+audit views 730/908 T2 sess_9e3cde01d9fd
+audit views 740/908 T2 sess_a45e525f3bf9
+audit views 750/908 T2 sess_a92f88c47349
+audit views 760/908 T2 sess_ad1de1b3cc0c
+audit views 770/908 T2 sess_b242fc292968
+audit views 780/908 T2 sess_b994d685b56e
+audit views 790/908 T2 sess_bf5de522bcb8
+audit views 800/908 T2 sess_c4732f718894
+audit views 810/908 T2 sess_c856a91b56a1
+audit views 820/908 T2 sess_cf806feaa6d2
+audit views 830/908 T2 sess_d4db9e3533f2
+audit views 840/908 T2 sess_db937d8b34d4
+audit views 850/908 T2 sess_e21567228522
+audit views 860/908 T2 sess_e93d781daac5
+audit views 870/908 T2 sess_efb4849f4199
+audit views 880/908 T2 sess_f34fddfc5a7d
+audit views 890/908 T2 sess_f844408a70ae
+audit views 900/908 T2 sess_fa9cc6ea9590
+{
+  "reverse_mismatch": true,
+  "dev_stats": {
+    "n_hist": {
+      "2": 409,
+      "1": 18,
+      "4": 1,
+      "3": 23,
+      "0": 2,
+      "8": 1
+    },
+    "added": 917,
+    "retired": 379,
+    "add_only": 168,
+    "mixed": 284,
+    "noop": 2,
+    "multi_ge2": 434,
+    "rows": 454
+  },
+  "fit_stats": {
+    "n_hist": {
+      "2": 346,
+      "1": 17,
+      "3": 19,
+      "0": 2,
+      "8": 1
+    },
+    "added": 774,
+    "retired": 323,
+    "add_only": 141,
+    "mixed": 242,
+    "noop": 2,
+    "multi_ge2": 366,
+    "rows": 385
+  },
+  "legacy": {
+    "n_all": 666,
+    "union_only": 26,
+    "still_missing": 14,
+    "no_fragment": 211,
+    "fit": {
+      "n_all": 565,
+      "no_fragment": 175,
+      "still_missing": 11,
+      "union_only": 23
+    },
+    "expected": {
+      "n_all": 666,
+      "union_only": 31,
+      "still_missing": 17,
+      "no_fragment": 212
+    },
+    "matches_expected": false
+  },
+  "fit_unrepresentable": {
+    "T1": 0.05454545454545454,
+    "T2": 0.0025974025974025974
+  },
+  "I_status": "DONE",
+  "replay_failures": 0,
+  "schema_drift": []
+}
+AUDIT_EXIT:0
+{
+  "exported": {
+    "fit-pilot-60": 671,
+    "inner-dev": 743
+  },
+  "skipped": {
+    "I_unknown": 0,
+    "I_zero": 168
+  }
+}
+REVIEW_EXIT:0
+{
+  "gate": "G0",
+  "status": "HOLD",
+  "reason_code": "pending:reverse_check,S,T2_N,T2_N_multi,D,NH_pair,inner_T2_N_multi",
+  "measured": {
+    "split_ok": true,
+    "replay_failures": [],
+    "schema_drift": [],
+    "legacy": {
+      "expected": {
+        "n_all": 666,
+        "no_fragment": 212,
+        "still_missing": 17,
+        "union_only": 31
+      },
+      "fit": {
+        "n_all": 565,
+        "no_fragment": 175,
+        "still_missing": 11,
+        "union_only": 23
+      },
+      "matches_expected": false,
+      "n_all": 666,
+      "no_fragment": 211,
+      "still_missing": 14,
+      "union_only": 26
+    },
+    "fit_unrepresentable": {
+      "T1": 0.05454545454545454,
+      "T2": 0.0025974025974025974
+    },
+    "review": {
+      "reason": "human review has not been imported",
+      "status": "PENDING"
+    },
+    "I_status": "DONE"
+  },
+  "thresholds": {
+    "fit_unrepresentable_max": 0.1,
+    "T2_N": 120,
+    "T2_N_multi": 60,
+    "D": 80,
+    "NH_pair": 40,
+    "inner_T2_N_multi": 20
+  },
+  "denominators": {
+    "dev_t2": 454,
+    "fit_t1": 385,
+    "fit_t2": 385,
+    "inner_dev": 69
+  },
+  "missing": [],
+  "input_sha256": {
+    "dev_t1_input": "acff03a053f507bf6a65c804a24507b8a50b58bc2cf48024b1cf4723e1d75a37",
+    "dev_t2_input": "552373af949e6799143c35f8ed3720dbe640ef8da1d34a5d8104df3e80b89d5a",
+    "split_lock": "edfd4d15b5316ec0275739dd36cb0ba5770180ecc030b78d784f813279b98c09"
+  },
+  "artifacts": [
+    "E0/audit.json",
+    "reviews/outbox"
+  ],
+  "resume_command": "python -m gmem review --kind evidence --split dev --action import --config configs/v3/base.yaml --run v3_pilot42",
+  "protocol": "gmem-3.0",
+  "note": "Pending human review is not a NO. This process does not sign reviews."
+}
+DECIDE_EXIT:3
+END 2026-12-21T06:09:45+00:00
