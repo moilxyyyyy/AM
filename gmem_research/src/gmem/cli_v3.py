@@ -140,6 +140,20 @@ def _load_views(run_dir: Path) -> list[dict]:
 
 
 def review(config: dict, run_dir: Path, kind: str, split: str, action: str) -> int:
+    if action == "preflight":
+        from gmem.experiment.review_preflight import preflight_review_batches
+
+        if kind != "evidence" or split != "dev":
+            print(json.dumps({"status": "BLOCKED", "reason": "this round preflights dev evidence review only"}, indent=2))
+            return ExitCode.PROTOCOL
+        try:
+            private = require_private_root(config, run_dir.name, create=False)
+        except PrivateRootError as exc:
+            print(json.dumps({"status": "BLOCKED", "reason": str(exc), "signed_by_agent": False}, indent=2))
+            return ExitCode.MISSING
+        report = preflight_review_batches(config, run_dir, private)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return ExitCode.MISSING if report.get("status") == "BLOCKED" else ExitCode.OK
     if kind != "evidence" or split != "dev":
         write_json(run_dir / "review_receipts" / "stage.json", {"status": "BLOCKED", "reason": "this round exports dev evidence review only"})
         return ExitCode.PROTOCOL

@@ -67,7 +67,7 @@ def _parser() -> argparse.ArgumentParser:
     review = commands.add_parser("review", parents=[common, running])
     review.add_argument("--kind", required=True)
     review.add_argument("--split", required=True)
-    review.add_argument("--action", required=True, choices=["export", "import"])
+    review.add_argument("--action", required=True, choices=["export", "import", "preflight"])
 
     build = commands.add_parser("build", parents=[common, running])
     build.add_argument("--stage", required=True)

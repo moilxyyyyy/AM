@@ -457,10 +457,10 @@ def _validate_support_paths(row: dict, queue_row: dict) -> None:
                 if block["kind"] not in allowed_dialogue:
                     raise ValueError("support ref belongs to another view")
                 begin, end = span.get("begin"), span.get("end")
-                if not isinstance(begin, int) or not isinstance(end, int):
+                if type(begin) is not int or type(end) is not int:
                     raise ValueError("dialogue refs require integer begin/end")
                 text = block["text"]
-                if begin < 0 or end < begin or end > len(text):
+                if begin < 0 or end <= begin or end > len(text):
                     raise ValueError("dialogue begin/end is out of range")
             cited.append(ref)
     action_id = queue_row.get("action_id")
@@ -851,12 +851,47 @@ def _write_pending_ledger(private: Path, batch_id: str, manifest: dict, extra: d
     write_json(private / "imported" / f"{batch_id}.json", payload)
 
 
+def recompute_receipt_sha256(receipt: dict) -> str:
+    if not isinstance(receipt, dict):
+        raise ValueError("receipt is not an object")
+    payload = {key: receipt[key] for key in receipt if key != "receipt_sha256"}
+    return sha_text(dumps_sorted(payload))
+
+
+def verify_receipt_sha256(receipt: dict) -> None:
+    recorded = receipt.get("receipt_sha256") if isinstance(receipt, dict) else None
+    if not isinstance(recorded, str) or len(recorded) != 64:
+        raise ValueError("receipt_sha256 is missing or malformed")
+    if recompute_receipt_sha256(receipt) != recorded:
+        raise ValueError("receipt_sha256 mismatch")
+
+
+def _recorded_sha(mapping, name: str):
+    if mapping in (None, {}):
+        return None
+    if not isinstance(mapping, dict):
+        raise ValueError("submission SHA record is malformed")
+    return mapping.get(name)
+
+
+def _require_matching_file_sha(path: Path, receipt_sha, ledger_sha, label: str) -> str:
+    if not path.is_file():
+        raise ValueError(f"{label} is missing")
+    actual = sha_file(path)
+    if receipt_sha != ledger_sha:
+        raise ValueError(f"{label} receipt/ledger SHA mismatch")
+    if actual != receipt_sha or actual != ledger_sha:
+        raise ValueError(f"{label} SHA mismatch")
+    return actual
+
+
 def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: str) -> dict:
     """Recompute whether a view batch can contribute accepted S labels."""
     result = {"ok": False, "accepted": {}, "reason": "missing"}
     receipt_path = Path(run_dir) / "review_receipts" / f"{batch_id}.json"
     outbox = private / "outbox" / batch_id
     ledger_path = private / "imported" / f"{batch_id}.json"
+    inbox = private / "inbox" / batch_id
     manifest_path = outbox / "manifest.json"
     if not receipt_path.is_file() or not manifest_path.is_file() or not ledger_path.is_file():
         result["reason"] = "missing_artifact"
@@ -864,6 +899,11 @@ def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: 
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    try:
+        verify_receipt_sha256(receipt)
+    except ValueError as exc:
+        result["reason"] = str(exc)
+        return result
     if receipt.get("review_protocol") != REVIEW_PROTOCOL or manifest.get("review_protocol") != REVIEW_PROTOCOL:
         result["reason"] = "old_protocol"
         return result
@@ -893,6 +933,38 @@ def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: 
     if receipt.get("signed_by_agent") is not False or receipt.get("human_signed") is not False:
         result["reason"] = "signature_claim"
         return result
+    n_double = int(manifest.get("n_double_review_rows") or 0)
+    try:
+        receipt_subs = receipt.get("submission_sha256")
+        ledger_subs = ledger.get("submission_sha256")
+        _require_matching_file_sha(
+            inbox / "gemini.jsonl",
+            _recorded_sha(receipt_subs, "gemini.jsonl"),
+            _recorded_sha(ledger_subs, "gemini.jsonl"),
+            "gemini.jsonl",
+        )
+        if n_double > 0:
+            _require_matching_file_sha(
+                inbox / "deepseek.jsonl",
+                _recorded_sha(receipt_subs, "deepseek.jsonl"),
+                _recorded_sha(ledger_subs, "deepseek.jsonl"),
+                "deepseek.jsonl",
+            )
+            _require_matching_file_sha(
+                inbox / "chatgpt.jsonl",
+                _recorded_sha(receipt_subs, "chatgpt.jsonl"),
+                _recorded_sha(ledger_subs, "chatgpt.jsonl"),
+                "chatgpt.jsonl",
+            )
+        else:
+            for name in ("deepseek.jsonl", "chatgpt.jsonl"):
+                rec = _recorded_sha(receipt_subs, name)
+                led = _recorded_sha(ledger_subs, name)
+                if rec != led:
+                    raise ValueError(f"{name} receipt/ledger SHA mismatch")
+    except ValueError as exc:
+        result["reason"] = str(exc)
+        return result
     accepted = ledger.get("accepted") or {}
     expected = set(manifest.get("ordered_row_keys") or [])
     if set(accepted) != expected:
@@ -901,12 +973,28 @@ def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: 
     if any(value not in DECISIONS for value in accepted.values()):
         result["reason"] = "invalid_decision"
         return result
-    packet = private / "inbox" / batch_id / "chatgpt_packet.jsonl"
-    if manifest.get("n_double_review_rows") and not packet.is_file():
-        result["reason"] = "packet_missing"
-        return result
-    if packet.is_file() and ledger.get("chatgpt_packet_sha256") != sha_file(packet):
-        result["reason"] = "packet_hash"
-        return result
+    packet = inbox / "chatgpt_packet.jsonl"
+    meta_path = inbox / "chatgpt_packet_meta.json"
+    if n_double > 0:
+        if not packet.is_file():
+            result["reason"] = "packet_missing"
+            return result
+        if not meta_path.is_file():
+            result["reason"] = "packet_meta_missing"
+            return result
+        actual_packet = sha_file(packet)
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if receipt.get("chatgpt_packet_sha256") != ledger.get("chatgpt_packet_sha256"):
+            result["reason"] = "packet_hash"
+            return result
+        if actual_packet != receipt.get("chatgpt_packet_sha256") or actual_packet != ledger.get("chatgpt_packet_sha256"):
+            result["reason"] = "packet_hash"
+            return result
+        if meta.get("chatgpt_packet_sha256") != actual_packet:
+            result["reason"] = "packet_meta_hash"
+            return result
+        if meta.get("review_protocol") != REVIEW_PROTOCOL or meta.get("batch_id") != batch_id:
+            result["reason"] = "packet_meta_mismatch"
+            return result
     result.update({"ok": True, "accepted": accepted, "reason": "ok", "manifest": manifest})
     return result

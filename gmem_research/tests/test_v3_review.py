@@ -17,6 +17,8 @@ from gmem.experiment.review import (
     import_batch,
     parse_visible_text,
     prompt_hashes,
+    verify_imported_batch,
+    verify_receipt_sha256,
     view_batch_id,
 )
 from gmem.report.decision_v3 import THRESHOLDS
@@ -397,3 +399,104 @@ def test_prompt_hashes_use_raw_file_bytes():
     hashes = prompt_hashes(_config(Path("/tmp")))
     assert set(hashes) == {"gemini_web", "deepseek_web", "chatgpt_web"}
     assert all(len(value) == 64 for value in hashes.values())
+
+
+def _complete_import(tmp_path, n_groups=5):
+    rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(n_groups)]
+    config, run_dir, _receipt, manifest, outbox = _export_n(tmp_path, rows)
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    _write_jsonl(inbox / "gemini.jsonl", [_fill_hashes(_decision(key, "gemini_web"), manifest) for key in manifest["ordered_row_keys"]])
+    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+    deepseek_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    _write_jsonl(inbox / "deepseek.jsonl", [_fill_hashes(_decision(key, "deepseek_web"), manifest) for key in deepseek_keys])
+    pending = import_batch(config, "reaudit", run_dir, "batch-N")
+    packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    packet_sha = pending["chatgpt_packet_sha256"]
+    _write_jsonl(inbox / "chatgpt.jsonl", [_fill_hashes(_decision(item["row_key"], "chatgpt_web"), manifest, packet_sha) for item in packet])
+    imported = import_batch(config, "reaudit", run_dir, "batch-N")
+    private = tmp_path / "private_reviews" / "reaudit"
+    return config, run_dir, private, imported
+
+
+def test_complete_import_and_receipt_hash_pass(tmp_path):
+    config, run_dir, private, imported = _complete_import(tmp_path)
+    assert imported["status"] == "IMPORTED"
+    verify_receipt_sha256(imported)
+    checked = verify_imported_batch(config, private, run_dir, "batch-N")
+    assert checked["ok"] is True
+    receipt = json.loads((run_dir / "review_receipts" / "batch-N.json").read_text(encoding="utf-8"))
+    verify_receipt_sha256(receipt)
+
+
+def test_receipt_field_or_missing_hash_is_rejected(tmp_path):
+    config, run_dir, private, _imported = _complete_import(tmp_path)
+    path = run_dir / "review_receipts" / "batch-N.json"
+    receipt = json.loads(path.read_text(encoding="utf-8"))
+    receipt["YES"] = 99
+    path.write_text(json.dumps(receipt), encoding="utf-8")
+    assert verify_imported_batch(config, private, run_dir, "batch-N")["ok"] is False
+    receipt = json.loads(path.read_text(encoding="utf-8"))
+    receipt.pop("receipt_sha256", None)
+    path.write_text(json.dumps(receipt), encoding="utf-8")
+    checked = verify_imported_batch(config, private, run_dir, "batch-N")
+    assert checked["ok"] is False
+    assert "receipt_sha256" in checked["reason"]
+
+
+@pytest.mark.parametrize("name", ["gemini.jsonl", "deepseek.jsonl", "chatgpt.jsonl"])
+def test_modified_submission_jsonl_is_rejected(tmp_path, name):
+    config, run_dir, private, _imported = _complete_import(tmp_path)
+    path = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N" / name
+    path.write_text(path.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    checked = verify_imported_batch(config, private, run_dir, "batch-N")
+    assert checked["ok"] is False
+
+
+def test_receipt_ledger_sha_mismatch_is_rejected(tmp_path):
+    config, run_dir, private, _imported = _complete_import(tmp_path)
+    ledger_path = private / "imported" / "batch-N.json"
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    ledger["submission_sha256"]["gemini.jsonl"] = "0" * 64
+    ledger_path.write_text(json.dumps(ledger), encoding="utf-8")
+    checked = verify_imported_batch(config, private, run_dir, "batch-N")
+    assert checked["ok"] is False
+
+
+def test_modified_packet_or_metadata_is_rejected(tmp_path):
+    config, run_dir, private, _imported = _complete_import(tmp_path)
+    packet = private / "inbox" / "batch-N" / "chatgpt_packet.jsonl"
+    packet.write_text(packet.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    assert verify_imported_batch(config, private, run_dir, "batch-N")["ok"] is False
+    config, run_dir, private, _imported = _complete_import(tmp_path / "meta")
+    meta = private / "inbox" / "batch-N" / "chatgpt_packet_meta.json"
+    payload = json.loads(meta.read_text(encoding="utf-8"))
+    payload["chatgpt_packet_sha256"] = "0" * 64
+    meta.write_text(json.dumps(payload), encoding="utf-8")
+    checked = verify_imported_batch(config, private, run_dir, "batch-N")
+    assert checked["ok"] is False
+    assert "packet_meta" in checked["reason"]
+
+
+@pytest.mark.parametrize(
+    "span,match",
+    [
+        ({"ref": "N:000000", "begin": 0, "end": 1}, None),
+        ({"ref": "N:000000", "begin": 0, "end": 0}, "out of range"),
+        ({"ref": "N:000000", "begin": -1, "end": 1}, "out of range"),
+        ({"ref": "N:000000", "begin": 2, "end": 1}, "out of range"),
+        ({"ref": "N:000000", "begin": 0, "end": 999}, "out of range"),
+        ({"ref": "O:000000", "begin": 0, "end": 1}, "begin/end"),
+    ],
+)
+def test_support_span_bounds(tmp_path, span, match):
+    config, run_dir, _receipt, manifest, _outbox = _export_n(tmp_path, [_row()])
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    row = _fill_hashes(_decision(manifest["ordered_row_keys"][0], "gemini_web"), manifest)
+    row["support_paths"] = [[span]]
+    _write_jsonl(inbox / "gemini.jsonl", [row])
+    if match is None:
+        receipt = import_batch(config, "reaudit", run_dir, "batch-N")
+        assert receipt["status"] == "PENDING"
+    else:
+        with pytest.raises(ValueError, match=match):
+            import_batch(config, "reaudit", run_dir, "batch-N")
