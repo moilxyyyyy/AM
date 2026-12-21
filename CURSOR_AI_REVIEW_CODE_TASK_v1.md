@@ -5,6 +5,7 @@
 - 仓库：moilxyyyyy/AM
 - 工作分支：ai-review-ensemble-v1
 - 代码基线：1b80571cae24ac2fa2d80d3a3411d14a8614d2f2
+- 当前分支已有文档专用提交：2e20bebda1caeae603e6a15efa02f9bbb0f406b1；从当前分支 HEAD 开始实现，不得 reset 到代码基线或覆盖已定稿文档。
 - 新 run：v3_pilot42_reaudit_ai01
 
 **Cursor 只负责代码、配置、测试和运行。所有研究文档、审核协议和三个 reviewer prompt 已由研究者定稿。严禁修改、重写、润色或自动格式化任何 Markdown 文档。**
