@@ -1,6 +1,6 @@
 # gmem_research
 
-DLM as Generative Memory，协议 `gmem-2.0`。这个目录不读取旧的 MemOps 训练配置、adapter 或输出。
+DLM as Generative Memory，当前主研究协议为 `gmem-3.0`；v2 入口仅保留兼容。这个目录不读取旧的 MemOps 训练配置、adapter 或输出。
 
 ## 安装
 
@@ -28,7 +28,7 @@ export PIP_CACHE_DIR=/data/lxy/agent_memory/gmem_research/.tmp/pip
 
 ## 运行与恢复
 
-长任务放在 tmux 里。训练配置里的 WandB 是离线项目 `gmem-2.0`，目录 `runs/wandb`。不要设置 `WANDB_BASE_URL`。
+长任务放在 tmux 里。训练配置里的 WandB 是离线项目 `gmem-3.0`，目录 `runs/wandb`。不要设置 `WANDB_BASE_URL`。
 
 ```bash
 run_gmem() { .venv/bin/python -m gmem "$@" --config configs/base.yaml --run pilot42; }
@@ -60,4 +60,13 @@ bash runs/pilot42/resume.sh
 
 ## 当前阶段
 
-E0 已完成，记录在 `runs/pilot42/E0/audit.md`。选中的容量在 `runs/pilot42/locks/capacity.json`。正式训练还没有开始。
+当前主线为 v3.2 G0/G1 复审。G0 evidence S 使用 Gemini 全量主审、DeepSeek 锁定 20% 来源组独立双评、ChatGPT 对双评子集逐行复核并最终仲裁。D/N/H 视图必须分别使用独立队列和网页会话。
+
+本轮代码实现范围仅为 G0 dev evidence S。label-null、validation 语义审核和 E4 QA 需要各自专用 schema 与导入器，当前保持 PENDING。模型审核未完整导入且原有 G0/G1 条件未全部满足前，不启动正式训练。
+
+详见：
+- document/AI_REVIEW_PROTOCOL_GEMINI_DEEPSEEK_CHATGPT_v1.md
+- review_prompts/gemini_primary.md
+- review_prompts/deepseek_secondary.md
+- review_prompts/chatgpt_adjudication.md
+- 仓库根目录 CURSOR_AI_REVIEW_CODE_TASK_v1.md

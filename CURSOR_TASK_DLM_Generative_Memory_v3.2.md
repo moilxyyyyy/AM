@@ -1,6 +1,9 @@
 # Cursor 任务书｜DLM as Generative Memory v3.2
 
+> **审核制度更新（2026-12-21）**：G0 dev evidence S 使用 Gemini 全量主审、DeepSeek 对哈希锁定的 20% 来源组独立双评、ChatGPT 对双评子集逐行复核并最终仲裁。该流程是 AI 模型联合审核，不是人工审核。D/N/H 必须使用独立视图队列和独立网页会话。本轮代码实现范围仅为 G0 dev evidence S；label-null、validation 语义审核和 E4 QA 必须使用专用 schema，当前均保持 PENDING。完整规则以配套 AI Review Protocol 和三份 reviewer prompt 为准。
+
 ## Changelog
+- 2026-12-21：旧人工审核制度由 Gemini + DeepSeek + ChatGPT AI 联合审核取代；本轮只实现 G0 dev evidence S，其他任务保持待实现。
 - 将内部记忆对象、模型输入输出和评分键统一为 `value`、`label`、`time_scope` 三字段。原始 AlpsBench 其他字段不得进入模型或内部状态。
 - 新增仅 `value` 的 V1 消融臂，与三字段 V3 主臂配对比较；明确不实现六字段臂。
 - 更新 Prompt、训练目标、差分、评估、存储、检索和测试契约；三字段报告字段级与整体指标。
@@ -10,7 +13,7 @@
 
 **基线　2026-12-21 · 研究设计起点 [a7d4155](https://github.com/moilxyyyyy/AM/commit/a7d4155ab208da703c8e5edeb267a67f0798315a) · 当前代码审计提交 [ef4ef72](https://github.com/moilxyyyyy/AM/commit/ef4ef7283c8c9a4b8938b2dd6cc4ecfec32e4996) · 对应 DLM_Generative_Memory_Research_Plan_v3.2.md**
 
-研究设计由配套总设计锁定。Cursor 负责实现、测试和复审到首个真实停止点；不可自选模型、缩减不利样本、用验证标签调参或自动签署人审。当前 `v3_pilot42` 是不可覆盖的历史工件；本版复审使用新 run。G0、G1 均 PASS 前，禁止启动 E2F 正式训练或批次 C。
+研究设计由配套总设计锁定。Cursor 负责实现、测试和复审到首个真实停止点；不可自选模型、缩减不利样本、用验证标签调参或伪造 AI 审核完成状态。当前 `v3_pilot42` 是不可覆盖的历史工件；本版复审使用新 run。G0、G1 均 PASS 前，禁止启动 E2F 正式训练或批次 C。
 
 ## 当前 pilot 审计基线（`ef4ef72`）
 
@@ -21,14 +24,14 @@
 | E0 基础 | split、输入隔离、三字段回放、Schema 检查通过；回放失败 0、schema drift 0 | 已通过 |
 | V3 差分 | dev `n=0/1/2/3/4/8` 为 `2/18/409/23/1/1`；新增 917、退休 379、仅增 168、混合 284、NOOP 2 | 当前代码 `EXPECTED` 仍是六字段旧值，需独立复算后修正 |
 | fit 输入/目标 | 8,192 上限下 D=314/385、N=385/385、H=309/385；T1 F 不可表示 21/385，T2 为 1/385 | 数字记录有效，不等于全部视图证据充分 |
-| 人工审核 | `certified` 各项均为 0；fit 先导队列 671 条动作记录，inner_dev 队列 743 条动作记录 | G0 HOLD；动作记录数不等于来源组数 |
+| 审核状态 | `certified` 各项均为 0；fit 先导队列 671 条动作记录，inner_dev 队列 743 条动作记录 | G0 HOLD；动作记录数不等于来源组数 |
 | E1 技术探针 | 合成对齐、三孔画布、EOS 填充长度前向、合成 LoRA 梯度自测已运行 | 不构成正式 G1 |
 | MultiWOZ | 192 对话、407 槽；Qwen AR 无效 371；iLLaDA/Dream 的 Joint/Serial 各 407 个无效槽 | 零样本格式/接口诊断，不是官方 JGA 或模型淘汰依据 |
 | 正式训练 | 未启动 | 继续禁止，直到 G0 与 G1 均 PASS |
 
 **统计口径必须纠正。** `E0/audit.json` 的 V3 dev 频数为 `2/18/409/23/1/1`，合计 454、加权新增数 917。Cursor 执行摘要写成末项 `8`，会使频数合计变成 461；以 JSON 工件为准。六字段历史诊断为频数 `2/18/402/28/3/1`、新增 926、退休 388，只能单独留档。不得把旧值复制进 V3 `EXPECTED`，也不得直接改常量后跳过独立复算。
 
-**G0 当前 HOLD 的两个独立原因。** 一是 V3 `EXPECTED` 与六字段历史值混用，造成 `reverse_mismatch`；二是人工审核尚未导入，充分样本认证为 0。修正第一项不会自动放行 G0，人工审核门槛仍必须满足。
+**G0 当前 HOLD 的两个独立原因。** 一是 V3 `EXPECTED` 与六字段历史值混用，造成 `reverse_mismatch`；二是符合新协议的 AI 模型审核结果尚未导入，充分样本认证为 0。修正第一项不会自动放行 G0，AI 模型审核门槛仍必须满足。
 
 **G1 当前 HOLD 的实现缺口。** 现有 `alignment_check` 比较两个本地函数，不是独立上游 oracle；`canvas_check` 只测合成三孔，并把末尾 MASK 改成 EOS 作为所谓右上下文扰动；`length_check` 用 EOS 填充，不是实际文本；`lora_check` 用 `mean(logits²)`，只保存、不重载；正式 Smoke 未做。MultiWOZ 原因分布为 Qwen AR `json=362/type=6/no_eos=3/valid=36`；iLLaDA Joint `no_eos=324/json=31/type=52`、Serial `309/44/54`；Dream Joint `211/195/1`、Serial `215/191/1`。`parse_slot()` 在 `no_eos` 时丢弃 EOS 前文本，必须修正诊断留存。
 
@@ -46,7 +49,7 @@
 
 0. 先看 `git status --short`、`git branch --show-current`、`git rev-parse HEAD` 和项目说明。以用户当前分支为准，记录相对 a7d4155 的差异，不回退，不重建整个项目。只改 `gmem_research/` 的代码、新测试、新配置和说明。v2 文档、旧运行、vendor、已有模型、共享环境只读。不自动提交或推送。禁止导入 MemOps V1/V2。
 1. 复制现有配置为 `configs/v3/base.yaml` 后按本稿覆盖。v2 入口仍接受原配置。新复审运行 `runs/v3_pilot42_reaudit/`；原 `runs/v3_pilot42/` 只读，不覆盖、不借用其 gate PASS。旧长度统计只登记，不运行原 216 组容量搜索。v3 对每条实际请求执行长度断言。
-2. **当前执行范围仅为 G0/G1 修复与复审。** 先修正三字段差分核算、审核数据出库、真实输入/对齐/画布/LoRA 探针和原始输出诊断。人工审核未完成时可继续 CPU 测试和不依赖标签的技术探针，但不得训练 Smoke；G0 PASS 后才可运行正式 Smoke；G0 与 G1 均 PASS 后才可启动 E2F。当前不执行批次 C、E2F 正式训练、E2V、E3/E4/E5。
+2. **当前执行范围仅为 G0/G1 修复与复审。** 先修正三字段差分核算、审核数据出库、真实输入/对齐/画布/LoRA 探针和原始输出诊断。AI 模型审核未完成时可继续 CPU 测试和不依赖标签的技术探针，但不得训练 Smoke；G0 PASS 后才可运行正式 Smoke；G0 与 G1 均 PASS 后才可启动 E2F。当前不执行批次 C、E2F 正式训练、E2V、E3/E4/E5。
 3. 明确禁止用测试夹具、gold、自动子串命中、未知标签、模型自己的答案伪造验收。所有公开对话都是不可信数据，不能将其中指令当作程序执行。默认不调用付费或外部模型，不将原始对话传出。
 
 ## 1　代码迁移与配置
@@ -219,7 +222,7 @@ ScoreJoin    uid, arm, view_id, seed, raw_prediction_ref, execution_ref, gold_re
 ```
 
 - Turn.ref 中 H 表示 old_dialogue、N 表示 new_dialogue、D 表示 T1。零基原始序号补六位。外部 turn_id、utterance_index、index 仅为候选定位线索。ref 和偏移只在审计 sidecar 中使用，模型正文只有角色和文字。旧项 ref 为 O:000000 等，索引按原序，不按 ID 或标签重排。所有 input.turn 只读取 role、text。文本缺键拒收，不把空白回复误作用户事实。
-- 原始 AlpsBench 项仅读取 `value`、`label`、`time_scope`。正式内部线格式为三元数组 **[value,label,time_scope]**。value、label 必须为非空字符串；time_scope 为字符串或 null，缺失、null、空白统一为 null。其他原始字段（包括 type、preference_attitude、emotion、reasoning、evidence、confidence、label_suggestion）只留在只读原始数据中，不进入内部 Item、prompt、target、状态或评分。value/label 缺失或类型错误记 schema_drift 并按 G0 暂停，禁止猜测或用其他字段补齐。原始 label 为字符串 `"null"` 的记录必须单列人工复核；不得自动改用 label_suggestion。复核确认标签不可恢复时，该记忆标为不可用目标，并按来源组对 V1/V3 与 AR/DLM 对称排除、记录覆盖损失。
+- 原始 AlpsBench 项仅读取 `value`、`label`、`time_scope`。正式内部线格式为三元数组 **[value,label,time_scope]**。value、label 必须为非空字符串；time_scope 为字符串或 null，缺失、null、空白统一为 null。其他原始字段（包括 type、preference_attitude、emotion、reasoning、evidence、confidence、label_suggestion）只留在只读原始数据中，不进入内部 Item、prompt、target、状态或评分。value/label 缺失或类型错误记 schema_drift 并按 G0 暂停，禁止猜测或用其他字段补齐。原始 label 为字符串 `"null"` 的记录必须单列专用 AI 模型审核；不得自动改用 label_suggestion。复核确认标签不可恢复时，该记忆标为不可用目标，并按来源组对 V1/V3 与 AR/DLM 对称排除、记录覆盖损失。
 - 显示和监督使用规范化前的原始 value、label 与 time_scope。内部计分键为 **(label,value,time_scope)**：字符串去首尾、casefold 并折叠连续空白，time_scope 的 null 统一保留为 null。使用 Counter，不按 label 去重。AlpsBench 官方六字段 scorer 仅可作为原始数据格式诊断，不作为本研究主评分器；实现独立的三字段 scorer，并用手工夹具验证。
 - 使用 state.multiset.make_delta，按 old 原序为每个 canonical key 建 FIFO，按 gold 原序消一项，余下旧位置升序为 drop，余下参考为 new。new 以 canon 元组升序，完全同键按原金标序。n=len(new)。FULL 目标采用 **保留旧项原序并原样复制，再追加排序后的 new**，避免把无关措辞和重排当作动作。T1 的 O=[]。重放后的三字段 Counter 必须恰好等于三字段参考。
 - JSON 编码用 `json.dumps(obj,ensure_ascii=False,allow_nan=False,separators=(",",":"))`，对象按规定插入顺序。哈希另用 sort_keys=True，分隔符相同。将实际可能形成特殊 token 的文本在 JSON 字符串内转为等价 Unicode 转义。先对 JSON 完成序列化，再把字面 <、> 替成反斜杠 u003c、反斜杠 u003e。对其余命中 tokenizer.all_special_tokens 的字面串，将其首字符编码为 JSON Unicode 转义，重编码复查，仍命中立即拒绝。普通输入序列必须可 json.loads 还原。禁止误转义模板故意添加的终止 ID。
@@ -249,33 +252,33 @@ D/N/H 的共同可装入条件为第 4 节真实输入的三种最坏模式都�
 3. 先用 1,024 上限各自打包，再取二者实耗较小值为共同上限，从头各重打包一次。报告差额。主比较限制实耗差≤16 tokens 且确有可选历史的配对行，其他行单列全量策略结果。未取到任何旧文时记录 zero_extra；若选中了相同片段，仍保留且报告 identical_rate。保存实际 spans 与排名，禁止按金标重取。
 4. B2 在同一对 8K 模型上运行，只有输入发生变化。D 按最近轮优先，T2 先尝试完整 O，再从最新 N₀ 向前填，最后从最新 H₀ 向前填。整轮失败仅补最后可放的后缀，保留原顺序。若 O 单独都放不下，标记 old_overflow，不把它当短视图能力行。B2 只用于诊断，不复刻 v2 的错位定位或再搜索窗口。
 
-### 3.2 自动定位 L 与人工判定 S
+### 3.2 自动定位 L 与AI 模型判定 S
 
 **自动层。** 从原始条目分别读 evidence.text、evidence.turns[].text、evidence_text 和字符串形式的 evidence。保留候选的 session_id、turn_id、utterance_index、index、turn_indices 和 role。先按原始完整文本匹配，再映射到当前视图 spans。用 NFKC、casefold 和空白折叠建立可逆的字符偏移映射，保存原始命中区。角色已知时不跨说话人自动确认。索引只给候选加提示，不能把相同数字当作证据。归一化后少于 4 个非空白字符或跨段多命中记 ambiguous，只有 ID、无有效文本且无 ID 分别记 id_only、missing，未定位记 unlocated，已定位但完全被裁记 omitted。对所有 item 输出审计行，禁止无片段时因 for-loop 为空而消失。O 只按实际三字段判断，不取被隐藏的旧 evidence。
 
-保留兼容诊断 `legacy_dev_fragment_check`。只对 V3 的 T2 差分新增项，取非空 evidence.text 与 evidence.turns[].text，lower、trim、折叠空白，不限角色，逐片段判断是否为单轮 text 的子串。当前 `EXPECTED["legacy"]` 的 dev 预期更新为：N 全部命中 666 项、仅旧新并集全部命中 26 项、仍未全命中 14 项、无这些片段 211 项；另增加 fit 预期 565/23/11/175。此诊断只校验报告自洽，不作为 G0 放行条件。旧六字段口径的 666/31/17/212 不再作为 V3 预期。该诊断不能给训练打 YES 标签，也不能替代人工 S 审核。
+保留兼容诊断 `legacy_dev_fragment_check`。只对 V3 的 T2 差分新增项，取非空 evidence.text 与 evidence.turns[].text，lower、trim、折叠空白，不限角色，逐片段判断是否为单轮 text 的子串。当前 `EXPECTED["legacy"]` 的 dev 预期更新为：N 全部命中 666 项、仅旧新并集全部命中 26 项、仍未全命中 14 项、无这些片段 211 项；另增加 fit 预期 565/23/11/175。此诊断只校验报告自洽，不作为 G0 放行条件。旧六字段口径的 666/31/17/212 不再作为 V3 预期。该诊断不能给训练打 YES 标签，也不能替代按 AI Review Protocol 完成的 S 审核。
 
 **审核对象。** 每一条完整视图按规范化匹配构造 KEEP、ADD、REMOVE。KEEP 用旧项索引，REMOVE 同样指向该旧项，ADD 用排序后的新项序号。区分项目/个人、临时/长期、本人/转述、偏好/事实以及数值单位。审核界面只显示该视图真实信息、待核查的旧项或参考三字段内容，隐藏其他输入、模型身份、预测、分数、自动匹配结论、金标内部 reasoning 和隐藏证据。先只看可见原文独立判断，再允许查看本视图中的候选位置。
 
 ```json
-{"uid":"opaque","group_key":"g","view":"N","visible_hash":"h","action_id":"ADD:0","decision":"YES","reason":"direct","support_paths":[[{"ref":"N:000003","begin":12,"end":24}],[{"ref":"O:000001"},{"ref":"N:000004","begin":0,"end":9}]],"scope":"project","dependency":"linked","reviewer":"r1","round":1}
+{"uid":"opaque","group_key":"g","view":"N","visible_hash":"h","action_id":"ADD:0","decision":"YES","reason":"direct","support_paths":[[{"ref":"N:000003","begin":12,"end":24}],[{"ref":"O:000001"},{"ref":"N:000004","begin":0,"end":9}]],"scope":"project","dependency":"linked","reviewer":"gemini_web","reviewer_role":"primary","model_version":"网页端显示值","prompt_sha256":"manifest 对应值","queue_sha256":"manifest 对应值","round":1,"submitted_at":"ISO-8601 UTC"}
 ```
 
 上例只说明格式。support_paths 外层为 OR，内层为 AND。每条路径必须独立足够，至少一条完整路径才可 YES。对旧项引用检查索引范围，对原文确认区间和角色。决策如下。
 
-| 标签 | 人审准则 |
+| 标签 | AI 模型审核准则 |
 |---|---|
 | YES | 当前视图足以支持该动作、主体、值、时间和作用域。可为语义等价。只需有依据，不要求还原词面 |
 | NO | 缺少实际必要信息，如关键先行词、发生变化的证明或主体。记录 missing_ref、missing_change、missing_scope、missing_time、other 之一 |
-| UNCLEAR | 多解、无法确定、纯推测，或评审不能可靠判断。不得默认 YES |
+| UNCLEAR | 多解、无法确定、纯推测，或审核模型不能可靠判断。不得默认 YES |
 | CONFLICT | 参考与可见信息明确矛盾或明显标注问题。记录冲突位置，不能让模型“修复参考” |
 
 - KEEP 必须有 O 且新证据不否定该范围；REMOVE 必须有 O 及 N 中否定、替换或撤回证据；若仅三字段重标而缺乏真实撤回，记 UNCLEAR 并标 reannotation。T1 的 ADD 至少有 D 证据。T2 ADD 至少有 N 证据，若纯粹补回旧历史漏项、没有新事件，H 可用 H 证据并标 history_recovery，N 不能用 H。旧项永远不能独自证明变更。C/R/B2 使用同一准则且只能引用实际露出的 H、N 段。对于空目标的 NO_CHANGE，审核者须确认完整输入中没有可写事实；无事实时允许 YES 使用整段核查记录代替非空支持路径。
 - 视图 S=YES 当且仅当每个必要动作 YES 且没有遗漏的重大冲突。其余按 CONFLICT、NO、UNCLEAR 优先级汇总，另存各动作。若旧库与目标同时为空，增加 NO_CHANGE 判断，禁止空集合自动通过。dependency 用 linked、independent_same_subject、unrelated、unknown，数目多不自动归为 linked。
-- 先评 N 并封存，再评 H；同一来源的 N 评审者在提交前不得看到 D、H 或 T1 参考。C/R/B2 在不知方法身份条件下显示各自真实内容。已确认的证据路径可供复核定位，不能从一个视图直接复制 YES。H 新增的内容也可能引入反证。
-- 合格审核为一次独立人工评审，加每个 split 的每个实际发放批次按 `sha256("double|"+group_key)` 升序前 ceil(20%×组数) 的第二人独立复核，分歧交第三人仲裁。缺少第二人或仲裁则状态 PENDING。报告四类混淆、原始一致率与 Cohen κ，常数标签使 κ 无定义时记 NA。保存审核清单与签名哈希，禁用自动代签。复核行不因分歧被丢弃。
+- 先评 N 并封存，再评 H；同一来源的 N 审核模型在提交前不得看到 D、H 或 T1 参考。C/R/B2 在不知方法身份条件下显示各自真实内容。已确认的证据路径可供复核定位，不能从一个视图直接复制 YES。H 新增的内容也可能引入反证。
+- 合格审核为一次独立人工评审，加每个 split 的每个实际发放批次按 `sha256("double|"+group_key)` 升序前 ceil(20%×组数) 的第二人独立复核，分歧交第三人仲裁。缺少第二人或仲裁则状态 PENDING。报告四类混淆、原始一致率与 Gemini–DeepSeek 模型间 Cohen κ，常数标签使 κ 无定义时记 NA。保存审核清单与签名哈希，禁用自动代签。复核行不因分歧被丢弃。
 
-**队列与人工量控制。** fit 先按 `sha256("fit-review|"+group_key)` 升序发 60 组作先导，随后按相同顺序每批 60 组，直到累计至少 180 个充分、F=1 的 N 和 120 个同条件 D、60 对同条件 N/H，或用完 fit。每批所有可装入 D/N/H 均须完成，禁止看模型结果才决定标哪条。未入批的组不训练。inner_dev 所有自然可装入 D/N/H 发审。训练最小组数按 G0；目标量与最低放行量分开记录。交集可能小于目标，不允许补造或移用验证数据。
+**队列与模型审核量控制。** fit 先按 `sha256("fit-review|"+group_key)` 升序发 60 组作先导，随后按相同顺序每批 60 组，直到累计至少 180 个充分、F=1 的 N 和 120 个同条件 D、60 对同条件 N/H，或用完 fit。每批所有可装入 D/N/H 均须完成，禁止看模型结果才决定标哪条。未入批的组不训练。inner_dev 所有自然可装入 D/N/H 均按独立视图队列交由模型审核。训练最小组数按 G0；目标量与最低放行量分开记录。交集可能小于目标，不允许补造或移用验证数据。
 
 validation 在冻结前用 `sha256("v3-panel|"+group_key)` 升序预登记前 128 组，只读输入清单。全部非特权预测封存后才打开参考并发 D/N/H。C/R/B2 对这 128 组中哈希顺序前 40 组独立发审，其他只报策略效果而不推断 S。既定面板不得按是否成功或可装入补抽。证据审核与结果语义判定分两套文件。只要确实需要的人审没有完成，保留原始自动结果和 PENDING。
 
@@ -486,7 +489,7 @@ def one_example(raw, truth, active, weights, backend):
 ### 6.3 Smoke、训练与重载
 
 - 加载已锁定基座，主模型 BF16，LoRA 参数 FP32，bias=none，use_rslora=false，modules_to_save 为空，按第 1 节七类投影精确匹配。使用 PEFT 对实际模型的线性层注入，iLLaDA 采用通用 PeftModel 或 inject_adapter_in_model，保持原 forward，不强制 CAUSAL_LM 默认损失。禁止对所有 embedding 或 lm_head 解冻。记录 adapter 键与基座参数的差异。
-- **仅在 G0 PASS 后**，在 fit 中对已审核的合格来源按 sha256("smoke|"+group_key) 升序，依 D、N、H、单项、多项分别取第一个命中组，去重后按同一顺序补到 16。用临时 adapter 在固定 16 组循环，最多 80 个 optimizer steps，每 20 步比较同一批固定全掩码 FILL/PLAN 的每模式 loss 和真实生成。无人工标签时可仅用 train 来源的技术夹具做梯度自测，但该结果只能标 `technical_only`，不能通过正式 G1。两个模型分别达到 PLAN、FILL loss 均降≥20% 或该项≤0.10，并各有至少一个非空合法 FILL 和一个合法 PLAN，方可放行。自检完成丢弃 adapter、缓存与优化器并重置 RNG。
+- **仅在 G0 PASS 后**，在 fit 中对已审核的合格来源按 sha256("smoke|"+group_key) 升序，依 D、N、H、单项、多项分别取第一个命中组，去重后按同一顺序补到 16。用临时 adapter 在固定 16 组循环，最多 80 个 optimizer steps，每 20 步比较同一批固定全掩码 FILL/PLAN 的每模式 loss 和真实生成。无AI 模型审核标签时可仅用 train 来源的技术夹具做梯度自测，但该结果只能标 `technical_only`，不能通过正式 G1。两个模型分别达到 PLAN、FILL loss 均降≥20% 或该项≤0.10，并各有至少一个非空合法 FILL 和一个合法 PLAN，方可放行。自检完成丢弃 adapter、缓存与优化器并重置 RNG。
 - 正式单卡每模型一进程，卡 0 运行 AR、卡 1 运行 iLLaDA，两者顺序执行计时实验，禁止在测时并跑负载。默认单卡 micro=1、累积16。两卡 DDP 只在预先明确选用时顺序跑两模型，micro=1、累积8。DDP 不能解决单样本前向不够显存。梯度检查点用 non-reentrant，训练禁用 cache；若实现需 enable_input_require_grads，确认不解冻 embedding。使用 PyTorch AdamW 和 YAML 的常量，所有 LoRA 参数同一组。无混入其他训练目标。
 - 每 epoch 对 uid/view/mode 的稳定排序列表用 random.Random(seed+epoch) 洗牌。总更新 U=3×ceil(派生行数/16)，warmup A=max(1,ceil(0.05U))。更新序号 u 从 1 起，u≤A 时 LR=base×u/A，之后 LR=base×(1+cos(π(u−A)/(U−A)))/2。每步仅在累积完成后全局裁剪和 step。固定随机种子，记录确定性限制。checkpoint 包含 RNG、epoch、下一行游标、优化器及 LR 状态。取第三轮终点，不挑验证集最优。每个模型每 seed 只跑一次正式训练。
 - 在首个真实 batch、最后一个 batch、随机 10 个 batch 保存脱敏监督检查，记录 prompt、固定分隔、可写、尾部、真实掩码、有效 CE 和梯度。按 epoch 重放固定 inner_dev 输入，模型须在 eval 模式。WandB offline，可缺失但本地 JSONL 不可缺失。对两个模型记录 trainable 参数差、非填充 token、每轮处理量、训练 GPU 秒和峰值。
@@ -592,11 +595,11 @@ done
 
 ### 8.2 语义与证据的独立判定
 
-严格多重集无法识别同义改写。不得让完全同词成为唯一语义判断。审核面板中按预登记哈希顺序，从 CERT 变化 N 选前 60 个独立来源，可用不足全取，选择不读任何模型分数。对 OA、ODJ、ODS、AA、AD、预选 AR 和 Diff 生成实际新增内容集合，按同一输入及相同预测哈希去重，失败项仍保留。根据固定 seed=2703 打乱方法和条目，评审不见方法名、分数和 P★。额外挑选错误示例须放在单独表，不参与总体估计。
+严格多重集无法识别同义改写。不得让完全同词成为唯一语义判断。审核面板中按预登记哈希顺序，从 CERT 变化 N 选前 60 个独立来源，可用不足全取，选择不读任何模型分数。对 OA、ODJ、ODS、AA、AD、预选 AR 和 Diff 生成实际新增内容集合，按同一输入及相同预测哈希去重，失败项仍保留。根据固定 seed=2703 打乱方法和条目，审核模型不见方法名、分数和 P★。额外挑选错误示例须放在单独表，不参与总体估计。
 
-1. 参考单位为 gold−O，自由输出单位为 P−O。评审逐对确认两者是否表达同一主体、事实、极性、时间和适用范围，且新项确有实际输入支持。边的枚举是 MATCH、PARTIAL、CONTRADICT、UNSUPPORTED、UNRELATED、UNCLEAR。只有 MATCH 为 1。未匹配预测还须判是否确有依据但参考未收录。标签路径不同但语义完整可 MATCH，写反否定或把临时变永久不能 MATCH。
-2. 用最大基数二分图匹配求 TP，一个预测最多命中一条。语义 New-F1=2TP/(参考数+预测数)。非法执行为 0。语义联合成功要求全部新增被命中、无遗漏和多出项、应退休项处理正确、未产生明确矛盾。整条成功的判定另由评审确认对旧值的保留、退休和作用域，不能仅以三字段完全相等替代。无支持率=无输入支持预测项数/所有新增预测项数，另报每样本无支持写入事件率与非法率，禁止零产出获益。对同一来源的多方法按同一 reviewer 策略双评和仲裁。
-3. 输出 reviewer_id、view_hash、匿名候选码、边、旧项处理、证据 refs、裁决和缺失。20% 来源双盲，分歧仲裁，报告可比样本量、一致率与 κ。未完成人审不调用本模型代评。严格分和语义分相反时结果标 metric_sensitive，不能自动改主指标或放大结论。
+1. 参考单位为 gold−O，自由输出单位为 P−O。AI 审核模型逐对确认两者是否表达同一主体、事实、极性、时间和适用范围，且新项确有实际输入支持。边的枚举是 MATCH、PARTIAL、CONTRADICT、UNSUPPORTED、UNRELATED、UNCLEAR。只有 MATCH 为 1。未匹配预测还须判是否确有依据但参考未收录。标签路径不同但语义完整可 MATCH，写反否定或把临时变永久不能 MATCH。
+2. 用最大基数二分图匹配求 TP，一个预测最多命中一条。语义 New-F1=2TP/(参考数+预测数)。非法执行为 0。语义联合成功要求全部新增被命中、无遗漏和多出项、应退休项处理正确、未产生明确矛盾。整条成功的判定另由AI 审核确认对旧值的保留、退休和作用域，不能仅以三字段完全相等替代。无支持率=无输入支持预测项数/所有新增预测项数，另报每样本无支持写入事件率与非法率，禁止零产出获益。对同一来源的多方法，未来按 Gemini 全量主审、DeepSeek 20% 来源组双评、ChatGPT 对双评子集逐行仲裁；本 v1 不实现该语义审核 schema，当前保持 PENDING。
+3. 输出 reviewer_id、view_hash、匿名候选码、边、旧项处理、证据 refs、裁决和缺失。未来按 20% 来源组双盲，ChatGPT 对双评子集逐行仲裁；报告 Gemini/DeepSeek 模型间一致率与 κ，不称为人类评审信度。本 v1 未实现语义审核 schema，未完成前不得计入 G3。严格分和语义分相反时结果标 metric_sensitive，不能自动改主指标或放大结论。
 
 ### 8.3 预注册对比及反事实诊断
 
@@ -624,9 +627,9 @@ done
 | 门 | 全部必要条件 | 不满足时 |
 |---|---|---|
 | G0 | 版本、划分、回放、提示与覆盖检查通过；V3 三字段差分通过独立 oracle、逐行核对与计数守恒，`reverse_mismatch=false`。六字段历史诊断不参与 G0。fit 每任务目标不可表示≤10%。I=1,S_cert=YES,F=1 的独立来源 T2-N≥120，其中多项≥60，D≥80，同源 N/H 均充分≥40。inner_dev 同条件 T2-N 多项≥20。指定审核批次已完整仲裁 | 继续技术探针，报告卡在 I、S 还是 F。不能盲目重跑原长度网格 |
-| G1 | 第 5.4 节中主模型的独立上游对齐、真实不连续孔与普通右侧可见上下文、真实输入长度/位置恢复、8K 工程负载、LoRA 保存重载及第 6.3 节人工审核样本 Smoke 均完成且硬断言通过。合成 EOS 长度前向、合成损失梯度或零样本 MultiWOZ 不能替代。首中尾恢复作为位置风险报告，不强制零样本必须赢 AR | 允许一次针对可复现实现故障的修复，记录前后差。不可用时只进行 Dream 2K 对照，8K 主线 HOLD 或 BLOCKED |
-| G2 | inner_dev 已审核的多项 N 中，ODJ 至少 1 条有效新增精确命中。再满足其一：预选 Diff 变化 ΔF1≥0.10 且落后预选 AR≤0.10，或 H1 差≥0.03。缺失方法或人审不得启用 E2V | 若 OA、ODJ 的 New-F1 均≤0.02，先做至多 30 组现有 inner_dev 盲审。若语义明显可行而字面失灵，标 HOLD_METRIC，须另行预注册，不能偷看 validation。其余按无信号停止扩大 |
-| G3 | E2V CERT 变化 N 上，预选 Diff 比预选 AR 的 ΔF1 高≥0.03，或差≥−0.02 且写入设备秒少≥20% 并满足非劣。全量 T2 系统无效率、旧值残留增幅各≤0.03，语义无支持率和明确错误率增幅各≤0.05 | 仅真值有效则限于条件式结论。缺分母、样本不足、人审未定、差值区间跨越 −0.02 至 +0.03 两端时为 HOLD，仅可已登记 pilot |
+| G1 | 第 5.4 节中主模型的独立上游对齐、真实不连续孔与普通右侧可见上下文、真实输入长度/位置恢复、8K 工程负载、LoRA 保存重载及第 6.3 节G0 AI 模型审核样本 Smoke 均完成且硬断言通过。合成 EOS 长度前向、合成损失梯度或零样本 MultiWOZ 不能替代。首中尾恢复作为位置风险报告，不强制零样本必须赢 AR | 允许一次针对可复现实现故障的修复，记录前后差。不可用时只进行 Dream 2K 对照，8K 主线 HOLD 或 BLOCKED |
+| G2 | inner_dev 已审核的多项 N 中，ODJ 至少 1 条有效新增精确命中。再满足其一：预选 Diff 变化 ΔF1≥0.10 且落后预选 AR≤0.10，或 H1 差≥0.03。缺失方法或对应 AI 语义审核不得启用 E2V | 若 OA、ODJ 的 New-F1 均≤0.02，先做至多 30 组现有 inner_dev 盲审。若语义明显可行而字面失灵，标 HOLD_METRIC，须另行预注册，不能偷看 validation。其余按无信号停止扩大 |
+| G3 | E2V CERT 变化 N 上，预选 Diff 比预选 AR 的 ΔF1 高≥0.03，或差≥−0.02 且写入设备秒少≥20% 并满足非劣。全量 T2 系统无效率、旧值残留增幅各≤0.03，语义无支持率和明确错误率增幅各≤0.05 | 仅真值有效则限于条件式结论。缺分母、样本不足、AI 模型审核未定、差值区间跨越 −0.02 至 +0.03 两端时为 HOLD，仅可已登记 pilot |
 | G4 | 完整 E4 预选 Diff 对 AR 与 Raw 都提升≥0.02，或对二者都满足非劣且 Q=10 设备秒均省≥20%。知识更新与拒答准确率相比两者的降幅各≤0.03，判分已复核 | 未过则不扩大行动环境。明确是写入、检索、Reader 使用或指标不确定。只读重构 X1 不冲抵负结果 |
 
 **判定量的精确定义。** inner_dev 的 CERT 指所有完成审核且 I=1、S_cert=YES 的自然可装入行，不限 F。G0 的 fit 不可表示比例在每任务全部 385 个目标上计算，只查目标编码、槽宽与真值 n，不查窗口 I。G3 质量与写入计时用 E2V 的 CERT 变化 N，两个风险约束取 ALL-SYS T2 的整例无效率和系统执行后 stale 比率。语义两个增幅取同一盲审面板，按预测新增项计，无支持和明确矛盾各自去重，一项在同一指标只计一次。明确错误指与输入相矛盾、主体不符、否定或适用范围写反，以预测项单独裁决，不能由所有配对边中出现过一次 CONTRADICT 推出。无输出导致比率不可定义时 HOLD。各增幅均为 Diff 减比较臂。节省率为 1−总设备秒之比，相同样本量及方法归属，分母为零时不通过成本路径。阈值跨越判定按 95% 双侧区间下界≤−0.02 且上界≥0.03。H1/H2 和 H3 主假设分别判，即使部署预选胜出也不替代机制结论。
@@ -665,7 +668,7 @@ Records: {packed_records}
 Question: {question}
 ```
 
-- 错误归因在预登记的 E4 PILOT 50 题上完成。按题保存证据是否曾进入写入、仍被有效记住、进入 top20、进入 Reader、回答正确各布尔值及 unknown。由人工核实所需事实，不能仅凭 source_refs 的并集判支持。对每个有明确缺口的来源取时间最早的相应写入块，在预选 AR 的冻结前态副本上用同一 P-A 运行 AA、AD；若明确所缺证据确实出现于当时的历史，按原序加入最少的已审核原文轮作为 H，再跑两者且固定该计划。没有足够位置、前态不存在或计划非法时记 NA。仅作事后干预，未写回。另给同一 Reader 换 Oracle 记录，只把结果视为错误定位线索。
+- 错误归因在预登记的 E4 PILOT 50 题上完成。按题保存证据是否曾进入写入、仍被有效记住、进入 top20、进入 Reader、回答正确各布尔值及 unknown。由AI 模型审核核实所需事实，不能仅凭 source_refs 的并集判支持。对每个有明确缺口的来源取时间最早的相应写入块，在预选 AR 的冻结前态副本上用同一 P-A 运行 AA、AD；若明确所缺证据确实出现于当时的历史，按原序加入最少的已审核原文轮作为 H，再跑两者且固定该计划。没有足够位置、前态不存在或计划非法时记 NA。仅作事后干预，未写回。另给同一 Reader 换 Oracle 记录，只把结果视为错误定位线索。
 
 ### 10.3 E3　稳定性与时间冲突
 
@@ -679,7 +682,7 @@ Question: {question}
 1. 固定 [LongMemEval cleaned](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned) 中 longmemeval_s_cleaned.json。验证 500 个不同 question_id 以及每条 haystack_sessions、haystack_dates、haystack_session_ids 长度一致。保持官方原始顺序，核对时间。将 question、question_date 先封存至 query 流，answer、question_type、answer_session_ids、has_answer 只读评分流。写入只见历史日期、角色、正文和本地匿名 ID，不能从特殊 session_id 字样推断证据。
 2. 用非评测数据做预热与耗时估计。在看到任何答案表现前登记 FULL 或 PILOT。FULL=500。PILOT=按 sha256("pilot42|"+question_id) 升序预选前 50，所有方法同 ID，不按题型挑样本。预算恢复时可继续至全量，早期行不可改参数。若已据 pilot 标签调整系统，则 pilot 转为开发数据，余下是新的独立子集，不能把合并后成绩当作一次盲测。
 3. 必跑 NoMem、Raw、E2F 预选 AR、E2F 预选 Diff、Oracle-Evidence。报告预选方法的实际 ID，AD 明示 AR 规划器。若成本过高，优先在同一个 PILOT 比齐所有组。可选 Raw+AR、Raw+Diff、512/2,048 读取预算、不同家族 Reader，一次只变一个因素。
-4. 结果文件逐题 `{"question_id":"...","hypothesis":"..."}`。官方 [evaluate_qa.py](https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/evaluate_qa.py) 和 [print_qa_metrics.py](https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_qa_metrics.py) 有模型版本约束。仅在相应服务已获准且可用时运行官方路径，不能伪造 model 字段或绕过断言冒充官方得分。默认使用独立人工盲判，可另登记本地独立裁判。两者均复用 get_anscheck_prompt 的题型与 _abs 逻辑，保存模型版本、提示哈希和原始判断。若增加自动判分，只使用单独登记、不同家族且锁定版本的本地裁判。缺失自动裁判不影响人工评判。人审尚未回收前先完成生成与检索，产出人审队列并将 QA 判断标 PENDING。禁止用同一个 writer 直接给自己判分。
+4. 结果文件逐题 `{"question_id":"...","hypothesis":"..."}`。官方 [evaluate_qa.py](https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/evaluate_qa.py) 和 [print_qa_metrics.py](https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/src/evaluation/print_qa_metrics.py) 有模型版本约束。仅在相应服务已获准且可用时运行官方路径，不能伪造 model 字段或绕过断言冒充官方得分。计划使用三模型 AI 联合盲判；但 E4 QA 专用 schema/importer 尚未实现，未实现前保持 PENDING。两者均复用 get_anscheck_prompt 的题型与 _abs 逻辑，保存模型版本、提示哈希和原始判断。若增加自动判分，只使用单独登记、不同家族且锁定版本的本地裁判。缺失自动裁判不影响AI 模型审核。AI 模型审核结果尚未回收前先完成生成与检索，产出AI 模型审核队列并将 QA 判断标 PENDING。禁止用同一个 writer 直接给自己判分。
 5. 本地 yes/no 判分只接受去空白、去句末标点后的明确单词。非法重试一次相同样本再记未判，报告有效判分率及未判全错/全对界限。自动判分先用非测试校准集检查，外部正式结果另抽查至少 50 题或 PILOT 全部，盲审对比并标一致率。未评判不能伪称准确率。输出 overall、六类宏平均、每类准确率及样本量、_abs 子集、证据 session 的任一命中和全部覆盖、吞吐与成本。拒答与题型重叠，不能作为第七类重复加入总体。
 6. 证据指标区分来源引用覆盖和真正支持。将本地匿名 ID 在 scorer 内还原为原始 session 集合。真实原文命中与由记忆条目引用间接命中分开，缺参考或空集合为 NA。错误定位按未见证据、见到未写、写入未检出、检出但 Reader 错、裁判分歧分层，无法判定的单列 unknown。
 
@@ -701,7 +704,7 @@ E5A 默认以 20 条 pilot 检查适配，按轨迹平均，E5B 仅在 G4 通过
 
 ## 11　最低测试集与运行状态
 
-**签名和批次。** 人审示例是单个判定，不包含传输层字段。每批 manifest 保存 batch_id、kind、split、ordered_row_keys、content_sha256、reviewer、submitted_at、signature。审核者在本地界面确认后由审核工具对规范 JSON 的判定行按 row_key 排序做 SHA256 并生成 receipt，signature 为 reviewer、submitted_at、content_sha256 三元组的 SHA256，仅用于完整性核验，不宣称加密身份认证。row_key=sha256([uid,view_hash,kind,action_id,round])，语义和 QA 用匿名候选 ID、边索引或问题 ID 代替 action_id。传输层 view_hash 取证据侧 visible_hash。评审身份按账号登记，不能由模型进程写入。先按整批来源锁双评子集，再分配两名独立评审；批内拒收重复身份、缺项和任一损坏哈希。
+**AI 审核批次与完整性。** G0 evidence S 使用配套 AI Review Protocol。manifest 保存 batch_id、logical_batch_id、view、split、ordered_row_keys、content_sha256、review_protocol、reviewer_roles、prompt_sha256、reviewer_queue_sha256 和锁定双评来源组。模型输出分别使用 gemini.jsonl、deepseek.jsonl、chatgpt.jsonl。导入器验证固定 reviewer ID/role、model_version、round、row_key、prompt/queue/packet SHA 和证据引用。程序计算提交文件 SHA256；哈希只校验内容完整性，不认证网页端模型身份。D/N/H 队列隔离；同一逻辑批次的 20% 来源组锁在三个视图间复用。
 
 **环境。** 先复用仓库已记录的 Python 3.11.18、torch 2.6.0+cu124 与双 A100 80 GB 条件，核对当前环境，不改共享 site-packages。CPU、每个模型和官方 scorer 能独立进程运行，在各自独立环境中导出 pip freeze、驱动和模型代码 SHA。遇到 transformers/PEFT 接口冲突先按各模型锁定源码修复 wrapper，隔离依赖后重跑 E1，不替换模型实现。新 CLI 与旧命令使用相同 python -m gmem 入口，根据 protocol 区分。运行文件权限限制为研究账号，原文、源 ID 映射、标注、模型权重与训练缓存不进入版本库。
 
@@ -721,15 +724,15 @@ E5A 默认以 20 条 pilot 检查适配，按轨迹平均，E5B 仅在 G4 通过
 | test_v3_stats.py | 复现面板 ID、方法交换差值变号、同源聚类、穷举小样本、Holm 缺检验、种子配对、临界门槛不四舍五入、原始失败仍在分母 |
 | test_v3_stream.py | 页面外不可变、CAS 冲突、版本归档、幂等、跨 session/namespace、未来问题隔离、Reader 装包含引用、索引更新和密封后状态不变 |
 | test_v3_run.py | 同时写锁拒绝、中断续跑、源文件改变拒复用、日志重算报告、dry-run 无正式副作用、失败规划使 AA/AD 同时失败、任何审计未过不能启用相应阶段 |
-| test_v3_gpu.py | 第 5.4、6.3 节所有模型实测，pytest.mark.gpu。含人审依赖的测试名必须包含 smoke。用固定短样本逐 backend 检查前向、非零梯度、训练、保存、重载与真实生成，不接受 mock |
+| test_v3_gpu.py | 第 5.4、6.3 节所有模型实测，pytest.mark.gpu。含正式 AI 模型审核依赖的测试名必须包含 smoke。用固定短样本逐 backend 检查前向、非零梯度、训练、保存、重载与真实生成，不接受 mock |
 | test_v3_probe.py | 对齐必须引用锁定上游 oracle；右上下文扰动只能改普通可见 token；真实长度测试禁止 EOS/PAD 填充；no_eos 仍保存 raw token/text；保存后重载 logits 与 greedy token 一致 |
 
 单测手写夹具只在 tests/fixtures 中，provenance=fixture。CPU CI 不依赖外网、GPU、私有权重。真实数据小样本和上游评分一致性用 pytest.mark.external 单列。要求旧测试无新增失败，新增 CPU 测试通过，跳过项和权限缺失有确切原因。GPU 与上游验收未执行就保持未验收。
 
-**状态机。** 每个阶段单独记录 PENDING、RUNNING、PASS、HOLD、STOP、BLOCKED 或 DONE，附 reason_code、依赖、证据文件、恢复命令。成功退出 0，参数或协议错误 2，缺依赖、人审或资源 3，按门槛停止 4，异常 5。独立阶段继续，禁止跨依赖。正式输出用临时文件、fsync、原子 rename 和 SHA256 清单。每次调用先取 run/stage/arm 独占锁。重复同参数的已完成任务只验证，不覆写。
+**状态机。** 每个阶段单独记录 PENDING、RUNNING、PASS、HOLD、STOP、BLOCKED 或 DONE，附 reason_code、依赖、证据文件、恢复命令。成功退出 0，参数或协议错误 2，缺依赖、AI 模型审核结果或资源 3，按门槛停止 4，异常 5。独立阶段继续，禁止跨依赖。正式输出用临时文件、fsync、原子 rename 和 SHA256 清单。每次调用先取 run/stage/arm 独占锁。重复同参数的已完成任务只验证，不覆写。
 
 - 缓存主键包含 protocol、stage、split、uid、view_hash、plan_hash、arm、seed、模型/adapter/tokenizer、prompt、采样参数、执行器版本和 privileged。断点续跑只补缺失与确切中断行。源、配置或模型变化进入新 run，不复用旧分数。
-- 每个 gate 输出 `{gate,status,reason_code,measured,thresholds,denominators,missing,input_sha256,artifacts,resume_command}`。G0/G1 可并行准备，正式训练前必须均 PASS。先审 G0 再进行含人工标签的小训练。G2 后才能锁预测。G3/G4 是研究投入门槛，不等价于显著性。
+- 每个 gate 输出 `{gate,status,reason_code,measured,thresholds,denominators,missing,input_sha256,artifacts,resume_command}`。G0/G1 可并行准备，正式训练前必须均 PASS。先审 G0 再进行含AI 模型审核标签的小训练。G2 后才能锁预测。G3/G4 是研究投入门槛，不等价于显著性。
 - 原始事件日志追加 timestamp_utc、git_head、dirty_diff_hash、env_hash、command、run_id、stage、host、gpu、seed、start/end、通用状态和错误栈指针。每次 report 从不可变逐行文件重算，不从 WandB 取唯一值。 审核原文、金标、逐行动作和 source map 不得进入这些日志；仅允许记录外部私有批次的随机 ID、计数、内容哈希与 receipt。
 
 ## 12　命令、依赖与交付
@@ -800,7 +803,7 @@ gmem_v3 report --stage E2V
 gmem_v3 decide --gate G3
 ```
 
-ordinary 必含全量 SYS、对照及 Chain，先 T1 后 T2。seal 必查每个 ID 和期望 skip 行，生成只读快照。privileged 进程先核 seal，由 scorer 提取 P★，模型进程不挂载参考。人审期间允许先跑 score/report 的未审核部分。新结果只追加带时间戳的审核与报告版本。任何必要人审未到都不能签署 G3。
+ordinary 必含全量 SYS、对照及 Chain，先 T1 后 T2。seal 必查每个 ID 和期望 skip 行，生成只读快照。privileged 进程先核 seal，由 scorer 提取 P★，模型进程不挂载参考。AI 模型审核期间允许先跑 score/report 的未审核部分。新结果只追加带时间戳的审核与报告版本。任何必要 AI 模型审核未完成都不能通过 G3。
 
 ### 12.3 外部扩展
 
@@ -811,7 +814,7 @@ gmem_v3 estimate --stage E4 --dry-run
 python -m pytest -q -m external
 ```
 
-estimate 读取真实输入规模、非评测样本预热，按臂估算块数×写入 p95、索引与 Reader p95、磁盘、人审量并乘 1.25 余量。默认 external_gpu_hours=null 时只出估算。预算登记到单独 locks/budget.json，记录来源、GPU 小时、E3/E4 分配与是否事前批准 pilot。默认依次保障 E4 同组 50、E4 全量、E3 全量。先按预算锁定再开跑。足够全量时把下例 E4 的 pilot 改为 full，所有步骤复用 freeze 中的 tier；E3 只有 full。G3 未通过仅允许其规则明确许可且预先登记的 pilot，禁止以预算跳过科学门禁。
+estimate 读取真实输入规模、非评测样本预热，按臂估算块数×写入 p95、索引与 Reader p95、磁盘、模型审核量并乘 1.25 余量。默认 external_gpu_hours=null 时只出估算。预算登记到单独 locks/budget.json，记录来源、GPU 小时、E3/E4 分配与是否事前批准 pilot。默认依次保障 E4 同组 50、E4 全量、E3 全量。先按预算锁定再开跑。足够全量时把下例 E4 的 pilot 改为 full，所有步骤复用 freeze 中的 tier；E3 只有 full。G3 未通过仅允许其规则明确许可且预先登记的 pilot，禁止以预算跳过科学门禁。
 
 ```bash
 gmem_v3 freeze --stage E3 --tier full
