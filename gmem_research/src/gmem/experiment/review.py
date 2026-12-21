@@ -278,9 +278,11 @@ def export_view_batch(
         "signed_by_agent": False,
         "human_signed": False,
     }
-    write_json(outbox / "manifest.json", manifest)
     write_json(outbox / "row_groups.json", {"row_groups": row_groups})
     write_json(outbox / "row_index.json", {"rows": row_index})
+    manifest["row_groups_sha256"] = sha_file(outbox / "row_groups.json")
+    manifest["row_index_sha256"] = sha_file(outbox / "row_index.json")
+    write_json(outbox / "manifest.json", manifest)
     atomic_write(
         outbox / "README.txt",
         "G0 evidence S uses AI model review: Gemini primary on every row, "
@@ -681,6 +683,15 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
     if manifest.get("review_protocol") != REVIEW_PROTOCOL:
         raise ValueError("old or unknown review protocol cannot be imported")
     _verify_export_hashes(config, outbox, manifest)
+    from gmem.experiment.review_metadata import load_trusted_views, validate_batch_metadata
+
+    metadata = validate_batch_metadata(
+        outbox,
+        batch_id=batch_id,
+        views_bundle=load_trusted_views(private, run_dir),
+    )
+    if not metadata.get("ok"):
+        raise ValueError("batch metadata integrity failed: " + ",".join(metadata.get("reasons") or ["unknown"]))
     queue_rows = _load_jsonl(outbox / "queue.jsonl")
     queue_by_key = {row["row_key"]: row for row in queue_rows}
     expected = list(manifest["ordered_row_keys"])
@@ -917,6 +928,17 @@ def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: 
         _verify_export_hashes(config, outbox, manifest)
     except ValueError as exc:
         result["reason"] = str(exc)
+        return result
+    from gmem.experiment.review_metadata import load_trusted_views, validate_batch_metadata
+
+    metadata = validate_batch_metadata(
+        outbox,
+        batch_id=batch_id,
+        views_bundle=load_trusted_views(private, run_dir),
+    )
+    if not metadata.get("ok"):
+        result["reason"] = "metadata:" + ",".join(metadata.get("reasons") or ["integrity"])
+        result["metadata"] = metadata
         return result
     if receipt.get("content_sha256") != manifest.get("content_sha256"):
         result["reason"] = "receipt_hash"

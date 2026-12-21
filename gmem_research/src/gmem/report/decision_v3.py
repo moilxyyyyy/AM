@@ -8,6 +8,11 @@ from pathlib import Path
 
 from gmem.experiment.private_root import PrivateRootError, require_private_root
 from gmem.experiment.review import REVIEW_PROTOCOL, verify_imported_batch
+from gmem.experiment.review_metadata import (
+    load_trusted_views,
+    metadata_allows_g0_index,
+    validate_batch_metadata,
+)
 from gmem.manifests import write_json
 from gmem.report.g1_trace import check_lengths, load_json, sha256_file, verify_canvas_trace, verify_trace_hashes
 from gmem.types import Status
@@ -201,16 +206,34 @@ def decide_g0(run_dir: Path, config: dict | None = None) -> dict:
                     continue
                 accepted.update(verified.get("accepted") or {})
             actions_by_view = {}
+            metadata_ok = True
+            metadata_failures = []
+            views_bundle = load_trusted_views(private, run_dir)
+            if views_bundle.get("status") != "PASS":
+                metadata_ok = False
+                metadata_failures.append(views_bundle.get("reason") or "e0_views_untrusted")
             outbox = private / "outbox"
             if outbox.is_dir():
-                for batch in outbox.iterdir():
-                    index_path = batch / "row_index.json"
-                    if not index_path.is_file():
+                for batch in sorted(path for path in outbox.iterdir() if path.is_dir()):
+                    checked = validate_batch_metadata(
+                        batch,
+                        batch_id=batch.name,
+                        views_bundle=views_bundle,
+                    )
+                    if not metadata_allows_g0_index(checked):
+                        metadata_ok = False
                         pending_receipt = True
+                        metadata_failures.append(batch.name)
                         continue
+                    index_path = batch / "row_index.json"
                     index = (_read(index_path) or {}).get("rows") or {}
                     for key, meta in index.items():
                         actions_by_view.setdefault((meta["uid"], meta["view"]), []).append(key)
+            measured["review_metadata_ok"] = metadata_ok
+            if metadata_failures:
+                measured["review_metadata_failures"] = metadata_failures
+            if not metadata_ok:
+                pending_receipt = True
             label_null = audit.get("label_null_review") or {}
             measured["label_null_status"] = label_null.get("status") or "PENDING"
             measured["validation_semantic_status"] = "PENDING"

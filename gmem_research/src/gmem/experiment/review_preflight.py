@@ -16,6 +16,7 @@ from gmem.experiment.review import (
     prompt_hashes,
     sha_file,
 )
+from gmem.experiment.review_metadata import load_trusted_views, public_metadata_report, validate_batch_metadata
 
 PREFLIGHT_BATCHES = (
     "fit-pilot-60-D",
@@ -157,7 +158,7 @@ def _public_queue_stats(stats: dict) -> dict:
     return {key: value for key, value in stats.items() if key != "row_keys"}
 
 
-def preflight_batch(config: dict, private: Path, batch_id: str) -> dict:
+def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: dict | None = None) -> dict:
     outbox = private / "outbox" / batch_id
     inbox = private / "inbox" / batch_id
     result = {
@@ -228,6 +229,11 @@ def preflight_batch(config: dict, private: Path, batch_id: str) -> dict:
     if sha_file(queue_path) != reviewer_sha.get("chatgpt_web"):
         result["reasons"].append("chatgpt_queue_sha")
 
+    metadata = validate_batch_metadata(outbox, batch_id=batch_id, views_bundle=views_bundle)
+    result["metadata"] = public_metadata_report(metadata)
+    if not metadata.get("ok"):
+        result["reasons"].append("metadata_integrity")
+        result["reasons"].extend(f"metadata:{reason}" for reason in metadata.get("reasons") or [])
     row_groups = {}
     row_groups_path = outbox / "row_groups.json"
     if row_groups_path.is_file():
@@ -310,8 +316,9 @@ def preflight_batch(config: dict, private: Path, batch_id: str) -> dict:
 def preflight_review_batches(config: dict, run_dir: Path, private: Path) -> dict:
     batches = {}
     blocked = False
+    views_bundle = load_trusted_views(private, run_dir)
     for batch_id in PREFLIGHT_BATCHES:
-        batches[batch_id] = preflight_batch(config, private, batch_id)
+        batches[batch_id] = preflight_batch(config, private, batch_id, views_bundle=views_bundle)
         if batches[batch_id]["status"] == "BLOCKED":
             blocked = True
     status = "BLOCKED" if blocked else "CAPACITY_UNCERTIFIED"
