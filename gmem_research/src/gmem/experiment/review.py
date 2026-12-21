@@ -716,6 +716,14 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
     chatgpt_path = inbox / "chatgpt.jsonl"
     packet_path = inbox / "chatgpt_packet.jsonl"
     pending_receipt = public_receipt(manifest, "PENDING")
+    from gmem.experiment.review_correction import inbox_correction_extra
+
+    correction_extra = inbox_correction_extra(
+        inbox,
+        manifest,
+        outbox / "gemini_queue.jsonl",
+        outbox / "grok_queue.jsonl",
+    )
     gemini = {}
     grok = {}
     if gemini_path.is_file():
@@ -757,9 +765,12 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
             },
             "arbitration_pending": len(double_keys),
         }
+        extra.update(correction_extra)
         receipt = public_receipt(manifest, "PENDING", extra=extra)
         write_receipt(run_dir, receipt)
-        _write_pending_ledger(private, batch_id, manifest, extra={"chatgpt_packet_sha256": packet_sha})
+        pending_extra = {"chatgpt_packet_sha256": packet_sha}
+        pending_extra.update(correction_extra)
+        _write_pending_ledger(private, batch_id, manifest, extra=pending_extra)
         return receipt
     chatgpt_rows = _load_jsonl(chatgpt_path) if chatgpt_path.is_file() else []
     chatgpt = _index_submission(chatgpt_rows, set(double_keys), "chatgpt_web", manifest, queue_by_key, packet_sha)
@@ -823,6 +834,7 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
         "double_review_complete": len(double_keys),
         "arbitration_pending": 0,
     }
+    extra.update(correction_extra)
     status = "IMPORTED" if len(accepted) == len(expected) else "PENDING"
     ledger = {
         "batch_id": batch_id,
@@ -853,6 +865,8 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
         "signed_by_agent": False,
         "human_signed": False,
     }
+    if correction_extra:
+        ledger.update(correction_extra)
     write_json(private / "imported" / f"{batch_id}.json", ledger)
     receipt = public_receipt(manifest, status, counts=counts, extra=extra)
     write_receipt(run_dir, receipt)
@@ -996,6 +1010,35 @@ def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: 
                 led = _recorded_sha(ledger_subs, name)
                 if rec != led:
                     raise ValueError(f"{name} receipt/ledger SHA mismatch")
+    except ValueError as exc:
+        result["reason"] = str(exc)
+        return result
+    try:
+        from gmem.experiment.review_correction import inbox_correction_extra
+
+        correction_extra = inbox_correction_extra(
+            inbox,
+            manifest,
+            outbox / "gemini_queue.jsonl",
+            outbox / "grok_queue.jsonl",
+        )
+        if bool(receipt.get("correction_applied")) != bool(correction_extra) or bool(ledger.get("correction_applied")) != bool(correction_extra):
+            raise ValueError("correction audit presence mismatch")
+        if correction_extra:
+            for field in (
+                "original_submission_sha256",
+                "correction_return_sha256",
+                "correction_prompt_sha256",
+                "correction_package_sha256",
+                "merged_submission_sha256",
+                "revised_row_keys",
+            ):
+                if receipt.get(field) != correction_extra.get(field) or ledger.get(field) != correction_extra.get(field):
+                    raise ValueError(f"correction {field} mismatch")
+            if receipt.get("submission_sha256", {}).get("gemini.jsonl") != correction_extra["merged_submission_sha256"]["gemini.jsonl"]:
+                raise ValueError("receipt submission SHA is not the merged gemini submission")
+            if n_double > 0 and receipt.get("submission_sha256", {}).get("grok.jsonl") != correction_extra["merged_submission_sha256"]["grok.jsonl"]:
+                raise ValueError("receipt submission SHA is not the merged grok submission")
     except ValueError as exc:
         result["reason"] = str(exc)
         return result
