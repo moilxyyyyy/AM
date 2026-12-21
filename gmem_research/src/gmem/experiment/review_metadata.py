@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 
 from gmem.experiment.review import (
+    REVIEW_PROTOCOL,
     VIEWS,
     double_subset,
     group_order,
@@ -107,7 +108,7 @@ def validate_batch_metadata(
         "queue_verifiable_fields": ["task", "view", "action_id"],
         "e0_required_fields": ["uid", "group_key", "task", "view"],
         "unverifiable_without_e0": ["uid", "group_key"],
-        "deepseek_subset": {},
+        "grok_subset": {},
         "lock_recompute": "UNVERIFIABLE",
         "row_groups_sha256": "UNVERIFIABLE",
         "row_index_sha256": "UNVERIFIABLE",
@@ -120,10 +121,10 @@ def validate_batch_metadata(
     manifest_path = outbox / "manifest.json"
     queue_path = outbox / "queue.jsonl"
     gemini_path = outbox / "gemini_queue.jsonl"
-    deepseek_path = outbox / "deepseek_queue.jsonl"
+    grok_path = outbox / "grok_queue.jsonl"
     groups_path = outbox / "row_groups.json"
     index_path = outbox / "row_index.json"
-    missing = [path.name for path in (manifest_path, queue_path, gemini_path, deepseek_path, groups_path, index_path) if not path.is_file()]
+    missing = [path.name for path in (manifest_path, queue_path, gemini_path, grok_path, groups_path, index_path) if not path.is_file()]
     if missing:
         report["reasons"].append("missing_metadata_files")
         report["missing_files"] = missing
@@ -134,13 +135,15 @@ def validate_batch_metadata(
         index_payload = _load_json(index_path)
         queue_rows = _load_jsonl(queue_path)
         gemini_rows = _load_jsonl(gemini_path)
-        deepseek_rows = _load_jsonl(deepseek_path)
+        grok_rows = _load_jsonl(grok_path)
     except (OSError, json.JSONDecodeError, UnicodeDecodeError):
         report["reasons"].append("metadata_unreadable")
         return report
 
     if batch_id and manifest.get("batch_id") != batch_id:
         report["reasons"].append("manifest_batch_id")
+    if manifest.get("review_protocol") != REVIEW_PROTOCOL:
+        report["reasons"].append("old_protocol")
     expected = list(manifest.get("ordered_row_keys") or [])
     if not expected or len(expected) != len(set(expected)):
         report["reasons"].append("ordered_row_keys")
@@ -307,24 +310,28 @@ def validate_batch_metadata(
         report["lock_recompute"] = "UNVERIFIABLE"
         report["limitations"].append("logical_lock_membership_unverifiable")
 
-    expected_deepseek = [row for row in queue_rows if row_groups.get(row.get("row_key")) in set(locked)]
-    deepseek_order_ok = [row.get("row_key") for row in deepseek_rows] == [row.get("row_key") for row in expected_deepseek]
-    deepseek_objects_ok = deepseek_rows == expected_deepseek
-    report["deepseek_subset"] = {
-        "n_rows": len(deepseek_rows),
-        "expected_rows": len(expected_deepseek),
-        "order_ok": deepseek_order_ok,
-        "objects_ok": deepseek_objects_ok,
+    expected_grok = [row for row in queue_rows if row_groups.get(row.get("row_key")) in set(locked)]
+    grok_order_ok = [row.get("row_key") for row in grok_rows] == [row.get("row_key") for row in expected_grok]
+    grok_objects_ok = grok_rows == expected_grok
+    grok_sha_ok = sha_file(grok_path) == (manifest.get("reviewer_queue_sha256") or {}).get("grok_cursor_ask")
+    report["grok_subset"] = {
+        "n_rows": len(grok_rows),
+        "expected_rows": len(expected_grok),
+        "order_ok": grok_order_ok,
+        "objects_ok": grok_objects_ok,
+        "sha_ok": grok_sha_ok,
         "n_double_review_groups": len(locked),
     }
     report["n_double_review_groups"] = len(locked)
     report["n_double_review_rows"] = manifest.get("n_double_review_rows")
-    if not deepseek_order_ok:
-        report["reasons"].append("deepseek_subset_order")
-    if not deepseek_objects_ok:
-        report["reasons"].append("deepseek_subset_objects")
-    if len(deepseek_rows) != manifest.get("n_double_review_rows"):
-        report["reasons"].append("deepseek_row_count")
+    if not grok_sha_ok:
+        report["reasons"].append("grok_queue_sha")
+    if not grok_order_ok:
+        report["reasons"].append("grok_subset_order")
+    if not grok_objects_ok:
+        report["reasons"].append("grok_subset_objects")
+    if len(grok_rows) != manifest.get("n_double_review_rows"):
+        report["reasons"].append("grok_row_count")
 
     report["row_groups_sha256"] = _file_sha_status(groups_path, manifest.get("row_groups_sha256"))
     report["row_index_sha256"] = _file_sha_status(index_path, manifest.get("row_index_sha256"))

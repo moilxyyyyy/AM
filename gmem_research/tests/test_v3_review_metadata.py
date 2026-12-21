@@ -59,7 +59,7 @@ def _row(uid="u1", group="g1", view="N", action="ADD:0", text=None):
 
 
 def _decision(key, reviewer, decision="YES"):
-    spec = {"gemini_web": ("primary", 1), "deepseek_web": ("secondary", 1), "chatgpt_web": ("adjudicator", 2)}[reviewer]
+    spec = {"gemini_web": ("primary", 1), "grok_cursor_ask": ("secondary", 1), "chatgpt_web": ("adjudicator", 2)}[reviewer]
     row = {
         "row_key": key,
         "decision": decision,
@@ -69,7 +69,7 @@ def _decision(key, reviewer, decision="YES"):
         "dependency": "unknown",
         "reviewer": reviewer,
         "reviewer_role": spec[0],
-        "model_version": "web-ui-label",
+        "model_version": "Grok 4.7" if reviewer == "grok_cursor_ask" else "web-ui-label",
         "round": spec[1],
         "submitted_at": "2026-12-21T00:00:00Z",
     }
@@ -163,14 +163,14 @@ def _complete_import(config, run_dir, manifest, outbox, decisions=None):
         gemini_rows.append(_fill_hashes(row, manifest))
     _write_jsonl(inbox / "gemini.jsonl", gemini_rows)
     row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
-    deepseek_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
-    deepseek_rows = []
-    for key in deepseek_keys:
-        row = _decision(key, "deepseek_web", decisions.get(key, "YES"))
+    grok_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    grok_rows = []
+    for key in grok_keys:
+        row = _decision(key, "grok_cursor_ask", decisions.get(key, "YES"))
         if row["decision"] == "YES" and str(queue[key].get("action_id", "")).startswith("KEEP:"):
             row["support_paths"] = [[{"ref": "O:000000"}]]
-        deepseek_rows.append(_fill_hashes(row, manifest))
-    _write_jsonl(inbox / "deepseek.jsonl", deepseek_rows)
+        grok_rows.append(_fill_hashes(row, manifest))
+    _write_jsonl(inbox / "grok.jsonl", grok_rows)
     pending = import_batch(config, "reaudit", run_dir, manifest["batch_id"])
     packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
     packet_sha = pending["chatgpt_packet_sha256"]
@@ -300,25 +300,33 @@ def test_row_index_e0_uid_or_group_mismatch_rejected(tmp_path):
     assert report["e0_crosscheck"] == "FAIL"
 
 
-def test_deepseek_order_and_object_changes_rejected(tmp_path):
+def test_grok_order_and_object_changes_rejected(tmp_path):
     rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(10)]
     _config_obj, _run, _receipt, manifest, outbox = _export_n(tmp_path, rows)
-    path = outbox / "deepseek_queue.jsonl"
-    deepseek = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
-    assert len(deepseek) >= 2
-    path.write_text("".join(json.dumps(row) + "\n" for row in reversed(deepseek)), encoding="utf-8")
+    path = outbox / "grok_queue.jsonl"
+    grok = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    assert len(grok) >= 2
+    path.write_text("".join(json.dumps(row) + "\n" for row in reversed(grok)), encoding="utf-8")
     report = validate_batch_metadata(outbox, batch_id=manifest["batch_id"])
     assert report["ok"] is False
-    assert "deepseek_subset_order" in report["reasons"] or "deepseek_subset_objects" in report["reasons"]
+    assert "grok_subset_order" in report["reasons"] or "grok_subset_objects" in report["reasons"]
 
     _config_obj, _run, _receipt, manifest, outbox = _export_n(tmp_path / "mut", rows)
-    path = outbox / "deepseek_queue.jsonl"
-    deepseek = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
-    deepseek[0]["action_id"] = "KEEP:9"
-    path.write_text("".join(json.dumps(row) + "\n" for row in deepseek), encoding="utf-8")
+    path = outbox / "grok_queue.jsonl"
+    grok = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    grok[0]["action_id"] = "KEEP:9"
+    path.write_text("".join(json.dumps(row) + "\n" for row in grok), encoding="utf-8")
     report = validate_batch_metadata(outbox, batch_id=manifest["batch_id"])
     assert report["ok"] is False
-    assert "deepseek_subset_objects" in report["reasons"]
+    assert "grok_subset_objects" in report["reasons"]
+
+    _config_obj, _run, _receipt, manifest, outbox = _export_n(tmp_path / "omit", rows)
+    path = outbox / "grok_queue.jsonl"
+    grok = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    path.write_text("".join(json.dumps(row) + "\n" for row in grok[:-1]), encoding="utf-8")
+    report = validate_batch_metadata(outbox, batch_id=manifest["batch_id"])
+    assert report["ok"] is False
+    assert "grok_subset_objects" in report["reasons"] or "grok_row_count" in report["reasons"]
 
 
 def test_double_review_groups_count_or_members_rejected(tmp_path):

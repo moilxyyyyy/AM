@@ -28,15 +28,15 @@ PREFLIGHT_BATCHES = (
 )
 ZIP_EXPECT = {
     "gemini.zip": ("gemini_queue.jsonl", "manifest.json", "gemini_primary.md"),
-    "deepseek.zip": ("deepseek_queue.jsonl", "manifest.json", "deepseek_secondary.md"),
+    "grok.zip": ("grok_queue.jsonl", "manifest.json", "grok_secondary.md"),
 }
 QUEUE_FILES = {
     "gemini_web": "gemini_queue.jsonl",
-    "deepseek_web": "deepseek_queue.jsonl",
+    "grok_cursor_ask": "grok_queue.jsonl",
 }
 PROMPT_FILES = {
     "gemini_web": "gemini_primary.md",
-    "deepseek_web": "deepseek_secondary.md",
+    "grok_cursor_ask": "grok_secondary.md",
     "chatgpt_web": "chatgpt_adjudication.md",
 }
 
@@ -168,7 +168,7 @@ def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: di
         "chatgpt_packet": "NOT_GENERATED",
         "token_status": "UNAVAILABLE",
         "token_measurement_kind": "MODEL_TOKEN_ESTIMATE",
-        "token_note": "No tokenizer matching the web Gemini/DeepSeek/ChatGPT version is confirmed; character and byte counts are not tokens.",
+        "token_note": "No tokenizer matching the Gemini/Grok/ChatGPT reviewer version is confirmed; character and byte counts are not tokens.",
         "reasons": [],
         "reviewers": {},
     }
@@ -195,12 +195,12 @@ def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: di
         result["chatgpt_future"] = {
             "status": "PACKET_SIZE_PENDING_MODEL_IMPORT",
             "expected_adjudication_rows": manifest.get("n_double_review_rows"),
-            "note": "Actual ChatGPT packet size is unknown until Gemini and DeepSeek results are imported.",
+            "note": "Actual ChatGPT packet size is unknown until Gemini and Grok results are imported.",
         }
     local_files = {
         "queue.jsonl": queue_path,
         "gemini_queue.jsonl": outbox / "gemini_queue.jsonl",
-        "deepseek_queue.jsonl": outbox / "deepseek_queue.jsonl",
+        "grok_queue.jsonl": outbox / "grok_queue.jsonl",
         "manifest.json": manifest_path,
     }
     for name, path in local_files.items():
@@ -211,7 +211,7 @@ def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: di
 
     queue_stats = _queue_stats(queue_path)
     gemini_stats = _queue_stats(outbox / "gemini_queue.jsonl")
-    deepseek_stats = _queue_stats(outbox / "deepseek_queue.jsonl")
+    grok_stats = _queue_stats(outbox / "grok_queue.jsonl")
     expected_keys = list(manifest.get("ordered_row_keys") or [])
     if queue_stats["n_rows"] != manifest.get("n_rows") or gemini_stats["n_rows"] != manifest.get("n_rows"):
         result["reasons"].append("row_count")
@@ -224,8 +224,8 @@ def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: di
     reviewer_sha = manifest.get("reviewer_queue_sha256") or {}
     if sha_file(outbox / "gemini_queue.jsonl") != reviewer_sha.get("gemini_web"):
         result["reasons"].append("gemini_queue_sha")
-    if sha_file(outbox / "deepseek_queue.jsonl") != reviewer_sha.get("deepseek_web"):
-        result["reasons"].append("deepseek_queue_sha")
+    if sha_file(outbox / "grok_queue.jsonl") != reviewer_sha.get("grok_cursor_ask"):
+        result["reasons"].append("grok_queue_sha")
     if sha_file(queue_path) != reviewer_sha.get("chatgpt_web"):
         result["reasons"].append("chatgpt_queue_sha")
 
@@ -239,11 +239,11 @@ def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: di
     if row_groups_path.is_file():
         row_groups = json.loads(row_groups_path.read_text(encoding="utf-8")).get("row_groups") or {}
     locked = set(manifest.get("double_review_groups") or [])
-    expected_deepseek = [key for key in expected_keys if row_groups.get(key) in locked]
-    if deepseek_stats["row_keys"] != expected_deepseek:
-        result["reasons"].append("deepseek_subset")
-    if deepseek_stats["n_rows"] != manifest.get("n_double_review_rows"):
-        result["reasons"].append("deepseek_row_count")
+    expected_grok = [key for key in expected_keys if row_groups.get(key) in locked]
+    if grok_stats["row_keys"] != expected_grok:
+        result["reasons"].append("grok_subset")
+    if grok_stats["n_rows"] != manifest.get("n_double_review_rows"):
+        result["reasons"].append("grok_row_count")
 
     prompt_root = prompt_dir(config)
     zip_reports = {}
@@ -280,15 +280,15 @@ def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: di
             "prompt_bytes": (prompt_root / "gemini_primary.md").stat().st_size,
             "token_status": "UNAVAILABLE",
         },
-        "deepseek_web": {
-            "rows": deepseek_stats["n_rows"],
-            "zip_bytes": (zip_reports.get("deepseek.zip") or {}).get("zip_bytes"),
-            "queue_bytes": deepseek_stats["utf8_bytes"],
-            "queue_chars": deepseek_stats["chars"],
-            "queue": _public_queue_stats(deepseek_stats),
-            "zip": zip_reports.get("deepseek.zip"),
+        "grok_cursor_ask": {
+            "rows": grok_stats["n_rows"],
+            "zip_bytes": (zip_reports.get("grok.zip") or {}).get("zip_bytes"),
+            "queue_bytes": grok_stats["utf8_bytes"],
+            "queue_chars": grok_stats["chars"],
+            "queue": _public_queue_stats(grok_stats),
+            "zip": zip_reports.get("grok.zip"),
             "manifest_bytes": manifest_path.stat().st_size,
-            "prompt_bytes": (prompt_root / "deepseek_secondary.md").stat().st_size,
+            "prompt_bytes": (prompt_root / "grok_secondary.md").stat().st_size,
             "token_status": "UNAVAILABLE",
         },
         "chatgpt_web": {

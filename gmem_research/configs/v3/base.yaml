@@ -88,14 +88,14 @@ runtime:
 allow_external_api: false
 allow_test_tuning: false
 review:
-  protocol: gmem-ai-web-ensemble-v1
-  mode: ai_web_ensemble
+  protocol: gmem-ai-gemini-grok-chatgpt-v2
+  mode: ai_gemini_grok_cursor_chatgpt_ensemble
   allow_model_api: false
   reviewers:
     gemini_web:
       role: primary
       round: 1
-    deepseek_web:
+    grok_cursor_ask:
       role: secondary
       round: 1
     chatgpt_web:

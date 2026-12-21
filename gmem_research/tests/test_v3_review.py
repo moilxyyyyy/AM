@@ -99,7 +99,7 @@ def _config(project: Path, package: Path | None = None) -> dict:
             "private_reviews_root": str(project / "private_reviews"),
             "package_root": str(package or PACKAGE),
         },
-        "review": {"protocol": REVIEW_PROTOCOL, "mode": "ai_web_ensemble", "allow_model_api": False},
+        "review": {"protocol": REVIEW_PROTOCOL, "mode": "ai_gemini_grok_cursor_chatgpt_ensemble", "allow_model_api": False},
     }
 
 
@@ -123,7 +123,7 @@ def _row(uid="u1", group="g1", view="N", action="ADD:0", text=None):
 def _decision(key, reviewer, decision="YES", reason="direct", **overrides):
     spec = {
         "gemini_web": ("primary", 1),
-        "deepseek_web": ("secondary", 1),
+        "grok_cursor_ask": ("secondary", 1),
         "chatgpt_web": ("adjudicator", 2),
     }[reviewer]
     row = {
@@ -135,7 +135,7 @@ def _decision(key, reviewer, decision="YES", reason="direct", **overrides):
         "dependency": "unknown",
         "reviewer": reviewer,
         "reviewer_role": spec[0],
-        "model_version": "web-ui-label",
+        "model_version": "Grok 4.7" if reviewer == "grok_cursor_ask" else "web-ui-label",
         "round": spec[1],
         "submitted_at": "2026-12-21T00:00:00Z",
     }
@@ -178,17 +178,17 @@ def _export_n(tmp_path, rows, groups=None):
     return config, run_dir, receipt, manifest, outbox
 
 
-def test_gemini_covers_all_rows_and_deepseek_covers_locked_groups(tmp_path):
+def test_gemini_covers_all_rows_and_grok_covers_locked_groups(tmp_path):
     rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(5)]
     _config_obj, _run, receipt, manifest, outbox = _export_n(tmp_path, rows)
     gemini = [json.loads(line) for line in (outbox / "gemini_queue.jsonl").read_text(encoding="utf-8").splitlines() if line]
-    deepseek = [json.loads(line) for line in (outbox / "deepseek_queue.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    grok = [json.loads(line) for line in (outbox / "grok_queue.jsonl").read_text(encoding="utf-8").splitlines() if line]
     assert receipt["review_protocol"] == REVIEW_PROTOCOL
     assert len(gemini) == 5
     assert {row["row_key"] for row in gemini} == set(manifest["ordered_row_keys"])
     locked = set(manifest["double_review_groups"])
     row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
-    assert {row["row_key"] for row in deepseek} == {key for key, group in row_groups.items() if group in locked}
+    assert {row["row_key"] for row in grok} == {key for key, group in row_groups.items() if group in locked}
     assert all("group_key" not in row and "uid" not in row for row in gemini)
     assert receipt["signed_by_agent"] is False
     assert receipt["human_signed"] is False
@@ -227,8 +227,8 @@ def test_view_isolation_and_shared_double_lock(tmp_path):
         batch = private / view_batch_id("fit-pilot-60", view)
         with zipfile.ZipFile(batch / "gemini.zip") as archive:
             assert sorted(archive.namelist()) == ["gemini_primary.md", "gemini_queue.jsonl", "manifest.json"]
-        with zipfile.ZipFile(batch / "deepseek.zip") as archive:
-            assert sorted(archive.namelist()) == ["deepseek_queue.jsonl", "deepseek_secondary.md", "manifest.json"]
+        with zipfile.ZipFile(batch / "grok.zip") as archive:
+            assert sorted(archive.namelist()) == ["grok_queue.jsonl", "grok_secondary.md", "manifest.json"]
         assert not (batch / "chatgpt.zip").exists()
         assert not (tmp_path / "private_reviews" / "reaudit" / "inbox" / view_batch_id("fit-pilot-60", view) / "chatgpt_packet.jsonl").exists()
     assert receipts["N"]["n_double_review_groups"] == 2
@@ -249,15 +249,15 @@ def test_missing_model_results_stay_pending_and_unclear_is_not_no(tmp_path):
     assert still["status"] == "PENDING"
     assert not (inbox / "chatgpt_packet.jsonl").exists() or still["reviewer_counts"]["chatgpt_web"] == 0
     row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
-    deepseek_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
-    _write_jsonl(inbox / "deepseek.jsonl", [_fill_hashes(_decision(key, "deepseek_web", "CONFLICT"), manifest) for key in deepseek_keys])
+    grok_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    _write_jsonl(inbox / "grok.jsonl", [_fill_hashes(_decision(key, "grok_cursor_ask", "CONFLICT"), manifest) for key in grok_keys])
     after_two = import_batch(config, "reaudit", run_dir, "batch-N")
     assert after_two["status"] == "PENDING"
     assert (inbox / "chatgpt_packet.jsonl").is_file()
     packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
     assert packet
     blob = json.dumps(packet)
-    assert "gemini_web" not in blob and "deepseek_web" not in blob
+    assert "gemini_web" not in blob and "grok_cursor_ask" not in blob
     packet_again = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
     assert packet_again == packet
     packet_sha = after_two["chatgpt_packet_sha256"]
@@ -279,16 +279,16 @@ def test_chatgpt_required_for_agreeing_and_disagreeing_rows(tmp_path):
     inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
     _write_jsonl(inbox / "gemini.jsonl", [_fill_hashes(_decision(key, "gemini_web", "YES"), manifest) for key in manifest["ordered_row_keys"]])
     row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
-    deepseek_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
-    deepseek_rows = []
-    for index, key in enumerate(deepseek_keys):
+    grok_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    grok_rows = []
+    for index, key in enumerate(grok_keys):
         decision = "YES" if index == 0 else "NO"
-        deepseek_rows.append(_fill_hashes(_decision(key, "deepseek_web", decision), manifest))
-    _write_jsonl(inbox / "deepseek.jsonl", deepseek_rows)
+        grok_rows.append(_fill_hashes(_decision(key, "grok_cursor_ask", decision), manifest))
+    _write_jsonl(inbox / "grok.jsonl", grok_rows)
     pending = import_batch(config, "reaudit", run_dir, "batch-N")
     assert pending["status"] == "PENDING"
     packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
-    assert len(packet) == len(deepseek_keys)
+    assert len(packet) == len(grok_keys)
     packet_sha = pending["chatgpt_packet_sha256"]
     incomplete = [_fill_hashes(_decision(packet[0]["row_key"], "chatgpt_web", "YES"), manifest, packet_sha)]
     _write_jsonl(inbox / "chatgpt.jsonl", incomplete)
@@ -366,8 +366,8 @@ def test_packet_sha_mismatch_is_rejected(tmp_path):
     inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
     _write_jsonl(inbox / "gemini.jsonl", [_fill_hashes(_decision(key, "gemini_web"), manifest) for key in manifest["ordered_row_keys"]])
     row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
-    deepseek_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
-    _write_jsonl(inbox / "deepseek.jsonl", [_fill_hashes(_decision(key, "deepseek_web"), manifest) for key in deepseek_keys])
+    grok_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    _write_jsonl(inbox / "grok.jsonl", [_fill_hashes(_decision(key, "grok_cursor_ask"), manifest) for key in grok_keys])
     pending = import_batch(config, "reaudit", run_dir, "batch-N")
     packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
     bad = [_fill_hashes(_decision(item["row_key"], "chatgpt_web"), manifest, "0" * 64) for item in packet]
@@ -397,7 +397,7 @@ def test_absent_batch_fails_closed(tmp_path):
 
 def test_prompt_hashes_use_raw_file_bytes():
     hashes = prompt_hashes(_config(Path("/tmp")))
-    assert set(hashes) == {"gemini_web", "deepseek_web", "chatgpt_web"}
+    assert set(hashes) == {"gemini_web", "grok_cursor_ask", "chatgpt_web"}
     assert all(len(value) == 64 for value in hashes.values())
 
 
@@ -407,8 +407,8 @@ def _complete_import(tmp_path, n_groups=5):
     inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
     _write_jsonl(inbox / "gemini.jsonl", [_fill_hashes(_decision(key, "gemini_web"), manifest) for key in manifest["ordered_row_keys"]])
     row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
-    deepseek_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
-    _write_jsonl(inbox / "deepseek.jsonl", [_fill_hashes(_decision(key, "deepseek_web"), manifest) for key in deepseek_keys])
+    grok_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    _write_jsonl(inbox / "grok.jsonl", [_fill_hashes(_decision(key, "grok_cursor_ask"), manifest) for key in grok_keys])
     pending = import_batch(config, "reaudit", run_dir, "batch-N")
     packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
     packet_sha = pending["chatgpt_packet_sha256"]
@@ -443,7 +443,7 @@ def test_receipt_field_or_missing_hash_is_rejected(tmp_path):
     assert "receipt_sha256" in checked["reason"]
 
 
-@pytest.mark.parametrize("name", ["gemini.jsonl", "deepseek.jsonl", "chatgpt.jsonl"])
+@pytest.mark.parametrize("name", ["gemini.jsonl", "grok.jsonl", "chatgpt.jsonl"])
 def test_modified_submission_jsonl_is_rejected(tmp_path, name):
     config, run_dir, private, _imported = _complete_import(tmp_path)
     path = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N" / name
@@ -500,3 +500,80 @@ def test_support_span_bounds(tmp_path, span, match):
     else:
         with pytest.raises(ValueError, match=match):
             import_batch(config, "reaudit", run_dir, "batch-N")
+
+
+def test_export_uses_grok_files_and_execution_metadata(tmp_path):
+    rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(5)]
+    _config_obj, _run, receipt, manifest, outbox = _export_n(tmp_path, rows)
+    assert (outbox / "grok_queue.jsonl").is_file()
+    assert (outbox / "grok.zip").is_file()
+    assert not (outbox / "deepseek_queue.jsonl").exists()
+    assert not (outbox / "deepseek.zip").exists()
+    assert "deepseek_web" not in (manifest.get("prompt_sha256") or {})
+    assert "deepseek_web" not in (manifest.get("reviewer_queue_sha256") or {})
+    assert manifest["reviewer_execution"]["grok_cursor_ask"] == {
+        "platform": "Cursor",
+        "interface": "Ask",
+        "model_expected": "Grok 4.7",
+        "context_window": "500K Long Context",
+        "submission_mode": "manual_attachment",
+    }
+    assert receipt["review_protocol"] == REVIEW_PROTOCOL
+    assert "gemini_grok_kappa_name" in receipt
+    assert "gemini_deepseek_agree" not in receipt
+
+
+@pytest.mark.parametrize(
+    "mutator,match",
+    [
+        (lambda row: row.update(reviewer="deepseek_web"), "reviewer ID"),
+        (lambda row: row.update(reviewer_role="primary"), "reviewer_role"),
+        (lambda row: row.update(round=2), "round"),
+        (lambda row: row.update(model_version="Grok 4.6"), "model_version"),
+    ],
+)
+def test_import_rejects_wrong_grok_identity(tmp_path, mutator, match):
+    rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(5)]
+    config, run_dir, _receipt, manifest, outbox = _export_n(tmp_path, rows)
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    _write_jsonl(inbox / "gemini.jsonl", [_fill_hashes(_decision(key, "gemini_web"), manifest) for key in manifest["ordered_row_keys"]])
+    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+    grok_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    grok_rows = [_fill_hashes(_decision(key, "grok_cursor_ask"), manifest) for key in grok_keys]
+    mutator(grok_rows[0])
+    _write_jsonl(inbox / "grok.jsonl", grok_rows)
+    with pytest.raises(ValueError, match=match):
+        import_batch(config, "reaudit", run_dir, "batch-N")
+
+
+def test_old_deepseek_protocol_cannot_be_imported(tmp_path):
+    rows = [_row()]
+    config, run_dir, _receipt, manifest, outbox = _export_n(tmp_path, rows)
+    manifest["review_protocol"] = "gmem-ai-web-ensemble-v1"
+    (outbox / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="old or unknown review protocol"):
+        import_batch(config, "reaudit", run_dir, "batch-N")
+
+
+def test_gemini_grok_kappa_and_clustered_agreement(tmp_path):
+    rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(10)]
+    config, run_dir, _receipt, manifest, outbox = _export_n(tmp_path, rows)
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    _write_jsonl(inbox / "gemini.jsonl", [_fill_hashes(_decision(key, "gemini_web", "YES"), manifest) for key in manifest["ordered_row_keys"]])
+    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+    grok_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    grok_rows = []
+    for index, key in enumerate(grok_keys):
+        grok_rows.append(_fill_hashes(_decision(key, "grok_cursor_ask", "YES" if index == 0 else "NO"), manifest))
+    _write_jsonl(inbox / "grok.jsonl", grok_rows)
+    pending = import_batch(config, "reaudit", run_dir, "batch-N")
+    packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    packet_sha = pending["chatgpt_packet_sha256"]
+    _write_jsonl(inbox / "chatgpt.jsonl", [_fill_hashes(_decision(item["row_key"], "chatgpt_web", "YES"), manifest, packet_sha) for item in packet])
+    imported = import_batch(config, "reaudit", run_dir, "batch-N")
+    assert imported["status"] == "IMPORTED"
+    assert imported["gemini_grok_agree"] == 1
+    assert imported["gemini_grok_disagree"] == len(grok_keys) - 1
+    assert imported["gemini_grok_kappa_name"] == "Gemini-Grok model-to-model agreement kappa"
+    assert imported["gemini_grok_clustered"]["n_groups"] >= 1
+    assert "gemini_deepseek_kappa" not in imported

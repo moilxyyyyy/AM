@@ -1,0 +1,61 @@
+{
+  "CONFLICT": 0,
+  "NO": 0,
+  "UNCLEAR": 0,
+  "YES": 0,
+  "arbitration_pending": 60,
+  "batch_id": "fit-pilot-60-N",
+  "chatgpt_changed": 0,
+  "chatgpt_coverage": 0,
+  "chatgpt_packet_sha256": null,
+  "content_sha256": "fa3bd64c5a74a9f0977aa0c23bb83ded0d0fe6023fb1810956761e6b0b29cd60",
+  "decision_count": 0,
+  "double_review_complete": 0,
+  "final_decision_counts": {
+    "CONFLICT": 0,
+    "NO": 0,
+    "UNCLEAR": 0,
+    "YES": 0
+  },
+  "gemini_grok_agree": 0,
+  "gemini_grok_disagree": 0,
+  "gemini_grok_kappa": null,
+  "gemini_grok_kappa_name": "Gemini-Grok model-to-model agreement kappa",
+  "human_signed": false,
+  "kind": "evidence",
+  "logical_batch_id": "fit-pilot-60",
+  "model_versions": {},
+  "n_action_rows": 296,
+  "n_double_review_groups": 12,
+  "n_double_review_rows": 60,
+  "n_source_groups": 60,
+  "prompt_sha256": {
+    "chatgpt_web": "cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992",
+    "gemini_web": "e395902412038e2722385acb9bbb4bb9d90cae16ad8d77c10a9f46c0f043e253",
+    "grok_cursor_ask": "bc63077108f79767e605d222432de7f9e36fff4f09235b7dad5f52551c7501ab"
+  },
+  "receipt_sha256": "eb0b0b5b4edd283371372d73676202b02949b5644c9988113ce09d9ae1775f19",
+  "required_reviewer_counts": {
+    "chatgpt_web": 60,
+    "gemini_web": 296,
+    "grok_cursor_ask": 60
+  },
+  "review_mode": "ai_gemini_grok_cursor_chatgpt_ensemble",
+  "review_protocol": "gmem-ai-gemini-grok-chatgpt-v2",
+  "reviewer_counts": {
+    "chatgpt_web": 0,
+    "gemini_web": 0,
+    "grok_cursor_ask": 0
+  },
+  "reviewer_queue_sha256": {
+    "chatgpt_web": "fa3bd64c5a74a9f0977aa0c23bb83ded0d0fe6023fb1810956761e6b0b29cd60",
+    "gemini_web": "fa3bd64c5a74a9f0977aa0c23bb83ded0d0fe6023fb1810956761e6b0b29cd60",
+    "grok_cursor_ask": "a426737edb8c3e1cca537bd6bc71a6f49898295ca98ed73b58d8e13df7900f12"
+  },
+  "row_count": 296,
+  "signed_by_agent": false,
+  "split": "dev",
+  "status": "PENDING",
+  "submission_sha256": {},
+  "view": "N"
+}

@@ -111,11 +111,11 @@ def test_missing_zip_crc_and_queue_mismatch_are_blocked(tmp_path):
     assert report["batches"]["fit-pilot-60-D"]["status"] == "BLOCKED"
 
     config, run_dir, private = _export_six(tmp_path / "mismatch")
-    zip_path = private / "outbox" / "inner-dev-H" / "deepseek.zip"
+    zip_path = private / "outbox" / "inner-dev-H" / "grok.zip"
     with zipfile.ZipFile(zip_path, "w") as archive:
-        archive.writestr("deepseek_queue.jsonl", "{}\n")
+        archive.writestr("grok_queue.jsonl", "{}\n")
         archive.writestr("manifest.json", (private / "outbox" / "inner-dev-H" / "manifest.json").read_bytes())
-        archive.writestr("deepseek_secondary.md", (PACKAGE / "review_prompts" / "deepseek_secondary.md").read_bytes())
+        archive.writestr("grok_secondary.md", (PACKAGE / "review_prompts" / "grok_secondary.md").read_bytes())
     report = preflight_review_batches(config, run_dir, private)
     assert report["batches"]["inner-dev-H"]["status"] == "BLOCKED"
 
