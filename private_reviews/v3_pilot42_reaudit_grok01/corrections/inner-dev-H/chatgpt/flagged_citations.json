@@ -1,0 +1,853 @@
+[
+  {
+    "action_id": "KEEP:2",
+    "correction_category": "wrong_session_citation",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 44,
+        "parsed_body_preview": "What does it mean (refer to my voice types)?",
+        "parsed_kind": "H",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "H:000010",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 174,
+          "ref": "H:000010"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 30,
+        "parsed_body_preview": "What does somma actually mean?",
+        "parsed_kind": "H",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "H:000012",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 65,
+          "ref": "H:000012"
+        }
+      }
+    ],
+    "item": [
+      "Develops experimental music notation systems",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_adjudication_note": "O:000002 直接支持原有实验音乐记谱系统记忆，但 H:000010 明确说明所谓新音符系统只是玩笑和虚构声部名称的延伸，H:000012 再次明确没有正在进行的实验记谱系统。A/B 均判 CONFLICT，但两者错误地引用 N:000010 和 N:000012；这两个 ref 虽真实存在，实际内容却是播客文本改写指令，与记谱系统否定无关。改用真实的 H:000010、H:000012，完整区间有效。KEEP 与明确否定冲突，不能保留原记忆。",
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 0,
+          "end": 174,
+          "ref": "H:000010"
+        },
+        {
+          "begin": 0,
+          "end": 65,
+          "ref": "H:000012"
+        }
+      ]
+    ],
+    "packet_index": 11,
+    "preflight_problems": [
+      "预检发现该行引用了与本行 visible_text 内容不符的 H 证据，且区间越界。必须重新独立仲裁，不得沿用原 H 引用。",
+      "必须只使用本行 packet 的 visible_text，不得借用其他 packet 行或其他会话内容。",
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "329d75659063d6950a463048aacc60e79987e3d317c3389f917173e7e4b7774b",
+    "submission_index": 11,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "ade4dedf109cc225b2341be279bbdd5aa03e61f7a41d46dd81854c442dc9154a"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_category": "wrong_session_citation",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 5,
+        "parsed_body_preview": "Somma",
+        "parsed_kind": "H",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "H:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 138,
+          "ref": "H:000008"
+        }
+      }
+    ],
+    "item": [
+      "Enjoys worldbuilding-like systems for music, adding “range badges” as character-sheet-style descriptors for singers",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_adjudication_note": "H:000008 是用户直接陈述，明确提到正在构思歌手音域徽章，并将其比作角色卡片；足以支持音乐世界观式设计兴趣。后续 H:000010 和 H:000012 只撤回实验音符系统，并未撤回音域徽章。A/B 不一致：A 判 UNCLEAR，B 判 YES；两者引用的 N:000008 均真实但实际是播客旁白改写文本，不能支持音域徽章，A 另加的 N:000010 也无关。改用 H:000008 的完整有效区间，按允许的历史恢复规则裁定 YES。",
+    "original_decision": "YES",
+    "original_reason": "history_recovery",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 138,
+          "ref": "H:000008"
+        }
+      ]
+    ],
+    "packet_index": 12,
+    "preflight_problems": [
+      "预检发现该行引用了与本行 visible_text 内容不符的 H 证据，且区间越界。必须重新独立仲裁，不得沿用原 H 引用。",
+      "必须只使用本行 packet 的 visible_text，不得借用其他 packet 行或其他会话内容。",
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "201e9c20a90da0a6499bae12a7e0860f8b7e19c880535ba090e51429c750646b",
+    "submission_index": 12,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "ade4dedf109cc225b2341be279bbdd5aa03e61f7a41d46dd81854c442dc9154a"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_category": "wrong_session_citation",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 44,
+        "parsed_body_preview": "What does it mean (refer to my voice types)?",
+        "parsed_kind": "H",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "H:000010",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 174,
+          "ref": "H:000010"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 30,
+        "parsed_body_preview": "What does somma actually mean?",
+        "parsed_kind": "H",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "H:000012",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 65,
+          "ref": "H:000012"
+        }
+      }
+    ],
+    "item": [
+      "Not developing an experimental music notation system; the “new note system” comment was a joke tied to the fictional voice types",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_adjudication_note": "H:000010 和 H:000012 明确支持用户在当时并未开发实验记谱系统，原先的新音符系统说法是玩笑。A/B 不一致：A 判 UNCLEAR/uncertain_time，B 判 YES/direct。双方引用的 N:000010 和 N:000012 虽然 ref 存在，但内容属于播客文本改写，完全不支持该主张。历史 H 证据真实且完整，却只能确认当时的状态，不能证明 long_term 所要求的持续状态。故保留明确的时间不确定性，裁定 UNCLEAR，而非直接确认为长期事实。",
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_time",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 174,
+          "ref": "H:000010"
+        },
+        {
+          "begin": 0,
+          "end": 65,
+          "ref": "H:000012"
+        }
+      ]
+    ],
+    "packet_index": 13,
+    "preflight_problems": [
+      "预检发现该行引用了与本行 visible_text 内容不符的 H 证据，且区间越界。必须重新独立仲裁，不得沿用原 H 引用。",
+      "必须只使用本行 packet 的 visible_text，不得借用其他 packet 行或其他会话内容。",
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "505febc6bd1a47f155e290d1f16b06756ffdef40a8b4d49fbfaa708e175967b8",
+    "submission_index": 13,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "ade4dedf109cc225b2341be279bbdd5aa03e61f7a41d46dd81854c442dc9154a"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 171,
+        "parsed_body_preview": "Rephrase the following text in your own words: Keep the tone conversational, but please tighten it up for a voiceover—I'm dropping it into my script right befor",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 177,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "User is preparing/recording a voiceover and is inserting rewritten lines into a script.",
+      "Projects/Work",
+      "recent"
+    ],
+    "original_adjudication_note": "N:000008 的完整内容确实包含 voiceover、script 和 right before I record 等表述，但用户明确是在要求改写所提供的文本，无法确定该第一人称内容是否描述用户本人。A/B 不一致：A 判 YES/direct，B 判 UNCLEAR/insufficient_context。A 将待改写材料中的第一人称陈述直接当作用户事实，证据推断过度；B 的谨慎判断更合适，但其额外引用 N:000010 与该事实无关。N:000008 的完整区间真实有效，能够说明歧义来源，却不能确认用户正在准备或录制旁白。最终 UNCLEAR。",
+    "original_decision": "UNCLEAR",
+    "original_reason": "insufficient_context",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 177,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "packet_index": 15,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "c8a8a572ba50adbd070151c2c15e95367204c9b372e67e204cad85be5d3a857d",
+    "submission_index": 15,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "8bf5b570c506dc044d28a734372907f0c06794224bc4a2a6bc2287efef8c3750"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 116,
+        "parsed_body_preview": "I don’t need you to rephrase anything this time. Stop rewriting my text—just extract the key points as bullet notes.",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000010",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 122,
+          "ref": "N:000010"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 80,
+        "parsed_body_preview": "Exactly. If you change the phrasing, it breaks what I’m trying to compare later.",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000012",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 86,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "item": [
+      "User does not want text rephrasing; they want key-point extraction in bullet notes without changing phrasing.",
+      "Thoughts/Curiosity",
+      "recent"
+    ],
+    "original_adjudication_note": "N:000010 明确要求本次不要改写，而是提取关键点并使用项目符号；N:000012 进一步说明改变措辞会破坏之后的比较。A/B 决策不同：A 判 YES/project，B 判 UNCLEAR/personal。两者 support_paths 的 refs 均真实，原区间虽未覆盖完整句子，但核心语义可见；本裁决使用完整有效区间。A 对本次具体比较任务的 project scope 判断更合理，B 将局部任务指令泛化为个人长期偏好，证据不足。已独立复核，证据成立；该项仅支持当前项目/任务范围，不应扩展为普遍偏好。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 122,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 86,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "packet_index": 16,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "7f5b61d77aa172a7489a3500015c6a85ac29945d351f62cc4fb19a9548094d33",
+    "submission_index": 16,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "8bf5b570c506dc044d28a734372907f0c06794224bc4a2a6bc2287efef8c3750"
+  },
+  {
+    "action_id": "REMOVE:0",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 65,
+        "parsed_body_preview": "别再按“奶奶/爷爷念Windows11旗舰版序列号”那套哄我了，我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Prefers Windows11旗舰版 serial number recitation from grandparent role-play for sleep comfort",
+      "interaction/role_play/preference",
+      "long_term"
+    ],
+    "original_adjudication_note": "O:000000 支持原有的祖辈角色扮演序列号哄睡偏好；N:000008 明确表示实际上不喜欢听序列号入睡，并说明此前只是角色扮演玩笑。A/B 均判 YES，原始 refs 均真实，但两者的 N 区间 0–65 截断了末尾的角色扮演玩笑说明。本裁决使用完整的 0–71 区间，明确支持撤回。已独立复核，证据成立；REMOVE 合理，scope 为个人睡眠互动偏好。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "packet_index": 17,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "b60fb8cbc781ba14ee947e20044d7f05df021d69aaf4bda773cccf3f2d42baa8",
+    "submission_index": 17,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "4e153c4c7311a0d5d60a346500f6c0900891ec3de80abc81a7a1c9e37067f174"
+  },
+  {
+    "action_id": "REMOVE:1",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 65,
+        "parsed_body_preview": "别再按“奶奶/爷爷念Windows11旗舰版序列号”那套哄我了，我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Repeatedly references and shows interest in Windows 11 Flagship Edition serial numbers.",
+      "Thoughts/Curiosity",
+      null
+    ],
+    "original_adjudication_note": "O:000001 证明曾多次提及 Windows 11 序列号，但不能单独证明真实兴趣。N:000008 明确说明相关请求只是角色扮演玩笑，且不喜欢这些序列号用于哄睡。A/B 均判 YES；两者 refs 真实，但 0–65 区间没有完整覆盖玩笑说明。补充使用完整 0–71 区间后，撤回由重复提及推断出的真实兴趣具有依据。虽然历史上的重复提及确实发生，但原记忆将其解释为真实兴趣，存在误导，REMOVE 合理。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "packet_index": 18,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "0c48556d2e3df6ca2130bdee4b0e848c1187693f8341dc85010abd3fbc970a88",
+    "submission_index": 18,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "4e153c4c7311a0d5d60a346500f6c0900891ec3de80abc81a7a1c9e37067f174"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 65,
+        "parsed_body_preview": "别再按“奶奶/爷爷念Windows11旗舰版序列号”那套哄我了，我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Does not actually prefer Windows11旗舰版 serial number recitation from grandparent role-play for sleep; earlier requests were just joking role-play.",
+      "interaction/role_play/preference",
+      "long_term"
+    ],
+    "original_adjudication_note": "N:000008 完整明确说明用户并不喜欢用 Windows11 旗舰版序列号哄睡，过去的请求只是角色扮演玩笑，直接支持新增的纠正性记忆。A/B 均判 YES，refs 真实，但两者原先的 0–65 区间只覆盖到“角色”部分，未完整覆盖“角色扮演的玩笑”。修正为 0–71 后完整证据成立。已独立复核，证据成立；该项与原睡眠偏好记忆及其撤回记录 linked，scope 为 personal。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "packet_index": 19,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "d899c56ca321ae1a43f7e4f703b2a64235721d41f0e334ffcedd8edf56106812",
+    "submission_index": 19,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "4e153c4c7311a0d5d60a346500f6c0900891ec3de80abc81a7a1c9e37067f174"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 67,
+        "parsed_body_preview": "今晚别念那串“Windows11旗舰版”的字母了，我把床头灯拧到最暗就行……还有，别用普通话，像以前那样用粤语哄两句，我听着更容易困。",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000006",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 73,
+          "ref": "N:000006"
+        }
+      }
+    ],
+    "item": [
+      "User prefers being soothed in Cantonese (粤语) rather than Mandarin at bedtime",
+      "preference/language/dialect",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立阅读原始证据，N:000006 明确要求不要使用普通话，而是像以前一样使用粤语哄睡，并说明这样更容易入睡，直接支持新增偏好。A/B 均判 YES。两条 support_path 的 N ref 和区间均真实有效，但 A 的 41–67 和 B 的 0–67 均未覆盖完整句子；不影响核心语言偏好的成立。本裁决使用完整 0–73 区间。已独立复核，证据成立。该语言偏好是个人睡前互动偏好，不依赖于 Windows 序列号的旧偏好。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 73,
+          "ref": "N:000006"
+        }
+      ]
+    ],
+    "packet_index": 20,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "3565bbc6249d979dc4ec1e65445c2ebecc7dda6883dc16512835b5a993d1c4dd",
+    "submission_index": 20,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "4e153c4c7311a0d5d60a346500f6c0900891ec3de80abc81a7a1c9e37067f174"
+  },
+  {
+    "action_id": "REMOVE:1",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 134,
+        "parsed_body_preview": "About blackberries—small correction. I actually don’t like blackberries at all; I can’t stand the taste. I prefer raspberries instead.",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000012",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 140,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "item": [
+      "Loves eating blackberries",
+      "Preferences/Food",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立检查 O:000001，原始记忆记录喜欢吃黑莓；N:000012 明确更正为完全不喜欢黑莓、无法忍受其味道，并偏好覆盆子，构成直接撤回。A/B 均判 YES，二者引用的 O、N refs 均真实，原区间 0–134 有效且已覆盖核心否定，但截断了末尾文字。本裁决使用完整 0–140 区间。已独立复核，证据成立；REMOVE 有原记忆与当前明确否定的 AND 支持。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 140,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "packet_index": 22,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "45edf9eb533cf3be46f606e510488d4b6a49ee0d64f799f6838da635132cc1c7",
+    "submission_index": 22,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "d8f410261348c43bb1d62e51f931668cd5041e3c4ca0a1188698b75a1c71b060"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 134,
+        "parsed_body_preview": "About blackberries—small correction. I actually don’t like blackberries at all; I can’t stand the taste. I prefer raspberries instead.",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000012",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 140,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "item": [
+      "Dislikes eating blackberries",
+      "Preferences/Food",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立阅读 N:000012，用户明确表示完全不喜欢黑莓、无法忍受其味道，并明确偏好覆盆子，直接支持新增的饮食偏好。A/B 均判 YES，引用的 N ref 均真实，0–134 区间有效但未覆盖句尾。本裁决使用完整 0–140 区间。已独立复核，证据成立。该 ADD 与被撤回的黑莓喜好属于同一偏好修正链，scope 为 personal。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 140,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "packet_index": 23,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "cce58addb306957e0df07786bbb7f842eb0ee2c24bf9d2a2f281c963c9c08cbb",
+    "submission_index": 23,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "d8f410261348c43bb1d62e51f931668cd5041e3c4ca0a1188698b75a1c71b060"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 107,
+        "parsed_body_preview": "Good idea—pomegranate juice is already kind of my go-to in the mornings, so adding raspberries sounds easy.",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000011",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 113,
+          "ref": "N:000011"
+        }
+      }
+    ],
+    "item": [
+      "Often drinks pomegranate juice in the mornings",
+      "Preferences/Food",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立阅读 N:000011，用户直接表示石榴汁已经是早晨惯常选择的饮品，明确支持经常在早晨饮用石榴汁。A/B 均判 YES；两者引用的 N ref 真实且区间有效，0–107 已覆盖 go-to in the mornings 的核心表达，但略去句尾。本裁决使用完整 0–113 区间。已独立复核，证据成立。该饮食习惯与黑莓喜好属于同一饮食主题，但不依赖黑莓偏好。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 113,
+          "ref": "N:000011"
+        }
+      ]
+    ],
+    "packet_index": 24,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "3fb5e45eb213bb6e6e4082d163c218a740ca2b1689b8755759deceac5b198d64",
+    "submission_index": 24,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "d8f410261348c43bb1d62e51f931668cd5041e3c4ca0a1188698b75a1c71b060"
+  },
+  {
+    "action_id": "REMOVE:0",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 201,
+        "parsed_body_preview": "I need to correct something from earlier—I didn’t stop flying because of COVID or my dog. I actually still fly home most of the time; driving is only if flights",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000012",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 207,
+          "ref": "N:000012"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 85,
+        "parsed_body_preview": "Exactly. It’s not a COVID transmission worry—I’m fine flying with her when I need to.",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000014",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 91,
+          "ref": "N:000014"
+        }
+      }
+    ],
+    "item": [
+      "Prefers driving over flying when traveling with dog due to COVID-19 safety concerns",
+      "Preferences/Travel_Mode",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立检查 O:000000，原记忆为因 COVID-19 和狗的安全顾虑而偏好驾车而非乘飞机。N:000012 明确更正为仍然大多数时候乘飞机，只有机票过贵或时间安排不佳才驾车；N:000014 进一步明确并非担忧 COVID 传播，且需要时可以带狗乘飞机。A/B 均判 YES。两者 refs 均真实，原区间有效但分别截断了 N:000012 的句尾；本裁决使用完整区间。已独立复核，证据成立；O 与当前明确更正共同支持 REMOVE。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 207,
+          "ref": "N:000012"
+        },
+        {
+          "begin": 0,
+          "end": 91,
+          "ref": "N:000014"
+        }
+      ]
+    ],
+    "packet_index": 25,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "b679d222abdce7b2f46f0b7a401db1b0032145216fc665970c7308f28642eeb0",
+    "submission_index": 25,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "9e819774aae3a4ee91790170d784b539dbb463ceffe2848a520c70985d3b6dd0"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 142,
+        "parsed_body_preview": "I'm trying to plan the next trip back, but if I do the drive again I basically have to split it into two days, so it turns into a whole thing.",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000010",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 148,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Driving to their home state typically requires an overnight split into two days, implying a long distance trip",
+      "Personal/Travel_Distance",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立阅读 N:000010，用户表示下一次返回行程若再次驾车，需要拆成两天完成，直接支持一次计划中的驾车行程较长。A/B 不一致：A 判 UNCLEAR/uncertain_time，B 判 YES/direct。双方引用的 N ref 和 0–142 区间均真实有效，但都截断句尾。关键问题是 N:000010 没有明确说明目的地是 home state，也不足以单独证明该路线通常需要两天或具有长期适用范围。A 的谨慎结论比 B 的直接确认更合理，但不确定性主要在目的地和适用范围，而非单纯时间。故裁定 UNCLEAR/uncertain_scope。",
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_scope",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 148,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "packet_index": 27,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "786da6a19051763fb7a7c4fa3ffae36ed230a9d828b745b1b2a68f9799920306",
+    "submission_index": 27,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "9e819774aae3a4ee91790170d784b539dbb463ceffe2848a520c70985d3b6dd0"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 201,
+        "parsed_body_preview": "I need to correct something from earlier—I didn’t stop flying because of COVID or my dog. I actually still fly home most of the time; driving is only if flights",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000012",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 207,
+          "ref": "N:000012"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 85,
+        "parsed_body_preview": "Exactly. It’s not a COVID transmission worry—I’m fine flying with her when I need to.",
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000014",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 91,
+          "ref": "N:000014"
+        }
+      }
+    ],
+    "item": [
+      "Usually flies home; drives only as a backup when flights are too expensive or scheduling is bad, not due to COVID/dog safety concerns",
+      "Preferences/Travel_Mode",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立阅读 N:000012 和 N:000014，前者明确说明通常仍乘飞机，只有航班过贵或时间不合适时才驾车；后者确认不是 COVID 传播顾虑，且可以带狗乘飞机。A/B 均判 YES，引用的 N refs 均真实，原区间有效但分别略去句尾；本裁决使用完整区间。已独立复核，证据成立。该 ADD 是对旧旅行偏好记忆的直接修正，dependency 为 linked，scope 为 personal。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 207,
+          "ref": "N:000012"
+        },
+        {
+          "begin": 0,
+          "end": 91,
+          "ref": "N:000014"
+        }
+      ]
+    ],
+    "packet_index": 28,
+    "preflight_problems": [
+      "存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。"
+    ],
+    "row_key": "66703c0dfd3bf83cc4f5c1093551612f0d862107d09c8a979214c4f4015e813c",
+    "submission_index": 28,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "9e819774aae3a4ee91790170d784b539dbb463ceffe2848a520c70985d3b6dd0"
+  }
+]
