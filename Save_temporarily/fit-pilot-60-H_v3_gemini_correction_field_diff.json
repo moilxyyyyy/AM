@@ -1,0 +1,866 @@
+{
+  "batch_id": "fit-pilot-60-H",
+  "candidate_sha256": "8a57588473c64fb855e421c3f8eb6db926f18567d7bcdc234d6ce7100ae5e160",
+  "correction_return_sha256": "4f33702e0a9f5d8f1d47be05c674318c7d8a4ac5a879a1a03d6e055fe369b19f",
+  "human_signed": false,
+  "imported": false,
+  "inbox_written": false,
+  "n_correction_rows": 19,
+  "n_decision_or_reason_changes": 0,
+  "n_original_rows": 40,
+  "n_revised_rows": 19,
+  "n_unchanged_rows": 21,
+  "official_validator": "PASS",
+  "official_validator_rows": "40/40",
+  "original_sha256": "805b5e8aab7c48b3b45690c87b72b13581976f875d884008ee25752cbc5429f5",
+  "reviewer": "gemini_web",
+  "revised_row_keys": [
+    "f4d7a1940b8e64221e80fa81c0bf3606010779ae236955d34b62e6b765f73d7d",
+    "8eff718f1b09d8e10e814015f78cc0e12e6d5003ddccea7a71004c392423e69a",
+    "b527435d69291ea52415eee797d57fd2662ed32e4323fb5c558b3240e650bf19",
+    "daf8ab4c3502f2febbfae0167ccf9c730ab958ca6c86276c43fe519ebe8a0c0c",
+    "cc9e0af03af8dd5d2c7e52fd03414a91e55be2b25c2579b66e0ef49923d5bc69",
+    "c82bfe5398f0be47c1c56cc725877038ccacf6a012160504e868d3c1f29b8c8e",
+    "8100e6a47d0e7ab1d7c4e573f5b62e85735936e4b167f2905d5cd5ee4e34e7bf",
+    "e593552f6dfa29a0aced8fea6ff7aa6dea08c1f2d0825406c414d6bd4b0b93cd",
+    "483fee16dd24f030bf471c061041b3adc098f4c7169c829cd7ea577e4e744e0c",
+    "358458bf9da97a895a1d10ff93e90f4d0b96cf6f9c53d2497b5a52a8dc5d6318",
+    "79a99d9d50fc879570eeb785a5872b2e23670a6f5e6e1127b4257a06a4c57404",
+    "7f7201abf129a01d4c3972164d3e3cec30cf3fbfddbeb71b2afce8ef2a4db80e",
+    "c990090ef7bc9d56e987993840b4a6a14d18d5af048e8ce8602f5b995ae13535",
+    "d64c1ae6db8ed5661eb99d0a5ebda39135bcfd57b9aa4b01738842d3b7409592",
+    "2ca07fbedcfb33b5d7f8c331f094b437658270cfe62dbaece5c5893e8a8fe027",
+    "07dad25e861ddbc26624a668cc6383391b641784c2a423787c7675e34d5e7ec9",
+    "f093f49c34e7e8f118cc1fdaa0f5e8cc1e775d86eac24ce950084ac6bd071891",
+    "3c03129a71ba0742cd5500bb2b168c9747b2dc5ff6e7b4d10fe4bba1aeea5267",
+    "e8ead5ead9a37f3327c69b28a4a7a73ca5011ec5a76b4789876a974d9d9bb873"
+  ],
+  "rows": [
+    {
+      "action_id": "KEEP:0",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 211,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 6,
+                "end": 217,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "Prefers structured quiz content creation in specific bilingual (English/Arabic) or monolingual formats with numbered questions, multiple-choice answers, and clear answer labeling",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 7,
+      "reason_changed": false,
+      "row_key": "f4d7a1940b8e64221e80fa81c0bf3606010779ae236955d34b62e6b765f73d7d",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:1",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 211,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 14,
+                "end": 100,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 217,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 20,
+                "end": 106,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "Prefers quizzes in English-only short-answer format (no multiple-choice options), and does not require bilingual (English/Arabic) formatting or the “Answer: a)” style.",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 9,
+      "reason_changed": false,
+      "row_key": "8eff718f1b09d8e10e814015f78cc0e12e6d5003ddccea7a71004c392423e69a",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:1",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 98,
+                "ref": "N:000007"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 104,
+                "ref": "N:000007"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "Typically plays cricket in hot midday conditions (around 12–5) on a ground with little shade.",
+        "States_Experiences/Environment",
+        "long_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 15,
+      "reason_changed": false,
+      "row_key": "b527435d69291ea52415eee797d57fd2662ed32e4323fb5c558b3240e650bf19",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "REMOVE:1",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 68,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 6,
+                "end": 74,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "A male individual named Ji Weixiang, born at the Shen hour (3-5 p.m.) on the 24th day of the 1st lunar month in 2005, with birthplace in Rongchang District, Chongqing, China.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 17,
+      "reason_changed": false,
+      "row_key": "daf8ab4c3502f2febbfae0167ccf9c730ab958ca6c86276c43fe519ebe8a0c0c",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:0",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 68,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 74,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "The identity details for “Ji Weixiang” (born at the Shen hour on the 24th day of the 1st lunar month in 2005, birthplace Rongchang District, Chongqing) were provided as test/example information for fortune-telling and do not represent the user themself.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 18,
+      "reason_changed": false,
+      "row_key": "cc9e0af03af8dd5d2c7e52fd03414a91e55be2b25c2579b66e0ef49923d5bc69",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:1",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 24,
+                "ref": "N:000011"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 30,
+                "ref": "N:000011"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "The user indicates that Liu Zesong is gay and wants romance predictions framed accordingly (not assuming heterosexuality).",
+        "Social_Relationships/Partners",
+        "long_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 19,
+      "reason_changed": false,
+      "row_key": "c82bfe5398f0be47c1c56cc725877038ccacf6a012160504e868d3c1f29b8c8e",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "KEEP:0",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 22,
+                "end": 126,
+                "ref": "N:000011"
+              },
+              {
+                "begin": 9,
+                "end": 89,
+                "ref": "N:000013"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 28,
+                "end": 132,
+                "ref": "N:000011"
+              },
+              {
+                "begin": 15,
+                "end": 95,
+                "ref": "N:000013"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "The user enjoys role-playing and specifically favors the Sherlock Holmes universe, preferring to play the role of Dr. Watson.",
+        "Preferences/Entertainment",
+        null
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 21,
+      "reason_changed": false,
+      "row_key": "8100e6a47d0e7ab1d7c4e573f5b62e85735936e4b167f2905d5cd5ee4e34e7bf",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:0",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 22,
+                "end": 126,
+                "ref": "N:000011"
+              },
+              {
+                "begin": 9,
+                "end": 89,
+                "ref": "N:000013"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 28,
+                "end": 132,
+                "ref": "N:000011"
+              },
+              {
+                "begin": 15,
+                "end": 95,
+                "ref": "N:000013"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "Does not enjoy the current creative storytelling/role-playing detective game and prefers to stop rather than continue for fun.",
+        "Preferences/Entertainment",
+        "recent"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 23,
+      "reason_changed": false,
+      "row_key": "e593552f6dfa29a0aced8fea6ff7aa6dea08c1f2d0825406c414d6bd4b0b93cd",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:1",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 127,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 133,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "In the role-play, the letter J marking on the wooden dog is located under the collar line and appears aged.",
+        "Role-play/Details",
+        "recent"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 24,
+      "reason_changed": false,
+      "row_key": "483fee16dd24f030bf471c061041b3adc098f4c7169c829cd7ea577e4e744e0c",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "REMOVE:0",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 4,
+                "end": 91,
+                "ref": "N:000014"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 10,
+                "end": 97,
+                "ref": "N:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "User has a colleague named Vitaliy Nikolaevich (approximately 50 years old)",
+        "Social_Relationships/Colleagues",
+        null
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 25,
+      "reason_changed": false,
+      "row_key": "358458bf9da97a895a1d10ff93e90f4d0b96cf6f9c53d2497b5a52a8dc5d6318",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "KEEP:2",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 108,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 4,
+                "end": 91,
+                "ref": "N:000014"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 6,
+                "end": 114,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 10,
+                "end": 97,
+                "ref": "N:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "User does not attend parties with colleague Виталий.",
+        "Social_Relationships/Colleagues",
+        null
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 27,
+      "reason_changed": false,
+      "row_key": "79a99d9d50fc879570eeb785a5872b2e23670a6f5e6e1127b4257a06a4c57404",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:0",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 38,
+                "end": 100,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 4,
+                "end": 91,
+                "ref": "N:000014"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 38,
+                "end": 100,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 10,
+                "end": 97,
+                "ref": "N:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "User and Vitaliy mostly interact at the office, briefly between work tasks",
+        "Social_Relationships/Colleagues",
+        "long_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 28,
+      "reason_changed": false,
+      "row_key": "7f7201abf129a01d4c3972164d3e3cec30cf3fbfddbeb71b2afce8ef2a4db80e",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:1",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 4,
+                "end": 91,
+                "ref": "N:000014"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 10,
+                "end": 97,
+                "ref": "N:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "Vitaliy is not a colleague; he is a friend and does go to parties with the group",
+        "Social_Relationships/Colleagues",
+        "long_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 29,
+      "reason_changed": false,
+      "row_key": "c990090ef7bc9d56e987993840b4a6a14d18d5af048e8ce8602f5b995ae13535",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "REMOVE:0",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 243,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 6,
+                "end": 126,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 6,
+                "end": 249,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 12,
+                "end": 132,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "Prefers highly challenging (difficulty 10/10) roleplaying game scenarios with complex stat mechanics, age regression dynamics, and harsh spell failure consequences",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 30,
+      "reason_changed": false,
+      "row_key": "d64c1ae6db8ed5661eb99d0a5ebda39135bcfd57b9aa4b01738842d3b7409592",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:0",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 200,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 206,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "Prefers RPG turn-by-turn outputs to use a consistent, skimmable format with round headers, pre/post stats, and running totals/scoreboard.",
+        "Preferences/Communication",
+        "long_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 32,
+      "reason_changed": false,
+      "row_key": "2ca07fbedcfb33b5d7f8c331f094b437658270cfe62dbaece5c5893e8a8fe027",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:1",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 243,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 6,
+                "end": 126,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 249,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 12,
+                "end": 132,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "Does not consistently prefer hardest-mode (10/10) RPG scenarios; sometimes prefers a more relaxed difficulty (e.g., 4/10) with lenient partial-success rulings instead of harsh failure penalties, while still enjoying complex stat mechanics.",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 33,
+      "reason_changed": false,
+      "row_key": "07dad25e861ddbc26624a668cc6383391b641784c2a423787c7675e34d5e7ec9",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "KEEP:0",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 164,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 6,
+                "end": 170,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 6,
+                "end": 92,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "Curious about Polish legal procedures (rental lawsuits, court jurisdiction, payment order appeals)",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 35,
+      "reason_changed": false,
+      "row_key": "f093f49c34e7e8f118cc1fdaa0f5e8cc1e775d86eac24ce950084ac6bd071891",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:0",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 6,
+                "end": 125,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 164,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 125,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 6,
+                "end": 170,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "User received a postal notice (awizo) for a payment order and plans to pick it up at the post office the next day.",
+        "Personal/Logistics",
+        "short_term"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 39,
+      "reason_changed": false,
+      "row_key": "3c03129a71ba0742cd5500bb2b168c9747b2dc5ff6e7b4d10fe4bba1aeea5267",
+      "submitted_at_unchanged": true
+    },
+    {
+      "action_id": "ADD:1",
+      "changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 164,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 170,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 6,
+                "end": 92,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "decision_changed": false,
+      "item": [
+        "Legal questions about Polish rental lawsuits/court jurisdiction/payment order appeals were asked as a language exercise/test example, not as an actual or ongoing interest tied to the user’s real situation.",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "locked_fields_changed": [],
+      "original_nonempty_line": 40,
+      "reason_changed": false,
+      "row_key": "e8ead5ead9a37f3327c69b28a4a7a73ca5011ec5a76b4789876a974d9d9bb873",
+      "submitted_at_unchanged": true
+    }
+  ]
+}
