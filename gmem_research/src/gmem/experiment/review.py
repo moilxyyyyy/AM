@@ -801,6 +801,7 @@ def _chatgpt_zip_members(config: dict, outbox: Path, packet_bytes: bytes) -> dic
         "chatgpt_packet.jsonl": packet_bytes,
         "manifest.json": (outbox / "manifest.json").read_bytes(),
         "chatgpt_adjudication.md": (prompt_root / "chatgpt_adjudication.md").read_bytes(),
+        "submitted_at_raw_policy.md": (prompt_root / "submitted_at_raw_policy.md").read_bytes(),
     }
 
 

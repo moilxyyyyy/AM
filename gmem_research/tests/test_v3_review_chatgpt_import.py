@@ -86,6 +86,23 @@ def _prepare_packet(tmp_path, n_groups=10):
     }
 
 
+
+def test_chatgpt_round2_packet_includes_submitted_at_raw_policy(tmp_path):
+    fixture = _prepare_packet(tmp_path)
+    policy = PACKAGE / "review_prompts" / "submitted_at_raw_policy.md"
+    zip_path = fixture["outbox"] / "chatgpt.zip"
+    with zipfile.ZipFile(zip_path) as archive:
+        assert sorted(archive.namelist()) == sorted(
+            [
+                "chatgpt_packet.jsonl",
+                "manifest.json",
+                "chatgpt_adjudication.md",
+                "submitted_at_raw_policy.md",
+            ]
+        )
+        assert archive.read("submitted_at_raw_policy.md") == policy.read_bytes()
+
+
 def _stage_corrected_chatgpt(tmp_path, fixture, n_correction=1):
     packet = fixture["packet"]
     keys = [row["row_key"] for row in packet]
