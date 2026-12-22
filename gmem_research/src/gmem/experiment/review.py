@@ -665,16 +665,105 @@ def _verify_export_hashes(config: dict, outbox: Path, manifest: dict) -> None:
         raise ValueError("chatgpt queue hash mismatch")
 
 
-def _write_chatgpt_zip(config: dict, outbox: Path, inbox: Path) -> None:
+def _jsonl_text(rows: list[dict]) -> str:
+    return "".join(dumps(row) + "\n" for row in rows)
+
+
+def _packet_meta_payload(batch_id: str, packet_sha: str, n_rows: int) -> dict:
+    return {
+        "batch_id": batch_id,
+        "chatgpt_packet_sha256": packet_sha,
+        "n_rows": n_rows,
+        "review_protocol": REVIEW_PROTOCOL,
+    }
+
+
+def _packet_meta_text(payload: dict) -> str:
+    return json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+
+def _chatgpt_zip_members(config: dict, outbox: Path, packet_bytes: bytes) -> dict[str, bytes]:
     prompt_root = prompt_dir(config)
+    return {
+        "chatgpt_packet.jsonl": packet_bytes,
+        "manifest.json": (outbox / "manifest.json").read_bytes(),
+        "chatgpt_adjudication.md": (prompt_root / "chatgpt_adjudication.md").read_bytes(),
+    }
+
+
+def _write_chatgpt_zip(config: dict, outbox: Path, inbox: Path) -> None:
     _write_zip(
         outbox / "chatgpt.zip",
-        {
-            "chatgpt_packet.jsonl": (inbox / "chatgpt_packet.jsonl").read_bytes(),
-            "manifest.json": (outbox / "manifest.json").read_bytes(),
-            "chatgpt_adjudication.md": (prompt_root / "chatgpt_adjudication.md").read_bytes(),
-        },
+        _chatgpt_zip_members(config, outbox, (inbox / "chatgpt_packet.jsonl").read_bytes()),
     )
+
+
+def _ensure_chatgpt_packet(
+    config: dict,
+    outbox: Path,
+    inbox: Path,
+    batch_id: str,
+    packet_rows: list[dict],
+) -> str:
+    """Write ChatGPT packet artifacts once; later imports only verify existing bytes."""
+    packet_path = inbox / "chatgpt_packet.jsonl"
+    meta_path = inbox / "chatgpt_packet_meta.json"
+    zip_path = outbox / "chatgpt.zip"
+    expected_text = _jsonl_text(packet_rows)
+    expected_bytes = expected_text.encode("utf-8")
+    expected_sha = sha_text(expected_text)
+    artifacts_exist = packet_path.exists() or meta_path.exists() or zip_path.exists()
+    if artifacts_exist:
+        if not packet_path.is_file():
+            raise ValueError("existing ChatGPT packet artifacts are incomplete: packet missing")
+        if not meta_path.is_file():
+            raise ValueError("existing ChatGPT packet artifacts are incomplete: packet meta missing")
+        if not zip_path.is_file():
+            raise ValueError("existing ChatGPT packet artifacts are incomplete: chatgpt.zip missing")
+        actual_bytes = packet_path.read_bytes()
+        if actual_bytes != expected_bytes or sha_bytes(actual_bytes) != expected_sha:
+            raise ValueError("existing ChatGPT packet does not match the rebuilt packet")
+        expected_meta = _packet_meta_text(_packet_meta_payload(batch_id, expected_sha, len(packet_rows)))
+        if meta_path.read_text(encoding="utf-8") != expected_meta:
+            raise ValueError("existing ChatGPT packet meta does not match the rebuilt packet meta")
+        expected_members = _chatgpt_zip_members(config, outbox, expected_bytes)
+        with zipfile.ZipFile(zip_path) as archive:
+            if sorted(archive.namelist()) != sorted(expected_members):
+                raise ValueError("existing chatgpt.zip members do not match expected members")
+            for name, payload in expected_members.items():
+                if archive.read(name) != payload:
+                    raise ValueError(f"existing chatgpt.zip member {name} does not match expected content")
+        return expected_sha
+    packet_sha = _write_jsonl(packet_path, packet_rows)
+    write_json(meta_path, _packet_meta_payload(batch_id, packet_sha, len(packet_rows)))
+    _write_chatgpt_zip(config, outbox, inbox)
+    return packet_sha
+
+
+def _assert_chatgpt_packet_matches_queue(
+    packet_rows: list[dict],
+    queue_by_key: dict[str, dict],
+    double_keys: list[str],
+) -> dict[str, dict]:
+    packet_keys = [row.get("row_key") for row in packet_rows]
+    if packet_keys != list(double_keys):
+        raise ValueError("ChatGPT packet row_key order does not match the double-review lock")
+    packet_by_key: dict[str, dict] = {}
+    for row in packet_rows:
+        key = row.get("row_key")
+        if not isinstance(key, str) or not key:
+            raise ValueError("ChatGPT packet row is missing row_key")
+        if key in packet_by_key:
+            raise ValueError("ChatGPT packet has duplicate row_key")
+        queue_row = queue_by_key.get(key)
+        if queue_row is None:
+            raise ValueError("ChatGPT packet row_key is missing from the queue")
+        if row.get("visible_text") != queue_row.get("visible_text"):
+            raise ValueError("ChatGPT packet visible_text does not match the queue")
+        if row.get("visible_hash") != queue_row.get("visible_hash"):
+            raise ValueError("ChatGPT packet visible_hash does not match the queue")
+        packet_by_key[key] = row
+    return packet_by_key
 
 
 def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> dict:
@@ -729,18 +818,18 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
         return pending_receipt
     packet_rows = build_chatgpt_packet(queue_rows, gemini, grok, double_keys)
     _assert_packet_anonymous(packet_rows)
-    packet_sha = _write_jsonl(packet_path, packet_rows)
-    write_json(
-        inbox / "chatgpt_packet_meta.json",
-        {
-            "batch_id": batch_id,
-            "chatgpt_packet_sha256": packet_sha,
-            "n_rows": len(packet_rows),
-            "review_protocol": REVIEW_PROTOCOL,
-        },
-    )
-    _write_chatgpt_zip(config, outbox, inbox)
+    packet_sha = _ensure_chatgpt_packet(config, outbox, inbox, batch_id, packet_rows)
+    packet_by_key = _assert_chatgpt_packet_matches_queue(_load_jsonl(packet_path), queue_by_key, double_keys)
+    from gmem.experiment.review_correction_chatgpt import inbox_chatgpt_correction_extra
+
     if double_keys and not chatgpt_path.is_file():
+        inbox_chatgpt_correction_extra(
+            inbox,
+            manifest,
+            packet_by_key,
+            packet_sha,
+            chatgpt_imported=False,
+        )
         extra = {
             "reviewer_counts": {
                 "gemini_web": len(gemini),
@@ -766,7 +855,19 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
         _write_pending_ledger(private, batch_id, manifest, extra=pending_extra)
         return receipt
     chatgpt_rows = _load_jsonl(chatgpt_path) if chatgpt_path.is_file() else []
-    chatgpt = _index_submission(chatgpt_rows, set(double_keys), "chatgpt_web", manifest, queue_by_key, packet_sha)
+    chatgpt = _index_submission(chatgpt_rows, set(double_keys), "chatgpt_web", manifest, packet_by_key, packet_sha)
+    chatgpt_correction_extra = inbox_chatgpt_correction_extra(
+        inbox,
+        manifest,
+        packet_by_key,
+        packet_sha,
+        chatgpt_imported=bool(chatgpt_path.is_file()),
+    )
+    if chatgpt_correction_extra:
+        if sha_file(chatgpt_path) != chatgpt_correction_extra["chatgpt_merged_submission_sha256"]:
+            raise ValueError("inbox chatgpt.jsonl is not the audited merged submission")
+        if any(row.get("model_version") != "GPT-6" for row in chatgpt.values()):
+            raise ValueError("ChatGPT model_version does not match the verified GPT-6 submission")
     accepted = {}
     row_audit = {}
     counts = _empty_counts()
@@ -828,6 +929,7 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
         "arbitration_pending": 0,
     }
     extra.update(correction_extra)
+    extra.update(chatgpt_correction_extra)
     status = "IMPORTED" if len(accepted) == len(expected) else "PENDING"
     ledger = {
         "batch_id": batch_id,
@@ -860,6 +962,8 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
     }
     if correction_extra:
         ledger.update(correction_extra)
+    if chatgpt_correction_extra:
+        ledger.update(chatgpt_correction_extra)
     write_json(private / "imported" / f"{batch_id}.json", ledger)
     receipt = public_receipt(manifest, status, counts=counts, extra=extra)
     write_receipt(run_dir, receipt)
@@ -1066,5 +1170,161 @@ def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: 
         if meta.get("review_protocol") != REVIEW_PROTOCOL or meta.get("batch_id") != batch_id:
             result["reason"] = "packet_meta_mismatch"
             return result
+        try:
+            queue_rows = _load_jsonl(outbox / "queue.jsonl")
+            queue_by_key = {row["row_key"]: row for row in queue_rows}
+            expected_keys = list(manifest.get("ordered_row_keys") or [])
+            row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+            double_groups = set(manifest.get("double_review_groups") or [])
+            double_keys = [key for key in expected_keys if row_groups.get(key) in double_groups]
+            gemini = _index_submission(
+                _load_jsonl(inbox / "gemini.jsonl"),
+                set(expected_keys),
+                "gemini_web",
+                manifest,
+                queue_by_key,
+            )
+            grok = _index_submission(
+                _load_jsonl(inbox / "grok.jsonl"),
+                set(double_keys),
+                "grok_cursor_ask",
+                manifest,
+                queue_by_key,
+            )
+            rebuilt = build_chatgpt_packet(queue_rows, gemini, grok, double_keys)
+            if sha_text(_jsonl_text(rebuilt)) != actual_packet:
+                raise ValueError("ChatGPT packet does not match the rebuilt packet")
+            packet_by_key = _assert_chatgpt_packet_matches_queue(_load_jsonl(packet), queue_by_key, double_keys)
+            chatgpt_rows = _load_jsonl(inbox / "chatgpt.jsonl")
+            chatgpt = _index_submission(
+                chatgpt_rows,
+                set(double_keys),
+                "chatgpt_web",
+                manifest,
+                packet_by_key,
+                actual_packet,
+            )
+            if len(chatgpt) != n_double or len(chatgpt_rows) != n_double:
+                raise ValueError("ChatGPT imported row count mismatch")
+            if (receipt.get("reviewer_counts") or {}).get("chatgpt_web") != n_double:
+                raise ValueError("ChatGPT reviewer count mismatch")
+            if (ledger.get("reviewer_counts") or {}).get("chatgpt_web") != n_double:
+                raise ValueError("ChatGPT ledger reviewer count mismatch")
+            formal_prompt = (manifest.get("prompt_sha256") or {}).get("chatgpt_web")
+            if (receipt.get("prompt_sha256") or {}).get("chatgpt_web") != formal_prompt:
+                raise ValueError("ChatGPT formal prompt SHA mismatch")
+            if (ledger.get("prompt_sha256") or {}).get("chatgpt_web") != formal_prompt:
+                raise ValueError("ChatGPT formal prompt SHA mismatch")
+            from gmem.experiment.review_correction_chatgpt import (
+                CHATGPT_CORRECTION_RECEIPT_FIELDS,
+                chatgpt_correction_present,
+                inbox_chatgpt_correction_extra,
+            )
+
+            chatgpt_extra = inbox_chatgpt_correction_extra(
+                inbox,
+                manifest,
+                packet_by_key,
+                actual_packet,
+                chatgpt_imported=True,
+            )
+            claimed = bool(receipt.get("chatgpt_correction_applied")) or bool(ledger.get("chatgpt_correction_applied"))
+            materials_present = chatgpt_correction_present(inbox)
+            if bool(chatgpt_extra) != claimed or materials_present != claimed:
+                raise ValueError("ChatGPT correction audit presence mismatch")
+            if chatgpt_extra:
+                for field in CHATGPT_CORRECTION_RECEIPT_FIELDS:
+                    if receipt.get(field) != chatgpt_extra.get(field) or ledger.get(field) != chatgpt_extra.get(field):
+                        raise ValueError(f"ChatGPT correction {field} mismatch")
+                if (receipt.get("submission_sha256") or {}).get("chatgpt.jsonl") != chatgpt_extra["chatgpt_merged_submission_sha256"]:
+                    raise ValueError("receipt submission SHA is not the merged ChatGPT submission")
+                if (ledger.get("submission_sha256") or {}).get("chatgpt.jsonl") != chatgpt_extra["chatgpt_merged_submission_sha256"]:
+                    raise ValueError("ledger submission SHA is not the merged ChatGPT submission")
+                retained = list(chatgpt_extra.get("chatgpt_retained_row_keys") or [])
+                revised = list(chatgpt_extra.get("chatgpt_revised_row_keys") or [])
+                if set(revised) | set(retained) != set(double_keys) or set(revised) & set(retained):
+                    raise ValueError("ChatGPT revised and retained row_key sets are incomplete")
+                if any(row.get("model_version") != "GPT-6" for row in chatgpt.values()):
+                    raise ValueError("ChatGPT model_version does not match the verified GPT-6 submission")
+        except (ValueError, KeyError, json.JSONDecodeError) as exc:
+            result["reason"] = str(exc)
+            return result
     result.update({"ok": True, "accepted": accepted, "reason": "ok", "manifest": manifest})
     return result
+
+
+def preflight_chatgpt_round2_import(
+    config: dict,
+    run_name: str,
+    run_dir: Path,
+    batch_id: str,
+    *,
+    candidate_path: Path,
+    original_chatgpt: Path,
+    correction_return: Path,
+    merge_audit_root: Path,
+    correction_zip: Path,
+    correction_prompt: Path | None = None,
+) -> dict:
+    """Read-only ChatGPT Round 2 import compatibility check. Does not write inbox, receipt, or ledger."""
+    private = require_private_root(config, run_name, create=False)
+    inbox = private / "inbox" / batch_id
+    outbox = private / "outbox" / batch_id
+    manifest = json.loads((outbox / "manifest.json").read_text(encoding="utf-8"))
+    _verify_export_hashes(config, outbox, manifest)
+    queue_rows = _load_jsonl(outbox / "queue.jsonl")
+    queue_by_key = {row["row_key"]: row for row in queue_rows}
+    expected = list(manifest["ordered_row_keys"])
+    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+    double_groups = set(manifest.get("double_review_groups") or [])
+    double_keys = [key for key in expected if row_groups.get(key) in double_groups]
+    gemini = _index_submission(_load_jsonl(inbox / "gemini.jsonl"), set(expected), "gemini_web", manifest, queue_by_key)
+    grok = _index_submission(_load_jsonl(inbox / "grok.jsonl"), set(double_keys), "grok_cursor_ask", manifest, queue_by_key)
+    packet_rows = build_chatgpt_packet(queue_rows, gemini, grok, double_keys)
+    _assert_packet_anonymous(packet_rows)
+    packet_path = inbox / "chatgpt_packet.jsonl"
+    expected_text = _jsonl_text(packet_rows)
+    expected_sha = sha_text(expected_text)
+    if not packet_path.is_file():
+        raise ValueError("ChatGPT packet is missing")
+    if packet_path.read_bytes() != expected_text.encode("utf-8") or sha_file(packet_path) != expected_sha:
+        raise ValueError("existing ChatGPT packet does not match the rebuilt packet")
+    packet_by_key = _assert_chatgpt_packet_matches_queue(_load_jsonl(packet_path), queue_by_key, double_keys)
+    from gmem.experiment.review_correction_chatgpt import verify_chatgpt_correction_audit
+
+    prompt_sha = sha_file(correction_prompt) if correction_prompt is not None else None
+    audit = verify_chatgpt_correction_audit(
+        merge_audit_root,
+        manifest,
+        packet_by_key,
+        expected_sha,
+        original_chatgpt=original_chatgpt,
+        correction_return=correction_return,
+        correction_prompt_sha=prompt_sha,
+        merged_path=candidate_path,
+    )
+    if sha_file(correction_zip) != audit.get("correction_package_sha256"):
+        raise ValueError("ChatGPT correction package SHA mismatch")
+    candidate_rows = _load_jsonl(candidate_path)
+    indexed = _index_submission(candidate_rows, set(double_keys), "chatgpt_web", manifest, packet_by_key, expected_sha)
+    keys = [row["row_key"] for row in candidate_rows]
+    return {
+        "ok": True,
+        "batch_id": batch_id,
+        "n_gemini": len(gemini),
+        "n_grok": len(grok),
+        "n_chatgpt": len(indexed),
+        "n_revised": len(audit.get("revised_row_keys") or []),
+        "n_retained": len(audit.get("retained_row_keys") or []),
+        "duplicate_row_key": len(keys) - len(set(keys)),
+        "missing_row_key": len(set(double_keys) - set(keys)),
+        "packet_sha256": expected_sha,
+        "formal_prompt_sha256": (manifest.get("prompt_sha256") or {}).get("chatgpt_web"),
+        "candidate_sha256": sha_file(candidate_path),
+        "original_submission_sha256": audit.get("original_submission_sha256"),
+        "correction_return_sha256": audit.get("correction_return_sha256"),
+        "correction_prompt_sha256": audit.get("correction_prompt_sha256"),
+        "correction_package_sha256": audit.get("correction_package_sha256"),
+        "chatgpt_jsonl_present": (inbox / "chatgpt.jsonl").is_file(),
+        "run_dir": str(Path(run_dir)),
+    }
