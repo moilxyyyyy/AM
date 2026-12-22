@@ -4,7 +4,7 @@ Gemini/Grok dual-correction merge stays in review_correction.py. This module
 does not fabricate a Gemini correction package, write inbox files, import a
 batch, or change receipts, ledgers, or G0. Original Gemini and Grok
 submissions stay unchanged. Merged Grok candidate files are written only to a
-separate output directory.
+separate output directory. Inbox verification reads staged copies only.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import platform
 import sys
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from gmem.config import package_root
 from gmem.experiment.review import (
     REVIEW_PROTOCOL,
     _index_submission,
+    sha_bytes,
     sha_file,
 )
 from gmem.experiment.review_correction import (
@@ -35,6 +37,23 @@ MECHANISM_VERSION = "grok-only-round1-correction-merge-v1"
 AUDIT_FILENAME = "merge_audit.json"
 MANIFEST_FILENAME = "merge_manifest.json"
 PLACEHOLDER_SUBMITTED_AT = "由操作者按真实提交时间填写的 ISO-8601 UTC"
+INBOX_CORRECTION_DIRNAME = "grok_correction"
+INBOX_ORIGINAL_FILENAME = "original_submission.jsonl"
+INBOX_CORRECTION_RETURN_FILENAME = "correction_return.jsonl"
+INBOX_PACKAGE_ZIP_FILENAME = "correction_package.zip"
+INBOX_CORRECTION_PROMPT_MEMBER = "grok_span_correction.md"
+GROK_ONLY_CORRECTION_RECEIPT_FIELDS = (
+    "grok_only_correction_applied",
+    "grok_only_original_submission_sha256",
+    "grok_only_correction_return_sha256",
+    "grok_only_correction_prompt_sha256",
+    "grok_only_correction_package_sha256",
+    "grok_only_merged_submission_sha256",
+    "grok_only_merge_audit_sha256",
+    "grok_only_merge_manifest_sha256",
+    "grok_only_revised_row_keys",
+    "grok_only_retained_row_keys",
+)
 
 
 def candidate_filename(batch_id: str) -> str:
@@ -650,3 +669,143 @@ def verify_grok_only_correction_audit(
     if audit.get("merged_candidate_sha256") == audit.get("original_submission_sha256", {}).get("grok.jsonl"):
         raise ValueError("merged submission must not be recorded as the unrevised original")
     return audit
+
+
+def grok_only_correction_dir(inbox: Path) -> Path:
+    return Path(inbox) / INBOX_CORRECTION_DIRNAME
+
+
+def grok_only_correction_present(inbox: Path) -> bool:
+    return grok_only_correction_dir(inbox).exists()
+
+
+def dual_correction_present(inbox: Path) -> bool:
+    inbox = Path(inbox)
+    return (inbox / "correction_audit.json").is_file() or (inbox / "corrections").exists()
+
+
+def _zip_member_sha(zip_path: Path, member: str) -> str:
+    with zipfile.ZipFile(zip_path) as archive:
+        try:
+            payload = archive.read(member)
+        except KeyError as exc:
+            raise ValueError(f"Grok correction package is missing {member}") from exc
+    return sha_bytes(payload)
+
+
+def _require_grok_only_correction_materials(inbox: Path) -> dict[str, Path]:
+    inbox = Path(inbox)
+    root = grok_only_correction_dir(inbox)
+    paths = {
+        "audit": root / AUDIT_FILENAME,
+        "manifest": root / MANIFEST_FILENAME,
+        "original": root / INBOX_ORIGINAL_FILENAME,
+        "correction_return": root / INBOX_CORRECTION_RETURN_FILENAME,
+        "package_zip": root / INBOX_PACKAGE_ZIP_FILENAME,
+    }
+    missing = [name for name, path in paths.items() if not path.is_file()]
+    if missing:
+        raise ValueError("Grok-only correction audit materials are missing: " + ",".join(missing))
+    return paths
+
+
+def verify_inbox_grok_only_correction_materials(inbox: Path, manifest: dict) -> dict:
+    """Verify staged Grok-only correction copies without requiring chatgpt.jsonl."""
+    if dual_correction_present(inbox):
+        raise ValueError("Grok-only correction must not be combined with Gemini/Grok dual correction")
+    paths = _require_grok_only_correction_materials(inbox)
+    audit = json.loads(paths["audit"].read_text(encoding="utf-8"))
+    recorded_manifest = json.loads(paths["manifest"].read_text(encoding="utf-8"))
+    if sha_file(paths["original"]) != audit.get("original_submission_sha256", {}).get("grok.jsonl"):
+        raise ValueError("original Grok submission SHA mismatch")
+    if sha_file(paths["correction_return"]) != audit.get("correction_return_sha256"):
+        raise ValueError("Grok correction return SHA mismatch")
+    if sha_file(paths["package_zip"]) != audit.get("correction_package_sha256"):
+        raise ValueError("Grok correction package SHA mismatch")
+    prompt_sha = _zip_member_sha(paths["package_zip"], INBOX_CORRECTION_PROMPT_MEMBER)
+    if prompt_sha != audit.get("correction_prompt_sha256"):
+        raise ValueError("Grok correction audit correction prompt SHA mismatch")
+    if audit.get("formal_prompt_sha256") != (manifest.get("prompt_sha256") or {}).get(GROK_REVIEWER):
+        raise ValueError("Grok correction audit formal prompt SHA mismatch")
+    if audit.get("correction_prompt_sha256") == audit.get("formal_prompt_sha256"):
+        raise ValueError("correction prompt SHA must not be recorded as the formal prompt SHA")
+    if recorded_manifest.get("output_sha256", {}).get(AUDIT_FILENAME) != sha_file(paths["audit"]):
+        raise ValueError("merge manifest audit SHA mismatch")
+    if recorded_manifest.get("input_sha256", {}).get("package_zip") != sha_file(paths["package_zip"]):
+        raise ValueError("merge manifest package ZIP SHA mismatch")
+    if recorded_manifest.get("input_sha256", {}).get("correction_prompt") != prompt_sha:
+        raise ValueError("merge manifest correction prompt SHA mismatch")
+    return audit
+
+
+def verify_inbox_grok_only_correction(
+    inbox: Path,
+    manifest: dict,
+    grok_queue_by_key: dict[str, dict],
+    gemini_queue_by_key: dict[str, dict],
+) -> dict:
+    """Re-verify the Grok-only Round 1 chain from inbox copies only."""
+    inbox = Path(inbox)
+    paths = _require_grok_only_correction_materials(inbox)
+    gemini_path = inbox / "gemini.jsonl"
+    grok_path = inbox / "grok.jsonl"
+    if not gemini_path.is_file():
+        raise ValueError("gemini.jsonl is missing")
+    if not grok_path.is_file():
+        raise ValueError("grok.jsonl is missing")
+    materials = verify_inbox_grok_only_correction_materials(inbox, manifest)
+    prompt_sha = materials.get("correction_prompt_sha256")
+    audit = verify_grok_only_correction_audit(
+        grok_only_correction_dir(inbox),
+        manifest,
+        grok_queue_by_key,
+        original_grok=paths["original"],
+        correction_return=paths["correction_return"],
+        original_gemini=gemini_path,
+        gemini_queue_by_key=gemini_queue_by_key,
+        correction_prompt_sha=prompt_sha,
+        merged_path=grok_path,
+    )
+    if sha_file(grok_path) != audit.get("merged_candidate_sha256"):
+        raise ValueError("inbox grok.jsonl is not the audited merged submission")
+    if sha_file(gemini_path) != audit.get("original_submission_sha256", {}).get("gemini.jsonl"):
+        raise ValueError("inbox gemini.jsonl is not the original Gemini submission")
+    if sha_file(paths["package_zip"]) != audit.get("correction_package_sha256"):
+        raise ValueError("Grok correction package SHA mismatch")
+    return audit
+
+
+def inbox_grok_only_correction_extra(
+    inbox: Path,
+    manifest: dict,
+    grok_queue: Path,
+    gemini_queue: Path,
+) -> dict:
+    """Return Grok-only correction receipt fields when staged materials are present."""
+    inbox = Path(inbox)
+    if not grok_only_correction_present(inbox):
+        if dual_correction_present(inbox):
+            return {}
+        return {}
+    if dual_correction_present(inbox):
+        raise ValueError("Grok-only correction must not be identified as Gemini/Grok dual correction")
+    grok_queue_by_key = {row["row_key"]: row for row in _load_jsonl_dicts(grok_queue)}
+    gemini_queue_by_key = {row["row_key"]: row for row in _load_jsonl_dicts(gemini_queue)}
+    audit = verify_inbox_grok_only_correction(inbox, manifest, grok_queue_by_key, gemini_queue_by_key)
+    root = grok_only_correction_dir(inbox)
+    return {
+        "grok_only_correction_applied": True,
+        "grok_only_original_submission_sha256": dict(audit["original_submission_sha256"]),
+        "grok_only_correction_return_sha256": audit["correction_return_sha256"],
+        "grok_only_correction_prompt_sha256": audit["correction_prompt_sha256"],
+        "grok_only_correction_package_sha256": audit["correction_package_sha256"],
+        "grok_only_merged_submission_sha256": audit["merged_candidate_sha256"],
+        "grok_only_merge_audit_sha256": sha_file(root / AUDIT_FILENAME),
+        "grok_only_merge_manifest_sha256": sha_file(root / MANIFEST_FILENAME),
+        "grok_only_revised_row_keys": list(audit["revised_row_keys"]),
+        "grok_only_retained_row_keys": list(audit["retained_row_keys"]),
+    }
+
+
+def _load_jsonl_dicts(path: Path) -> list[dict]:
+    return [row for _line, row in _load_jsonl_lines(path)]

@@ -799,7 +799,14 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
     packet_path = inbox / "chatgpt_packet.jsonl"
     pending_receipt = public_receipt(manifest, "PENDING")
     from gmem.experiment.review_correction import inbox_correction_extra
+    from gmem.experiment.review_correction_grok import (
+        dual_correction_present,
+        grok_only_correction_present,
+        inbox_grok_only_correction_extra,
+    )
 
+    if grok_only_correction_present(inbox) and dual_correction_present(inbox):
+        raise ValueError("Grok-only correction must not be combined with Gemini/Grok dual correction")
     correction_extra = inbox_correction_extra(
         inbox,
         manifest,
@@ -816,6 +823,19 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
         write_receipt(run_dir, pending_receipt)
         _write_pending_ledger(private, batch_id, manifest)
         return pending_receipt
+    grok_only_extra = inbox_grok_only_correction_extra(
+        inbox,
+        manifest,
+        outbox / "grok_queue.jsonl",
+        outbox / "gemini_queue.jsonl",
+    )
+    if grok_only_extra:
+        if sha_file(grok_path) != grok_only_extra["grok_only_merged_submission_sha256"]:
+            raise ValueError("inbox grok.jsonl is not the audited merged submission")
+        if sha_file(gemini_path) != grok_only_extra["grok_only_original_submission_sha256"]["gemini.jsonl"]:
+            raise ValueError("inbox gemini.jsonl is not the original Gemini submission")
+        if correction_extra:
+            raise ValueError("Grok-only correction must not be identified as Gemini/Grok dual correction")
     packet_rows = build_chatgpt_packet(queue_rows, gemini, grok, double_keys)
     _assert_packet_anonymous(packet_rows)
     packet_sha = _ensure_chatgpt_packet(config, outbox, inbox, batch_id, packet_rows)
@@ -848,10 +868,12 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
             "arbitration_pending": len(double_keys),
         }
         extra.update(correction_extra)
+        extra.update(grok_only_extra)
         receipt = public_receipt(manifest, "PENDING", extra=extra)
         write_receipt(run_dir, receipt)
         pending_extra = {"chatgpt_packet_sha256": packet_sha}
         pending_extra.update(correction_extra)
+        pending_extra.update(grok_only_extra)
         _write_pending_ledger(private, batch_id, manifest, extra=pending_extra)
         return receipt
     chatgpt_rows = _load_jsonl(chatgpt_path) if chatgpt_path.is_file() else []
@@ -929,6 +951,7 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
         "arbitration_pending": 0,
     }
     extra.update(correction_extra)
+    extra.update(grok_only_extra)
     extra.update(chatgpt_correction_extra)
     status = "IMPORTED" if len(accepted) == len(expected) else "PENDING"
     ledger = {
@@ -962,6 +985,8 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
     }
     if correction_extra:
         ledger.update(correction_extra)
+    if grok_only_extra:
+        ledger.update(grok_only_extra)
     if chatgpt_correction_extra:
         ledger.update(chatgpt_correction_extra)
     write_json(private / "imported" / f"{batch_id}.json", ledger)
@@ -1136,6 +1161,43 @@ def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: 
                 raise ValueError("receipt submission SHA is not the merged gemini submission")
             if n_double > 0 and receipt.get("submission_sha256", {}).get("grok.jsonl") != correction_extra["merged_submission_sha256"]["grok.jsonl"]:
                 raise ValueError("receipt submission SHA is not the merged grok submission")
+        from gmem.experiment.review_correction_grok import (
+            GROK_ONLY_CORRECTION_RECEIPT_FIELDS,
+            dual_correction_present,
+            grok_only_correction_present,
+            inbox_grok_only_correction_extra,
+        )
+
+        if grok_only_correction_present(inbox) and dual_correction_present(inbox):
+            raise ValueError("Grok-only correction must not be combined with Gemini/Grok dual correction")
+        grok_only_extra = inbox_grok_only_correction_extra(
+            inbox,
+            manifest,
+            outbox / "grok_queue.jsonl",
+            outbox / "gemini_queue.jsonl",
+        )
+        claimed_grok_only = bool(receipt.get("grok_only_correction_applied")) or bool(ledger.get("grok_only_correction_applied"))
+        materials_grok_only = grok_only_correction_present(inbox)
+        if bool(grok_only_extra) != claimed_grok_only or materials_grok_only != claimed_grok_only:
+            raise ValueError("Grok-only correction audit presence mismatch")
+        if grok_only_extra:
+            if correction_extra:
+                raise ValueError("Grok-only correction must not be identified as Gemini/Grok dual correction")
+            for field in GROK_ONLY_CORRECTION_RECEIPT_FIELDS:
+                if receipt.get(field) != grok_only_extra.get(field) or ledger.get(field) != grok_only_extra.get(field):
+                    raise ValueError(f"Grok-only correction {field} mismatch")
+            if (receipt.get("submission_sha256") or {}).get("grok.jsonl") != grok_only_extra["grok_only_merged_submission_sha256"]:
+                raise ValueError("receipt submission SHA is not the merged Grok submission")
+            if (ledger.get("submission_sha256") or {}).get("grok.jsonl") != grok_only_extra["grok_only_merged_submission_sha256"]:
+                raise ValueError("ledger submission SHA is not the merged Grok submission")
+            if (receipt.get("submission_sha256") or {}).get("gemini.jsonl") != grok_only_extra["grok_only_original_submission_sha256"]["gemini.jsonl"]:
+                raise ValueError("receipt submission SHA is not the original Gemini submission")
+            if (ledger.get("submission_sha256") or {}).get("gemini.jsonl") != grok_only_extra["grok_only_original_submission_sha256"]["gemini.jsonl"]:
+                raise ValueError("ledger submission SHA is not the original Gemini submission")
+            revised = list(grok_only_extra.get("grok_only_revised_row_keys") or [])
+            retained = list(grok_only_extra.get("grok_only_retained_row_keys") or [])
+            if set(revised) & set(retained):
+                raise ValueError("Grok-only revised and retained row_key sets overlap")
     except ValueError as exc:
         result["reason"] = str(exc)
         return result
@@ -1326,5 +1388,111 @@ def preflight_chatgpt_round2_import(
         "correction_prompt_sha256": audit.get("correction_prompt_sha256"),
         "correction_package_sha256": audit.get("correction_package_sha256"),
         "chatgpt_jsonl_present": (inbox / "chatgpt.jsonl").is_file(),
+        "run_dir": str(Path(run_dir)),
+    }
+
+
+def preflight_grok_only_import(
+    config: dict,
+    run_name: str,
+    run_dir: Path,
+    batch_id: str,
+    *,
+    original_gemini: Path,
+    original_grok: Path,
+    correction_return: Path,
+    candidate_path: Path,
+    merge_audit_root: Path,
+    correction_zip: Path,
+    correction_prompt: Path,
+    package_manifest: Path,
+) -> dict:
+    """Read-only Grok-only Round 1 import compatibility check. Does not write inbox, receipt, ledger, or packet."""
+    private = require_private_root(config, run_name, create=False)
+    inbox = private / "inbox" / batch_id
+    outbox = private / "outbox" / batch_id
+    manifest = json.loads((outbox / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("review_protocol") != REVIEW_PROTOCOL:
+        raise ValueError("old or unknown review protocol cannot be imported")
+    _verify_export_hashes(config, outbox, manifest)
+    gemini_queue = outbox / "gemini_queue.jsonl"
+    grok_queue = outbox / "grok_queue.jsonl"
+    gemini_queue_by_key = {row["row_key"]: row for row in _load_jsonl(gemini_queue)}
+    grok_queue_by_key = {row["row_key"]: row for row in _load_jsonl(grok_queue)}
+    expected = list(manifest["ordered_row_keys"])
+    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+    double_groups = set(manifest.get("double_review_groups") or [])
+    double_keys = [key for key in expected if row_groups.get(key) in double_groups]
+    from gmem.experiment.review_correction_grok import (
+        inspect_grok_only_correction_package,
+        verify_grok_only_correction_audit,
+    )
+
+    inspection = inspect_grok_only_correction_package(
+        original_grok=original_grok,
+        original_gemini=original_gemini,
+        correction_return=correction_return,
+        package_manifest=package_manifest,
+        correction_prompt=correction_prompt,
+        package_zip=correction_zip,
+        batch_manifest=outbox / "manifest.json",
+        grok_queue=grok_queue,
+        gemini_queue=gemini_queue,
+        formal_prompt=prompt_dir(config) / "grok_secondary.md",
+    )
+    if not inspection["ok"]:
+        raise ValueError("Grok-only correction package inspection failed: " + "; ".join(inspection["reasons"]))
+    prompt_sha = sha_file(correction_prompt)
+    audit = verify_grok_only_correction_audit(
+        merge_audit_root,
+        manifest,
+        grok_queue_by_key,
+        original_grok=original_grok,
+        correction_return=correction_return,
+        original_gemini=original_gemini,
+        gemini_queue_by_key=gemini_queue_by_key,
+        correction_prompt_sha=prompt_sha,
+        merged_path=candidate_path,
+    )
+    if sha_file(correction_zip) != audit.get("correction_package_sha256"):
+        raise ValueError("Grok correction package SHA mismatch")
+    gemini_rows = _load_jsonl(original_gemini)
+    grok_rows = _load_jsonl(candidate_path)
+    gemini = _index_submission(gemini_rows, set(expected), "gemini_web", manifest, gemini_queue_by_key)
+    grok = _index_submission(grok_rows, set(double_keys), "grok_cursor_ask", manifest, grok_queue_by_key)
+    grok_keys = [row["row_key"] for row in grok_rows]
+    gemini_keys = [row["row_key"] for row in gemini_rows]
+    return {
+        "ok": True,
+        "batch_id": batch_id,
+        "n_gemini": len(gemini),
+        "n_grok": len(grok),
+        "n_revised": len(audit.get("revised_row_keys") or []),
+        "n_retained": len(audit.get("retained_row_keys") or []),
+        "n_chatgpt": 0,
+        "duplicate_row_key": (len(gemini_keys) - len(set(gemini_keys))) + (len(grok_keys) - len(set(grok_keys))),
+        "missing_row_key": len(set(expected) - set(gemini_keys)) + len(set(double_keys) - set(grok_keys)),
+        "formal_prompt_sha256": {
+            "gemini_web": (manifest.get("prompt_sha256") or {}).get("gemini_web"),
+            "grok_cursor_ask": (manifest.get("prompt_sha256") or {}).get("grok_cursor_ask"),
+        },
+        "queue_sha256": {
+            "gemini_web": sha_file(gemini_queue),
+            "grok_cursor_ask": sha_file(grok_queue),
+        },
+        "candidate_sha256": sha_file(candidate_path),
+        "original_submission_sha256": audit.get("original_submission_sha256"),
+        "correction_return_sha256": audit.get("correction_return_sha256"),
+        "correction_prompt_sha256": audit.get("correction_prompt_sha256"),
+        "correction_package_sha256": audit.get("correction_package_sha256"),
+        "merge_audit_sha256": sha_file(Path(merge_audit_root) / "merge_audit.json"),
+        "merge_manifest_sha256": sha_file(Path(merge_audit_root) / "merge_manifest.json"),
+        "submitted_at_preserved": all(
+            merged.get("submitted_at") == original.get("submitted_at")
+            for original, merged in zip(_load_jsonl(original_grok), grok_rows)
+        ),
+        "chatgpt_packet_present": (inbox / "chatgpt_packet.jsonl").is_file(),
+        "inbox_gemini_present": (inbox / "gemini.jsonl").is_file(),
+        "inbox_grok_present": (inbox / "grok.jsonl").is_file(),
         "run_dir": str(Path(run_dir)),
     }

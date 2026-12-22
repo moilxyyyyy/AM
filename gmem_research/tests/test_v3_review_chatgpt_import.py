@@ -23,10 +23,6 @@ from test_v3_review import _config, _decision, _export_n, _fill_hashes, _project
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = Path(__file__).resolve().parents[1]
-PRIVATE = ROOT / "private_reviews" / "v3_pilot42_reaudit_grok01"
-RUN_DIR = PACKAGE / "runs" / "v3_pilot42_reaudit_grok01"
-CHATGPT_CORR = PRIVATE / "corrections" / "inner-dev-H" / "chatgpt"
-CANDIDATE = CHATGPT_CORR / "merged_candidate" / CANDIDATE_FILENAME
 
 
 def _load(path: Path) -> list[dict]:
@@ -481,62 +477,43 @@ def test_pending_chatgpt_correction_materials_do_not_fake_completed_trace(tmp_pa
     assert "chatgpt_correction_applied" not in ledger
 
 
-@pytest.mark.skipif(not CANDIDATE.is_file(), reason="inner-dev-H ChatGPT candidate is absent")
-def test_real_inner_dev_h_chatgpt_round2_preflight_is_read_only():
-    config = {
-        "paths": {
-            "project_root": str(ROOT),
-            "private_reviews_root": str(ROOT / "private_reviews"),
-            "package_root": str(PACKAGE),
-        },
-        "review": {"protocol": "gmem-ai-gemini-grok-chatgpt-v2", "mode": "ai_gemini_grok_cursor_chatgpt_ensemble", "allow_model_api": False},
+def test_chatgpt_round2_preflight_is_read_only_on_isolated_fixture(tmp_path):
+    fixture = _prepare_packet(tmp_path)
+    staged = _stage_corrected_chatgpt(tmp_path, fixture)
+    (staged["inbox"] / "chatgpt.jsonl").unlink()
+    receipt = staged["run_dir"] / "review_receipts" / "batch-N.json"
+    before = {
+        staged["original"]: staged["original"].read_bytes(),
+        staged["correction_return"]: staged["correction_return"].read_bytes(),
+        staged["candidate"]: staged["candidate"].read_bytes(),
+        staged["inbox"] / "chatgpt_packet.jsonl": (staged["inbox"] / "chatgpt_packet.jsonl").read_bytes(),
+        receipt: receipt.read_bytes(),
     }
-    protected = {
-        ROOT / "chatgpt_inner-dev-H_returned.jsonl": "e6046b98d35539e0bc2ee07f47b431b4670557ac9301e35f88f137ee39528d4a",
-        CHATGPT_CORR / "returned" / "chatgpt_correction.jsonl": "98b8cb6365ff116987d1ed6803937bd49686a58c48c370adc339b83a0f324db4",
-        CANDIDATE: "7a260ccf9363745c60ffd29ff7a80b6e6fee05723b6e3d6b0e9f176a480fde0c",
-        PACKAGE / "review_prompts" / "chatgpt_adjudication.md": "cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992",
-        CHATGPT_CORR / "chatgpt_correction.md": "ccf6d153ae911853cc1339f2afba005a1ae2ccc6fb2c7f8bdd0ff94a48de8d72",
-        PRIVATE / "inbox" / "inner-dev-H" / "chatgpt_packet.jsonl": "94447f9a9c16bdab491a5f308f5f08f6bd3c9ac189875969601e6d77e02bc102",
-        CHATGPT_CORR / "chatgpt_correction.zip": "fa33dcf5e4ff659ab009e3a69788fd277e45b81488f5f7e5897beceaf17170e6",
-        CHATGPT_CORR / "merged_candidate" / "merge_audit.json": "b78885d722eff20629c7a08f2693594086f6dd5e31c4b45aaec9f76c3f4bbde2",
-        CHATGPT_CORR / "merged_candidate" / "merge_manifest.json": "61a9c55ba56d7e064762f9bd54f5bd628460bec6d8c7f99d219ddf59629c0ccb",
-        RUN_DIR / "review_receipts" / "inner-dev-H.json": "ea6f1138fa05cf07e5721397efef52fe6efbe37cc1ddd0d67bf086600ca80197",
-        PRIVATE / "imported" / "inner-dev-H.json": "be3777ae5195ce575f63af7fe4d4f03b6c80e183cce2b8eb982c5ad323f6c1a6",
-        RUN_DIR / "decisions" / "G0.json": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f",
-    }
-    before = {path: path.read_bytes() for path in protected}
     report = preflight_chatgpt_round2_import(
-        config,
-        "v3_pilot42_reaudit_grok01",
-        RUN_DIR,
-        "inner-dev-H",
-        candidate_path=CANDIDATE,
-        original_chatgpt=ROOT / "chatgpt_inner-dev-H_returned.jsonl",
-        correction_return=CHATGPT_CORR / "returned" / "chatgpt_correction.jsonl",
-        merge_audit_root=CHATGPT_CORR / "merged_candidate",
-        correction_zip=CHATGPT_CORR / "chatgpt_correction.zip",
-        correction_prompt=CHATGPT_CORR / "chatgpt_correction.md",
+        staged["config"],
+        "reaudit",
+        staged["run_dir"],
+        "batch-N",
+        candidate_path=staged["candidate"],
+        original_chatgpt=staged["original"],
+        correction_return=staged["correction_return"],
+        merge_audit_root=staged["merge_root"],
+        correction_zip=staged["package_zip"],
+        correction_prompt=staged["correction_prompt"],
     )
     assert report["ok"] is True
-    assert report["n_gemini"] == 266
-    assert report["n_grok"] == 39
-    assert report["n_chatgpt"] == 39
-    assert report["n_revised"] == 15
-    assert report["n_retained"] == 24
+    assert report["n_chatgpt"] == len(staged["keys"])
+    assert report["n_revised"] == len(staged["correction_keys"])
+    assert report["n_retained"] == len(staged["keys"]) - len(staged["correction_keys"])
     assert report["duplicate_row_key"] == 0
     assert report["missing_row_key"] == 0
     assert report["chatgpt_jsonl_present"] is False
-    checked = verify_imported_batch(config, PRIVATE, RUN_DIR, "inner-dev-H")
+    checked = verify_imported_batch(staged["config"], staged["private"], staged["run_dir"], "batch-N")
     assert checked["ok"] is False
     assert checked["reason"] == "pending"
-    for path, digest in protected.items():
-        assert sha_file(path) == digest
-        assert path.read_bytes() == before[path]
-    receipt = json.loads((RUN_DIR / "review_receipts" / "inner-dev-H.json").read_text(encoding="utf-8"))
-    assert receipt["status"] == "PENDING"
-    assert receipt["reviewer_counts"]["chatgpt_web"] == 0
-    g0 = json.loads((RUN_DIR / "decisions" / "G0.json").read_text(encoding="utf-8"))
-    assert g0["status"] == "HOLD"
-    assert g0["measured"]["review_complete"] is False
-    assert not (PRIVATE / "inbox" / "inner-dev-H" / "chatgpt.jsonl").exists()
+    for path, payload in before.items():
+        assert path.read_bytes() == payload
+    pending = json.loads(receipt.read_text(encoding="utf-8"))
+    assert pending["status"] == "PENDING"
+    assert pending["reviewer_counts"]["chatgpt_web"] == 0
+    assert not (staged["inbox"] / "chatgpt.jsonl").exists()
