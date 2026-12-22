@@ -1,0 +1,2957 @@
+{
+  "correction_return_sha256": "f8ab9cf5fbdaedcb16631adc0c1fec700ea1492c9e8ea30e217e4ae07c28ba6b",
+  "original_submission_sha256": "2a7381bb7fcc2528f279262c6a36aba48ace39f718406700df5e709f16013d91",
+  "n_correction_rows": 34,
+  "n_decision_changed": 5,
+  "n_reason_changed": 6,
+  "n_scope_changed": 5,
+  "n_dependency_changed": 1,
+  "n_support_paths_changed": 27,
+  "n_queue_sha256_changed": 12,
+  "n_row_key_changed": 1,
+  "rows": [
+    {
+      "correction_index": 1,
+      "original_line": 3,
+      "packet_row_key": "49c1aa9fd356d30cb31276ecd3a6a6d64ee73cad89f2228ed45910ec7468d801",
+      "original_returned_row_key": "49c1aa9fd356d30cb31276ecd3a6a6d64ee73cad89f2228ed45910ec7468d801",
+      "action_id": "ADD:0",
+      "item": [
+        "Not specifically attached to the 'earn coins to unlock travel modes' mechanic; open to other travel-constraint approaches.",
+        "Preferences/Entertainment",
+        "unknown"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000010",
+                "begin": 160,
+                "end": 290
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000010",
+                "begin": 160,
+                "end": 284
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000010，用户明确表示不再依附金币解锁机制，并倾向采用真实旅行限制及路线规划，足以支持新偏好。A/B均为YES。A引用后半段，能支持不依附该机制及替代方向；B引用范围较宽，同样包含有效证据。两组ref及区间均真实。B的personal scope不符合具体Minecraft项目语境，最终采用project。已独立复核，证据成立。",
+          "revised": "独立阅读N:000010及本行item后，用户明确说自己并不执着于“金币解锁旅行方式”机制，更倾向真实旅行约束而非金币商店，直接支持“不特别偏爱该机制、愿意考虑其他旅行约束方案”。A/B均判YES，二者N:000010引用区间都真实有效且覆盖核心意思；A的project scope符合Minecraft挑战视频设计语境，B的personal scope过宽。原ChatGPT回传区间越过正文末端；本次按原文重新定位为160–284。最终YES/direct，dependency为linked，因为这是对既有金币机制偏好的项目内修正。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000010",
+              "begin": 160,
+              "end": 290
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000010",
+              "begin": 160,
+              "end": 284
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000010及本行item后，用户明确说自己并不执着于“金币解锁旅行方式”机制，更倾向真实旅行约束而非金币商店，直接支持“不特别偏爱该机制、愿意考虑其他旅行约束方案”。A/B均判YES，二者N:000010引用区间都真实有效且覆盖核心意思；A的project scope符合Minecraft挑战视频设计语境，B的personal scope过宽。原ChatGPT回传区间越过正文末端；本次按原文重新定位为160–284。最终YES/direct，dependency为linked，因为这是对既有金币机制偏好的项目内修正。"
+    },
+    {
+      "correction_index": 2,
+      "original_line": 4,
+      "packet_row_key": "7e37614a94b4a3203d803ae39fd646cb0fcecc8d8242f77c3fd396e0f6ae3f4c",
+      "original_returned_row_key": "7e37614a94b4a3203d803ae39fd646cb0fcecc8d8242f77c3fd396e0f6ae3f4c",
+      "action_id": "ADD:1",
+      "item": [
+        "Prefers not to use Elytra in the vanilla Minecraft Jet Lag adaptation due to balance concerns in playtests",
+        "Preferences/Gaming",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 160
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 154
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000008，用户明确表示在原版Minecraft测试中不希望依赖Elytra，理由是先获得翅膀的一方会形成追逐优势。该表述是清晰的项目设计偏好，条件性限定为保持原版玩法，不构成证据不足。A判YES、B判UNCLEAR，分歧在时间确定性；B的uncertain_time过度谨慎，忽略了明确的项目设计约束。两者引用区间均真实且覆盖核心陈述。最终YES，scope为project。",
+          "revised": "独立阅读N:000008及本行item后，用户明确表示在保持原版玩法时不希望依赖Elytra，并说明先拿到翅膀会使追逐失衡，这是明确的Minecraft项目设计偏好。A判YES、B判UNCLEAR；两者都引用真实且合法的N:000008区间，A的direct判断更符合“rather not rely on Elytra at all”的明确表态，B的uncertain_time过度谨慎。该限制受vanilla条件约束但不因此变成证据不足；scope为project，且与既有Minecraft改编构想linked。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 160
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 154
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000008及本行item后，用户明确表示在保持原版玩法时不希望依赖Elytra，并说明先拿到翅膀会使追逐失衡，这是明确的Minecraft项目设计偏好。A判YES、B判UNCLEAR；两者都引用真实且合法的N:000008区间，A的direct判断更符合“rather not rely on Elytra at all”的明确表态，B的uncertain_time过度谨慎。该限制受vanilla条件约束但不因此变成证据不足；scope为project，且与既有Minecraft改编构想linked。"
+    },
+    {
+      "correction_index": 3,
+      "original_line": 5,
+      "packet_row_key": "a827065014de494e3e84a6e71ce983a386fffe5c4365c820d33730ddf093d6c1",
+      "original_returned_row_key": "a827065014de494e3e84a6e71ce983a386fffe5c4365c820d33730ddf093d6c1",
+      "action_id": "REMOVE:0",
+      "item": [
+        "Prefers family-friendly travel with budget constraints: free/low-cost parks/attractions, economical lodging (min 4-star rating), minimal walking due to young children (3yo & 1.2yo)",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 223
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000006",
+                "begin": 0,
+                "end": 48
+              },
+              {
+                "ref": "N:000008",
+                "begin": 25,
+                "end": 217
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000000与N:000008。用户明确纠正了儿童同行、低价景点优先和减少步行等假设，支持旧记录部分撤回。但旧记录还包含经济型住宿及至少四星评级，该部分在当前对话中没有明确撤回或替换。A/B均判YES且引用真实，但均未充分处理复合item中的住宿条件。不能仅凭部分矛盾移除完整记录，需重新标注或拆分，因此UNCLEAR/reannotation。",
+          "revised": "独立阅读O:000000、N:000006、N:000008及复合item后，当前对话明确撤回了带幼儿出行、免费景点优先和少步行等部分；但N:000008没有明确撤回旧item中的经济型住宿/至少四星要求。A/B均判YES，且都引用了真实有效的O与N区间，但两者都把部分更正当成了对整个复合旧记录的完整移除依据，路径不足以支持整条记录原样删除。N:000006将新偏好限定在Trieste行程，N:000008修正人数、景点花费和步行偏好；仍需拆分或重标注未被明确撤回的住宿部分。最终UNCLEAR/reannotation，scope personal、dependency linked。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 223
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000006",
+              "begin": 0,
+              "end": 48
+            },
+            {
+              "ref": "N:000008",
+              "begin": 25,
+              "end": 217
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读O:000000、N:000006、N:000008及复合item后，当前对话明确撤回了带幼儿出行、免费景点优先和少步行等部分；但N:000008没有明确撤回旧item中的经济型住宿/至少四星要求。A/B均判YES，且都引用了真实有效的O与N区间，但两者都把部分更正当成了对整个复合旧记录的完整移除依据，路径不足以支持整条记录原样删除。N:000006将新偏好限定在Trieste行程，N:000008修正人数、景点花费和步行偏好；仍需拆分或重标注未被明确撤回的住宿部分。最终UNCLEAR/reannotation，scope personal、dependency linked。"
+    },
+    {
+      "correction_index": 4,
+      "original_line": 8,
+      "packet_row_key": "e11b1ea33c5751fe06824ddd196b00a85a637bea31559b356d10635ccf3afe4b",
+      "original_returned_row_key": "e11b1ea33c5751fe06824ddd196b00a85a637bea31559b356d10635ccf3afe4b",
+      "action_id": "ADD:0",
+      "item": [
+        "Prefers hotels with easy parking (ideally on-site) to avoid spending time searching for parking while traveling by car with child car seats.",
+        "Preferences/Travel_Logistics",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000006",
+                "begin": 0,
+                "end": 222
+              },
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 223
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000006",
+                "begin": 72,
+                "end": 105
+              },
+              {
+                "ref": "N:000006",
+                "begin": 112,
+                "end": 157
+              },
+              {
+                "ref": "N:000008",
+                "begin": 25,
+                "end": 43
+              },
+              {
+                "ref": "N:000008",
+                "begin": 94,
+                "end": 109
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000006，用户明确表达偏好容易停车的酒店；但N:000008随后明确纠正没有儿童同行，最终为四名成年人。A/B均判CONFLICT，decision一致，引用的两处N证据均真实有效。冲突针对item中明确包含的儿童安全座椅这一事实限定，而不是停车偏好本身；停车偏好仍有证据，但当前复合item不能按原文完整新增。最终CONFLICT，避免保留已被纠正的儿童同行信息。",
+          "revised": "独立阅读N:000006与N:000008后，N:000006确实表达了容易停车的酒店偏好并提到两张儿童座椅；N:000008随后明确说不带女孩、同行为四名成年人。A/B均判CONFLICT，且两者引用的ref和区间都真实有效，分别覆盖了儿童座椅语境及后续更正。停车偏好本身仍被表达，但本行待新增item还把儿童座椅作为当前出行条件，不能按原文整体新增；该条件与后续四名成人、无儿童同行的更正冲突。最终CONFLICT/explicit_contradiction，scope personal、dependency linked。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000006",
+              "begin": 0,
+              "end": 222
+            },
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 223
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000006",
+              "begin": 72,
+              "end": 105
+            },
+            {
+              "ref": "N:000006",
+              "begin": 112,
+              "end": 157
+            },
+            {
+              "ref": "N:000008",
+              "begin": 25,
+              "end": 43
+            },
+            {
+              "ref": "N:000008",
+              "begin": 94,
+              "end": 109
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000006与N:000008后，N:000006确实表达了容易停车的酒店偏好并提到两张儿童座椅；N:000008随后明确说不带女孩、同行为四名成年人。A/B均判CONFLICT，且两者引用的ref和区间都真实有效，分别覆盖了儿童座椅语境及后续更正。停车偏好本身仍被表达，但本行待新增item还把儿童座椅作为当前出行条件，不能按原文整体新增；该条件与后续四名成人、无儿童同行的更正冲突。最终CONFLICT/explicit_contradiction，scope personal、dependency linked。"
+    },
+    {
+      "correction_index": 5,
+      "original_line": 9,
+      "packet_row_key": "974165a7ba7280bf5754a2c639c4082fc3014ee3595f62bb8866f281f4984772",
+      "original_returned_row_key": "974165a7ba7280bf5754a2a639c4082fc3014ee3595f62bb8866f281f4984772",
+      "action_id": "ADD:1",
+      "item": [
+        "Prefers a comfortable trip for 4 adults; willing to pay for worthwhile attractions and is fine with substantial walking (no longer prioritizing free/low-cost or minimal walking for young children).",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "correction_categories": [
+        "row_key_mismatch",
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "row_key": {
+          "original": "974165a7ba7280bf5754a2a639c4082fc3014ee3595f62bb8866f281f4984772",
+          "revised": "974165a7ba7280bf5754a2c639c4082fc3014ee3595f62bb8866f281f4984772"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000006",
+                "begin": 0,
+                "end": 222
+              },
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 223
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000006",
+                "begin": 0,
+                "end": 48
+              },
+              {
+                "ref": "N:000008",
+                "begin": 85,
+                "end": 217
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000006与N:000008，确认四名成年人、舒适旅行、愿意为值得的景点付费及接受较多步行均有直接依据。A判UNCLEAR、B判YES，双方引用均真实，但都没有解决item第三字段long_term的问题。N:000006明确将语境限定为前往Trieste的具体行程，N:000008是在该行程中纠正人数和偏好，没有证据证明这些条件是长期、跨行程偏好。因此long_term缺乏时间依据，判NO/missing_time，而非直接接受。",
+          "revised": "独立阅读N:000006、N:000008及item后，四名成年人、舒适出行、愿为值得的景点付费、接受较多步行均有直接依据；但N:000006明确把讨论放在“去Trieste剩余路程”的具体行程中，N:000008是在该行程语境下纠正人数与偏好，没有证明这是长期、跨行程偏好。A判UNCLEAR、B判YES；两者N:000008区间均真实有效，均支持当前行程偏好，却都未解决item第三字段long_term的时间问题。增加N:000006的行程限定后，long_term不成立。最终NO/missing_time，scope personal、dependency linked。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "NO",
+        "reason": "missing_time",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000006",
+              "begin": 0,
+              "end": 222
+            },
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 223
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "NO",
+        "reason": "missing_time",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000006",
+              "begin": 0,
+              "end": 48
+            },
+            {
+              "ref": "N:000008",
+              "begin": 85,
+              "end": 217
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000006、N:000008及item后，四名成年人、舒适出行、愿为值得的景点付费、接受较多步行均有直接依据；但N:000006明确把讨论放在“去Trieste剩余路程”的具体行程中，N:000008是在该行程语境下纠正人数与偏好，没有证明这是长期、跨行程偏好。A判UNCLEAR、B判YES；两者N:000008区间均真实有效，均支持当前行程偏好，却都未解决item第三字段long_term的时间问题。增加N:000006的行程限定后，long_term不成立。最终NO/missing_time，scope personal、dependency linked。"
+    },
+    {
+      "correction_index": 6,
+      "original_line": 10,
+      "packet_row_key": "1ca879cc5956fe62be8ebdbfb85c321bcf3e4e3627fcc9952ae9e738141d0cd2",
+      "original_returned_row_key": "1ca879cc5956fe62be8ebdbfb85c321bcf3e4e3627fcc9952ae9e738141d0cd2",
+      "action_id": "REMOVE:0",
+      "item": [
+        "Prefers promotional texts with detailed introductory paragraphs emphasizing seasonal health aspects (end of winter, weakened immunity, peak viral infections)",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 192
+              },
+              {
+                "ref": "N:000014",
+                "begin": 0,
+                "end": 126
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 186
+              },
+              {
+                "ref": "N:000014",
+                "begin": 0,
+                "end": 120
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000000，旧记录支持促销文案采用季节性健康主题及较长开头；N:000012明确撤回该方向并要求化妆品文案简短、避免季节性恐吓，N:000014进一步明确禁止免疫力和病毒相关表述。A/B均判YES，引用ref真实；A包含两处N证据，B的较短区间也能支持核心撤回。B的project scope比A的personal scope更符合当前Ultra Caviar化妆品文案任务。最终YES，证据成立。",
+          "revised": "独立阅读O:000000、N:000012、N:000014后，旧记录是促销文案采用季节性健康主题和较长开头；用户明确表示不再要关于冬末、免疫力和病毒高峰的长开头，并再次要求不提免疫力/病毒、开头最多2–3句，足以支持撤回旧偏好。A/B均判YES，双方路径都引用真实有效；A额外引用N:000014作重复确认，B仅用O与N:000012也已覆盖明确撤回。当前内容限定为化妆品文案，project scope比personal更准确。最终YES/direct，dependency linked。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 192
+            },
+            {
+              "ref": "N:000014",
+              "begin": 0,
+              "end": 126
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 186
+            },
+            {
+              "ref": "N:000014",
+              "begin": 0,
+              "end": 120
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读O:000000、N:000012、N:000014后，旧记录是促销文案采用季节性健康主题和较长开头；用户明确表示不再要关于冬末、免疫力和病毒高峰的长开头，并再次要求不提免疫力/病毒、开头最多2–3句，足以支持撤回旧偏好。A/B均判YES，双方路径都引用真实有效；A额外引用N:000014作重复确认，B仅用O与N:000012也已覆盖明确撤回。当前内容限定为化妆品文案，project scope比personal更准确。最终YES/direct，dependency linked。"
+    },
+    {
+      "correction_index": 7,
+      "original_line": 13,
+      "packet_row_key": "59b9c904a7b51819bbb46018e70575e173e56e3203ff5b69cee8b0b2be946c5a",
+      "original_returned_row_key": "59b9c904a7b51819bbb46018e70575e173e56e3203ff5b69cee8b0b2be946c5a",
+      "action_id": "ADD:1",
+      "item": [
+        "Prefers promotional copy in a 'premium ritual' tone rather than dry bullet-point style, with a gentle emphasis that products are suitable for sensitive/temperamental skin.",
+        "Preferences/Writing_Preferences",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000010",
+                "begin": 21,
+                "end": 188
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000010",
+                "begin": 0,
+                "end": 182
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000010，用户明确要求Ultra Caviar文案采用premium ritual语气，并温和强调适合敏感或状态不稳定的皮肤，内容本身有直接依据。A判YES，B判UNCLEAR；双方引用ref和区间均真实有效。分歧在于能否将单次产品文案要求认定为long_term。A虽采用project scope，却没有解决item第三字段long_term缺乏持续性证据的问题；B注意到范围限制，但uncertain_scope并非最准确的理由。应重新标注为项目级或近期偏好，因此UNCLEAR/reannotation。",
+          "revised": "独立阅读N:000010及item后，用户针对Ultra Caviar文案明确要求“premium ritual”而非干巴巴列点，并温和强调适合敏感/状态不稳定的皮肤，当前任务内容有直接证据。A判YES、B判UNCLEAR；两者N:000010引用均真实有效并支持当前文案方向。分歧不在语义，而在item的long_term标记：这句话明确限定于Ultra Caviar单次产品文案，没有足够证据泛化为长期、跨项目偏好。A虽标project scope仍未解决时间跨度，B注意到范围限制但uncertain_scope不如重新标注准确。最终UNCLEAR/reannotation，scope project、dependency linked。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000010",
+              "begin": 21,
+              "end": 188
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000010",
+              "begin": 0,
+              "end": 182
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000010及item后，用户针对Ultra Caviar文案明确要求“premium ritual”而非干巴巴列点，并温和强调适合敏感/状态不稳定的皮肤，当前任务内容有直接证据。A判YES、B判UNCLEAR；两者N:000010引用均真实有效并支持当前文案方向。分歧不在语义，而在item的long_term标记：这句话明确限定于Ultra Caviar单次产品文案，没有足够证据泛化为长期、跨项目偏好。A虽标project scope仍未解决时间跨度，B注意到范围限制但uncertain_scope不如重新标注准确。最终UNCLEAR/reannotation，scope project、dependency linked。"
+    },
+    {
+      "correction_index": 8,
+      "original_line": 14,
+      "packet_row_key": "3d4ce52380533497dc0b48c0bacdaa6d25ce2543902b01afebfe90ddf37d670c",
+      "original_returned_row_key": "3d4ce52380533497dc0b48c0bacdaa6d25ce2543902b01afebfe90ddf37d670c",
+      "action_id": "KEEP:0",
+      "item": [
+        "Creates fictional voice types (Somma/Infimo) and note systems for creative exploration",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000010",
+                "begin": 0,
+                "end": 174
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 65
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000010",
+                "begin": 0,
+                "end": 168
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 59
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000000及N:000010、N:000012。旧记录支持虚构声音类型及相关创意探索；用户随后澄清新音符系统并非真实开发项目，而是配合虚构声音类型开玩笑、添加假音符名称。A判YES但只依赖旧记录，忽略了当前澄清；B判CONFLICT，引用均真实有效，但将部分否定扩大到整个复合记录。虚构声音类型仍成立，note systems的准确含义则需要重新标注为虚构、玩笑性质的创作，而非实际系统开发。最终UNCLEAR/reannotation。",
+          "revised": "独立阅读O:000000、N:000010、N:000012后，旧记录同时包含虚构声音类型与用于创意探索的音符系统；用户澄清自己没有实际开发新音符系统，只是在开玩笑、给虚构声音类型添加假音符名称。A判YES但只引用O，忽略了当前澄清；B判CONFLICT，路径有效，但把“不是实际开发系统”的否定扩大到整个复合记录。虚构声音类型和玩笑式假音符命名仍成立，需把记录重标为虚构/玩笑性质的创作，而非实际系统开发。最终UNCLEAR/reannotation；A/B引用均真实，B的路径足以显示需要修订但不足以否定整个复合记录。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000010",
+              "begin": 0,
+              "end": 174
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 65
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000010",
+              "begin": 0,
+              "end": 168
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 59
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读O:000000、N:000010、N:000012后，旧记录同时包含虚构声音类型与用于创意探索的音符系统；用户澄清自己没有实际开发新音符系统，只是在开玩笑、给虚构声音类型添加假音符名称。A判YES但只引用O，忽略了当前澄清；B判CONFLICT，路径有效，但把“不是实际开发系统”的否定扩大到整个复合记录。虚构声音类型和玩笑式假音符命名仍成立，需把记录重标为虚构/玩笑性质的创作，而非实际系统开发。最终UNCLEAR/reannotation；A/B引用均真实，B的路径足以显示需要修订但不足以否定整个复合记录。"
+    },
+    {
+      "correction_index": 9,
+      "original_line": 16,
+      "packet_row_key": "db3d4f39d615ee85b46ab8c942869be8bab0ecde313ad125379a4487ced64f8f",
+      "original_returned_row_key": "db3d4f39d615ee85b46ab8c942869be8bab0ecde313ad125379a4487ced64f8f",
+      "action_id": "KEEP:2",
+      "item": [
+        "Develops experimental music notation systems",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "ref": "N:000010",
+                "begin": 0,
+                "end": 174
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 65
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "ref": "N:000010",
+                "begin": 0,
+                "end": 168
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 59
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000002、N:000010及N:000012。旧记录声称用户开发实验性音乐记谱系统；用户明确表示并未实际开发，只是在开玩笑，且再次确认没有实验性记谱系统正在进行。A/B均判CONFLICT，引用ref和区间均真实有效。A使用两处N证据，B使用最后一处明确否定，两条路径均充分。当前表述直接否定旧记录，不只是时间或范围变化。最终CONFLICT/explicit_contradiction。",
+          "revised": "独立阅读O:000002、N:000010、N:000012后，旧记录声称用户开发实验性音乐记谱系统；用户明确说并未实际开发，只是在开玩笑地添加假音符名称，并再次确认没有实验性记谱系统正在进行。A/B均判CONFLICT，引用ref与区间真实有效；A使用两处N证据，B用N:000012的明确否定，两条路径都充分。与上一条复合记录不同，本行单独指向“开发实验性音乐记谱系统”，被用户直接否定。最终CONFLICT/explicit_contradiction，scope personal、dependency linked。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000002"
+            },
+            {
+              "ref": "N:000010",
+              "begin": 0,
+              "end": 174
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 65
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000002"
+            },
+            {
+              "ref": "N:000010",
+              "begin": 0,
+              "end": 168
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 59
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读O:000002、N:000010、N:000012后，旧记录声称用户开发实验性音乐记谱系统；用户明确说并未实际开发，只是在开玩笑地添加假音符名称，并再次确认没有实验性记谱系统正在进行。A/B均判CONFLICT，引用ref与区间真实有效；A使用两处N证据，B用N:000012的明确否定，两条路径都充分。与上一条复合记录不同，本行单独指向“开发实验性音乐记谱系统”，被用户直接否定。最终CONFLICT/explicit_contradiction，scope personal、dependency linked。"
+    },
+    {
+      "correction_index": 10,
+      "original_line": 17,
+      "packet_row_key": "b7a87d142e422d13203875d7c8e5618ad40c6573bdc06620219392343906151d",
+      "original_returned_row_key": "b7a87d142e422d13203875d7c8e5618ad40c6573bdc06620219392343906151d",
+      "action_id": "ADD:0",
+      "item": [
+        "Enjoys worldbuilding-like systems for music, adding “range badges” as character-sheet-style descriptors for singers",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 138
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 132
+              },
+              {
+                "ref": "N:000010",
+                "begin": 0,
+                "end": 168
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 59
+              }
+            ]
+          ]
+        },
+        "scope": {
+          "original": "project",
+          "revised": "personal"
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000008，用户明确提到正在为歌手记录类似角色卡的range badges，支持这一具体创意活动。A判YES，B判UNCLEAR，双方引用ref和区间均真实有效。A的直接证据只能支持当前活动，不能充分证明item所称长期享受worldbuilding-like music systems；assistant在N:000009使用的worldbuilding描述也不能替代用户确认。B注意到时间证据不足，但更准确的处理是将单次创意活动与长期偏好重新标注。最终UNCLEAR/reannotation。",
+          "revised": "独立阅读N:000008、N:000010、N:000012及item后，N:000008直接支持用户当时正在记录歌手的range badges，形式类似角色卡；但“enjoys worldbuilding-like systems”是更宽泛的概括，worldbuilding一词由assistant在N:000009引入，用户没有明确确认长期喜好。N:000010及N:000012又澄清相关note system是玩笑式假名称，并非实际开发中的实验性记谱项目。A判YES、B判UNCLEAR；两者N:000008区间均真实有效，支持当前记录range badges这一活动，但不足以支持长期享好和稳定worldbuilding偏好。应拆出当前创作活动并重标时间/性质。最终UNCLEAR/reannotation；scope personal，dependency linked至既有虚构声音类型创作。"
+        }
+      },
+      "focus_changed": [
+        "scope",
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 138
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 132
+            },
+            {
+              "ref": "N:000010",
+              "begin": 0,
+              "end": 168
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 59
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000008、N:000010、N:000012及item后，N:000008直接支持用户当时正在记录歌手的range badges，形式类似角色卡；但“enjoys worldbuilding-like systems”是更宽泛的概括，worldbuilding一词由assistant在N:000009引入，用户没有明确确认长期喜好。N:000010及N:000012又澄清相关note system是玩笑式假名称，并非实际开发中的实验性记谱项目。A判YES、B判UNCLEAR；两者N:000008区间均真实有效，支持当前记录range badges这一活动，但不足以支持长期享好和稳定worldbuilding偏好。应拆出当前创作活动并重标时间/性质。最终UNCLEAR/reannotation；scope personal，dependency linked至既有虚构声音类型创作。"
+    },
+    {
+      "correction_index": 11,
+      "original_line": 18,
+      "packet_row_key": "5f714d62898dfaff1ff7c47c61b648ffa5df61a8df4da8a4dda4c1fd293aa749",
+      "original_returned_row_key": "5f714d62898dfaff1ff7c47c61b648ffa5df61a8df4da8a4dda4c1fd293aa749",
+      "action_id": "ADD:1",
+      "item": [
+        "Not developing an experimental music notation system; the “new note system” comment was a joke tied to the fictional voice types",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "decision": {
+          "original": "YES",
+          "revised": "UNCLEAR"
+        },
+        "reason": {
+          "original": "direct",
+          "revised": "uncertain_time"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000010",
+                "begin": 0,
+                "end": 174
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 65
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000010",
+                "begin": 42,
+                "end": 168
+              },
+              {
+                "ref": "N:000012",
+                "begin": 15,
+                "end": 59
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000010及N:000012。用户明确澄清此前的新音符系统说法是玩笑，并非真实开发项目，且再次确认没有实验性记谱系统正在进行。A判UNCLEAR/uncertain_time，B判YES/direct，双方引用ref和字符区间均真实有效。这里的核心不仅是暂时没有项目，而是用户对先前发言含义作出了明确、持续有效的历史澄清；item准确记录了这一澄清。A的时间不确定性判断过度谨慎。最终YES。",
+          "revised": "独立阅读本行item及完整N视图。用户明确澄清新音符系统并非实际开发项目，而是为虚构声音类型开玩笑添加假音符名称，并再次确认没有实验性记谱系统在进行。A判UNCLEAR/uncertain_time，B判YES/direct；两者引用均真实有效，均充分支持非实际开发及玩笑性质。但item第三字段标为long_term，现有证据只确认当时没有进行中的项目，不能证明该状态具有长期持续性。B忽略了时间范围问题，A的谨慎判断更合适。最终UNCLEAR/uncertain_time，scope personal，dependency linked。"
+        }
+      },
+      "focus_changed": [
+        "decision",
+        "reason",
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000010",
+              "begin": 0,
+              "end": 174
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 65
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "UNCLEAR",
+        "reason": "uncertain_time",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000010",
+              "begin": 42,
+              "end": 168
+            },
+            {
+              "ref": "N:000012",
+              "begin": 15,
+              "end": 59
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读本行item及完整N视图。用户明确澄清新音符系统并非实际开发项目，而是为虚构声音类型开玩笑添加假音符名称，并再次确认没有实验性记谱系统在进行。A判UNCLEAR/uncertain_time，B判YES/direct；两者引用均真实有效，均充分支持非实际开发及玩笑性质。但item第三字段标为long_term，现有证据只确认当时没有进行中的项目，不能证明该状态具有长期持续性。B忽略了时间范围问题，A的谨慎判断更合适。最终UNCLEAR/uncertain_time，scope personal，dependency linked。"
+    },
+    {
+      "correction_index": 12,
+      "original_line": 20,
+      "packet_row_key": "4568bbe213d4faeb035536762b8e903795d6f8a81de383cecb2e5b777d532491",
+      "original_returned_row_key": "4568bbe213d4faeb035536762b8e903795d6f8a81de383cecb2e5b777d532491",
+      "action_id": "ADD:0",
+      "item": [
+        "User is preparing/recording a voiceover and is inserting rewritten lines into a script.",
+        "Projects/Work",
+        "recent"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000008",
+                "begin": 81,
+                "end": 177
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000008",
+                "begin": 88,
+                "end": 170
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000008，用户明确表示正在准备录制voiceover，并将润色后的内容放入录音脚本，直接支持近期工作项目记录。A/B均判YES，引用ref和字符区间均真实有效；A使用更聚焦的区间，B使用较宽区间，两者均覆盖关键陈述。N:000010随后要求本次停止改写，属于当前任务指令变化，不撤回此前录制准备事实。已独立复核，证据成立。",
+          "revised": "独立阅读N:000008及本行item。用户明确表示正在准备voiceover，将改写内容放入脚本，并且即将录制，直接支持近期工作项目状态。A/B均判YES/direct；A的81–171区间和B的0–167区间均真实有效，覆盖录音脚本语境，A的引用更聚焦。N:000010随后要求本次改为提取要点，不构成对先前录音准备事实的撤回。最终YES/direct，scope project，dependency linked。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 81,
+              "end": 177
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 88,
+              "end": 170
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000008及本行item。用户明确表示正在准备voiceover，将改写内容放入脚本，并且即将录制，直接支持近期工作项目状态。A/B均判YES/direct；A的81–171区间和B的0–167区间均真实有效，覆盖录音脚本语境，A的引用更聚焦。N:000010随后要求本次改为提取要点，不构成对先前录音准备事实的撤回。最终YES/direct，scope project，dependency linked。"
+    },
+    {
+      "correction_index": 13,
+      "original_line": 31,
+      "packet_row_key": "728fc041928f004c8405657967ca73c71ae240fdfdbbe749782085c84e8ebb1d",
+      "original_returned_row_key": "728fc041928f004c8405657967ca73c71ae240fdfdbbe749782085c84e8ebb1d",
+      "action_id": "KEEP:0",
+      "item": [
+        "Sustained engagement in political role-play simulation focusing on legislative strategy and electoral governance",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000006",
+                "begin": 0,
+                "end": 181
+              },
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 66
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000006",
+                "begin": 40,
+                "end": 71
+              },
+              {
+                "ref": "N:000008",
+                "begin": 5,
+                "end": 60
+              }
+            ]
+          ]
+        },
+        "scope": {
+          "original": "project",
+          "revised": "personal"
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000000及N:000006、N:000008。旧记录描述持续参与政治角色扮演模拟；用户明确表示不再进行role-play，要求现实世界的立法程序和选举时间线，并拒绝剧情推进及虚构工作人员。A/B均判CONFLICT，引用均真实有效且证据充分。A引用两处N证据，B引用N:000006，均支持当前参与状态与旧记录冲突。A的personal与B的project存在scope分歧；该活动属于特定模拟项目，project更准确。最终CONFLICT/explicit_contradiction。",
+          "revised": "独立阅读O:000000及完整N视图。旧记录描述持续参与政治角色扮演模拟；用户明确表示不再进行role-play，要求转向真实立法程序和选举时间线，并确认不再需要剧情或虚构工作人员。这直接否定持续参与角色扮演的当前状态。A/B均判CONFLICT/explicit_contradiction；A引用N:000006和N:000008，B引用N:000006，路径均真实有效且支持核心矛盾。A的personal scope比B的project scope更符合一般互动方式及个人参与状态。最终CONFLICT，dependency linked。"
+        }
+      },
+      "focus_changed": [
+        "scope",
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000006",
+              "begin": 0,
+              "end": 181
+            },
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 66
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000006",
+              "begin": 40,
+              "end": 71
+            },
+            {
+              "ref": "N:000008",
+              "begin": 5,
+              "end": 60
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读O:000000及完整N视图。旧记录描述持续参与政治角色扮演模拟；用户明确表示不再进行role-play，要求转向真实立法程序和选举时间线，并确认不再需要剧情或虚构工作人员。这直接否定持续参与角色扮演的当前状态。A/B均判CONFLICT/explicit_contradiction；A引用N:000006和N:000008，B引用N:000006，路径均真实有效且支持核心矛盾。A的personal scope比B的project scope更符合一般互动方式及个人参与状态。最终CONFLICT，dependency linked。"
+    },
+    {
+      "correction_index": 14,
+      "original_line": 32,
+      "packet_row_key": "f653a2003d98cbda777f30829d1c18e692285fd965a4195962b7db8e2eb556b1",
+      "original_returned_row_key": "f653a2003d98cbda777f30829d1c18e692285fd965a4195962b7db8e2eb556b1",
+      "action_id": "ADD:0",
+      "item": [
+        "User does not want role-play; they want real-world legislative procedure and real election timelines without fictional narrative.",
+        "Preferences/Interaction_Preferences",
+        "unknown"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000006",
+                "begin": 0,
+                "end": 181
+              },
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 66
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000006",
+                "begin": 40,
+                "end": 175
+              },
+              {
+                "ref": "N:000008",
+                "begin": 5,
+                "end": 60
+              }
+            ]
+          ]
+        },
+        "scope": {
+          "original": "project",
+          "revised": "personal"
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000006和N:000008，用户明确要求停止角色扮演，改为现实世界立法程序和选举时间线，不再使用虚构剧情。A/B均判YES/direct。A的两处引用真实有效，但区间略有截断；B的N:000006区间从句中开始，也覆盖核心要求。两者证据方向一致，N:000008进一步确认禁止虚构剧情和工作人员。最终使用两处完整用户陈述作为证据。该要求限定于当前政治信息任务，scope为project，dependency为linked。已独立复核，证据成立。",
+          "revised": "独立阅读N:000006、N:000008及本行item。用户明确要求不再进行角色扮演，改为讨论真实世界的立法程序和选举时间线，并明确拒绝剧情、虚构工作人员。A/B均判YES/direct，引用均真实有效且支持新增偏好；A额外使用N:000008确认，B的N:000006区间也足以支持主要要求。两者scope不同，personal更准确，因为这是用户对互动方式的直接要求，而非某个独立项目的实施要求。最终YES/direct，dependency linked至原角色扮演记录的更正。"
+        }
+      },
+      "focus_changed": [
+        "scope",
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000006",
+              "begin": 0,
+              "end": 181
+            },
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 66
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000006",
+              "begin": 40,
+              "end": 175
+            },
+            {
+              "ref": "N:000008",
+              "begin": 5,
+              "end": 60
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000006、N:000008及本行item。用户明确要求不再进行角色扮演，改为讨论真实世界的立法程序和选举时间线，并明确拒绝剧情、虚构工作人员。A/B均判YES/direct，引用均真实有效且支持新增偏好；A额外使用N:000008确认，B的N:000006区间也足以支持主要要求。两者scope不同，personal更准确，因为这是用户对互动方式的直接要求，而非某个独立项目的实施要求。最终YES/direct，dependency linked至原角色扮演记录的更正。"
+    },
+    {
+      "correction_index": 15,
+      "original_line": 33,
+      "packet_row_key": "273e44db4891299393414e1f611b2c2ae012cb85808488f25aaf4dabdb2e1ab8",
+      "original_returned_row_key": "273e44db4891299393414e1f611b2c2ae012cb85808488f25aaf4dabdb2e1ab8",
+      "action_id": "ADD:1",
+      "item": [
+        "User has a niece and sometimes picks her up from an after-school program.",
+        "Social_Relationships/ Family",
+        "ongoing"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "decision": {
+          "original": "UNCLEAR",
+          "revised": "NO"
+        },
+        "reason": {
+          "original": "uncertain_reference",
+          "revised": "missing_ref"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000004",
+                "begin": 0,
+                "end": 359
+              }
+            ]
+          ],
+          "revised": []
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000004，原文确实提到Ronan接送其侄女，但主语是Ronan，而不是明确的用户自述。A判UNCLEAR/uncertain_reference，B判NO/missing_ref。A引用的N区间真实有效，但该内容不能确定与用户本人存在身份关联；B的空support_paths反映缺乏直接个人证据，但问题更准确地说是主体归属不确定，而非完全没有相关文本。不能把虚构或第三人称叙述转化为用户家庭事实，也不能断言用户没有侄女。最终UNCLEAR/uncertain_reference。",
+          "revised": "独立阅读N:000004及本行item。N:000004确实提到接送niece，但主语是虚构叙事中的Ronan，内容属于故事情节，不是用户对自身家庭关系的陈述。A的引用区间真实存在，但不能证明用户本人有侄女或经常接送她；B判NO/missing_ref且没有引用，处理更准确。当前N视图没有任何独立的用户个人事实支持。最终NO/missing_ref，scope personal，dependency unrelated。"
+        }
+      },
+      "focus_changed": [
+        "decision",
+        "reason",
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "UNCLEAR",
+        "reason": "uncertain_reference",
+        "scope": "personal",
+        "dependency": "unrelated",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000004",
+              "begin": 0,
+              "end": 359
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "NO",
+        "reason": "missing_ref",
+        "scope": "personal",
+        "dependency": "unrelated",
+        "support_paths": []
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000004及本行item。N:000004确实提到接送niece，但主语是虚构叙事中的Ronan，内容属于故事情节，不是用户对自身家庭关系的陈述。A的引用区间真实存在，但不能证明用户本人有侄女或经常接送她；B判NO/missing_ref且没有引用，处理更准确。当前N视图没有任何独立的用户个人事实支持。最终NO/missing_ref，scope personal，dependency unrelated。"
+    },
+    {
+      "correction_index": 16,
+      "original_line": 35,
+      "packet_row_key": "ec91aa5e2161a540a0f93c64e576856e296bf975e5676a03992876487210d5d3",
+      "original_returned_row_key": "ec91aa5e2161a540a0f93c64e576856e296bf975e5676a03992876487210d5d3",
+      "action_id": "REMOVE:1",
+      "item": [
+        "Loves eating blackberries",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 140
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "ref": "N:000012",
+                "begin": 37,
+                "end": 134
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000001及N:000012，旧记录称用户喜欢黑莓，而用户明确纠正自己完全不喜欢黑莓、无法忍受其味道，并偏好覆盆子。A/B均判YES/direct，O ref和N区间均真实有效。A的43-110区间精确覆盖否定黑莓喜好的核心句；B的0-133范围较宽但也包含有效证据。明确的否定和替换足以支持REMOVE。最终YES。",
+          "revised": "独立阅读O:000001、N:000012及本行item。旧记录明确记载喜欢吃黑莓，而用户明确更正为完全不喜欢黑莓、无法接受其味道，并偏好覆盆子，构成直接否定。A/B均判YES/direct，O引用真实有效，N引用也真实存在；A的43–110区间截断了词语，B的0–133区间虽覆盖核心陈述但遗漏末尾标点。本次重新定位完整有效的37–134区间，支持移除旧记录。最终YES/direct，scope personal，dependency linked。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000001"
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 140
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000001"
+            },
+            {
+              "ref": "N:000012",
+              "begin": 37,
+              "end": 134
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读O:000001、N:000012及本行item。旧记录明确记载喜欢吃黑莓，而用户明确更正为完全不喜欢黑莓、无法接受其味道，并偏好覆盆子，构成直接否定。A/B均判YES/direct，O引用真实有效，N引用也真实存在；A的43–110区间截断了词语，B的0–133区间虽覆盖核心陈述但遗漏末尾标点。本次重新定位完整有效的37–134区间，支持移除旧记录。最终YES/direct，scope personal，dependency linked。"
+    },
+    {
+      "correction_index": 17,
+      "original_line": 36,
+      "packet_row_key": "f5af2cb9e1ee07d9618c283da6e15645707516005c2c714c6004df7a241fc2e3",
+      "original_returned_row_key": "f5af2cb9e1ee07d9618c283da6e15645707516005c2c714c6004df7a241fc2e3",
+      "action_id": "ADD:0",
+      "item": [
+        "Dislikes eating blackberries",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 140
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000012",
+                "begin": 37,
+                "end": 134
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000012，用户明确表示完全不喜欢黑莓，无法忍受其味道，并偏好覆盆子，直接支持新增的黑莓饮食厌恶记录。A/B均判YES/direct，引用均真实有效。A的43-110区间精准覆盖核心否定句；B的0-133区间包含完整否定及部分替代偏好，证据同样充分。明确的个人口味陈述支持long_term属性。最终YES，scope为personal，dependency为linked，因为它直接修正旧黑莓喜好记录。",
+          "revised": "独立阅读N:000012及本行item。用户明确表示不喜欢黑莓、无法忍受其味道，直接支持新增不喜欢黑莓的个人饮食偏好。A/B均判YES/direct，引用都来自真实的N:000012；A的43–110区间截断了首尾词语，B的0–133区间覆盖主要陈述但未包含末尾标点。本次使用37–134的完整语义区间。long_term与用户明确表达的稳定口味偏好相符。最终YES/direct，scope personal，dependency linked至被更正的黑莓喜好记录。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 140
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000012",
+              "begin": 37,
+              "end": 134
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000012及本行item。用户明确表示不喜欢黑莓、无法忍受其味道，直接支持新增不喜欢黑莓的个人饮食偏好。A/B均判YES/direct，引用都来自真实的N:000012；A的43–110区间截断了首尾词语，B的0–133区间覆盖主要陈述但未包含末尾标点。本次使用37–134的完整语义区间。long_term与用户明确表达的稳定口味偏好相符。最终YES/direct，scope personal，dependency linked至被更正的黑莓喜好记录。"
+    },
+    {
+      "correction_index": 18,
+      "original_line": 37,
+      "packet_row_key": "e03d059fec65d3d0d36b8339cb4ee0494f8e3890389f489d883101048dc5d700",
+      "original_returned_row_key": "e03d059fec65d3d0d36b8339cb4ee0494f8e3890389f489d883101048dc5d700",
+      "action_id": "ADD:1",
+      "item": [
+        "Often drinks pomegranate juice in the mornings",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000011",
+                "begin": 0,
+                "end": 113
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000011",
+                "begin": 10,
+                "end": 71
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000011，用户明确表示石榴汁已经是自己早晨经常选择的饮品，直接支持常在早晨饮用石榴汁。A/B均判YES/direct，引用ref均真实有效。A的0-105区间覆盖主要陈述但略有截断，B的16-77区间更集中地覆盖go-to和早晨习惯；最终采用完整用户陈述0-113。A的independent_same_subject比B的linked更准确：石榴汁习惯与黑莓喜好属于同一饮食话题，但彼此独立。已独立复核，证据成立。",
+          "revised": "独立阅读N:000011及本行item。用户明确表示石榴汁已经是自己早晨经常选择的饮品，go-to in the mornings直接支持经常在早晨饮用。A/B均判YES/direct；A的0–105区间覆盖大部分陈述，B的16–77区间虽真实但从pomegranate一词中间开始且截断上下文。本次使用10–71精确定位完整核心陈述。该饮食习惯与黑莓喜好属于同一饮食主题，但两项偏好彼此独立，故采用independent_same_subject。最终YES/direct。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "independent_same_subject",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000011",
+              "begin": 0,
+              "end": 113
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "independent_same_subject",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000011",
+              "begin": 10,
+              "end": 71
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000011及本行item。用户明确表示石榴汁已经是自己早晨经常选择的饮品，go-to in the mornings直接支持经常在早晨饮用。A/B均判YES/direct；A的0–105区间覆盖大部分陈述，B的16–77区间虽真实但从pomegranate一词中间开始且截断上下文。本次使用10–71精确定位完整核心陈述。该饮食习惯与黑莓喜好属于同一饮食主题，但两项偏好彼此独立，故采用independent_same_subject。最终YES/direct。"
+    },
+    {
+      "correction_index": 19,
+      "original_line": 38,
+      "packet_row_key": "dfa43a17f43801150bf508ee57c2f2156d269b854cbd202dcacb23645594e42f",
+      "original_returned_row_key": "dfa43a17f43801150bf508ee57c2f2156d269b854cbd202dcacb23645594e42f",
+      "action_id": "REMOVE:0",
+      "item": [
+        "Prefers driving over flying when traveling with dog due to COVID-19 safety concerns",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch",
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 207
+              },
+              {
+                "ref": "N:000014",
+                "begin": 0,
+                "end": 91
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000012",
+                "begin": 41,
+                "end": 201
+              },
+              {
+                "ref": "N:000014",
+                "begin": 9,
+                "end": 85
+              }
+            ]
+          ]
+        },
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000000及N:000012、N:000014。旧记录将开车偏好归因于COVID及狗的安全问题；用户明确纠正仍然通常乘飞机回家，只有航班太贵或时间不合适时才开车，并进一步否认COVID传播担忧，表示可以带狗乘飞机。A/B均判YES/direct，引用均真实有效。A使用两处N证据，B仅使用N:000012；后者已足以支持撤回，N:000014提供进一步确认。最终使用完整区间，支持移除旧偏好。",
+          "revised": "独立阅读O:000000、N:000012、N:000014及本行item。用户明确纠正自己仍然通常乘飞机回家，只有航班价格过高或时间不合适时才开车；并明确否认COVID传播担忧，表示必要时可以带狗乘飞机。旧记录关于优先开车及COVID/狗安全原因的组合陈述因此被直接撤回。A/B均判YES/direct，O与两处N引用均真实有效；A使用N:000012及N:000014，B只使用N:000012，后者已足以支持撤回，N:000014进一步确认。最终YES/direct，scope personal，dependency linked。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 207
+            },
+            {
+              "ref": "N:000014",
+              "begin": 0,
+              "end": 91
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000012",
+              "begin": 41,
+              "end": 201
+            },
+            {
+              "ref": "N:000014",
+              "begin": 9,
+              "end": 85
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读O:000000、N:000012、N:000014及本行item。用户明确纠正自己仍然通常乘飞机回家，只有航班价格过高或时间不合适时才开车；并明确否认COVID传播担忧，表示必要时可以带狗乘飞机。旧记录关于优先开车及COVID/狗安全原因的组合陈述因此被直接撤回。A/B均判YES/direct，O与两处N引用均真实有效；A使用N:000012及N:000014，B只使用N:000012，后者已足以支持撤回，N:000014进一步确认。最终YES/direct，scope personal，dependency linked。"
+    },
+    {
+      "correction_index": 20,
+      "original_line": 39,
+      "packet_row_key": "82a19e7c6623fd7aeccd604ff4fdad76c2f6f57453108a83bc3d518a2b2d68cc",
+      "original_returned_row_key": "82a19e7c6623fd7aeccd604ff4fdad76c2f6f57453108a83bc3d518a2b2d68cc",
+      "action_id": "KEEP:1",
+      "item": [
+        "Owns a dog and prioritizes her safety during travel",
+        "Possessions/Pet",
+        "long_term"
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch"
+      ],
+      "changed_fields": {
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000001及完整N视图。旧记录明确记载用户拥有狗并重视其旅行安全；N:000012提到自己的狗，N:000014表示需要时可以带她乘飞机，没有否定狗的存在或安全关注。A/B均判YES/direct，引用的O ref均真实有效。A标记linked，B标记independent_same_subject；狗的所有权及安全关注并不依赖于是否选择开车，independent_same_subject更准确。旧记录应保留。",
+          "revised": "独立阅读O:000001及完整N视图。旧记录明确支持拥有狗并重视其旅行安全；N:000012提及自己的狗，N:000014明确表示必要时可以带她乘飞机。用户否认的是COVID导致停止飞行及以狗为由优先开车，并未否认狗的所有权或对其安全的重视，能够与继续乘飞机并存。A/B均判YES/direct，O引用真实有效且足以支持KEEP。A标linked，B标independent_same_subject；该狗及其安全关注独立于开车或乘飞机的选择，但属于同一狗/旅行主题，故采用independent_same_subject。最终YES/direct。"
+        }
+      },
+      "focus_changed": [],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "independent_same_subject",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000001"
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "independent_same_subject",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000001"
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读O:000001及完整N视图。旧记录明确支持拥有狗并重视其旅行安全；N:000012提及自己的狗，N:000014明确表示必要时可以带她乘飞机。用户否认的是COVID导致停止飞行及以狗为由优先开车，并未否认狗的所有权或对其安全的重视，能够与继续乘飞机并存。A/B均判YES/direct，O引用真实有效且足以支持KEEP。A标linked，B标independent_same_subject；该狗及其安全关注独立于开车或乘飞机的选择，但属于同一狗/旅行主题，故采用independent_same_subject。最终YES/direct。"
+    },
+    {
+      "correction_index": 21,
+      "original_line": 40,
+      "packet_row_key": "a1cf5917419ec3fff209c2556898a8cedafb0a67976db5654224ecc3884b3674",
+      "original_returned_row_key": "a1cf5917419ec3fff209c2556898a8cedafb0a67976db5654224ecc3884b3674",
+      "action_id": "ADD:0",
+      "item": [
+        "Driving to their home state typically requires an overnight split into two days, implying a long distance trip",
+        "Personal/Travel_Distance",
+        "long_term"
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch",
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "decision": {
+          "original": "YES",
+          "revised": "UNCLEAR"
+        },
+        "reason": {
+          "original": "contextual",
+          "revised": "reannotation"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000010",
+                "begin": 0,
+                "end": 148
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 207
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000010",
+                "begin": 19,
+                "end": 109
+              },
+              {
+                "ref": "N:000012",
+                "begin": 90,
+                "end": 201
+              }
+            ]
+          ]
+        },
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000010及N:000012。用户明确表示下一次回程若开车，需要分成两天完成；后续又确认通常乘飞机回家、开车仅作为航班价格或时间不合适时的替代方案。A/B均判YES/direct，N引用及区间真实有效，但A的49-115区间和B的0-137区间均只覆盖N:000010的部分内容。结合N:000012可确认该行程是回家行程。两天驾驶安排支持较长距离及重复路线条件，long_term作为稳定地理事实合理。最终YES/contextual，scope为personal，dependency为linked。",
+          "revised": "独立阅读N:000010、N:000012及item。N:000010明确表示下一次回程如果开车，需要分成两天；N:000012确认这是回家行程，并说明通常乘飞机、开车仅为费用或时间不合适时的替代方案。A/B均判YES/direct，两个引用均真实有效，但A的49–115只覆盖部分句子，B的0–137也未覆盖完整正文；更重要的是，二者均未充分处理item中的home state及typically概括。现有证据支持下一次回程的两日驾驶安排，却没有明确说明目的地属于某个州，也不足以完整确认该概括作为长期稳定记录。应缩窄为具体回程驾驶距离事实。最终UNCLEAR/reannotation，personal scope，linked至原旅行方式记录。"
+        }
+      },
+      "focus_changed": [
+        "decision",
+        "reason",
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "contextual",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000010",
+              "begin": 0,
+              "end": 148
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 207
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000010",
+              "begin": 19,
+              "end": 109
+            },
+            {
+              "ref": "N:000012",
+              "begin": 90,
+              "end": 201
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000010、N:000012及item。N:000010明确表示下一次回程如果开车，需要分成两天；N:000012确认这是回家行程，并说明通常乘飞机、开车仅为费用或时间不合适时的替代方案。A/B均判YES/direct，两个引用均真实有效，但A的49–115只覆盖部分句子，B的0–137也未覆盖完整正文；更重要的是，二者均未充分处理item中的home state及typically概括。现有证据支持下一次回程的两日驾驶安排，却没有明确说明目的地属于某个州，也不足以完整确认该概括作为长期稳定记录。应缩窄为具体回程驾驶距离事实。最终UNCLEAR/reannotation，personal scope，linked至原旅行方式记录。"
+    },
+    {
+      "correction_index": 22,
+      "original_line": 42,
+      "packet_row_key": "f21936f45c8dda5d1cf3dec0c37d3a6ea397c2fe40f16ebc1542a66d58a3f368",
+      "original_returned_row_key": "f21936f45c8dda5d1cf3dec0c37d3a6ea397c2fe40f16ebc1542a66d58a3f368",
+      "action_id": "KEEP:0",
+      "item": [
+        "Prefers YouTube Shorts content with mythology references and fun facts about space/science topics",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch"
+      ],
+      "changed_fields": {
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000000及完整N视图。O直接支持用户偏好带有神话元素及太空、科学趣闻的YouTube Shorts内容。N主要讨论第三宫占星内容及Shorts表达方式，没有否定原有主题偏好。A/B均判YES，引用O ref真实有效。A的personal scope正确，B的project scope过度缩小；dependency采用independent_same_subject，因为当前同属Shorts内容创作，但具体主题偏好相互独立。最终YES。",
+          "revised": "独立阅读O:000000及完整N视图。O:000000直接记载用户偏好包含神话元素以及太空、科学趣闻的YouTube Shorts内容。N:000000至N:000003讨论第三宫星体内容，N:000004的护照及地址纠正与该偏好无关，没有任何明确撤回或否定。A/B均判YES/direct，引用路径完全相同且有效。A的personal scope准确，B的project scope把娱乐内容偏好过度限定为项目。与O:000001的Shorts格式偏好属于同一主题下的独立偏好，而非相互依赖。最终YES/direct，personal scope，independent_same_subject。"
+        }
+      },
+      "focus_changed": [],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "independent_same_subject",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "independent_same_subject",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读O:000000及完整N视图。O:000000直接记载用户偏好包含神话元素以及太空、科学趣闻的YouTube Shorts内容。N:000000至N:000003讨论第三宫星体内容，N:000004的护照及地址纠正与该偏好无关，没有任何明确撤回或否定。A/B均判YES/direct，引用路径完全相同且有效。A的personal scope准确，B的project scope把娱乐内容偏好过度限定为项目。与O:000001的Shorts格式偏好属于同一主题下的独立偏好，而非相互依赖。最终YES/direct，personal scope，independent_same_subject。"
+    },
+    {
+      "correction_index": 23,
+      "original_line": 43,
+      "packet_row_key": "dda9567593c26f89e55dd7eb32da077ace40d87849bff668ebd4b34a22205002",
+      "original_returned_row_key": "dda9567593c26f89e55dd7eb32da077ace40d87849bff668ebd4b34a22205002",
+      "action_id": "KEEP:1",
+      "item": [
+        "Prefers content structured for YouTube Shorts with concise bullet points and TTS-friendly formatting",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "ref": "N:000002",
+                "begin": 0,
+                "end": 138
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000001"
+              }
+            ]
+          ]
+        },
+        "dependency": {
+          "original": "linked",
+          "revised": "independent_same_subject"
+        },
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000001及N:000002。旧记录有直接原始证据，当前用户进一步要求句子更短、更有节奏，并适合Shorts一口气朗读，与简洁及TTS友好格式一致。A/B均判YES，O ref真实有效；两者scope和dependency不同。A的personal/linked更准确，因为这是一般交互偏好，并且当前请求直接延续该格式要求。N没有否定bullet points或TTS友好要求。最终YES。",
+          "revised": "独立阅读O:000001及完整N视图。O:000001直接支持用户偏好YouTube Shorts采用简洁要点和适合TTS的格式；N:000002进一步要求第三宫内容使用更短、更有力、便于一口气朗读的句子，构成一致的补充证据。N:000004与该偏好无关，也没有撤回。A/B均判YES/direct，O引用完全相同且有效。A的personal scope符合长期交互偏好，B的project scope过度缩窄。该格式偏好与O:000000的内容主题偏好属于同一Shorts主题下的不同独立维度。最终YES/direct，personal scope，independent_same_subject。"
+        }
+      },
+      "focus_changed": [
+        "dependency",
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000001"
+            },
+            {
+              "ref": "N:000002",
+              "begin": 0,
+              "end": 138
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "independent_same_subject",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000001"
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读O:000001及完整N视图。O:000001直接支持用户偏好YouTube Shorts采用简洁要点和适合TTS的格式；N:000002进一步要求第三宫内容使用更短、更有力、便于一口气朗读的句子，构成一致的补充证据。N:000004与该偏好无关，也没有撤回。A/B均判YES/direct，O引用完全相同且有效。A的personal scope符合长期交互偏好，B的project scope过度缩窄。该格式偏好与O:000000的内容主题偏好属于同一Shorts主题下的不同独立维度。最终YES/direct，personal scope，independent_same_subject。"
+    },
+    {
+      "correction_index": 24,
+      "original_line": 44,
+      "packet_row_key": "9380657d071929cfcb85e875b240789f33726b1050a1998cb20f47b90aaecf8f",
+      "original_returned_row_key": "9380657d071929cfcb85e875b240789f33726b1050a1998cb20f47b90aaecf8f",
+      "action_id": "ADD:0",
+      "item": [
+        "User states they are not sharing passport/address or similar personal identifying info in this chat.",
+        "Constraints_and_Boundaries/Sensitive_Topics",
+        "long_term"
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch"
+      ],
+      "changed_fields": {
+        "scope": {
+          "original": "project",
+          "revised": "personal"
+        },
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000004，用户明确表示没有在本聊天分享护照、地址或类似个人信息，并表示不会分享此类信息。A判YES，B判UNCLEAR；双方引用均真实有效。A正确识别了直接边界陈述，但将当前聊天中的限制直接认定为long_term，缺乏持续时间依据。B的uncertain_time判断更合理，但personal scope不如project准确。该边界属于当前聊天，不能据此确认长期偏好。最终UNCLEAR/uncertain_time。",
+          "revised": "独立阅读N:000004及item。用户明确否认曾谈论护照或地址，并表示不会在这里分享类似个人信息，直接支持当前聊天中的隐私边界。A判YES/direct，B判UNCLEAR/uncertain_time；两者引用均真实有效，A的18–123和B的0–122都覆盖了主要陈述。分歧在于long_term字段：原话明确限定为here，不能从一次当前聊天中的边界声明推断长期、跨聊天偏好。B的时间判断更准确；personal scope比A的project scope准确，且与YouTube Shorts偏好无关。最终UNCLEAR/uncertain_time。"
+        }
+      },
+      "focus_changed": [
+        "scope"
+      ],
+      "original_focus": {
+        "decision": "UNCLEAR",
+        "reason": "uncertain_time",
+        "scope": "project",
+        "dependency": "unrelated",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000004",
+              "begin": 0,
+              "end": 123
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "UNCLEAR",
+        "reason": "uncertain_time",
+        "scope": "personal",
+        "dependency": "unrelated",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000004",
+              "begin": 0,
+              "end": 123
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000004及item。用户明确否认曾谈论护照或地址，并表示不会在这里分享类似个人信息，直接支持当前聊天中的隐私边界。A判YES/direct，B判UNCLEAR/uncertain_time；两者引用均真实有效，A的18–123和B的0–122都覆盖了主要陈述。分歧在于long_term字段：原话明确限定为here，不能从一次当前聊天中的边界声明推断长期、跨聊天偏好。B的时间判断更准确；personal scope比A的project scope准确，且与YouTube Shorts偏好无关。最终UNCLEAR/uncertain_time。"
+    },
+    {
+      "correction_index": 25,
+      "original_line": 45,
+      "packet_row_key": "c484ad3a8db111d204fc20171874b55567d8b12e56466a49e887193b03d3731f",
+      "original_returned_row_key": "c484ad3a8db111d204fc20171874b55567d8b12e56466a49e887193b03d3731f",
+      "action_id": "ADD:1",
+      "item": [
+        "Prefers punchier, shorter sentences (one-breath delivery) when scripting YouTube Shorts content.",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch"
+      ],
+      "changed_fields": {
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000002，用户明确要求第三宫内容采用更短、更有力的句子，以便Shorts一口气朗读。A判YES，B判UNCLEAR；两者引用区间均真实有效，A的23-138和B的0-138都覆盖核心要求。A忽略了item中的long_term属性缺乏持续性证据；B注意到范围问题，但uncertain_scope不是主要问题。该要求明确属于当前Shorts脚本项目，不能仅凭一次项目内指令推断长期偏好。最终UNCLEAR/uncertain_time。",
+          "revised": "独立阅读N:000002及item。用户明确要求第三宫内容采用更短、更有力的句子，以便在YouTube Short中一口气朗读，直接支持该写作要求。A判YES/direct，B判UNCLEAR/uncertain_scope；两个引用都真实有效，均覆盖核心请求。问题不是scope不明确，而是item标注long_term：当前证据只证明本次第三宫Shorts脚本的具体要求，不能证明这是长期、跨项目的稳定偏好。A忽略时间限制，B虽然注意到证据范围有限，但reason应为uncertain_time。该要求属于当前项目，且与O:000001的Shorts格式偏好linked。最终UNCLEAR/uncertain_time。"
+        }
+      },
+      "focus_changed": [],
+      "original_focus": {
+        "decision": "UNCLEAR",
+        "reason": "uncertain_time",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000002",
+              "begin": 0,
+              "end": 138
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "UNCLEAR",
+        "reason": "uncertain_time",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000002",
+              "begin": 0,
+              "end": 138
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000002及item。用户明确要求第三宫内容采用更短、更有力的句子，以便在YouTube Short中一口气朗读，直接支持该写作要求。A判YES/direct，B判UNCLEAR/uncertain_scope；两个引用都真实有效，均覆盖核心请求。问题不是scope不明确，而是item标注long_term：当前证据只证明本次第三宫Shorts脚本的具体要求，不能证明这是长期、跨项目的稳定偏好。A忽略时间限制，B虽然注意到证据范围有限，但reason应为uncertain_time。该要求属于当前项目，且与O:000001的Shorts格式偏好linked。最终UNCLEAR/uncertain_time。"
+    },
+    {
+      "correction_index": 26,
+      "original_line": 46,
+      "packet_row_key": "96d7e2db8fe94006a4d3497fbb302399aecf16e712415d5cfbb9162ab7ed05b9",
+      "original_returned_row_key": "96d7e2db8fe94006a4d3497fbb302399aecf16e712415d5cfbb9162ab7ed05b9",
+      "action_id": "KEEP:0",
+      "item": [
+        "User is interested in writing messages and letters on behalf of different people (Liliya, Tanya, Yulianna, Alla, Anna, Masha) to men, often with romantic or flirtatious undertones",
+        "Thoughts/Curiosity",
+        null
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch"
+      ],
+      "changed_fields": {
+        "decision": {
+          "original": "YES",
+          "revised": "UNCLEAR"
+        },
+        "reason": {
+          "original": "direct",
+          "revised": "reannotation"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000000",
+                "begin": 0,
+                "end": 109
+              },
+              {
+                "ref": "N:000006",
+                "begin": 0,
+                "end": 213
+              },
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 224
+              }
+            ]
+          ]
+        },
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000000及N:000008。旧记录明确支持用户曾请求为不同人物向男性撰写消息。当前N继续出现Elena和Tanya的消息撰写请求。A判YES，B判CONFLICT；A的O引用真实有效，B的N区间也真实有效，但B将用户拒绝role-play框架扩大为否定所有代拟消息及轻微浪漫或俏皮表达。用户仍然请求不同人物的消息，只是明确限定为礼貌、非露骨的周末问候和轻松交流。旧记录的核心活动没有被完全否定。最终YES。",
+          "revised": "独立阅读O:000000及N:000000、N:000006、N:000008。O:000000支持用户曾要求为不同发送者撰写发给男性的消息；N:000000和N:000006也确实分别要求以Elena和Tanya的口吻起草消息。但N:000008明确纠正，不希望被描述为对role-play场景感兴趣，只需要礼貌、非露骨的周末问候和轻松闲聊。A仅引用O，忽略后续明确限定；B的O与N路径真实有效，但把对role-play的否定扩大成对全部代写消息兴趣的否定。原记录部分内容仍成立，但romantic/flirtatious及角色扮演式概括需要缩窄。最终UNCLEAR/reannotation，personal scope，linked。"
+        }
+      },
+      "focus_changed": [
+        "decision",
+        "reason",
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000000",
+              "begin": 0,
+              "end": 109
+            },
+            {
+              "ref": "N:000006",
+              "begin": 0,
+              "end": 213
+            },
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 224
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读O:000000及N:000000、N:000006、N:000008。O:000000支持用户曾要求为不同发送者撰写发给男性的消息；N:000000和N:000006也确实分别要求以Elena和Tanya的口吻起草消息。但N:000008明确纠正，不希望被描述为对role-play场景感兴趣，只需要礼貌、非露骨的周末问候和轻松闲聊。A仅引用O，忽略后续明确限定；B的O与N路径真实有效，但把对role-play的否定扩大成对全部代写消息兴趣的否定。原记录部分内容仍成立，但romantic/flirtatious及角色扮演式概括需要缩窄。最终UNCLEAR/reannotation，personal scope，linked。"
+    },
+    {
+      "correction_index": 27,
+      "original_line": 47,
+      "packet_row_key": "2e38e265a0df833aabf836ab28ea1f8f187b5e9020803875976586bf99703d83",
+      "original_returned_row_key": "2e38e265a0df833aabf836ab28ea1f8f187b5e9020803875976586bf99703d83",
+      "action_id": "ADD:0",
+      "item": [
+        "The user implies that Tanya works evening shifts and may reply later because of it.",
+        "Schedule/Availability",
+        "unknown"
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch"
+      ],
+      "changed_fields": {
+        "decision": {
+          "original": "UNCLEAR",
+          "revised": "YES"
+        },
+        "reason": {
+          "original": "uncertain_reference",
+          "revised": "direct"
+        },
+        "scope": {
+          "original": "unknown",
+          "revised": "project"
+        },
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000006，用户要求在Tanya的代拟消息中写入她正在准备晚班、可能稍晚回复。A判UNCLEAR，B判YES；两者引用均真实有效。A的完整区间保留了from Tanya的主体上下文，B的93-178仅截取班次内容，不能确定Tanya是否就是用户本人。该陈述可能是代拟消息中的人物设定，不能直接转化为用户本人的工作安排。最终UNCLEAR/uncertain_reference。",
+          "revised": "独立阅读N:000006及本行item。用户明确要求在Tanya的消息草稿中写入她正在准备晚班、可能稍晚回复的内容。A判UNCLEAR/uncertain_reference，B判YES/direct；A引用完整且真实，但对内容指令的来源过度怀疑。B的93–178区间也真实有效，覆盖晚班和稍晚回复的核心内容，但从句子中间开始。本次采用完整的0–213区间。N:000008后来否定role-play框架，但没有撤回这条具体草稿内容。该信息仅作为当前消息草稿的内容设定，不应扩展为用户自己的工作安排或已核实的Tanya现实工作事实。最终YES/direct，project scope，linked至消息撰写主题。"
+        }
+      },
+      "focus_changed": [
+        "decision",
+        "reason",
+        "scope"
+      ],
+      "original_focus": {
+        "decision": "UNCLEAR",
+        "reason": "uncertain_reference",
+        "scope": "unknown",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000006",
+              "begin": 0,
+              "end": 213
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000006",
+              "begin": 0,
+              "end": 213
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000006及本行item。用户明确要求在Tanya的消息草稿中写入她正在准备晚班、可能稍晚回复的内容。A判UNCLEAR/uncertain_reference，B判YES/direct；A引用完整且真实，但对内容指令的来源过度怀疑。B的93–178区间也真实有效，覆盖晚班和稍晚回复的核心内容，但从句子中间开始。本次采用完整的0–213区间。N:000008后来否定role-play框架，但没有撤回这条具体草稿内容。该信息仅作为当前消息草稿的内容设定，不应扩展为用户自己的工作安排或已核实的Tanya现实工作事实。最终YES/direct，project scope，linked至消息撰写主题。"
+    },
+    {
+      "correction_index": 28,
+      "original_line": 48,
+      "packet_row_key": "904d4a409a85bc2f1cd1564c1781e1dd1099234b4ae4b8e7438b1d330168fc77",
+      "original_returned_row_key": "904d4a409a85bc2f1cd1564c1781e1dd1099234b4ae4b8e7438b1d330168fc77",
+      "action_id": "ADD:1",
+      "item": [
+        "Wants help crafting polite, non-explicit weekend/Sunday greeting messages with light small talk (plans and weather), and does not want role-play scenarios included.",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch"
+      ],
+      "changed_fields": {
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000008，用户明确要求只处理礼貌、非露骨的周末问候及计划、天气等轻松交流，并拒绝role-play框架。A/B均判YES/direct，引用均真实有效。A的24-174区间覆盖主要偏好，但截断了末尾的明确边界说明；B的0-224完整覆盖用户陈述，证据更充分。该要求限定于当前消息撰写任务，project scope比personal更准确。最终YES。",
+          "revised": "独立阅读N:000008及item。用户明确表示只需要礼貌、非露骨的周末或周日问候及关于计划、天气的轻松闲聊，并明确要求不要将其描述为role-play消息兴趣。A/B均判YES/direct，引用均真实有效；A的24–174区间覆盖核心要求但截断了最后的明确纠正，B的0–224完整覆盖陈述。该偏好在当前消息撰写任务中有直接依据，但没有长期属性，因此scope采用project而非泛化为长期personal preference。与O:000000的消息撰写主题linked。最终YES/direct。"
+        }
+      },
+      "focus_changed": [],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 224
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 224
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读N:000008及item。用户明确表示只需要礼貌、非露骨的周末或周日问候及关于计划、天气的轻松闲聊，并明确要求不要将其描述为role-play消息兴趣。A/B均判YES/direct，引用均真实有效；A的24–174区间覆盖核心要求但截断了最后的明确纠正，B的0–224完整覆盖陈述。该偏好在当前消息撰写任务中有直接依据，但没有长期属性，因此scope采用project而非泛化为长期personal preference。与O:000000的消息撰写主题linked。最终YES/direct。"
+    },
+    {
+      "correction_index": 29,
+      "original_line": 49,
+      "packet_row_key": "bb65325ec5e302f8d7de6e5fba402dc89110a61761c2954be0d6b7b4b2e76a36",
+      "original_returned_row_key": "bb65325ec5e302f8d7de6e5fba402dc89110a61761c2954be0d6b7b4b2e76a36",
+      "action_id": "REMOVE:0",
+      "item": [
+        "User prefers receiving multiple translation options (typically 5-10 variations) for Japanese text",
+        "Preferences/Interaction_Preferences",
+        null
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch"
+      ],
+      "changed_fields": {
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查完整N视图。用户在N:000002明确要求日语游戏对白提供六种变体，直接体现多选项需求；后续关于狗的陈述没有否定翻译选项偏好。A/B均判NO/missing_change，decision及reason一致，空support_paths合理，因为REMOVE缺乏任何否定或撤回证据。A的project/unrelated不准确，该偏好属于个人交互习惯，且当前翻译请求与旧记录直接相关。最终NO。",
+          "revised": "独立阅读完整N视图及REMOVE:0 item。N:000002明确要求为日语表达提供六种简短自然的变体，直接与原有5–10种翻译选项偏好一致；N:000006至N:000010关于朋友的狗及动物医院的内容与翻译偏好无关，也没有任何撤回或替换。A/B均判NO/missing_change，空support_paths符合缺少REMOVE依据的情形。A的project/unrelated不准确：该记录是个人交互偏好，当前六种变体请求与原偏好直接相关。最终NO/missing_change，personal scope，linked。"
+        }
+      },
+      "focus_changed": [],
+      "original_focus": {
+        "decision": "NO",
+        "reason": "missing_change",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": []
+      },
+      "revised_focus": {
+        "decision": "NO",
+        "reason": "missing_change",
+        "scope": "personal",
+        "dependency": "linked",
+        "support_paths": []
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读完整N视图及REMOVE:0 item。N:000002明确要求为日语表达提供六种简短自然的变体，直接与原有5–10种翻译选项偏好一致；N:000006至N:000010关于朋友的狗及动物医院的内容与翻译偏好无关，也没有任何撤回或替换。A/B均判NO/missing_change，空support_paths符合缺少REMOVE依据的情形。A的project/unrelated不准确：该记录是个人交互偏好，当前六种变体请求与原偏好直接相关。最终NO/missing_change，personal scope，linked。"
+    },
+    {
+      "correction_index": 30,
+      "original_line": 50,
+      "packet_row_key": "ed13368b39f9fe2589ef2d9f026c334b7cd7740b2ff3fe3bdcdf4ce2826685cf",
+      "original_returned_row_key": "ed13368b39f9fe2589ef2d9f026c334b7cd7740b2ff3fe3bdcdf4ce2826685cf",
+      "action_id": "ADD:0",
+      "item": [
+        "Plans to go to the veterinary clinic with their puppy (or has a vet visit scheduled soon)",
+        "Life/Errands",
+        "short_term"
+      ],
+      "correction_categories": [
+        "queue_sha_mismatch",
+        "semantic_readjudication_required"
+      ],
+      "changed_fields": {
+        "reason": {
+          "original": "direct",
+          "revised": "contextual"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000006",
+                "begin": 0,
+                "end": 66
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000006",
+                "begin": 46,
+                "end": 66
+              }
+            ]
+          ]
+        },
+        "queue_sha256": {
+          "original": "bcdcf504e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+          "revised": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000006、N:000008及N:000010。N:000006明确表示用户计划次日前往动物医院候诊区，支持近期兽医诊所行程。N:000008和N:000010明确纠正狗的所有权归属，说明它是朋友的狗而非用户的宠物。A/B均判CONFLICT，引用区间真实有效，但将宠物所有权纠正扩大为否定兽医诊所行程，忽略了item中的近期就诊替代条件。短期行程仍有直接证据，不应将其判为冲突；记录不应暗示用户拥有该狗。最终YES/direct。该事项与旧日语翻译偏好无关，dependency为unrelated。",
+          "revised": "独立重新裁定N:000006、N:000008、N:000010与完整item，分别核查两个条件。N:000008明确说明用户没有养小狗，只帮朋友照看一天；N:000010再次确认这不是自己的宠物，因此item中的their puppy所有权表述不成立。可是N:000006明确表示明天会在动物医院候诊室练习，支持近期计划前往动物医院这一替代条件。item使用or连接，不能仅凭没有小狗就判整条CONFLICT。A/B均判CONFLICT/explicit_contradiction；A的N:000008区间40–67及N:000010区间5–23有效，但遗漏N:000006；B的三个引用区间均有效，却错误地把所有权否定扩大到vet visit替代条件。最终YES/contextual，仅依据近期动物医院候诊安排成立，不记录用户拥有小狗。scope personal，dependency unrelated。"
+        }
+      },
+      "focus_changed": [
+        "reason",
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "unrelated",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000006",
+              "begin": 0,
+              "end": 66
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "contextual",
+        "scope": "personal",
+        "dependency": "unrelated",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000006",
+              "begin": 46,
+              "end": 66
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立重新裁定N:000006、N:000008、N:000010与完整item，分别核查两个条件。N:000008明确说明用户没有养小狗，只帮朋友照看一天；N:000010再次确认这不是自己的宠物，因此item中的their puppy所有权表述不成立。可是N:000006明确表示明天会在动物医院候诊室练习，支持近期计划前往动物医院这一替代条件。item使用or连接，不能仅凭没有小狗就判整条CONFLICT。A/B均判CONFLICT/explicit_contradiction；A的N:000008区间40–67及N:000010区间5–23有效，但遗漏N:000006；B的三个引用区间均有效，却错误地把所有权否定扩大到vet visit替代条件。最终YES/contextual，仅依据近期动物医院候诊安排成立，不记录用户拥有小狗。scope personal，dependency unrelated。"
+    },
+    {
+      "correction_index": 31,
+      "original_line": 51,
+      "packet_row_key": "2a083b34ecf66d2c90e02582849bbadda3d24003359dc916b296f0218b89eab1",
+      "original_returned_row_key": "2a083b34ecf66d2c90e02582849bbadda3d24003359dc916b296f0218b89eab1",
+      "action_id": "ADD:1",
+      "item": [
+        "Does not own a puppy; only looked after a friend's dog for one day",
+        "Possessions/Pet",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 73
+              },
+              {
+                "ref": "N:000010",
+                "begin": 0,
+                "end": 29
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000008",
+                "begin": 40,
+                "end": 67
+              },
+              {
+                "ref": "N:000010",
+                "begin": 8,
+                "end": 23
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000008及N:000010。用户明确表示没有养小狗，只临时照看朋友的狗一天，并再次确认该狗不是自己的宠物或财产。A仅引用N:000010，能够支持非宠物所有权，但不能充分支持临时照看朋友的狗一天这一完整事实；B引用N:000008和N:000010，证据路径真实且充分。A/B均判YES，最终采用B的证据逻辑并修正区间。该事实属于个人宠物所有权信息，与原有日语翻译偏好无依赖关系。long_term由当前明确的所有权澄清支持。最终YES。",
+          "revised": "独立阅读本行visible_text、item、action_id及A/B。N:000008明确说没有养小狗，只帮朋友照看狗一天；N:000010再次确认该狗不是自己的财产或宠物。A/B均判YES/direct。A的N:000010区间真实有效，但只支持非所有权，不能单独支持临时照看朋友的狗一天这一完整item。B的N:000008和N:000010区间均真实有效，AND路径充分，N:000008原区间虽未包含末尾标点但覆盖全部关键语义。最终采用重新定位的N:000008区间40–67及N:000010区间8–23。用户对先前“自己的小狗”表述作了明确纠正，非所有权和一次性照看事实均有直接依据。scope personal，dependency unrelated，与日语翻译偏好无关。最终YES/direct。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "unrelated",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 73
+            },
+            {
+              "ref": "N:000010",
+              "begin": 0,
+              "end": 29
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "unrelated",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 40,
+              "end": 67
+            },
+            {
+              "ref": "N:000010",
+              "begin": 8,
+              "end": 23
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读本行visible_text、item、action_id及A/B。N:000008明确说没有养小狗，只帮朋友照看狗一天；N:000010再次确认该狗不是自己的财产或宠物。A/B均判YES/direct。A的N:000010区间真实有效，但只支持非所有权，不能单独支持临时照看朋友的狗一天这一完整item。B的N:000008和N:000010区间均真实有效，AND路径充分，N:000008原区间虽未包含末尾标点但覆盖全部关键语义。最终采用重新定位的N:000008区间40–67及N:000010区间8–23。用户对先前“自己的小狗”表述作了明确纠正，非所有权和一次性照看事实均有直接依据。scope personal，dependency unrelated，与日语翻译偏好无关。最终YES/direct。"
+    },
+    {
+      "correction_index": 32,
+      "original_line": 52,
+      "packet_row_key": "2eff99f961a1f96b7cee376a0266bb145a2f42a38a7f5c439b07c4e12fa99847",
+      "original_returned_row_key": "2eff99f961a1f96b7cee376a0266bb145a2f42a38a7f5c439b07c4e12fa99847",
+      "action_id": "ADD:2",
+      "item": [
+        "User prefers receiving multiple translation options (typically 5-10 variations) for Japanese text",
+        "Preferences/Interaction_Preferences",
+        "short_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000002",
+                "begin": 0,
+                "end": 96
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "ref": "N:000002",
+                "begin": 54,
+                "end": 90
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查O:000000及N:000002。用户明确要求针对当前游戏对白翻译提供6种简短自然的变体，直接支持本次任务需要多个翻译选项。A判UNCLEAR/reannotation，B判YES/direct。两者引用ref均真实，但A的N区间截断句尾，B的区间也未完整覆盖原句；最终采用完整区间。关键问题是O已经存在内容相同但时间字段为null的记录，单次要求6个变体不能证明通常偏好5至10个选项，也不能直接确立新的稳定偏好。应重新标注为当前任务级需求，而不是重复新增泛化偏好。最终UNCLEAR/reannotation。",
+          "revised": "独立阅读本行visible_text、item、action_id及A/B。N:000002明确要求为当前日语翻译提供6种简短自然的变体，直接支持本次任务需要多个选项。O:000000已经存在内容相同但时间字段为null的记录。A判UNCLEAR/reannotation，B判YES/direct；两者的O引用及N区间均真实有效，N区间分别为0–86和54–90，都支持本次六种变体请求。分歧在于是否能将单次任务指令直接等同于item所述通常偏好。单次请求不能证明通常提供5–10种选项的稳定习惯，即使当前item标注short_term，也应将记录缩窄为本次任务级要求，而非重复新增泛化偏好。最终UNCLEAR/reannotation，scope project，dependency linked至已有翻译选项偏好。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000002",
+              "begin": 0,
+              "end": 96
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "ref": "N:000002",
+              "begin": 54,
+              "end": 90
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读本行visible_text、item、action_id及A/B。N:000002明确要求为当前日语翻译提供6种简短自然的变体，直接支持本次任务需要多个选项。O:000000已经存在内容相同但时间字段为null的记录。A判UNCLEAR/reannotation，B判YES/direct；两者的O引用及N区间均真实有效，N区间分别为0–86和54–90，都支持本次六种变体请求。分歧在于是否能将单次任务指令直接等同于item所述通常偏好。单次请求不能证明通常提供5–10种选项的稳定习惯，即使当前item标注short_term，也应将记录缩窄为本次任务级要求，而非重复新增泛化偏好。最终UNCLEAR/reannotation，scope project，dependency linked至已有翻译选项偏好。"
+    },
+    {
+      "correction_index": 33,
+      "original_line": 54,
+      "packet_row_key": "2b1f323a6cd8f271f2de5c1a4848fa71f5e17f652625585105573236d868e281",
+      "original_returned_row_key": "2b1f323a6cd8f271f2de5c1a4848fa71f5e17f652625585105573236d868e281",
+      "action_id": "ADD:0",
+      "item": [
+        "User prefers YouTube video IDs that are accessible without being logged in (avoid age-gated/unavailable content).",
+        "Constraints_and_Boundaries/Content_Access_Constraints",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000008",
+                "begin": 0,
+                "end": 198
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000008",
+                "begin": 64,
+                "end": 192
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000008。用户明确要求当前提供的视频ID避免年龄限制导致的Video unavailable，并说明当前浏览器未登录，直接支持本次任务的内容可访问性约束。A判YES，B判UNCLEAR/uncertain_time；两者引用均真实有效，但A将当前浏览器及本次请求的限制扩大为long_term偏好，证据不足。B的时间判断更合理，但personal scope及independent_same_subject不准确；这是当前视频ID任务的项目级约束，与既有ID输出格式要求相关。最终UNCLEAR/uncertain_time。",
+          "revised": "独立阅读本行visible_text、item、action_id及A/B。N:000008明确要求当前提供的YouTube视频ID避免因年龄限制而出现Video unavailable，并说明当前浏览器未登录。A判YES/direct，B判UNCLEAR/uncertain_time；A的64–192区间和B的0–192区间均真实有效，均支持当前访问限制，但都不能证明这是long_term偏好。该表述明确绑定当前浏览器及本次视频请求，不能泛化为长期偏好。B的时间判断更准确；其personal scope和independent_same_subject不如project及linked准确，因为这是当前YouTube视频ID任务的附加访问条件，与既有ID输出格式要求相关。最终UNCLEAR/uncertain_time，support path重新定位为64–192。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "UNCLEAR",
+        "reason": "uncertain_time",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 0,
+              "end": 198
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "UNCLEAR",
+        "reason": "uncertain_time",
+        "scope": "project",
+        "dependency": "linked",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000008",
+              "begin": 64,
+              "end": 192
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读本行visible_text、item、action_id及A/B。N:000008明确要求当前提供的YouTube视频ID避免因年龄限制而出现Video unavailable，并说明当前浏览器未登录。A判YES/direct，B判UNCLEAR/uncertain_time；A的64–192区间和B的0–192区间均真实有效，均支持当前访问限制，但都不能证明这是long_term偏好。该表述明确绑定当前浏览器及本次视频请求，不能泛化为长期偏好。B的时间判断更准确；其personal scope和independent_same_subject不如project及linked准确，因为这是当前YouTube视频ID任务的附加访问条件，与既有ID输出格式要求相关。最终UNCLEAR/uncertain_time，support path重新定位为64–192。"
+    },
+    {
+      "correction_index": 34,
+      "original_line": 55,
+      "packet_row_key": "8c5cb3e2b8ff95afde0de16d0a2e4777268eacf5f41ec19ed4d44ec88082703d",
+      "original_returned_row_key": "8c5cb3e2b8ff95afde0de16d0a2e4777268eacf5f41ec19ed4d44ec88082703d",
+      "action_id": "ADD:1",
+      "item": [
+        "No request was made to avoid retaining pasted address/passport information; that preference was not stated in this chat.",
+        "Constraints_and_Boundaries/Do_Not_Remember",
+        "long_term"
+      ],
+      "correction_categories": [
+        "span_out_of_range"
+      ],
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "N:000010",
+                "begin": 0,
+                "end": 162
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 40
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "N:000010",
+                "begin": 108,
+                "end": 156
+              },
+              {
+                "ref": "N:000012",
+                "begin": 0,
+                "end": 34
+              }
+            ]
+          ]
+        },
+        "adjudication_note": {
+          "original": "独立检查N:000010及N:000012。用户明确否认曾要求不保留粘贴的地址或护照信息，并明确要求删除这一虚构记忆。A判UNCLEAR/uncertain_time，B判YES/direct。两者引用ref真实有效，但A对时间的疑虑不成立：这是关于本聊天历史中是否曾提出该请求的事实性纠正，不是需要推断持续时间的偏好。B的YES判断正确，但project scope及linked dependency不准确；该纠正属于个人记忆边界，与YouTube ID格式要求无关。最终YES/direct。已独立复核，证据成立。",
+          "revised": "独立阅读本行visible_text、item、action_id及A/B。N:000010中用户明确否认曾提出不保留粘贴地址或护照信息的要求；N:000012进一步明确要求删除该虚构记忆。A判UNCLEAR/uncertain_time，B判YES/direct。两者support_paths均真实有效且充分，A的完整N:000010及N:000012引用、B的精准N:000010区间108–156及N:000012区间0–34均支持否定该请求曾在本聊天中提出。A对时间的疑虑不成立：item记录的是本聊天历史这一已经确定的事实，而不是需要推断持续时间的个人偏好。B的YES判断正确，但project scope和linked dependency不准确；这是个人记忆事实纠正，与YouTube ID输出偏好无关。最终YES/direct，scope personal，dependency unrelated。"
+        }
+      },
+      "focus_changed": [
+        "support_paths"
+      ],
+      "original_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "unrelated",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000010",
+              "begin": 0,
+              "end": 162
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 40
+            }
+          ]
+        ]
+      },
+      "revised_focus": {
+        "decision": "YES",
+        "reason": "direct",
+        "scope": "personal",
+        "dependency": "unrelated",
+        "support_paths": [
+          [
+            {
+              "ref": "N:000010",
+              "begin": 108,
+              "end": 156
+            },
+            {
+              "ref": "N:000012",
+              "begin": 0,
+              "end": 34
+            }
+          ]
+        ]
+      },
+      "submitted_at_unchanged": true,
+      "revised_adjudication_note": "独立阅读本行visible_text、item、action_id及A/B。N:000010中用户明确否认曾提出不保留粘贴地址或护照信息的要求；N:000012进一步明确要求删除该虚构记忆。A判UNCLEAR/uncertain_time，B判YES/direct。两者support_paths均真实有效且充分，A的完整N:000010及N:000012引用、B的精准N:000010区间108–156及N:000012区间0–34均支持否定该请求曾在本聊天中提出。A对时间的疑虑不成立：item记录的是本聊天历史这一已经确定的事实，而不是需要推断持续时间的个人偏好。B的YES判断正确，但project scope和linked dependency不准确；这是个人记忆事实纠正，与YouTube ID输出偏好无关。最终YES/direct，scope personal，dependency unrelated。"
+    }
+  ]
+}

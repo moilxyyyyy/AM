@@ -1,0 +1,16 @@
+{
+  "original_chatgpt_sha256": "2a7381bb7fcc2528f279262c6a36aba48ace39f718406700df5e709f16013d91",
+  "original_chatgpt_unchanged": true,
+  "correction_return_sha256": "f8ab9cf5fbdaedcb16631adc0c1fec700ea1492c9e8ea30e217e4ae07c28ba6b",
+  "inbox_files": [
+    "chatgpt_packet.jsonl",
+    "chatgpt_packet_meta.json",
+    "gemini.jsonl",
+    "grok.jsonl"
+  ],
+  "inbox_chatgpt_jsonl_written": false,
+  "receipt_status": "PENDING",
+  "g0_status": "HOLD",
+  "import_batch_called": false,
+  "g0_decide_called": false
+}

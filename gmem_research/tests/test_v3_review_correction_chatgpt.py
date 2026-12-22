@@ -7,10 +7,14 @@ import pytest
 from gmem.experiment.review import sha_file
 from gmem.experiment.review_correction_chatgpt import (
     CANDIDATE_FILENAME,
+    LOCKED_ROW_KEY_ALIAS_FROM,
+    LOCKED_ROW_KEY_ALIAS_REASON,
+    LOCKED_ROW_KEY_ALIAS_TO,
     candidate_filename,
     inspect_chatgpt_correction_packages,
     merge_chatgpt_round2_batch,
     merge_chatgpt_round2_rows,
+    resolve_chatgpt_original_row_key_aliases,
     validate_chatgpt_correction_batch,
     validate_chatgpt_correction_row,
     verify_chatgpt_correction_audit,
@@ -515,3 +519,171 @@ def test_inner_dev_d_style_merge_does_not_touch_inner_dev_h_candidate(tmp_path):
     assert after == before
     assert (output_dir / candidate_filename("inner-dev-D")).is_file()
     assert not (output_dir / CANDIDATE_FILENAME).exists()
+
+
+def _rewrite_fixture_keys(fixture: dict, original_keys: list[str], packet_keys: list[str], correction_keys: list[str]) -> None:
+    packet_rows = []
+    for row, key in zip(fixture["packet_rows"], packet_keys):
+        updated = dict(row)
+        updated["row_key"] = key
+        packet_rows.append(updated)
+    original_rows = []
+    for row, key in zip(fixture["original_rows"], original_keys):
+        updated = dict(row)
+        updated["row_key"] = key
+        original_rows.append(updated)
+    correction_rows = []
+    for row, key in zip(fixture["correction_rows"], correction_keys):
+        updated = dict(row)
+        updated["row_key"] = key
+        correction_rows.append(updated)
+    fixture["keys"] = list(packet_keys)
+    fixture["correction_keys"] = list(correction_keys)
+    fixture["packet_rows"] = packet_rows
+    fixture["packet_by_key"] = {row["row_key"]: row for row in packet_rows}
+    fixture["original_rows"] = original_rows
+    fixture["correction_rows"] = correction_rows
+    _write_jsonl(fixture["paths"]["packet"], packet_rows)
+    packet_sha = sha_file(fixture["paths"]["packet"])
+    fixture["packet_sha"] = packet_sha
+    for row in original_rows + correction_rows:
+        row["packet_sha256"] = packet_sha
+    _write_jsonl(fixture["paths"]["original_chatgpt"], original_rows)
+    _write_jsonl(fixture["paths"]["correction_return"], correction_rows)
+    _write_jsonl(fixture["paths"]["original_subset"], original_rows[: len(correction_keys)])
+    _write_jsonl(fixture["paths"]["correction_queue"], [{"row_key": key} for key in correction_keys])
+    packet_meta = json.loads(fixture["paths"]["packet_meta"].read_text(encoding="utf-8"))
+    packet_meta["chatgpt_packet_sha256"] = packet_sha
+    fixture["paths"]["packet_meta"].write_text(json.dumps(packet_meta), encoding="utf-8")
+    package = json.loads(fixture["paths"]["package_manifest"].read_text(encoding="utf-8"))
+    package["row_keys"] = list(correction_keys)
+    package["original_complete_submission_sha256"] = sha_file(fixture["paths"]["original_chatgpt"])
+    package["original_packet_sha256"] = packet_sha
+    package["import_packet_sha256_must_remain"] = packet_sha
+    package["correction_queue_sha256"] = sha_file(fixture["paths"]["correction_queue"])
+    package["original_subset_sha256"] = sha_file(fixture["paths"]["original_subset"])
+    fixture["paths"]["package_manifest"].write_text(json.dumps(package), encoding="utf-8")
+
+
+def _alias_fixture(tmp_path: Path) -> dict:
+    fixture = _fixture(tmp_path, n_original=3, n_correction=1)
+    original_keys = [LOCKED_ROW_KEY_ALIAS_FROM, "k1", "k2"]
+    packet_keys = [LOCKED_ROW_KEY_ALIAS_TO, "k1", "k2"]
+    _rewrite_fixture_keys(fixture, original_keys, packet_keys, [LOCKED_ROW_KEY_ALIAS_TO])
+    return fixture
+
+
+def test_locked_row_key_alias_is_the_only_allowed_mismatch():
+    packet = [LOCKED_ROW_KEY_ALIAS_TO, "k1"]
+    original = [LOCKED_ROW_KEY_ALIAS_FROM, "k1"]
+    aliases = resolve_chatgpt_original_row_key_aliases(original, packet)
+    assert aliases == [
+        {
+            "original_line": 1,
+            "original_returned_row_key": LOCKED_ROW_KEY_ALIAS_FROM,
+            "canonical_row_key": LOCKED_ROW_KEY_ALIAS_TO,
+            "reason": LOCKED_ROW_KEY_ALIAS_REASON,
+        }
+    ]
+    assert resolve_chatgpt_original_row_key_aliases(packet, packet) == []
+    with pytest.raises(ValueError, match="does not match the packet"):
+        resolve_chatgpt_original_row_key_aliases(["other-typo", "k1"], packet)
+    with pytest.raises(ValueError, match="does not match the packet"):
+        resolve_chatgpt_original_row_key_aliases(
+            [LOCKED_ROW_KEY_ALIAS_FROM, "k1-typo"],
+            [LOCKED_ROW_KEY_ALIAS_TO, "k1"],
+        )
+
+
+def test_row_key_alias_merge_keeps_unrevised_bytes_and_matches_packet(tmp_path):
+    fixture = _alias_fixture(tmp_path)
+    original_sha = sha_file(fixture["paths"]["original_chatgpt"])
+    correction_sha = sha_file(fixture["paths"]["correction_return"])
+    original_lines = fixture["paths"]["original_chatgpt"].read_text(encoding="utf-8").splitlines()
+    correction_line = fixture["paths"]["correction_return"].read_text(encoding="utf-8").splitlines()[0]
+    merged_rows, merged_lines = merge_chatgpt_round2_rows(
+        fixture["original_rows"],
+        fixture["correction_rows"],
+        fixture["correction_keys"],
+        fixture["manifest"],
+        fixture["packet_by_key"],
+        fixture["packet_sha"],
+        correction_prompt_sha=fixture["correction_prompt_sha"],
+        original_lines=original_lines,
+        correction_lines=[correction_line],
+        packet_keys=fixture["keys"],
+    )
+    assert [row["row_key"] for row in merged_rows] == fixture["keys"]
+    assert merged_rows[0]["row_key"] == LOCKED_ROW_KEY_ALIAS_TO
+    assert merged_lines[0] == correction_line
+    assert merged_lines[1:] == original_lines[1:]
+    assert sha_file(fixture["paths"]["original_chatgpt"]) == original_sha
+    assert sha_file(fixture["paths"]["correction_return"]) == correction_sha
+    report = inspect_chatgpt_correction_packages(**fixture["paths"], expected_n_rows=1)
+    assert report["ok"] is True, report["reasons"]
+    assert report["row_key_aliases"][0]["original_returned_row_key"] == LOCKED_ROW_KEY_ALIAS_FROM
+    assert report["row_key_aliases"][0]["canonical_row_key"] == LOCKED_ROW_KEY_ALIAS_TO
+
+
+def test_row_key_alias_audit_records_old_and_new_keys(tmp_path):
+    fixture = _alias_fixture(tmp_path)
+    output_dir = tmp_path / "merged_candidate"
+    audit = merge_chatgpt_round2_batch(**fixture["paths"], output_dir=output_dir, expected_n_rows=1)
+    verified = verify_chatgpt_correction_audit(
+        output_dir,
+        fixture["manifest"],
+        fixture["packet_by_key"],
+        fixture["packet_sha"],
+        original_chatgpt=fixture["paths"]["original_chatgpt"],
+        correction_return=fixture["paths"]["correction_return"],
+        correction_prompt_sha=fixture["correction_prompt_sha"],
+    )
+    candidate = _load(output_dir / candidate_filename(fixture["manifest"]["batch_id"]))
+    original_rows = _load(fixture["paths"]["original_chatgpt"])
+    assert original_rows[0]["row_key"] == LOCKED_ROW_KEY_ALIAS_FROM
+    assert candidate[0]["row_key"] == LOCKED_ROW_KEY_ALIAS_TO
+    assert [row["row_key"] for row in candidate] == fixture["keys"]
+    assert audit["row_key_aliases"][0]["original_returned_row_key"] == LOCKED_ROW_KEY_ALIAS_FROM
+    assert audit["row_key_aliases"][0]["canonical_row_key"] == LOCKED_ROW_KEY_ALIAS_TO
+    assert audit["row_key_aliases"][0]["reason"] == LOCKED_ROW_KEY_ALIAS_REASON
+    assert audit["replaced_row_mapping"][0]["row_key_alias_applied"] is True
+    assert verified["n_row_key_aliases"] == 1
+    original_lines = fixture["paths"]["original_chatgpt"].read_text(encoding="utf-8").splitlines()
+    candidate_lines = (output_dir / candidate_filename(fixture["manifest"]["batch_id"])).read_text(encoding="utf-8").splitlines()
+    assert candidate_lines[1:] == original_lines[1:]
+
+
+def test_correction_return_keeping_typo_row_key_is_rejected(tmp_path):
+    fixture = _alias_fixture(tmp_path)
+    row = dict(fixture["correction_rows"][0])
+    row["row_key"] = LOCKED_ROW_KEY_ALIAS_FROM
+    with pytest.raises(ValueError, match="coverage mismatch"):
+        merge_chatgpt_round2_rows(
+            fixture["original_rows"],
+            [row],
+            fixture["correction_keys"],
+            fixture["manifest"],
+            fixture["packet_by_key"],
+            fixture["packet_sha"],
+            correction_prompt_sha=fixture["correction_prompt_sha"],
+            packet_keys=fixture["keys"],
+        )
+
+
+def test_unlocked_row_key_mismatch_is_rejected(tmp_path):
+    fixture = _fixture(tmp_path, n_original=3, n_correction=1)
+    _rewrite_fixture_keys(fixture, ["typo-key", "k1", "k2"], ["k0", "k1", "k2"], ["k0"])
+    with pytest.raises(ValueError, match="does not match the packet"):
+        merge_chatgpt_round2_rows(
+            fixture["original_rows"],
+            fixture["correction_rows"],
+            fixture["correction_keys"],
+            fixture["manifest"],
+            fixture["packet_by_key"],
+            fixture["packet_sha"],
+            correction_prompt_sha=fixture["correction_prompt_sha"],
+            packet_keys=fixture["keys"],
+        )
+    report = inspect_chatgpt_correction_packages(**fixture["paths"], expected_n_rows=1)
+    assert report["ok"] is False
+    assert any("does not match the packet" in reason for reason in report["reasons"])

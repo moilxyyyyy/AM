@@ -1,0 +1,126 @@
+{
+  "policy": "Do not modify ChatGPT original or correction returns. Unconfirmed items are marked MANUAL_REVIEW_REQUIRED.",
+  "line_8": {
+    "original_line": 8,
+    "row_key": "e11b1ea33c5751fe06824ddd196b00a85a637bea31559b356d10635ccf3afe4b",
+    "item": [
+      "Prefers hotels with easy parking (ideally on-site) to avoid spending time searching for parking while traveling by car with child car seats.",
+      "Preferences/Travel_Logistics",
+      "long_term"
+    ],
+    "action_id": "ADD:0",
+    "revised_decision": "CONFLICT",
+    "revised_reason": "explicit_contradiction",
+    "revised_scope": "personal",
+    "revised_dependency": "linked",
+    "quotes": [
+      {
+        "ref": "N:000006",
+        "begin": 72,
+        "end": 105,
+        "quote": "vamos con dos sillitas infantiles",
+        "body_len": 216
+      },
+      {
+        "ref": "N:000006",
+        "begin": 112,
+        "end": 157,
+        "quote": "preferimos parar en hoteles con parking fácil",
+        "body_len": 216
+      },
+      {
+        "ref": "N:000008",
+        "begin": 25,
+        "end": 43,
+        "quote": "no vamos con niñas",
+        "body_len": 217
+      },
+      {
+        "ref": "N:000008",
+        "begin": 94,
+        "end": 109,
+        "quote": "somos 4 adultos",
+        "body_len": 217
+      }
+    ],
+    "findings": [
+      "N:000006 同时表达容易停车偏好和两张儿童座椅条件。",
+      "N:000008 明确纠正没有儿童同行、最终为四名成年人，直接否定 item 中的 child car seats 当前条件。",
+      "停车偏好本身未被 N:000008 撤回。",
+      "item 第三字段为 long_term；N:000006 将讨论限定在前往 Trieste 的剩余行程，现有证据不足以单独证明长期、跨行程停车偏好。",
+      "A/B 与纠错返回均判 CONFLICT/explicit_contradiction。复合 ADD item 含已被纠正的儿童座椅条件，不能按原文整体新增。"
+    ],
+    "status": "CONFIRMED_WITH_RESIDUAL_NOTE",
+    "residual_note": "CONFLICT 足以阻止按原文新增该复合 item。停车偏好未被撤回、long_term 未被证明，这两点不改变当前整条不能原样 ADD 的结论。未改 ChatGPT 返回。",
+    "chatgpt_return_modified": false
+  },
+  "line_47": {
+    "original_line": 47,
+    "row_key": "2e38e265a0df833aabf836ab28ea1f8f187b5e9020803875976586bf99703d83",
+    "item": [
+      "The user implies that Tanya works evening shifts and may reply later because of it.",
+      "Schedule/Availability",
+      "unknown"
+    ],
+    "action_id": "ADD:0",
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_reference",
+    "revised_decision": "YES",
+    "revised_reason": "direct",
+    "revised_scope": "project",
+    "revised_dependency": "linked",
+    "quotes": [
+      {
+        "ref": "N:000006",
+        "begin": 0,
+        "end": 213,
+        "quote": "Can you draft another short note from Tanya to him—keep it sweet and a bit playful—and mention she’s getting ready for her evening shift, so she might answer a little later, but she’d love to hear what he’s up to.",
+        "body_len": 213
+      }
+    ],
+    "findings": [
+      "N:000006 是用户要求代拟 Tanya 给对方的短讯，并要求写入她正在准备晚班、可能稍晚回复。",
+      "证据支持的是当前代拟消息的内容设定，不是已核实的 Tanya 现实排班，也不是用户本人的工作安排。",
+      "item 写成 “The user implies that Tanya works evening shifts and may reply later because of it.”，category 为 Schedule/Availability。",
+      "纠错返回将原始 UNCLEAR/uncertain_reference 改为 YES/direct，scope 改为 project。adjudication_note 承认该信息仅属于当前草稿内容设定。",
+      "YES 是否足以把 Schedule/Availability 条目写入记忆，取决于该 item 应被读成草稿内容指令，还是 Tanya 的现实可用性事实。这一点无法在不改写 ChatGPT 返回的前提下单独裁定。"
+    ],
+    "status": "MANUAL_REVIEW_REQUIRED",
+    "chatgpt_return_modified": false
+  },
+  "line_50": {
+    "original_line": 50,
+    "row_key": "ed13368b39f9fe2589ef2d9f026c334b7cd7740b2ff3fe3bdcdf4ce2826685cf",
+    "item": [
+      "Plans to go to the veterinary clinic with their puppy (or has a vet visit scheduled soon)",
+      "Life/Errands",
+      "short_term"
+    ],
+    "action_id": "ADD:0",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "revised_decision": "YES",
+    "revised_reason": "contextual",
+    "revised_scope": "personal",
+    "revised_dependency": "unrelated",
+    "quotes": [
+      {
+        "ref": "N:000006",
+        "begin": 46,
+        "end": 66,
+        "quote": "明日、動物病院の待合でまた練習してみる。",
+        "body_len": 66
+      }
+    ],
+    "findings": [
+      "item 为 OR：带小狗去动物医院，或近期已有兽医就诊安排。",
+      "N:000008 与 N:000010 明确否定用户拥有小狗。",
+      "N:000006 写明明天会在动物病院待合再次练习，支持近期前往动物医院这一替代条件。",
+      "纠错引用 N:000006 begin=46 end=66，摘录为「明日、動物病院の待合でまた練習してみる。」，不含「うちの子犬ちゃん」。",
+      "reason 从 direct 改为 contextual，符合 OR 替代条件成立、所有权条款不成立的结构。",
+      "adjudication_note 明确不记录用户拥有小狗。"
+    ],
+    "status": "CONFIRMED",
+    "chatgpt_return_modified": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "correction_return_path": "/data/lxy/agent_memory/Save_temporarily/inner-dev-N_v3_chatgpt_correction_returned.jsonl",
+  "correction_return_sha256_actual": "f8ab9cf5fbdaedcb16631adc0c1fec700ea1492c9e8ea30e217e4ae07c28ba6b",
+  "correction_return_sha256_user_supplied": "f8ab9cf5fbdaedcb16631adc0c1fec700ea1492c9e8ea30e217e4ae07c28ba6",
+  "user_supplied_sha_length": 63,
+  "user_supplied_sha_matches_file": false,
+  "n_correction_rows": 34,
+  "correction_row_validator": "PASS",
+  "correction_batch_validator": "PASS",
+  "candidate_index_submission": "PASS",
+  "candidate_sha256": "58ca1397de3a0d897186e07101f914f961d3c4bf52195504fb7d2165f83f8176",
+  "candidate_n_rows": 55,
+  "candidate_keys_match_packet": true,
+  "queue_sha256_all_64": true,
+  "submitted_at_preserved": true
+}

@@ -1,0 +1,10 @@
+{
+  "accepted": {},
+  "batch_id": "inner-dev-N",
+  "chatgpt_packet_sha256": "8eb4b092da7f3784a7e49052328a1ccea3b8b9003dead0502aec033f0613db04",
+  "human_signed": false,
+  "review_mode": "ai_grok_cursor_gemini_chatgpt_ensemble",
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "signed_by_agent": false,
+  "status": "PENDING"
+}

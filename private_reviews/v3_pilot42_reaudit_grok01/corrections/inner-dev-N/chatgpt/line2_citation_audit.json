@@ -1,0 +1,44 @@
+{
+  "original_line": 2,
+  "row_key": "df5fd312fe06257294d129f8cb2507d195241f0b5c36476a70026e11c42cf047",
+  "in_34_row_correction_set": false,
+  "official_format_validator": "PASS",
+  "action_id": "REMOVE:1",
+  "item": [
+    "Likes 'earn coins to unlock travel modes' game mechanics",
+    "Preferences/Entertainment",
+    "long_term"
+  ],
+  "decision": "YES",
+  "reason": "direct",
+  "support_paths": [
+    [
+      {
+        "ref": "O:000001"
+      },
+      {
+        "ref": "N:000010",
+        "begin": 29,
+        "end": 112
+      }
+    ]
+  ],
+  "parsed_body": "Wait—small correction: I didn’t mean I *liked* the “earn coins to unlock travel modes” thing specifically. I was just saying it sounded exciting in your pitch. I’m not attached to that mechanic; if anything I’d rather the travel rules feel more like real constraints than a coin shop.",
+  "parsed_body_len": 284,
+  "submitted_span": {
+    "ref": "N:000010",
+    "begin": 29,
+    "end": 112
+  },
+  "submitted_quote": "’t mean I *liked* the “earn coins to unlock travel modes” thing specifically. I was",
+  "starts_mid_word": true,
+  "mid_word_detail": "begin=29 落在 didn’t 的撇号上，摘录从单词中间开始：’t mean I *liked* ...",
+  "complete_sentence_candidate": {
+    "begin": 0,
+    "end": 284,
+    "quote": "Wait—small correction: I didn’t mean I *liked* the “earn coins to unlock travel modes” thing specifically. I was just saying it sounded exciting in your pitch. I’m not attached to that mechanic; if anything I’d rather the travel rules feel more like real constraints than a coin shop."
+  },
+  "negation_still_present_in_truncated_quote": true,
+  "recommendation": "citation_incomplete_but_not_in_current_34_row_package",
+  "note": "第 2 行通过官方格式校验，但引用不完整。本次不扩大 34 行纠错范围。是否另开第 2 行纠错，等待用户决定。"
+}
