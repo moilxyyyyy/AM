@@ -12,11 +12,11 @@ from gmem.experiment.review import (
     verify_imported_batch,
 )
 from gmem.experiment.review_correction_chatgpt import (
-    CANDIDATE_FILENAME,
     INBOX_CORRECTION_DIRNAME,
     INBOX_CORRECTION_RETURN_FILENAME,
     INBOX_ORIGINAL_FILENAME,
     INBOX_PACKAGE_ZIP_FILENAME,
+    candidate_filename,
     merge_chatgpt_round2_batch,
 )
 from test_v3_review import _config, _decision, _export_n, _fill_hashes, _project_private, _row, _write_jsonl
@@ -161,7 +161,8 @@ def _stage_corrected_chatgpt(tmp_path, fixture, n_correction=1):
     inbox = fixture["inbox"]
     corr = inbox / INBOX_CORRECTION_DIRNAME
     corr.mkdir()
-    (inbox / "chatgpt.jsonl").write_bytes((output_dir / CANDIDATE_FILENAME).read_bytes())
+    candidate_name = candidate_filename(str(fixture["manifest"]["batch_id"]))
+    (inbox / "chatgpt.jsonl").write_bytes((output_dir / candidate_name).read_bytes())
     (corr / "merge_audit.json").write_bytes((output_dir / "merge_audit.json").read_bytes())
     (corr / "merge_manifest.json").write_bytes((output_dir / "merge_manifest.json").read_bytes())
     (corr / INBOX_ORIGINAL_FILENAME).write_bytes(original.read_bytes())
@@ -175,7 +176,7 @@ def _stage_corrected_chatgpt(tmp_path, fixture, n_correction=1):
             "correction_keys": correction_keys,
             "keys": keys,
             "corr": corr,
-            "candidate": output_dir / CANDIDATE_FILENAME,
+            "candidate": output_dir / candidate_name,
             "original": original,
             "correction_return": correction,
             "correction_prompt": correction_prompt,
@@ -267,7 +268,7 @@ def test_tampered_merge_manifest_fails(tmp_path):
     fixture = _corrected_ready(tmp_path)
     path = fixture["corr"] / "merge_manifest.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
-    payload["output_sha256"][CANDIDATE_FILENAME] = "0" * 64
+    payload["output_sha256"][candidate_filename(str(fixture["manifest"]["batch_id"]))] = "0" * 64
     path.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(ValueError, match="merge manifest candidate SHA mismatch"):
         import_batch(fixture["config"], "reaudit", fixture["run_dir"], "batch-N")

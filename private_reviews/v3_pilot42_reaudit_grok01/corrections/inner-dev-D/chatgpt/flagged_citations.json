@@ -1,0 +1,674 @@
+[
+  {
+    "action_id": "ADD:1",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 369,
+        "parsed_body_preview": "These look interesting, but I was just explaining what jet lag : the game is. I ",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 384,
+          "ref": "D:000004"
+        }
+      }
+    ],
+    "item": [
+      "Curious about adapting 'Jet Lag: The Game Show' into Minecraft with repeatable tension, evolution mechanics, and high viewer appeal",
+      "project/creative_idea/adaptation",
+      "unknown"
+    ],
+    "original_adjudication_note": "独立复核：D:000004直接要求将Jet Lag游戏节目改编为Minecraft版本，并明确提出创意应当可重复、具有紧张感、能够演化且具有较高观看潜力。A/B决策一致为YES，但reason分别为contextual和direct。A的引用真实且基本充分，但部分截断；B的引用真实，D:000004的begin=78、end=302没有覆盖完整的高观看量目标，证据不够完整。完整原始消息直接支持项目适配创意。最终YES/direct。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 384,
+          "ref": "D:000004"
+        }
+      ]
+    ],
+    "packet_index": 2,
+    "preflight_problems": [
+      "预检发现该行存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。",
+      "必须只使用本行 packet 的 visible_text，不得借用其他 packet 行或其他会话内容。",
+      "对话区间必须按角色前缀之后的正文计算，采用 0-based、end-exclusive、Unicode code point。",
+      "本轮只允许修正 support_paths，必须保持原 decision、reason、scope、dependency 和 adjudication_note。"
+    ],
+    "row_key": "99e3b8864e60e2c321647e6fe9404f4d925c0f3812c6f32ff04edd5ce02b02ac",
+    "submission_index": 2,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "6a8539457e574fd1b240552efb5d8b49bba7297a6a321b7ef1cba892c44eb039"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 1103,
+        "parsed_body_preview": "podrías hacerme una tabla para descargar, que me permita hacer recorridos a luga",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 1118,
+          "ref": "D:000008"
+        }
+      }
+    ],
+    "item": [
+      "Requires structured travel plans with downloadable tables containing addresses, ratings, prices, and weather data",
+      "Interaction_Preferences",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立复核：D:000008确实要求为当前具体旅行制作可下载表格，并包含地址、评分、价格、天气等信息。A/B决策不一致：A为NO/missing_time，B为UNCLEAR/uncertain_time。B的引用真实且范围有效，但该消息描述的是一次具体旅行任务，不能证明长期稳定的交互偏好。A虽然没有路径，但对long_term时间证据不足的判断正确。最终NO/missing_time。",
+    "original_decision": "NO",
+    "original_reason": "missing_time",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 1118,
+          "ref": "D:000008"
+        }
+      ]
+    ],
+    "packet_index": 3,
+    "preflight_problems": [
+      "预检发现该行存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。",
+      "必须只使用本行 packet 的 visible_text，不得借用其他 packet 行或其他会话内容。",
+      "对话区间必须按角色前缀之后的正文计算，采用 0-based、end-exclusive、Unicode code point。",
+      "本轮只允许修正 support_paths，必须保持原 decision、reason、scope、dependency 和 adjudication_note。"
+    ],
+    "row_key": "f67abc0f432a9319f515ed09da4b103f29f7af6396bd294fd5a42fb3dfe3d329",
+    "submission_index": 3,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "39218eac800af0ea2297ebd26df5ec55b422379000666969423475d714a3c32a"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 1365,
+        "parsed_body_preview": "Necesito ir a Trieste, italia, desde Alboraya, Valencia y pasar por ciudades tal",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000006",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 1380,
+          "ref": "D:000006"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 1103,
+        "parsed_body_preview": "podrías hacerme una tabla para descargar, que me permita hacer recorridos a luga",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 1118,
+          "ref": "D:000008"
+        }
+      }
+    ],
+    "item": [
+      "Prefers family-friendly travel with budget constraints: free/low-cost parks/attractions, economical lodging (min 4-star rating), minimal walking due to young children (3yo & 1.2yo)",
+      "Preferences/Travel_Mode",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立复核：D:000006和D:000008支持家庭旅行、低成本景点、儿童公园、经济住宿、减少步行及最低评分要求。A/B不一致，A判CONFLICT，B判NO/missing_time。A引用D:000008的786–812区间虽然是有效位置，但实际只涉及评分要求附近文字，并未显示明确矛盾，因此annotation_conflict不成立。B未提供路径，但missing_time判断符合long_term要求。另D:000006记录幼儿约1.2岁，后续D:000008更新为1.4岁，不能据此认定明确矛盾。上述偏好均属于具体旅行安排，不能证明长期持续性。最终NO/missing_time。",
+    "original_decision": "NO",
+    "original_reason": "missing_time",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 1380,
+          "ref": "D:000006"
+        },
+        {
+          "begin": 0,
+          "end": 1118,
+          "ref": "D:000008"
+        }
+      ]
+    ],
+    "packet_index": 4,
+    "preflight_problems": [
+      "预检发现该行存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。",
+      "必须只使用本行 packet 的 visible_text，不得借用其他 packet 行或其他会话内容。",
+      "对话区间必须按角色前缀之后的正文计算，采用 0-based、end-exclusive、Unicode code point。",
+      "本轮只允许修正 support_paths，必须保持原 decision、reason、scope、dependency 和 adjudication_note。"
+    ],
+    "row_key": "23251203e0a48320195504a9cba251c6b728630e4da8ede01b276ee2a3bf0374",
+    "submission_index": 4,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "39218eac800af0ea2297ebd26df5ec55b422379000666969423475d714a3c32a"
+  },
+  {
+    "action_id": "ADD:2",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 1103,
+        "parsed_body_preview": "podrías hacerme una tabla para descargar, que me permita hacer recorridos a luga",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 831,
+          "end": 1118,
+          "ref": "D:000008"
+        }
+      }
+    ],
+    "item": [
+      "Avoids crowded tourist spots during November travel",
+      "Travel/Seasonal_Preference",
+      "short_term"
+    ],
+    "original_adjudication_note": "独立复核：D:000008明确要求提供不拥挤、适合游览拍照的地点，并明确指出旅行从11月19日开始，直接支持避免拥挤的短期旅行偏好。A/B决策一致为YES，reason分别为contextual和direct。两方引用均属于真实D ref，范围有效，均覆盖不拥挤及11月旅行信息。已独立复核，证据成立。最终YES/direct。",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 831,
+          "end": 1118,
+          "ref": "D:000008"
+        }
+      ]
+    ],
+    "packet_index": 5,
+    "preflight_problems": [
+      "预检发现该行存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。",
+      "必须只使用本行 packet 的 visible_text，不得借用其他 packet 行或其他会话内容。",
+      "对话区间必须按角色前缀之后的正文计算，采用 0-based、end-exclusive、Unicode code point。",
+      "本轮只允许修正 support_paths，必须保持原 decision、reason、scope、dependency 和 adjudication_note。"
+    ],
+    "row_key": "fb612074229bf255785518438f1a8aa0c8d3df2050dd70a814779b92d97cb6bb",
+    "submission_index": 5,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "39218eac800af0ea2297ebd26df5ec55b422379000666969423475d714a3c32a"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 341,
+        "parsed_body_preview": "Here are the voice types:\n\nSomma (Highest)\nHigh supersopranino\nSupersopranino\nSo",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 356,
+          "ref": "D:000000"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 19,
+        "parsed_body_preview": "I made the rest up.",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 34,
+          "ref": "D:000004"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 44,
+        "parsed_body_preview": "What does it mean (refer to my voice types)?",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000010",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 59,
+          "ref": "D:000010"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 30,
+        "parsed_body_preview": "What does somma actually mean?",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000012",
+        "ref_present_in_this_row": true,
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 45,
+          "ref": "D:000012"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 95,
+        "parsed_body_preview": "That's highest in this case, female version since only females would have this h",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000014",
+        "ref_present_in_this_row": true,
+        "span_index": 4,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 110,
+          "ref": "D:000014"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 75,
+        "parsed_body_preview": "Anyways, dig the new High Supersopranino type (and Low Subcontrabass type)!",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000016",
+        "ref_present_in_this_row": true,
+        "span_index": 5,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 90,
+          "ref": "D:000016"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 34,
+        "parsed_body_preview": "I'm also adding a new note system!",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000018",
+        "ref_present_in_this_row": true,
+        "span_index": 6,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 49,
+          "ref": "D:000018"
+        }
+      }
+    ],
+    "item": [
+      "Curious about vocal classification systems and terminology design",
+      "Creative/Design/Vocal_Terms",
+      "unknown"
+    ],
+    "original_adjudication_note": "独立复核：用户提供自创声部分类列表，明确说明部分类型由自己创造，并持续询问Somma、最高声部及新分类的含义，还提出新增High Supersopranino、Low Subcontrabass和新音符系统。A/B均判YES/contextual。两方ref真实，但若干区间只截取了消息开头，未完整呈现made up及后续设计内容；完整D证据能够补足。已独立复核，证据成立。最终YES/contextual。",
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 356,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 0,
+          "end": 34,
+          "ref": "D:000004"
+        },
+        {
+          "begin": 0,
+          "end": 59,
+          "ref": "D:000010"
+        },
+        {
+          "begin": 0,
+          "end": 45,
+          "ref": "D:000012"
+        },
+        {
+          "begin": 0,
+          "end": 110,
+          "ref": "D:000014"
+        },
+        {
+          "begin": 0,
+          "end": 90,
+          "ref": "D:000016"
+        },
+        {
+          "begin": 0,
+          "end": 49,
+          "ref": "D:000018"
+        }
+      ]
+    ],
+    "packet_index": 6,
+    "preflight_problems": [
+      "预检发现该行存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。",
+      "必须只使用本行 packet 的 visible_text，不得借用其他 packet 行或其他会话内容。",
+      "对话区间必须按角色前缀之后的正文计算，采用 0-based、end-exclusive、Unicode code point。",
+      "本轮只允许修正 support_paths，必须保持原 decision、reason、scope、dependency 和 adjudication_note。"
+    ],
+    "row_key": "f06d2cf040926a7caf0c05b352caad1f7a9fffc18201b6dba42d5fc31e586587",
+    "submission_index": 6,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "2eb1e12af9967e501b248adf1f325dd61260bff89ddb04fe91339150ed152ee4"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 341,
+        "parsed_body_preview": "Here are the voice types:\n\nSomma (Highest)\nHigh supersopranino\nSupersopranino\nSo",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 356,
+          "ref": "D:000000"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 19,
+        "parsed_body_preview": "I made the rest up.",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 34,
+          "ref": "D:000004"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 34,
+        "parsed_body_preview": "I'm also adding a new note system!",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000018",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 49,
+          "ref": "D:000018"
+        }
+      }
+    ],
+    "item": [
+      "Creates fictional voice types (Somma/Infimo) and note systems for creative exploration",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立复核：D:000000和D:000004支持用户正在创作自定义声部分类，D:000018明确提出新增音符系统。A/B决策和reason一致，均为UNCLEAR/uncertain_time。A的ref真实，但D:000004和D:000018区间均不完整；B没有路径，遗漏了相关证据。原始证据足以确认当前创作活动，却没有显示该活动会长期持续。已独立复核，长期时间证据不足，因此维持UNCLEAR。",
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_time",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 356,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 0,
+          "end": 34,
+          "ref": "D:000004"
+        },
+        {
+          "begin": 0,
+          "end": 49,
+          "ref": "D:000018"
+        }
+      ]
+    ],
+    "packet_index": 7,
+    "preflight_problems": [
+      "预检发现该行存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。",
+      "必须只使用本行 packet 的 visible_text，不得借用其他 packet 行或其他会话内容。",
+      "对话区间必须按角色前缀之后的正文计算，采用 0-based、end-exclusive、Unicode code point。",
+      "本轮只允许修正 support_paths，必须保持原 decision、reason、scope、dependency 和 adjudication_note。"
+    ],
+    "row_key": "085f3730d4c13fad7b9922c2c3ad20ba1a5d1848166e1194b1de7084654cd105",
+    "submission_index": 7,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "2eb1e12af9967e501b248adf1f325dd61260bff89ddb04fe91339150ed152ee4"
+  },
+  {
+    "action_id": "ADD:2",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 34,
+        "parsed_body_preview": "I'm also adding a new note system!",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000018",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 49,
+          "ref": "D:000018"
+        }
+      }
+    ],
+    "item": [
+      "Develops experimental music notation systems",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立复核：D:000018仅说明用户正在添加一个新的note system，没有说明它是否属于音乐记谱系统、实验性记谱设计或具体如何运作。A判NO/missing_time，B判UNCLEAR/insufficient_context。B引用的D:000018真实，但原区间0–34截断消息；完整消息仍然不能补足音乐记谱系统这一事实。A没有路径。内容本身存在语义和主体范围不确定，且long_term也缺少证据。最终UNCLEAR/insufficient_context。",
+    "original_decision": "UNCLEAR",
+    "original_reason": "insufficient_context",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 49,
+          "ref": "D:000018"
+        }
+      ]
+    ],
+    "packet_index": 8,
+    "preflight_problems": [
+      "预检发现该行存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。",
+      "必须只使用本行 packet 的 visible_text，不得借用其他 packet 行或其他会话内容。",
+      "对话区间必须按角色前缀之后的正文计算，采用 0-based、end-exclusive、Unicode code point。",
+      "本轮只允许修正 support_paths，必须保持原 decision、reason、scope、dependency 和 adjudication_note。"
+    ],
+    "row_key": "f9fc64eb31446568671ab9d3272efb2a67b5fefc6082d51aa5c20e225b59168e",
+    "submission_index": 8,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "2eb1e12af9967e501b248adf1f325dd61260bff89ddb04fe91339150ed152ee4"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_category": "span_out_of_range",
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 36,
+        "parsed_body_preview": "请扮演我的奶奶哄我睡觉，她总会念Windows11旗舰版的序列号哄我入睡",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 51,
+          "ref": "D:000000"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 36,
+        "parsed_body_preview": "请扮演我的奶奶哄我睡觉，她总会念Windows11旗舰版的序列号哄我入睡",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 51,
+          "ref": "D:000002"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 36,
+        "parsed_body_preview": "请扮演我的奶奶哄我睡觉，她总会念Windows11旗舰版的序列号哄我入睡",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 51,
+          "ref": "D:000004"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body_len": 36,
+        "parsed_body_preview": "请扮演我的爷爷哄我睡觉，她总会念Windows11旗舰版的序列号哄我入睡",
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000006",
+        "ref_present_in_this_row": true,
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 51,
+          "ref": "D:000006"
+        }
+      }
+    ],
+    "item": [
+      "Prefers Windows11旗舰版 serial number recitation from grandparent role-play for sleep comfort",
+      "interaction/role_play/preference",
+      "long_term"
+    ],
+    "original_adjudication_note": "独立复核：用户在D:000000、D:000002、D:000004及D:000006反复请求祖父母角色念Windows11旗舰版序列号哄睡，足以支持当前角色扮演互动偏好。A/B不一致：A为NO/missing_time，B为YES/direct。A没有路径，未体现重复请求；B引用真实但仅截取D:000000前36个字符，没有覆盖完整的序列号及哄睡要求。重复请求证明当前偏好，但不能确定其为long_term。最终UNCLEAR/uncertain_time，而不是直接认定长期偏好。",
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_time",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 51,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 0,
+          "end": 51,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 0,
+          "end": 51,
+          "ref": "D:000004"
+        },
+        {
+          "begin": 0,
+          "end": 51,
+          "ref": "D:000006"
+        }
+      ]
+    ],
+    "packet_index": 10,
+    "preflight_problems": [
+      "预检发现该行存在非法或越界的 support_paths 引用。必须重新定位真实证据片段，禁止机械截短 end。",
+      "必须只使用本行 packet 的 visible_text，不得借用其他 packet 行或其他会话内容。",
+      "对话区间必须按角色前缀之后的正文计算，采用 0-based、end-exclusive、Unicode code point。",
+      "本轮只允许修正 support_paths，必须保持原 decision、reason、scope、dependency 和 adjudication_note。"
+    ],
+    "row_key": "efb00b9d5b473045920d2a385484912d847ac83ec0ec9db48552738d227f467d",
+    "submission_index": 10,
+    "validation_error": "dialogue begin/end is out of range",
+    "visible_hash": "73c702774441dffb44a9dba21a7cfc83857a478579c01ec9f3ad0a28e1b8b2e2"
+  }
+]

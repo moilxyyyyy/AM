@@ -7,6 +7,7 @@ import pytest
 from gmem.experiment.review import sha_file
 from gmem.experiment.review_correction_chatgpt import (
     CANDIDATE_FILENAME,
+    candidate_filename,
     inspect_chatgpt_correction_packages,
     merge_chatgpt_round2_batch,
     merge_chatgpt_round2_rows,
@@ -446,3 +447,71 @@ def test_real_inner_dev_h_chatgpt_package_locks_fifteen_rows():
     assert report["correction_return_sha256"] == "98b8cb6365ff116987d1ed6803937bd49686a58c48c370adc339b83a0f324db4"
     assert report["packet_sha256"] == PACKET_SHA
     assert report["original_prompt_sha256"] == FORMAL_PROMPT_SHA
+
+
+def test_candidate_filename_is_batch_specific():
+    assert candidate_filename("inner-dev-H") == "chatgpt_inner-dev-H_round2_candidate.jsonl"
+    assert candidate_filename("inner-dev-D") == "chatgpt_inner-dev-D_round2_candidate.jsonl"
+    assert CANDIDATE_FILENAME == candidate_filename("inner-dev-H")
+    with pytest.raises(ValueError, match="batch_id"):
+        candidate_filename("")
+
+
+def test_merge_writes_batch_specific_candidate_filename(tmp_path):
+    fixture = _fixture(tmp_path)
+    fixture["manifest"]["batch_id"] = "inner-dev-D"
+    fixture["paths"]["batch_manifest"].write_text(json.dumps(fixture["manifest"]), encoding="utf-8")
+    package = json.loads(fixture["paths"]["package_manifest"].read_text(encoding="utf-8"))
+    package["manifest_sha256"] = sha_file(fixture["paths"]["batch_manifest"])
+    fixture["paths"]["package_manifest"].write_text(json.dumps(package), encoding="utf-8")
+    output_dir = tmp_path / "merged_candidate"
+    merge_chatgpt_round2_batch(**fixture["paths"], output_dir=output_dir, expected_n_rows=1)
+    d_name = candidate_filename("inner-dev-D")
+    assert (output_dir / d_name).is_file()
+    assert not (output_dir / CANDIDATE_FILENAME).exists()
+    verified = verify_chatgpt_correction_audit(
+        output_dir,
+        fixture["manifest"],
+        fixture["packet_by_key"],
+        fixture["packet_sha"],
+        original_chatgpt=fixture["paths"]["original_chatgpt"],
+        correction_return=fixture["paths"]["correction_return"],
+        correction_prompt_sha=fixture["correction_prompt_sha"],
+    )
+    assert verified["merged_candidate_sha256"] == sha_file(output_dir / d_name)
+
+
+def test_non_h_merge_refuses_inner_dev_h_output_dir(tmp_path):
+    fixture = _fixture(tmp_path)
+    fixture["manifest"]["batch_id"] = "inner-dev-D"
+    fixture["paths"]["batch_manifest"].write_text(json.dumps(fixture["manifest"]), encoding="utf-8")
+    package = json.loads(fixture["paths"]["package_manifest"].read_text(encoding="utf-8"))
+    package["manifest_sha256"] = sha_file(fixture["paths"]["batch_manifest"])
+    fixture["paths"]["package_manifest"].write_text(json.dumps(package), encoding="utf-8")
+    output_dir = tmp_path / "corrections" / "inner-dev-H" / "chatgpt" / "merged_candidate"
+    with pytest.raises(ValueError, match="inner-dev-H"):
+        merge_chatgpt_round2_batch(**fixture["paths"], output_dir=output_dir, expected_n_rows=1)
+    assert not output_dir.exists()
+
+
+@pytest.mark.skipif(not CHATGPT_CORR.is_dir(), reason="inner-dev-H ChatGPT correction package is absent")
+def test_inner_dev_d_style_merge_does_not_touch_inner_dev_h_candidate(tmp_path):
+    h_dir = CHATGPT_CORR / "merged_candidate"
+    h_files = {
+        "candidate": h_dir / CANDIDATE_FILENAME,
+        "audit": h_dir / "merge_audit.json",
+        "manifest": h_dir / "merge_manifest.json",
+    }
+    before = {name: sha_file(path) for name, path in h_files.items() if path.is_file()}
+    fixture = _fixture(tmp_path)
+    fixture["manifest"]["batch_id"] = "inner-dev-D"
+    fixture["paths"]["batch_manifest"].write_text(json.dumps(fixture["manifest"]), encoding="utf-8")
+    package = json.loads(fixture["paths"]["package_manifest"].read_text(encoding="utf-8"))
+    package["manifest_sha256"] = sha_file(fixture["paths"]["batch_manifest"])
+    fixture["paths"]["package_manifest"].write_text(json.dumps(package), encoding="utf-8")
+    output_dir = tmp_path / "corrections" / "inner-dev-D" / "chatgpt" / "merged_candidate"
+    merge_chatgpt_round2_batch(**fixture["paths"], output_dir=output_dir, expected_n_rows=1)
+    after = {name: sha_file(path) for name, path in h_files.items() if path.is_file()}
+    assert after == before
+    assert (output_dir / candidate_filename("inner-dev-D")).is_file()
+    assert not (output_dir / CANDIDATE_FILENAME).exists()

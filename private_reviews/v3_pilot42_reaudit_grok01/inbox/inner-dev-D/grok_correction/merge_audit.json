@@ -1,0 +1,203 @@
+{
+  "batch_id": "inner-dev-D",
+  "correction_applied": true,
+  "correction_package_sha256": "5d5f9891192f443b9a190286241b5b945314aecca13d86b1130d48c5910a0e62",
+  "correction_prompt_sha256": "b1d327b1a717566e90fda8c1e344ce4438c79f6dfea992f12a81309a62d965ed",
+  "correction_return_sha256": "ceb518d07569703ea44d325b19a929ea293bad77b0290f156bd0e9d6d4d774cf",
+  "formal_prompt_sha256": "bc63077108f79767e605d222432de7f9e36fff4f09235b7dad5f52551c7501ab",
+  "gemini_correction_applied": false,
+  "human_signed": false,
+  "imported": false,
+  "inbox_written": false,
+  "mechanism_version": "grok-only-round1-correction-merge-v1",
+  "merged_at": "2026-12-22T04:48:31Z",
+  "merged_candidate_sha256": "2b50d9a9c36ec6e298b55de3f4573926c8c69c87c2cde5d50f79b327845b3bd0",
+  "n_correction_rows": 2,
+  "n_merged_rows": 19,
+  "n_original_rows": 19,
+  "n_replaced_rows": 2,
+  "n_retained_rows": 17,
+  "note": "Candidate file is a revised Grok submission for later authorized import. It is not an unrevised original model output. Gemini remains the original 156-row submission.",
+  "original_queue_sha256": "a7513fa4cb83d9c962ce587f2a220d11e290926d561dbc775c5b72fc0ec975f1",
+  "original_submission_sha256": {
+    "gemini.jsonl": "cf6299e8539f376eff0555708b5977dba78ccc325d0451d19a64465717a6bcd3",
+    "grok.jsonl": "87717a6c76d33f26e71518800b5a9a29a897f9ab9ec355b127d2f128427164b2"
+  },
+  "replaced_row_mapping": [
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 341,
+                "ref": "D:000000"
+              },
+              {
+                "begin": 0,
+                "end": 19,
+                "ref": "D:000004"
+              },
+              {
+                "begin": 0,
+                "end": 45,
+                "ref": "D:000010"
+              },
+              {
+                "begin": 0,
+                "end": 95,
+                "ref": "D:000014"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 0,
+                "end": 341,
+                "ref": "D:000000"
+              },
+              {
+                "begin": 0,
+                "end": 19,
+                "ref": "D:000004"
+              },
+              {
+                "begin": 0,
+                "end": 44,
+                "ref": "D:000010"
+              },
+              {
+                "begin": 0,
+                "end": 95,
+                "ref": "D:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "unknown",
+      "original_reason": "contextual",
+      "original_scope": "personal",
+      "revised_decision": "YES",
+      "revised_dependency": "unknown",
+      "revised_reason": "contextual",
+      "revised_scope": "personal",
+      "round": 1,
+      "row_key": "f06d2cf040926a7caf0c05b352caad1f7a9fffc18201b6dba42d5fc31e586587",
+      "submitted_at": "由操作者按真实提交时间填写的 ISO-8601 UTC"
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 84,
+                "ref": "D:000000"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 0,
+                "end": 83,
+                "ref": "D:000000"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "NO",
+      "original_dependency": "unknown",
+      "original_reason": "other",
+      "original_scope": "unknown",
+      "revised_decision": "NO",
+      "revised_dependency": "unknown",
+      "revised_reason": "other",
+      "revised_scope": "unknown",
+      "round": 1,
+      "row_key": "f83560366b26ff72d1c14a3d690a847a1d03ff736495840ef5023e0d949f111f",
+      "submitted_at": "由操作者按真实提交时间填写的 ISO-8601 UTC"
+    }
+  ],
+  "retained_row_keys": [
+    "124b10a9f1345d3dc25c2a7e6641d2c8e3e2ed3e9963dd3ac4f542a4dc78a348",
+    "99e3b8864e60e2c321647e6fe9404f4d925c0f3812c6f32ff04edd5ce02b02ac",
+    "f67abc0f432a9319f515ed09da4b103f29f7af6396bd294fd5a42fb3dfe3d329",
+    "23251203e0a48320195504a9cba251c6b728630e4da8ede01b276ee2a3bf0374",
+    "fb612074229bf255785518438f1a8aa0c8d3df2050dd70a814779b92d97cb6bb",
+    "085f3730d4c13fad7b9922c2c3ad20ba1a5d1848166e1194b1de7084654cd105",
+    "f9fc64eb31446568671ab9d3272efb2a67b5fefc6082d51aa5c20e225b59168e",
+    "efb00b9d5b473045920d2a385484912d847ac83ec0ec9db48552738d227f467d",
+    "abb85331e905f143c84b897245c990fa2d143b5953f3b42f72951a20a131d994",
+    "4810605376d255caf14a3a124ff9ae2029b66a9ba67da2e335af2fee1d941867",
+    "0b76457e12f2b79124a01112038b9cbff5491aa889d5d816c2c2a1f10eaf92d9",
+    "ae19a733e744706e4aed0164abc37140b5090505767a3ed579328c5b345e9347",
+    "a90a34d5b8a88970a06520f79c3d0b13eb503d0a1837498192de9b5575190209",
+    "e32ded928b3880cbea3c56e7b08d4ca9b3ce4aef8c4d0952b989d21886a11804",
+    "0786e52a07e5472a54ff655d2163c449a7844b297e63fb95b1fffb12a48a172d",
+    "b19c3965ac52f41df6d333dca813ce6b3502b3e06e16e8662e0a015b4113ff14",
+    "c177eb015c9534cea19154fd2f61a88fd54b8914b543b389c5614afe3c4de0c1"
+  ],
+  "review_protocol": "gmem-ai-gemini-grok-chatgpt-v2",
+  "reviewer": "grok_cursor_ask",
+  "revised_row_keys": [
+    "f06d2cf040926a7caf0c05b352caad1f7a9fffc18201b6dba42d5fc31e586587",
+    "f83560366b26ff72d1c14a3d690a847a1d03ff736495840ef5023e0d949f111f"
+  ],
+  "round_retained": 1,
+  "round_retained_note": "All merged Grok rows keep original round=1.",
+  "signed_by_agent": false,
+  "source_paths": {
+    "batch_manifest": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/outbox/inner-dev-D/manifest.json",
+    "correction_prompt": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-D/grok/grok_span_correction.md",
+    "correction_return": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-D/grok/returned/grok_correction.jsonl",
+    "formal_prompt": "/data/lxy/agent_memory/gmem_research/review_prompts/grok_secondary.md",
+    "gemini_queue": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/outbox/inner-dev-D/gemini_queue.jsonl",
+    "grok_queue": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/outbox/inner-dev-D/grok_queue.jsonl",
+    "original_gemini": "/data/lxy/agent_memory/Save_temporarily/gemini.jsonl",
+    "original_grok": "/data/lxy/agent_memory/Save_temporarily/grok.jsonl",
+    "package_zip": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-D/grok/grok_correction.zip"
+  },
+  "submitted_at_placeholder_retained": true,
+  "submitted_at_policy": "preserve_original_values",
+  "submitted_at_values": [
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC",
+    "由操作者按真实提交时间填写的 ISO-8601 UTC"
+  ],
+  "validation": {
+    "candidate_rows_revalidated": 19,
+    "duplicate_row_key": 0,
+    "gemini_rows_revalidated": 156,
+    "missing_row_key": 0,
+    "ok": true,
+    "only_support_paths_changed": true,
+    "order_changed": 0,
+    "revised_rows_match_correction_return": true,
+    "round_preserved": true,
+    "submitted_at_preserved": true,
+    "unrevised_rows_byte_identical": true
+  }
+}

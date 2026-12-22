@@ -1,0 +1,6 @@
+{
+  "batch_id": "inner-dev-D",
+  "chatgpt_packet_sha256": "bc9ba3b5fe4372b5bfa4adcba221b351d9877375ceed2070abd251e873a69fa1",
+  "n_rows": 19,
+  "review_protocol": "gmem-ai-gemini-grok-chatgpt-v2"
+}

@@ -36,9 +36,17 @@ CHATGPT_ROLE = "adjudicator"
 CHATGPT_MODEL_VERSION = "GPT-6"
 CHATGPT_ROUND = 2
 MECHANISM_VERSION = "chatgpt-round2-correction-merge-v1"
-CANDIDATE_FILENAME = "chatgpt_inner-dev-H_round2_candidate.jsonl"
 AUDIT_FILENAME = "merge_audit.json"
 MANIFEST_FILENAME = "merge_manifest.json"
+
+
+def candidate_filename(batch_id: str) -> str:
+    if not isinstance(batch_id, str) or not batch_id.strip():
+        raise ValueError("batch_id is required for the ChatGPT candidate filename")
+    return f"chatgpt_{batch_id}_round2_candidate.jsonl"
+
+
+CANDIDATE_FILENAME = candidate_filename("inner-dev-H")
 CHANGE_FIELDS = ("decision", "reason", "scope", "dependency", "support_paths")
 INBOX_CORRECTION_DIRNAME = "chatgpt_correction"
 INBOX_ORIGINAL_FILENAME = "original_submission.jsonl"
@@ -107,6 +115,12 @@ def _write_jsonl_lines(path: Path, lines: list[str]) -> str:
 def _assert_not_same_file(src: Path, dst: Path) -> None:
     if Path(src).resolve() == Path(dst).resolve():
         raise ValueError("ChatGPT correction merge must not overwrite original review files")
+
+
+def _assert_candidate_output_isolated(output_dir: Path, batch_id: str) -> None:
+    parts = Path(output_dir).resolve().parts
+    if "inner-dev-H" in parts and batch_id != "inner-dev-H":
+        raise ValueError("ChatGPT correction merge must not write into inner-dev-H output directories")
 
 
 def _formal_prompt_sha(manifest: dict) -> str:
@@ -426,7 +440,10 @@ def merge_chatgpt_round2_batch(
         original_subset,
     ]
     output_dir = Path(output_dir)
-    candidate_path = output_dir / CANDIDATE_FILENAME
+    manifest = json.loads(Path(batch_manifest).read_text(encoding="utf-8"))
+    batch_id = str(manifest.get("batch_id") or "")
+    candidate_name = candidate_filename(batch_id)
+    candidate_path = output_dir / candidate_name
     for src in originals:
         _assert_not_same_file(src, candidate_path)
         _assert_not_same_file(src, output_dir / AUDIT_FILENAME)
@@ -435,6 +452,7 @@ def merge_chatgpt_round2_batch(
         raise ValueError("ChatGPT correction merge output directory must be separate from original files")
     if "inbox" in output_dir.resolve().parts:
         raise ValueError("ChatGPT correction merge must not write into the formal inbox")
+    _assert_candidate_output_isolated(output_dir, batch_id)
 
     inspection = inspect_chatgpt_correction_packages(
         original_chatgpt=original_chatgpt,
@@ -453,7 +471,6 @@ def merge_chatgpt_round2_batch(
     if not inspection["ok"]:
         raise ValueError("ChatGPT correction package inspection failed: " + "; ".join(inspection["reasons"]))
 
-    manifest = json.loads(Path(batch_manifest).read_text(encoding="utf-8"))
     if manifest.get("review_protocol") != REVIEW_PROTOCOL:
         raise ValueError("old or unknown review protocol cannot be corrected")
     package = json.loads(Path(package_manifest).read_text(encoding="utf-8"))
@@ -572,7 +589,7 @@ def merge_chatgpt_round2_batch(
             "original_subset": sha_file(original_subset),
         },
         "output_sha256": {
-            CANDIDATE_FILENAME: merged_sha,
+            candidate_name: merged_sha,
             AUDIT_FILENAME: sha_file(output_dir / AUDIT_FILENAME),
         },
         "code_hash": code_hash(package_root()),
@@ -609,7 +626,8 @@ def verify_chatgpt_correction_audit(
 ) -> dict:
     root = Path(root)
     audit_path = root / AUDIT_FILENAME
-    candidate_path = Path(merged_path) if merged_path is not None else root / CANDIDATE_FILENAME
+    candidate_name = candidate_filename(str(manifest.get("batch_id") or ""))
+    candidate_path = Path(merged_path) if merged_path is not None else root / candidate_name
     manifest_path = root / MANIFEST_FILENAME
     if not audit_path.is_file():
         raise ValueError("merge_audit.json is missing")
@@ -631,7 +649,7 @@ def verify_chatgpt_correction_audit(
         raise ValueError("ChatGPT correction return SHA mismatch")
     if sha_file(candidate_path) != audit.get("merged_candidate_sha256"):
         raise ValueError("merged ChatGPT candidate SHA mismatch")
-    if recorded_manifest.get("output_sha256", {}).get(CANDIDATE_FILENAME) != audit.get("merged_candidate_sha256"):
+    if recorded_manifest.get("output_sha256", {}).get(candidate_name) != audit.get("merged_candidate_sha256"):
         raise ValueError("merge manifest candidate SHA mismatch")
     if recorded_manifest.get("output_sha256", {}).get(AUDIT_FILENAME) != sha_file(audit_path):
         raise ValueError("merge manifest audit SHA mismatch")
