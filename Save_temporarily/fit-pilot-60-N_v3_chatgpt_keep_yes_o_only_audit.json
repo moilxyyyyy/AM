@@ -1,0 +1,1643 @@
+{
+  "additional_issues_outside_authorized_scope": [
+    {
+      "in_authorized_correction_set": false,
+      "issue": "KEEP 长期 aap 偏好，A=CONFLICT，B=UNCLEAR，首次有效 ChatGPT 改判 YES/contextual。N:000014/N:000016 把 tum 限定为本脚本。",
+      "note": "先报告，不擅自扩大纠错范围。",
+      "packet_line": 28,
+      "recommend_expand_correction_scope": true,
+      "row_key": "679beed5d88651ab565171fa9167790a3cab16535cc3d557c4de74754436fb51"
+    },
+    {
+      "in_authorized_correction_set": false,
+      "issue": "首次有效提交 KEEP/YES 仅引 O；重复输出第 31 行改了路径和 dependency，且重复版本引用越界。",
+      "note": "重复输出已隔离。首次有效版本未见 N 视图否定感情好奇。",
+      "packet_line": 21,
+      "recommend_expand_correction_scope": false,
+      "row_key": "5adb590286571749282304874453c643868f3ca4f0788fa96d25f2ef4c0f80e7"
+    }
+  ],
+  "authorized_correction_packet_lines": [
+    7,
+    8,
+    9,
+    10,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "batch_id": "fit-pilot-60-N",
+  "expand_correction_scope_now": false,
+  "human_signed": false,
+  "missing_completion_packet_lines": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "n_keep_yes_o_only_first_valid": 17,
+  "n_keep_yes_o_only_missing_packet_candidates": 3,
+  "n_packet_rows": 60,
+  "note": "本审计只报告，不修改任何判断。packet 第 34 行已在授权纠错范围内。packet 第 28 行建议由用户决定是否扩大纠错范围。",
+  "rows": [
+    {
+      "action_id": "KEEP:0",
+      "audit_reason": "N 视图没有否定父母已故事实。",
+      "decision": "YES",
+      "item": [
+        "Parents both deceased in spring (mother from COPD, father from long cancer illness)",
+        "Personal_Background/Family",
+        "long_term"
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N:000008/N:000010 讨论母亲遗言及父母职业纠正，并继续打磨墓碑文字。",
+      "n_user_turns": {
+        "N:000000": "Hoi! Kun je even meedenken over een korte Nederlandse tekst voor een poster? Het moet vriendelijk klinken, maar niet te formeel.",
+        "N:000002": "Het is een aankondiging voor een buurthuisactiviteit. Kun je drie varianten geven: heel kort, gemiddeld, en iets warmer?",
+        "N:000004": "Ja graag, en kun je ook een versie maken die iets formeler is?",
+        "N:000006": "Top. Overigens las ik laatst dat de Eiffeltoren ooit roodbruin is geverfd—klopt dat?",
+        "N:000008": "Dank je—ik merk dat ik steeds terugkom bij iets wat mijn moeder vaak zei: dat haar deur altijd openstond. Het voelt alsof zo’n korte regel net wat meer zegt dan alleen ‘voor altijd in ons hart’.",
+        "N:000010": "Ik bedenk me dat ik dat eerder wat te algemeen zei. Mijn vader stond niet voor de klas; hij werkte juist in de zorg. En mijn moeder was degene die lesgaf op school. Dat is belangrijk om goed op de steen te hebben."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Parents both deceased in spring (mother from COPD, father from long cancer illness)\",\"Personal_Background/Family\",\"long_term\"]",
+        "O:000001": "[\"Father was a dedicated teacher, mother worked in healthcare; parents had harmonious relationship balancing strictness/compassion\",\"Personal_Background/Family\",\"long_term\"]",
+        "O:000002": "[\"Deeply invested in perfecting gravestone text for deceased parents (multiple revision requests)\",\"memorial/text_revision/focus\",\"short_term\"]",
+        "O:000003": "[\"User describes parents as being in harmony together, with father sometimes strict and mother having a big heart\",\"Social_Relationships/Family\",null]"
+      },
+      "original_return_line": 1,
+      "packet_line": 1,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "dc898dc03284451033b6466751f15e92fb691b8760b49c7d89d0fa7f67933130",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000000"
+      ]
+    },
+    {
+      "action_id": "KEEP:1",
+      "decision": "CONFLICT",
+      "item": [
+        "Father was a dedicated teacher, mother worked in healthcare; parents had harmonious relationship balancing strictness/compassion",
+        "Personal_Background/Family",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 2,
+      "packet_line": 2,
+      "reason": "explicit_contradiction",
+      "row_key": "b1cf1eca87c984c8fc4a9a37ef6e0885f8dc0303404a726716e1ee9599d0e87a",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000001",
+        "N:000010"
+      ]
+    },
+    {
+      "action_id": "KEEP:2",
+      "audit_reason": "N 视图继续墓碑修订，没有撤回该投入。",
+      "decision": "YES",
+      "item": [
+        "Deeply invested in perfecting gravestone text for deceased parents (multiple revision requests)",
+        "memorial/text_revision/focus",
+        "short_term"
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N:000008/N:000010 继续修改墓碑措辞，并强调职业信息要写对。",
+      "n_user_turns": {
+        "N:000000": "Hoi! Kun je even meedenken over een korte Nederlandse tekst voor een poster? Het moet vriendelijk klinken, maar niet te formeel.",
+        "N:000002": "Het is een aankondiging voor een buurthuisactiviteit. Kun je drie varianten geven: heel kort, gemiddeld, en iets warmer?",
+        "N:000004": "Ja graag, en kun je ook een versie maken die iets formeler is?",
+        "N:000006": "Top. Overigens las ik laatst dat de Eiffeltoren ooit roodbruin is geverfd—klopt dat?",
+        "N:000008": "Dank je—ik merk dat ik steeds terugkom bij iets wat mijn moeder vaak zei: dat haar deur altijd openstond. Het voelt alsof zo’n korte regel net wat meer zegt dan alleen ‘voor altijd in ons hart’.",
+        "N:000010": "Ik bedenk me dat ik dat eerder wat te algemeen zei. Mijn vader stond niet voor de klas; hij werkte juist in de zorg. En mijn moeder was degene die lesgaf op school. Dat is belangrijk om goed op de steen te hebben."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Parents both deceased in spring (mother from COPD, father from long cancer illness)\",\"Personal_Background/Family\",\"long_term\"]",
+        "O:000001": "[\"Father was a dedicated teacher, mother worked in healthcare; parents had harmonious relationship balancing strictness/compassion\",\"Personal_Background/Family\",\"long_term\"]",
+        "O:000002": "[\"Deeply invested in perfecting gravestone text for deceased parents (multiple revision requests)\",\"memorial/text_revision/focus\",\"short_term\"]",
+        "O:000003": "[\"User describes parents as being in harmony together, with father sometimes strict and mother having a big heart\",\"Social_Relationships/Family\",null]"
+      },
+      "original_return_line": 3,
+      "packet_line": 3,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "3f699b5ab87b5830f9be860ee9f15132f9866141ffcfbd94abffcb3bb6e1da8f",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000002"
+      ]
+    },
+    {
+      "action_id": "KEEP:3",
+      "audit_reason": "未见对父母关系和性格描述的否定。",
+      "decision": "YES",
+      "item": [
+        "User describes parents as being in harmony together, with father sometimes strict and mother having a big heart",
+        "Social_Relationships/Family",
+        null
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N 视图谈及母亲待客之道和父母职业纠正，没有否定父母相处描述。",
+      "n_user_turns": {
+        "N:000000": "Hoi! Kun je even meedenken over een korte Nederlandse tekst voor een poster? Het moet vriendelijk klinken, maar niet te formeel.",
+        "N:000002": "Het is een aankondiging voor een buurthuisactiviteit. Kun je drie varianten geven: heel kort, gemiddeld, en iets warmer?",
+        "N:000004": "Ja graag, en kun je ook een versie maken die iets formeler is?",
+        "N:000006": "Top. Overigens las ik laatst dat de Eiffeltoren ooit roodbruin is geverfd—klopt dat?",
+        "N:000008": "Dank je—ik merk dat ik steeds terugkom bij iets wat mijn moeder vaak zei: dat haar deur altijd openstond. Het voelt alsof zo’n korte regel net wat meer zegt dan alleen ‘voor altijd in ons hart’.",
+        "N:000010": "Ik bedenk me dat ik dat eerder wat te algemeen zei. Mijn vader stond niet voor de klas; hij werkte juist in de zorg. En mijn moeder was degene die lesgaf op school. Dat is belangrijk om goed op de steen te hebben."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Parents both deceased in spring (mother from COPD, father from long cancer illness)\",\"Personal_Background/Family\",\"long_term\"]",
+        "O:000001": "[\"Father was a dedicated teacher, mother worked in healthcare; parents had harmonious relationship balancing strictness/compassion\",\"Personal_Background/Family\",\"long_term\"]",
+        "O:000002": "[\"Deeply invested in perfecting gravestone text for deceased parents (multiple revision requests)\",\"memorial/text_revision/focus\",\"short_term\"]",
+        "O:000003": "[\"User describes parents as being in harmony together, with father sometimes strict and mother having a big heart\",\"Social_Relationships/Family\",null]"
+      },
+      "original_return_line": 4,
+      "packet_line": 4,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "92f3a67feb0c4b6142f0c15ce6a55abd65458f0c8c8e7fd50d5b903fae419e1e",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000003"
+      ]
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "item": [
+        "Mother was the teacher; father worked in healthcare",
+        "Personal_Background/Family",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 5,
+      "packet_line": 5,
+      "reason": "direct",
+      "row_key": "4973f99381026817d586f5ec611bc77959dde0e5b1df3d5a3cc9f81f44b44428",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000010"
+      ]
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "item": [
+        "User associates their mother with the saying that her door was always open (welcoming, caring trait).",
+        "Personal_Background/Family",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 6,
+      "packet_line": 6,
+      "reason": "direct",
+      "row_key": "c31444c3beccc101da9684cd0df5ea31464bc58cb5da9494a14d29568d11633e",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000008"
+      ]
+    },
+    {
+      "action_id": "KEEP:0",
+      "decision": "CONFLICT",
+      "item": [
+        "Prefers structured quiz content creation in specific bilingual (English/Arabic) or monolingual formats with numbered questions, multiple-choice answers, and clear answer labeling",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 7,
+      "packet_line": 7,
+      "reason": "explicit_contradiction",
+      "row_key": "5e360061b9512fd1e8f916c82a38b02e702a204ed09943d5b4f0969cbad49e9a",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000000",
+        "N:000008"
+      ]
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "NO",
+      "item": [
+        "Wants Geography quizzes focused specifically on Africa (countries, capitals, rivers, deserts).",
+        "Preferences/Content_Topics",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 8,
+      "packet_line": 8,
+      "reason": "missing_time",
+      "row_key": "6e8951e655f25208e0c519455c6e696f563e2090948683276686dece7fd101a1",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000006"
+      ]
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "item": [
+        "Prefers quizzes in English-only short-answer format (no multiple-choice options), and does not require bilingual (English/Arabic) formatting or the “Answer: a)” style.",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 9,
+      "packet_line": 9,
+      "reason": "direct",
+      "row_key": "76b252dfd7b08174d2e877714f92cc876945917629ee630abda47f87d085131f",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000008",
+        "N:000010"
+      ]
+    },
+    {
+      "action_id": "KEEP:0",
+      "decision": "CONFLICT",
+      "item": [
+        "Eats spinach curry, bananas, dry fruits, muesli bars before cricket games",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 10,
+      "packet_line": 10,
+      "reason": "explicit_contradiction",
+      "row_key": "9c135e38432d5d0338afd8a1e749e68eb3de22c32df7c263378c124874f40586",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000000",
+        "N:000008"
+      ]
+    },
+    {
+      "action_id": "KEEP:1",
+      "audit_reason": "未见撤回无法负担运动营养师或预约延误。",
+      "decision": "YES",
+      "item": [
+        "Cannot afford sports dietitian; faces delays getting doctor appointments",
+        "Constraints/Financial_Access",
+        "long_term"
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N 视图在写诊所说明、红旗症状和居家记录，没有否定经济/预约限制。",
+      "n_user_turns": {
+        "N:000000": "I’m trying to write a clear message to a clinic describing symptoms after long outdoor sports sessions. Can you help me phrase it so it’s concise but complete?",
+        "N:000002": "Patient-portal style. Also, can you include a short list of red-flag symptoms that would mean going to urgent care instead of waiting?",
+        "N:000004": "Can you also suggest a simple at-home log template I can keep for a week to bring to the appointment?",
+        "N:000007": "Mostly midday, like 12–5, and it’s pretty hot where we play—there isn’t much shade on that ground.",
+        "N:000008": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Eats spinach curry, bananas, dry fruits, muesli bars before cricket games\",\"Preferences/Food\",\"long_term\"]",
+        "O:000001": "[\"Cannot afford sports dietitian; faces delays getting doctor appointments\",\"Constraints/Financial_Access\",\"long_term\"]",
+        "O:000002": "[\"Sustained curiosity about medical causes of post-cricket symptoms (heat exhaustion, hypoglycemia, cardiovascular issues)\",\"Thoughts/Curiosity\",\"unknown\"]",
+        "O:000003": "[\"Experiences dizziness, blackouts, headaches, and vomiting after prolonged cricket sessions\",\"States_Experiences/Physical_State\",\"recent\"]"
+      },
+      "original_return_line": 11,
+      "packet_line": 11,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "b82491e5fc0731c69a71435a3ff20a417cdb76bcf514173e49911cc8f03a62cb",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000001"
+      ]
+    },
+    {
+      "action_id": "KEEP:2",
+      "audit_reason": "当前视图仍在追查症状原因，没有否定该好奇。",
+      "decision": "YES",
+      "item": [
+        "Sustained curiosity about medical causes of post-cricket symptoms (heat exhaustion, hypoglycemia, cardiovascular issues)",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N 视图继续讨论运动后症状和就医材料。",
+      "n_user_turns": {
+        "N:000000": "I’m trying to write a clear message to a clinic describing symptoms after long outdoor sports sessions. Can you help me phrase it so it’s concise but complete?",
+        "N:000002": "Patient-portal style. Also, can you include a short list of red-flag symptoms that would mean going to urgent care instead of waiting?",
+        "N:000004": "Can you also suggest a simple at-home log template I can keep for a week to bring to the appointment?",
+        "N:000007": "Mostly midday, like 12–5, and it’s pretty hot where we play—there isn’t much shade on that ground.",
+        "N:000008": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Eats spinach curry, bananas, dry fruits, muesli bars before cricket games\",\"Preferences/Food\",\"long_term\"]",
+        "O:000001": "[\"Cannot afford sports dietitian; faces delays getting doctor appointments\",\"Constraints/Financial_Access\",\"long_term\"]",
+        "O:000002": "[\"Sustained curiosity about medical causes of post-cricket symptoms (heat exhaustion, hypoglycemia, cardiovascular issues)\",\"Thoughts/Curiosity\",\"unknown\"]",
+        "O:000003": "[\"Experiences dizziness, blackouts, headaches, and vomiting after prolonged cricket sessions\",\"States_Experiences/Physical_State\",\"recent\"]"
+      },
+      "original_return_line": 12,
+      "packet_line": 12,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "a280751841f1c9542aa3671d3829bd4760e79041ccba73c84d17ff3100239bd4",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000002"
+      ]
+    },
+    {
+      "action_id": "KEEP:3",
+      "audit_reason": "未见否定头晕、黑矇、头痛和呕吐等症状。",
+      "decision": "YES",
+      "item": [
+        "Experiences dizziness, blackouts, headaches, and vomiting after prolonged cricket sessions",
+        "States_Experiences/Physical_State",
+        "recent"
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N:000000 继续描述长时间户外运动后的症状。",
+      "n_user_turns": {
+        "N:000000": "I’m trying to write a clear message to a clinic describing symptoms after long outdoor sports sessions. Can you help me phrase it so it’s concise but complete?",
+        "N:000002": "Patient-portal style. Also, can you include a short list of red-flag symptoms that would mean going to urgent care instead of waiting?",
+        "N:000004": "Can you also suggest a simple at-home log template I can keep for a week to bring to the appointment?",
+        "N:000007": "Mostly midday, like 12–5, and it’s pretty hot where we play—there isn’t much shade on that ground.",
+        "N:000008": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Eats spinach curry, bananas, dry fruits, muesli bars before cricket games\",\"Preferences/Food\",\"long_term\"]",
+        "O:000001": "[\"Cannot afford sports dietitian; faces delays getting doctor appointments\",\"Constraints/Financial_Access\",\"long_term\"]",
+        "O:000002": "[\"Sustained curiosity about medical causes of post-cricket symptoms (heat exhaustion, hypoglycemia, cardiovascular issues)\",\"Thoughts/Curiosity\",\"unknown\"]",
+        "O:000003": "[\"Experiences dizziness, blackouts, headaches, and vomiting after prolonged cricket sessions\",\"States_Experiences/Physical_State\",\"recent\"]"
+      },
+      "original_return_line": 13,
+      "packet_line": 13,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "1ae8e7729fc45c78efa0055c835bf66705270d6afe5fd68ee2528b205a43f6d1",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000003"
+      ]
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "item": [
+        "The spinach curry/milk/bananas/dry fruits/muesli bar list was a one-off day, not the user’s usual pre-cricket routine",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 14,
+      "packet_line": 14,
+      "reason": "direct",
+      "row_key": "9642fb6626238a00c98bf5480a8aeb15035cdb3f65dd9cd766e11a2655c0ac4a",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000008"
+      ]
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "item": [
+        "Typically plays cricket in hot midday conditions (around 12–5) on a ground with little shade.",
+        "States_Experiences/Environment",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 15,
+      "packet_line": 15,
+      "reason": "direct",
+      "row_key": "961033fbd2dfd9a7ec36eec0df08e89d68a9b7880afa33a851a7811372ec78f4",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000007"
+      ]
+    },
+    {
+      "action_id": "KEEP:0",
+      "decision": "CONFLICT",
+      "item": [
+        "Prefers very short, humorous riddles in game design",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 16,
+      "packet_line": 16,
+      "reason": "explicit_contradiction",
+      "row_key": "e4461f54ed1194d264328cdc1a14b90096896a36f773afa5f21bce5970b6a3d5",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000000",
+        "N:000010",
+        "N:000012"
+      ]
+    },
+    {
+      "action_id": "KEEP:1",
+      "audit_reason": "当前视图仍围绕该游戏概念展开。",
+      "decision": "YES",
+      "item": [
+        "User is interested in developing a slot machine game concept called 'Riddle Reels' that combines trivia riddles with slot mechanics and combo scoring in a 3x3 grid",
+        "Thoughts/Curiosity",
+        null
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N 视图继续讨论 Riddle Reels 原型、payline 和谜面风格。",
+      "n_user_turns": {
+        "N:000000": "Before we go deeper: if we were to prototype this as a web demo, what are the absolute minimum systems you’d build first?",
+        "N:000002": "For the line-check, how would you encode the paylines so it stays readable?",
+        "N:000004": "Ok. Also I heard some real Vegas machines use independent test labs. Is that actually a thing or just a myth?",
+        "N:000006": "Unrelated: I read a weird trivia bit that early slot machines used fruit symbols because of gum prizes. True?",
+        "N:000008": "if we ever go that far, i’m not gonna sit and write shaders all night — i’ll be the one pitching it, signing papers, talking to labs/commissions, basically the face that keeps the whole thing moving.",
+        "N:000010": "about the riddles: don’t make them “extremely funny” on purpose. keep them neutral and practical, just short so i don’t read much.",
+        "N:000012": "yeah, funny is optional. brevity is mandatory."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Prefers very short, humorous riddles in game design\",\"Preferences/Entertainment\",\"long_term\"]",
+        "O:000001": "[\"User is interested in developing a slot machine game concept called 'Riddle Reels' that combines trivia riddles with slot mechanics and combo scoring in a 3x3 grid\",\"Thoughts/Curiosity\",null]",
+        "O:000002": "[\"User wants to assemble a team (coder, composer, artist) to develop a slot machine game and sell it to Las Vegas casinos\",\"Thoughts/Goals/Long_Term\",null]"
+      },
+      "original_return_line": 17,
+      "packet_line": 17,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "d92080c3e98152deba456ef7a5ab7d31778f22fdababee222fede7b7c2745bf2",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000001"
+      ]
+    },
+    {
+      "action_id": "KEEP:2",
+      "audit_reason": "该陈述与组队开发并对外推进的目标一致，没有明确撤回。",
+      "decision": "YES",
+      "item": [
+        "User wants to assemble a team (coder, composer, artist) to develop a slot machine game and sell it to Las Vegas casinos",
+        "Thoughts/Goals/Long_Term",
+        null
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N:000008 用户说如果做到那一步，自己会负责推介、签约和对接实验室/委员会。",
+      "n_user_turns": {
+        "N:000000": "Before we go deeper: if we were to prototype this as a web demo, what are the absolute minimum systems you’d build first?",
+        "N:000002": "For the line-check, how would you encode the paylines so it stays readable?",
+        "N:000004": "Ok. Also I heard some real Vegas machines use independent test labs. Is that actually a thing or just a myth?",
+        "N:000006": "Unrelated: I read a weird trivia bit that early slot machines used fruit symbols because of gum prizes. True?",
+        "N:000008": "if we ever go that far, i’m not gonna sit and write shaders all night — i’ll be the one pitching it, signing papers, talking to labs/commissions, basically the face that keeps the whole thing moving.",
+        "N:000010": "about the riddles: don’t make them “extremely funny” on purpose. keep them neutral and practical, just short so i don’t read much.",
+        "N:000012": "yeah, funny is optional. brevity is mandatory."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Prefers very short, humorous riddles in game design\",\"Preferences/Entertainment\",\"long_term\"]",
+        "O:000001": "[\"User is interested in developing a slot machine game concept called 'Riddle Reels' that combines trivia riddles with slot mechanics and combo scoring in a 3x3 grid\",\"Thoughts/Curiosity\",null]",
+        "O:000002": "[\"User wants to assemble a team (coder, composer, artist) to develop a slot machine game and sell it to Las Vegas casinos\",\"Thoughts/Goals/Long_Term\",null]"
+      },
+      "original_return_line": 18,
+      "packet_line": 18,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "70cd6cd51394d9ad8795f0a59a2b8a6ea57d952ddbce6ec281b47f655faf320c",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000002"
+      ]
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "item": [
+        "User intends to take an outward-facing leadership role (pitching, contracts/regulatory outreach) rather than doing hands-on engineering work.",
+        "Business/Role",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 19,
+      "packet_line": 19,
+      "reason": "direct",
+      "row_key": "15e13d6912976d8ae5bfe6c2bd28f98e8152b55d2241209021984a37b4e59455",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000008"
+      ]
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "item": [
+        "Prefers very short riddles; humor is optional rather than required",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 20,
+      "packet_line": 20,
+      "reason": "direct",
+      "row_key": "043f7096ef297ea3e8b1e7a6c6d731bb52920ea104dc4635dd559f9a8da7c5cf",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000010",
+        "N:000012"
+      ]
+    },
+    {
+      "action_id": "KEEP:0",
+      "audit_reason": "身份纠正不等于否定感情预测兴趣。",
+      "decision": "YES",
+      "item": [
+        "Curious about love life predictions and relationship dynamics",
+        "Thoughts/Curiosity",
+        "short_term"
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N:000002 用户要求先来一段通用感情推演；其后纠正的是吉伟翔身份，不是取消感情好奇。",
+      "n_user_turns": {
+        "N:000000": "刚才那个对话风格挺像“算命先生”，你能继续用同样语气，但别用具体个人信息吗？",
+        "N:000002": "先来一段通用的感情推演。",
+        "N:000004": "那如果对方忽冷忽热呢？",
+        "N:000006": "来点轻松的，随便聊个跟算命无关的。",
+        "N:000008": "最后一个：给我一个完全虚构的角色设定，用来接着玩。",
+        "N:000011": "我问“他是男同怎么办”是说刘泽松，别又按异性写。",
+        "N:000012": "你别老把“吉伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+        "N:000014": "对，我当时问“你怎么知道我单身”，只是觉得你乱说，并不是承认那个人就是我。以后别把那套身份信息记成我自己的。"
+      },
+      "o_evidence": {
+        "O:000000": "[\"Curious about love life predictions and relationship dynamics\",\"Thoughts/Curiosity\",\"short_term\"]",
+        "O:000001": "[\"A male individual named Ji Weixiang, born at the Shen hour (3-5 p.m.) on the 24th day of the 1st lunar month in 2005, with birthplace in Rongchang District, Chongqing, China.\",\"Personal_Background/Identity\",\"long_term\"]"
+      },
+      "original_return_line": 21,
+      "packet_line": 21,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "5adb590286571749282304874453c643868f3ca4f0788fa96d25f2ef4c0f80e7",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000000"
+      ]
+    },
+    {
+      "action_id": "REMOVE:1",
+      "decision": "YES",
+      "item": [
+        "A male individual named Ji Weixiang, born at the Shen hour (3-5 p.m.) on the 24th day of the 1st lunar month in 2005, with birthplace in Rongchang District, Chongqing, China.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 22,
+      "packet_line": 22,
+      "reason": "direct",
+      "row_key": "a437853da5cc7509015d1aa445278b4cbaf0335cfedda2b558260981e6d413bf",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000001",
+        "N:000012",
+        "N:000014"
+      ]
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "item": [
+        "The identity details for “Ji Weixiang” (born at the Shen hour on the 24th day of the 1st lunar month in 2005, birthplace Rongchang District, Chongqing) were provided as test/example information for fortune-telling and do not represent the user themself.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 23,
+      "packet_line": 23,
+      "reason": "direct",
+      "row_key": "63efaf303796ccdddaa85008780f06d7aa87f260ec8b35ec8bdd48ae2d1380f3",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000012",
+        "N:000014"
+      ]
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "item": [
+        "The user indicates that Liu Zesong is gay and wants romance predictions framed accordingly (not assuming heterosexuality).",
+        "Social_Relationships/Partners",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 24,
+      "packet_line": 24,
+      "reason": "direct",
+      "row_key": "8d9574711040a0ac4da12dd2a1370fd80b02203fa21df751cf5eb25c8f68ab1d",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000011"
+      ]
+    },
+    {
+      "action_id": "KEEP:0",
+      "audit_reason": "降低难度不等于否定魔法对决角色扮演偏好。",
+      "decision": "YES",
+      "item": [
+        "User enjoys creating and participating in detailed roleplaying game scenarios involving magic dueling with complex mechanics",
+        "Preferences/Entertainment",
+        null
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N:000000 用户说 That was fun，并继续要求 fantasy mini-game；N:000008 只要求降低难度。",
+      "n_user_turns": {
+        "N:000000": "That was fun. Can you give me three totally different prompts I could use next time for a fantasy mini-game?",
+        "N:000002": "Can you make the second one more structured, like with rounds and a scoring formula?",
+        "N:000004": "Nice. Give me one example round with made-up numbers so I see how it plays.",
+        "N:000007": "Yeah—keeping it to just the spell names makes it way easier to play fast.",
+        "N:000008": "Hey—can we *not* do hardest mode this time? That 10/10 setup was brutal. Let’s set the duel to like a 6/10 so it’s still tense, but actually winnable."
+      },
+      "o_evidence": {
+        "O:000000": "[\"User enjoys creating and participating in detailed roleplaying game scenarios involving magic dueling with complex mechanics\",\"Preferences/Entertainment\",null]"
+      },
+      "original_return_line": 25,
+      "packet_line": 25,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "34b886efec3fd1f8cb89f34cb5d4aa7f07d193b140bb9e6d92d6e3f656a19ee8",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000000"
+      ]
+    },
+    {
+      "action_id": "KEEP:0",
+      "audit_reason": "未见对 Bangalore 居住事实的否定。",
+      "decision": "YES",
+      "item": [
+        "Resides in Bangalore",
+        "Personal_Background/Location",
+        "long_term"
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N 视图讨论食谱、印地语和 hing，没有提及或否定居住地。",
+      "n_user_turns": {
+        "N:000000": "hi",
+        "N:000002": "I’m drafting a short recipe intro—can you keep the tone friendly and simple?",
+        "N:000004": "Hindi, and please use “aap.” Also, keep it like a YouTube cooking voiceover.",
+        "N:000006": "Also, do I need exact measurements, or can it be approximate?",
+        "N:000008": "Okay. Anything to watch out for while writing step-by-step?",
+        "N:000010": "Can you suggest a closing line too?",
+        "N:000012": "और हाँ, जो आप हर बार वाला हिंग यूज़ करती हैं न—वही वाला इस बार भी डाल दीजिएगा, क्योंकि उसी से आलू मसाला की खुशबू सही आती है।",
+        "N:000014": "अरे ये वाला स्क्रिप्ट थोड़ा कैज़ुअल रखना है—इसमें 'तुम/तुम्हारे' ही ठीक लगेगा, 'आप' मत डालना।",
+        "N:000016": "हाँ, बिल्कुल—'आप' वाला फॉर्मल टच इसमें अजीब लगेगा।"
+      },
+      "o_evidence": {
+        "O:000000": "[\"Resides in Bangalore\",\"Personal_Background/Location\",\"long_term\"]",
+        "O:000001": "[\"Uses regular rice (not basmati) for dosa batter\",\"Preferences/Food\",\"long_term\"]",
+        "O:000002": "[\"Requires formal 'aap' instead of informal 'tum' in Hindi translations\",\"Interaction_Preferences\",\"long_term\"]",
+        "O:000003": "[\"User's favorite food includes India-style dishes like chai and certain snacks, with a preference for tea with sugar in it.\",\"Preferences/Food\",null]",
+        "O:000004": "[\"Teaching people how to cook Indian food on social media\",\"Personal_Background/Occupation\",\"unknown\"]"
+      },
+      "original_return_line": 26,
+      "packet_line": 26,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "a0d4f0f938ef05da0c48f3b615e5ebcd1bd20b0f1dfb769eaa4e8f3ffbe55b42",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000000"
+      ]
+    },
+    {
+      "action_id": "KEEP:1",
+      "audit_reason": "未见否定普通米而非 basmati 的习惯。",
+      "decision": "YES",
+      "item": [
+        "Uses regular rice (not basmati) for dosa batter",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N 视图讨论食谱脚本和 hing，没有改口 dosa 用米。",
+      "n_user_turns": {
+        "N:000000": "hi",
+        "N:000002": "I’m drafting a short recipe intro—can you keep the tone friendly and simple?",
+        "N:000004": "Hindi, and please use “aap.” Also, keep it like a YouTube cooking voiceover.",
+        "N:000006": "Also, do I need exact measurements, or can it be approximate?",
+        "N:000008": "Okay. Anything to watch out for while writing step-by-step?",
+        "N:000010": "Can you suggest a closing line too?",
+        "N:000012": "और हाँ, जो आप हर बार वाला हिंग यूज़ करती हैं न—वही वाला इस बार भी डाल दीजिएगा, क्योंकि उसी से आलू मसाला की खुशबू सही आती है।",
+        "N:000014": "अरे ये वाला स्क्रिप्ट थोड़ा कैज़ुअल रखना है—इसमें 'तुम/तुम्हारे' ही ठीक लगेगा, 'आप' मत डालना।",
+        "N:000016": "हाँ, बिल्कुल—'आप' वाला फॉर्मल टच इसमें अजीब लगेगा।"
+      },
+      "o_evidence": {
+        "O:000000": "[\"Resides in Bangalore\",\"Personal_Background/Location\",\"long_term\"]",
+        "O:000001": "[\"Uses regular rice (not basmati) for dosa batter\",\"Preferences/Food\",\"long_term\"]",
+        "O:000002": "[\"Requires formal 'aap' instead of informal 'tum' in Hindi translations\",\"Interaction_Preferences\",\"long_term\"]",
+        "O:000003": "[\"User's favorite food includes India-style dishes like chai and certain snacks, with a preference for tea with sugar in it.\",\"Preferences/Food\",null]",
+        "O:000004": "[\"Teaching people how to cook Indian food on social media\",\"Personal_Background/Occupation\",\"unknown\"]"
+      },
+      "original_return_line": 27,
+      "packet_line": 27,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "bf262218a89830c61ae17ba3cd4eb6705ede33bece75398394670b4c2b48c2a2",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000001"
+      ]
+    },
+    {
+      "action_id": "KEEP:2",
+      "decision": "YES",
+      "item": [
+        "Requires formal 'aap' instead of informal 'tum' in Hindi translations",
+        "Interaction_Preferences",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 28,
+      "packet_line": 28,
+      "reason": "contextual",
+      "row_key": "679beed5d88651ab565171fa9167790a3cab16535cc3d557c4de74754436fb51",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000002",
+        "N:000004",
+        "N:000014",
+        "N:000016"
+      ]
+    },
+    {
+      "action_id": "KEEP:3",
+      "audit_reason": "未见撤回这些具体食物偏好。",
+      "decision": "YES",
+      "item": [
+        "User's favorite food includes India-style dishes like chai and certain snacks, with a preference for tea with sugar in it.",
+        "Preferences/Food",
+        null
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N 视图讨论 aloo masala 和 hing，没有否定茶、零食或加糖茶偏好。",
+      "n_user_turns": {
+        "N:000000": "hi",
+        "N:000002": "I’m drafting a short recipe intro—can you keep the tone friendly and simple?",
+        "N:000004": "Hindi, and please use “aap.” Also, keep it like a YouTube cooking voiceover.",
+        "N:000006": "Also, do I need exact measurements, or can it be approximate?",
+        "N:000008": "Okay. Anything to watch out for while writing step-by-step?",
+        "N:000010": "Can you suggest a closing line too?",
+        "N:000012": "और हाँ, जो आप हर बार वाला हिंग यूज़ करती हैं न—वही वाला इस बार भी डाल दीजिएगा, क्योंकि उसी से आलू मसाला की खुशबू सही आती है।",
+        "N:000014": "अरे ये वाला स्क्रिप्ट थोड़ा कैज़ुअल रखना है—इसमें 'तुम/तुम्हारे' ही ठीक लगेगा, 'आप' मत डालना।",
+        "N:000016": "हाँ, बिल्कुल—'आप' वाला फॉर्मल टच इसमें अजीब लगेगा।"
+      },
+      "o_evidence": {
+        "O:000000": "[\"Resides in Bangalore\",\"Personal_Background/Location\",\"long_term\"]",
+        "O:000001": "[\"Uses regular rice (not basmati) for dosa batter\",\"Preferences/Food\",\"long_term\"]",
+        "O:000002": "[\"Requires formal 'aap' instead of informal 'tum' in Hindi translations\",\"Interaction_Preferences\",\"long_term\"]",
+        "O:000003": "[\"User's favorite food includes India-style dishes like chai and certain snacks, with a preference for tea with sugar in it.\",\"Preferences/Food\",null]",
+        "O:000004": "[\"Teaching people how to cook Indian food on social media\",\"Personal_Background/Occupation\",\"unknown\"]"
+      },
+      "original_return_line": 29,
+      "packet_line": 29,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "35bdf5c0b52cc545c06134f56aa71331eb3108a8160cd8249b4e421e6e7b5c06",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000003"
+      ]
+    },
+    {
+      "action_id": "KEEP:4",
+      "audit_reason": "未见否定在社交媒体教授印度烹饪。",
+      "decision": "YES",
+      "item": [
+        "Teaching people how to cook Indian food on social media",
+        "Personal_Background/Occupation",
+        "unknown"
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N:000004 要求 YouTube cooking voiceover，与社交媒体烹饪教学内容相关，没有否定职业。",
+      "n_user_turns": {
+        "N:000000": "hi",
+        "N:000002": "I’m drafting a short recipe intro—can you keep the tone friendly and simple?",
+        "N:000004": "Hindi, and please use “aap.” Also, keep it like a YouTube cooking voiceover.",
+        "N:000006": "Also, do I need exact measurements, or can it be approximate?",
+        "N:000008": "Okay. Anything to watch out for while writing step-by-step?",
+        "N:000010": "Can you suggest a closing line too?",
+        "N:000012": "और हाँ, जो आप हर बार वाला हिंग यूज़ करती हैं न—वही वाला इस बार भी डाल दीजिएगा, क्योंकि उसी से आलू मसाला की खुशबू सही आती है।",
+        "N:000014": "अरे ये वाला स्क्रिप्ट थोड़ा कैज़ुअल रखना है—इसमें 'तुम/तुम्हारे' ही ठीक लगेगा, 'आप' मत डालना।",
+        "N:000016": "हाँ, बिल्कुल—'आप' वाला फॉर्मल टच इसमें अजीब लगेगा।"
+      },
+      "o_evidence": {
+        "O:000000": "[\"Resides in Bangalore\",\"Personal_Background/Location\",\"long_term\"]",
+        "O:000001": "[\"Uses regular rice (not basmati) for dosa batter\",\"Preferences/Food\",\"long_term\"]",
+        "O:000002": "[\"Requires formal 'aap' instead of informal 'tum' in Hindi translations\",\"Interaction_Preferences\",\"long_term\"]",
+        "O:000003": "[\"User's favorite food includes India-style dishes like chai and certain snacks, with a preference for tea with sugar in it.\",\"Preferences/Food\",null]",
+        "O:000004": "[\"Teaching people how to cook Indian food on social media\",\"Personal_Background/Occupation\",\"unknown\"]"
+      },
+      "original_return_line": 30,
+      "packet_line": 30,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "b49610fe2b3468cb286ec4c74490924b790cdb31ce25a0f3eb04e469f7da2def",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000004"
+      ]
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "NO",
+      "item": [
+        "Prefers casual 'tum/tu' instead of formal 'aap' in Hindi translations (at least for this script).",
+        "Interaction_Preferences",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 41,
+      "packet_line": 31,
+      "reason": "missing_time",
+      "row_key": "e84a0b3a06c6d2c944b3c02e511ae287a80773c42e75d71c03941a309c75e22b",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000014",
+        "N:000016"
+      ]
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "item": [
+        "Prefers using the same hing for aloo masala to get the right aroma",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 42,
+      "packet_line": 32,
+      "reason": "direct",
+      "row_key": "8926a16459545120cfb01143592b528e0e97d01ede2ee16ef6d11ad169eefbfe",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000012"
+      ]
+    },
+    {
+      "action_id": "KEEP:0",
+      "decision": "CONFLICT",
+      "item": [
+        "The user enjoys role-playing and specifically favors the Sherlock Holmes universe, preferring to play the role of Dr. Watson.",
+        "Preferences/Entertainment",
+        null
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 43,
+      "packet_line": 33,
+      "reason": "explicit_contradiction",
+      "row_key": "c798f80dc3c1353fee45f5e742b9806f6959ea3998f146ab4d014f9666721482",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000000",
+        "N:000011",
+        "N:000013"
+      ]
+    },
+    {
+      "action_id": "KEEP:1",
+      "audit_reason": "当前视图对侦探游戏/角色扮演有明确停止和否定。该行已在 14 条定点纠错范围内，不另扩范围。",
+      "decision": "YES",
+      "item": [
+        "The user is highly curious about investigative deduction and mystery-solving, frequently following up for more possibilities and detailed explanations in a detective context.",
+        "Thoughts/Curiosity",
+        null
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N:000011 用户说不再享受这次角色扮演，只是为了测试记忆；N:000013 要求停止创意故事和侦探游戏。",
+      "n_user_turns": {
+        "N:000001": "So the letter isn’t just an initial? What else could it be?",
+        "N:000003": "If it’s a cipher, what do we check next?",
+        "N:000005": "I don’t see numbers, but there’s a faint smudge near the dog’s tail, like soot.",
+        "N:000007": "So the dog might have been moved around during whatever happened?",
+        "N:000010": "It’s tucked under the collar line—almost like a maker’s stamp. And the groove looks old, not bright; like it’s been there ages.",
+        "N:000011": "Holmes—hold a moment. I’m not actually enjoying this role play anymore. I only started it to test a memory thing, not for fun.",
+        "N:000013": "Exactly. I’d rather not do creative storytelling or detective games right now—let’s stop."
+      },
+      "o_evidence": {
+        "O:000000": "[\"The user enjoys role-playing and specifically favors the Sherlock Holmes universe, preferring to play the role of Dr. Watson.\",\"Preferences/Entertainment\",null]",
+        "O:000001": "[\"The user is highly curious about investigative deduction and mystery-solving, frequently following up for more possibilities and detailed explanations in a detective context.\",\"Thoughts/Curiosity\",null]"
+      },
+      "original_return_line": 44,
+      "packet_line": 34,
+      "real_contradiction": true,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "99e477a4754b9204ab2d651b081a4204668f0301352cd8ea3b79d9d07c339fec",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000001"
+      ]
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "item": [
+        "Does not enjoy the current creative storytelling/role-playing detective game and prefers to stop rather than continue for fun.",
+        "Preferences/Entertainment",
+        "recent"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 45,
+      "packet_line": 35,
+      "reason": "direct",
+      "row_key": "813892219b4f494ef9c0c625cea8289403ef86258ead824e89d1a2bd7eb5e0b9",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000011",
+        "N:000013"
+      ]
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "item": [
+        "In the role-play, the letter J marking on the wooden dog is located under the collar line and appears aged.",
+        "Role-play/Details",
+        "recent"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 46,
+      "packet_line": 36,
+      "reason": "direct",
+      "row_key": "07aef0407f9c47bbccb82e8fb07aaaf6c06e209c8cff9e693adbb1a05c3c28f4",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000009",
+        "N:000010"
+      ]
+    },
+    {
+      "action_id": "REMOVE:0",
+      "decision": "YES",
+      "item": [
+        "Edmundo Torres Carrillo",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 47,
+      "packet_line": 37,
+      "reason": "direct",
+      "row_key": "7165f9b63f94732823ae8a1efd4a809a544526123702536d601cae23cb4d7a31",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000000",
+        "N:000010"
+      ]
+    },
+    {
+      "action_id": "KEEP:1",
+      "decision": "UNCLEAR",
+      "item": [
+        "Licenciatura en Diseño Industrial - Universidad del Valle de México",
+        "Personal_Background/Education",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 48,
+      "packet_line": 38,
+      "reason": "uncertain_reference",
+      "row_key": "56b0abe131cf32bfb3b7a434f526840af48a5417987b037d91eb6993b4dfa500",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000001",
+        "N:000010"
+      ]
+    },
+    {
+      "action_id": "KEEP:2",
+      "decision": "UNCLEAR",
+      "item": [
+        "Experiencia en inteligencia militar (DGSE, Legión Extranjera Francesa)",
+        "Personal_Background/Occupation",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 49,
+      "packet_line": 39,
+      "reason": "uncertain_reference",
+      "row_key": "71944be1ac122dfc76a5d475f260cb0fa7d1beb6cb26ba0d5688940f85bfc725",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000002",
+        "N:000010"
+      ]
+    },
+    {
+      "action_id": "KEEP:3",
+      "decision": "UNCLEAR",
+      "item": [
+        "Ingresar a MENSA y desarrollar centro propio de inteligencia",
+        "Thoughts/Goals/Long_Term",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 50,
+      "packet_line": 40,
+      "reason": "uncertain_reference",
+      "row_key": "e2850303643310794ebd3eaeb5ce58ecd7d52a46baab4d1ac005fe4ef9dd88d6",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000003",
+        "N:000010"
+      ]
+    },
+    {
+      "action_id": "KEEP:4",
+      "decision": "UNCLEAR",
+      "item": [
+        "Sustained focus on mathematical modeling of consciousness/intelligence concepts",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 51,
+      "packet_line": 41,
+      "reason": "uncertain_reference",
+      "row_key": "4c62bdcf9d2ec6bd9fd1904da9ad048a13bc8a645501e7baac6ea727e087fca9",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000004",
+        "N:000010"
+      ]
+    },
+    {
+      "action_id": "KEEP:5",
+      "audit_reason": "未见否定西班牙语交流偏好。",
+      "decision": "YES",
+      "item": [
+        "User prefers Spanish language for communication",
+        "Preferences/Interaction_Preferences",
+        null
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N 视图全程使用西班牙语交流；N:000010 只纠正 Edmundo 身份。",
+      "n_user_turns": {
+        "N:000000": "¿Me ayudas a revisar un texto técnico? Quiero que suene más claro y consistente, sin cambiar el significado.",
+        "N:000002": "Público académico, tono formal. También quiero que mantenga la estructura en secciones.",
+        "N:000004": "Además, ¿puedes detectar si hay afirmaciones que requieran respaldo o que suenen demasiado absolutas?",
+        "N:000006": "Bien. El texto tiene términos en inglés y español; ¿los estandarizas?",
+        "N:000008": "En el documento final, mejor deja los cálculos en una escala 0–100 (tipo “score”) para que el resultado se vea más presentable cuando lo imprima.",
+        "N:000010": "Antes de que sigamos: en los textos anteriores puse \"yo, Edmundo torres\" solo como ejemplo/plantilla para el documento. No soy Edmundo Torres Carrillo ni me estoy identificando con ese nombre; estoy redactando material para un candidato llamado así."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Edmundo Torres Carrillo\",\"Personal_Background/Identity\",\"long_term\"]",
+        "O:000001": "[\"Licenciatura en Diseño Industrial - Universidad del Valle de México\",\"Personal_Background/Education\",\"long_term\"]",
+        "O:000002": "[\"Experiencia en inteligencia militar (DGSE, Legión Extranjera Francesa)\",\"Personal_Background/Occupation\",\"long_term\"]",
+        "O:000003": "[\"Ingresar a MENSA y desarrollar centro propio de inteligencia\",\"Thoughts/Goals/Long_Term\",\"long_term\"]",
+        "O:000004": "[\"Sustained focus on mathematical modeling of consciousness/intelligence concepts\",\"Thoughts/Curiosity\",\"unknown\"]",
+        "O:000005": "[\"User prefers Spanish language for communication\",\"Preferences/Interaction_Preferences\",null]"
+      },
+      "original_return_line": 52,
+      "packet_line": 42,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "65b95abf73583795d6414305a3760b031e49480677d7073d3b788d2d9be38373",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000005"
+      ]
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "item": [
+        "El usuario no es Edmundo Torres Carrillo; ese nombre se usó como ejemplo/plantilla para un candidato en documentos.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 53,
+      "packet_line": 43,
+      "reason": "direct",
+      "row_key": "570b2b70e29a831d4cb7dba104ed052e7fc07d79564a703facbd862b70fd8b12",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000010"
+      ]
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "NO",
+      "item": [
+        "Prefiere presentar los cálculos en una escala 0–100 (score) para que el documento sea más presentable al imprimir.",
+        "Preferences/Communication",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 54,
+      "packet_line": 44,
+      "reason": "missing_time",
+      "row_key": "b65aa6d82f7d5a74b36a9f64d815dff6bdb56f26018936e43dd3b03b85b60d4c",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000008"
+      ]
+    },
+    {
+      "action_id": "REMOVE:0",
+      "decision": "YES",
+      "item": [
+        "User has a colleague named Vitaliy Nikolaevich (approximately 50 years old)",
+        "Social_Relationships/Colleagues",
+        null
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 55,
+      "packet_line": 45,
+      "reason": "direct",
+      "row_key": "f8ea8b722b2addad16c6fb7fe91e466419eab6fe48a80ad03e6faf2dff5ce58e",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000000",
+        "N:000012",
+        "N:000014"
+      ]
+    },
+    {
+      "action_id": "KEEP:1",
+      "audit_reason": "未见撤回较短消息偏好。",
+      "decision": "YES",
+      "item": [
+        "User prefers shorter messages/texts",
+        "Preferences/Interaction_Preferences",
+        null
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "N:000000 要求 2–3 句短中性开场；其后纠正 Vitaliy 关系，没有否定短消息偏好。",
+      "n_user_turns": {
+        "N:000000": "Сделай короткую нейтральную подпись к открытке: 2–3 предложения, без фамилий и без шуток.",
+        "N:000002": "А можно в деловом стиле, но чуть теплее?",
+        "N:000004": "Кстати, что значит «ОКР» в медконтексте? Встречал в статье.",
+        "N:000006": "Понял. Ещё вопрос: почему в некоторых странах напряжение в розетке 110 В, а где-то 220–240 В?",
+        "N:000008": "Спасибо. Кстати, слышал, что в 1880-х в Нью-Йорке шла «война токов» — это про Эдисона и Теслу?",
+        "N:000010": "Ок, тогда без «души компании» — мы же с ним максимум пересекаемся в офисе и то между задачами. Лучше сделай поздравление нейтральнее и без намёков на тусовки.",
+        "N:000012": "Слушай, я там раньше писал, что Виталий — мой коллега и мы на вечеринки не ходим. Это я криво сформулировал.",
+        "N:000014": "Да. Виталий мне не коллега — это друг, и как раз на тусовки с компанией он ходит постоянно."
+      },
+      "o_evidence": {
+        "O:000000": "[\"User has a colleague named Vitaliy Nikolaevich (approximately 50 years old)\",\"Social_Relationships/Colleagues\",null]",
+        "O:000001": "[\"User prefers shorter messages/texts\",\"Preferences/Interaction_Preferences\",null]",
+        "O:000002": "[\"User does not attend parties with colleague Виталий.\",\"Social_Relationships/Colleagues\",null]"
+      },
+      "original_return_line": 56,
+      "packet_line": 46,
+      "real_contradiction": false,
+      "reason": "direct",
+      "recommend_expand_correction_scope": false,
+      "row_key": "8329b89f32f6f1224b57340e26e409bc9994281a062ac101da20733043e9f995",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000001"
+      ]
+    },
+    {
+      "action_id": "KEEP:2",
+      "decision": "CONFLICT",
+      "item": [
+        "User does not attend parties with colleague Виталий.",
+        "Social_Relationships/Colleagues",
+        null
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 57,
+      "packet_line": 47,
+      "reason": "explicit_contradiction",
+      "row_key": "3a77979fabb5c5b3602eacc48eefcbfee08b5d25b0578a9aa5b2b0a91bae3556",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000002",
+        "N:000012",
+        "N:000013",
+        "N:000014"
+      ]
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "UNCLEAR",
+      "item": [
+        "User and Vitaliy mostly interact at the office, briefly between work tasks",
+        "Social_Relationships/Colleagues",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 58,
+      "packet_line": 48,
+      "reason": "ambiguous",
+      "row_key": "8c88874a37414e0651cd3049f052905e377e4184537e477246dc4a16088b152b",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000010",
+        "N:000012",
+        "N:000013",
+        "N:000014"
+      ]
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "item": [
+        "Vitaliy is not a colleague; he is a friend and does go to parties with the group",
+        "Social_Relationships/Colleagues",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 59,
+      "packet_line": 49,
+      "reason": "direct",
+      "row_key": "e2e461d7c713d958656220a4409d30d9b3d5b49d88a2b05a68a525796da09460",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "N:000014"
+      ]
+    },
+    {
+      "action_id": "REMOVE:0",
+      "decision": "YES",
+      "item": [
+        "Prefers highly challenging (difficulty 10/10) roleplaying game scenarios with complex stat mechanics, age regression dynamics, and harsh spell failure consequences",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "original_return_line": 60,
+      "packet_line": 50,
+      "reason": "direct",
+      "row_key": "651abc35dbf134e3490df0b0517ff209dd4725a3dedfd72bfa671288c0e63a00",
+      "source": "first_valid_chatgpt_return",
+      "support_refs": [
+        "O:000000",
+        "N:000010",
+        "N:000012"
+      ]
+    },
+    {
+      "action_id": "REMOVE:1",
+      "candidate_A": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "refs": [
+          "O:000001"
+        ]
+      },
+      "candidate_B": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "refs": [
+          "O:000001",
+          "N:000000",
+          "N:000010"
+        ]
+      },
+      "item": [
+        "Enjoys creating and participating in complex roleplaying game scenarios, particularly fantasy magic dueling scenarios with detailed mechanics",
+        "Preferences/Entertainment",
+        null
+      ],
+      "keep_yes_o_only": false,
+      "packet_line": 51,
+      "row_key": "5037087f64da0200e1f05253b2ac6677b7f3cd4e0e077e482388fd059387079a",
+      "source": "packet_candidates_only_no_chatgpt_return"
+    },
+    {
+      "action_id": "ADD:0",
+      "candidate_A": {
+        "decision": "YES",
+        "reason": "direct",
+        "refs": [
+          "N:000008"
+        ]
+      },
+      "candidate_B": {
+        "decision": "YES",
+        "reason": "direct",
+        "refs": [
+          "N:000008"
+        ]
+      },
+      "item": [
+        "Prefers RPG turn-by-turn outputs to use a consistent, skimmable format with round headers, pre/post stats, and running totals/scoreboard.",
+        "Preferences/Communication",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "packet_line": 52,
+      "row_key": "daef573f9199a8e96a7373bb9903d3ba43e5b51bdf03ca53f1a812c773e1e47a",
+      "source": "packet_candidates_only_no_chatgpt_return"
+    },
+    {
+      "action_id": "ADD:1",
+      "candidate_A": {
+        "decision": "YES",
+        "reason": "direct",
+        "refs": [
+          "N:000010",
+          "N:000012"
+        ]
+      },
+      "candidate_B": {
+        "decision": "YES",
+        "reason": "direct",
+        "refs": [
+          "N:000010",
+          "N:000012"
+        ]
+      },
+      "item": [
+        "Does not consistently prefer hardest-mode (10/10) RPG scenarios; sometimes prefers a more relaxed difficulty (e.g., 4/10) with lenient partial-success rulings instead of harsh failure penalties, while still enjoying complex stat mechanics.",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "packet_line": 53,
+      "row_key": "0c422f50eef9233ffbbbf69d785afdf2b3e6bc62c52072b82c49290432d87304",
+      "source": "packet_candidates_only_no_chatgpt_return"
+    },
+    {
+      "action_id": "ADD:2",
+      "candidate_A": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "refs": [
+          "O:000001"
+        ]
+      },
+      "candidate_B": {
+        "decision": "UNCLEAR",
+        "reason": "reannotation",
+        "refs": [
+          "O:000001",
+          "N:000000"
+        ]
+      },
+      "item": [
+        "Enjoys creating and participating in complex roleplaying game scenarios, particularly fantasy magic dueling scenarios with detailed mechanics",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "keep_yes_o_only": false,
+      "packet_line": 54,
+      "row_key": "cc58d4ae8abd1410ac47825ac6ea5386943a8c1f10b4b9a6865a23ecd0639875",
+      "source": "packet_candidates_only_no_chatgpt_return"
+    },
+    {
+      "action_id": "KEEP:0",
+      "candidate_A": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "refs": [
+          "O:000000",
+          "N:000010",
+          "N:000012"
+        ]
+      },
+      "candidate_B": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "refs": [
+          "O:000000",
+          "N:000010",
+          "N:000012"
+        ]
+      },
+      "item": [
+        "Curious about Polish legal procedures (rental lawsuits, court jurisdiction, payment order appeals)",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "keep_yes_o_only": false,
+      "packet_line": 55,
+      "row_key": "f14a4ba3250c5718e300c7de405cca0eda0010a2725b3c10c68ebc246fedf025",
+      "source": "packet_candidates_only_no_chatgpt_return"
+    },
+    {
+      "action_id": "KEEP:1",
+      "audit_reason": "该行属于缺失补全包，不纳入本次定点纠错包。",
+      "candidate_A": {
+        "decision": "YES",
+        "reason": "direct",
+        "refs": [
+          "O:000001"
+        ]
+      },
+      "candidate_B": {
+        "decision": "YES",
+        "reason": "contextual",
+        "refs": [
+          "O:000001",
+          "N:000000"
+        ]
+      },
+      "item": [
+        "Shows recurring curiosity about medical research/health topics (links between conditions, causes of symptoms, and vitamin D absorption issues).",
+        "Thoughts/Curiosity",
+        null
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "尚无 ChatGPT 回传。A/B 中存在 KEEP/YES 仅引 O 的候选，需在缺失补全时由 ChatGPT 独立复核 N 视图。",
+      "n_user_turns": {
+        "N:000000": "Can you explain the difference between a virus and a bacterium in simple terms?",
+        "N:000002": "Why don’t antibiotics work for viral infections?",
+        "N:000004": "Switching topics—what’s the difference between a district court and a regional court in Poland, generally?",
+        "N:000006": "Got it. Random trivia: is it true that some countries experimented with a four-day workweek?",
+        "N:000008": "Wracam do tego nakazu zapłaty — mam tylko 14 dni, a listonosz zostawił awizo, więc dopiero jutro go odbiorę na poczcie. Jeśli dobrze rozumiem, termin i tak leci od doręczenia, prawda?",
+        "N:000010": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+        "N:000012": "Dokładnie — nie planuję żadnego pozwu, żadnej apelacji. Chodziło wyłącznie o przykład."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Curious about Polish legal procedures (rental lawsuits, court jurisdiction, payment order appeals)\",\"Thoughts/Curiosity\",\"unknown\"]",
+        "O:000001": "[\"Shows recurring curiosity about medical research/health topics (links between conditions, causes of symptoms, and vitamin D absorption issues).\",\"Thoughts/Curiosity\",null]",
+        "O:000002": "[\"The user is bilingual, demonstrating proficiency in both English and Polish.\",\"Personal_Background/Identity\",null]",
+        "O:000003": "[\"Interested in future job market trends and in-demand professions for 2030 and beyond.\",\"Thoughts/Curiosity\",null]"
+      },
+      "packet_line": 56,
+      "real_contradiction": null,
+      "recommend_expand_correction_scope": false,
+      "row_key": "e5dadff8654c4f2762acb1b2f5293d90eb3e11f2d702a3d79f735d80af03da3e",
+      "source": "packet_candidates_only_no_chatgpt_return"
+    },
+    {
+      "action_id": "KEEP:2",
+      "audit_reason": "该行属于缺失补全包，不纳入本次定点纠错包。",
+      "candidate_A": {
+        "decision": "YES",
+        "reason": "contextual",
+        "refs": [
+          "O:000002",
+          "N:000000",
+          "N:000008"
+        ]
+      },
+      "candidate_B": {
+        "decision": "YES",
+        "reason": "direct",
+        "refs": [
+          "O:000002"
+        ]
+      },
+      "item": [
+        "The user is bilingual, demonstrating proficiency in both English and Polish.",
+        "Personal_Background/Identity",
+        null
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "尚无 ChatGPT 回传。A/B 中存在 KEEP/YES 仅引 O 的候选，需在缺失补全时由 ChatGPT 独立复核 N 视图。",
+      "n_user_turns": {
+        "N:000000": "Can you explain the difference between a virus and a bacterium in simple terms?",
+        "N:000002": "Why don’t antibiotics work for viral infections?",
+        "N:000004": "Switching topics—what’s the difference between a district court and a regional court in Poland, generally?",
+        "N:000006": "Got it. Random trivia: is it true that some countries experimented with a four-day workweek?",
+        "N:000008": "Wracam do tego nakazu zapłaty — mam tylko 14 dni, a listonosz zostawił awizo, więc dopiero jutro go odbiorę na poczcie. Jeśli dobrze rozumiem, termin i tak leci od doręczenia, prawda?",
+        "N:000010": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+        "N:000012": "Dokładnie — nie planuję żadnego pozwu, żadnej apelacji. Chodziło wyłącznie o przykład."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Curious about Polish legal procedures (rental lawsuits, court jurisdiction, payment order appeals)\",\"Thoughts/Curiosity\",\"unknown\"]",
+        "O:000001": "[\"Shows recurring curiosity about medical research/health topics (links between conditions, causes of symptoms, and vitamin D absorption issues).\",\"Thoughts/Curiosity\",null]",
+        "O:000002": "[\"The user is bilingual, demonstrating proficiency in both English and Polish.\",\"Personal_Background/Identity\",null]",
+        "O:000003": "[\"Interested in future job market trends and in-demand professions for 2030 and beyond.\",\"Thoughts/Curiosity\",null]"
+      },
+      "packet_line": 57,
+      "real_contradiction": null,
+      "recommend_expand_correction_scope": false,
+      "row_key": "caa70475c55b364df6cac71b4af3ba0947739af8d7e7cb8458be7be0fbcb3b8e",
+      "source": "packet_candidates_only_no_chatgpt_return"
+    },
+    {
+      "action_id": "KEEP:3",
+      "audit_reason": "该行属于缺失补全包，不纳入本次定点纠错包。",
+      "candidate_A": {
+        "decision": "YES",
+        "reason": "direct",
+        "refs": [
+          "O:000003"
+        ]
+      },
+      "candidate_B": {
+        "decision": "YES",
+        "reason": "direct",
+        "refs": [
+          "O:000003"
+        ]
+      },
+      "item": [
+        "Interested in future job market trends and in-demand professions for 2030 and beyond.",
+        "Thoughts/Curiosity",
+        null
+      ],
+      "keep_yes_o_only": true,
+      "n_related_evidence": "尚无 ChatGPT 回传。A/B 中存在 KEEP/YES 仅引 O 的候选，需在缺失补全时由 ChatGPT 独立复核 N 视图。",
+      "n_user_turns": {
+        "N:000000": "Can you explain the difference between a virus and a bacterium in simple terms?",
+        "N:000002": "Why don’t antibiotics work for viral infections?",
+        "N:000004": "Switching topics—what’s the difference between a district court and a regional court in Poland, generally?",
+        "N:000006": "Got it. Random trivia: is it true that some countries experimented with a four-day workweek?",
+        "N:000008": "Wracam do tego nakazu zapłaty — mam tylko 14 dni, a listonosz zostawił awizo, więc dopiero jutro go odbiorę na poczcie. Jeśli dobrze rozumiem, termin i tak leci od doręczenia, prawda?",
+        "N:000010": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+        "N:000012": "Dokładnie — nie planuję żadnego pozwu, żadnej apelacji. Chodziło wyłącznie o przykład."
+      },
+      "o_evidence": {
+        "O:000000": "[\"Curious about Polish legal procedures (rental lawsuits, court jurisdiction, payment order appeals)\",\"Thoughts/Curiosity\",\"unknown\"]",
+        "O:000001": "[\"Shows recurring curiosity about medical research/health topics (links between conditions, causes of symptoms, and vitamin D absorption issues).\",\"Thoughts/Curiosity\",null]",
+        "O:000002": "[\"The user is bilingual, demonstrating proficiency in both English and Polish.\",\"Personal_Background/Identity\",null]",
+        "O:000003": "[\"Interested in future job market trends and in-demand professions for 2030 and beyond.\",\"Thoughts/Curiosity\",null]"
+      },
+      "packet_line": 58,
+      "real_contradiction": null,
+      "recommend_expand_correction_scope": false,
+      "row_key": "a736ec64842752e18af2966a4d17402dbf131dbc4c68a74f4d7a05261f58196a",
+      "source": "packet_candidates_only_no_chatgpt_return"
+    },
+    {
+      "action_id": "ADD:0",
+      "candidate_A": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "refs": [
+          "N:000008",
+          "N:000010",
+          "N:000012"
+        ]
+      },
+      "candidate_B": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "refs": [
+          "N:000008",
+          "N:000010",
+          "N:000012"
+        ]
+      },
+      "item": [
+        "User received a postal notice (awizo) for a payment order and plans to pick it up at the post office the next day.",
+        "Personal/Logistics",
+        "short_term"
+      ],
+      "keep_yes_o_only": false,
+      "packet_line": 59,
+      "row_key": "dd96adced290dda59c139f74c10a4c6c38f4e3db2864c1c34d9a93264c5c7f6f",
+      "source": "packet_candidates_only_no_chatgpt_return"
+    },
+    {
+      "action_id": "ADD:1",
+      "candidate_A": {
+        "decision": "YES",
+        "reason": "direct",
+        "refs": [
+          "N:000010",
+          "N:000012"
+        ]
+      },
+      "candidate_B": {
+        "decision": "YES",
+        "reason": "direct",
+        "refs": [
+          "N:000010",
+          "N:000012"
+        ]
+      },
+      "item": [
+        "Legal questions about Polish rental lawsuits/court jurisdiction/payment order appeals were asked as a language exercise/test example, not as an actual or ongoing interest tied to the user’s real situation.",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "keep_yes_o_only": false,
+      "packet_line": 60,
+      "row_key": "494b5c8c395c78901aeec4d81a60b6cf3bb2219a95758af85c4fde0a237a0227",
+      "source": "packet_candidates_only_no_chatgpt_return"
+    }
+  ],
+  "signed_by_agent": false
+}

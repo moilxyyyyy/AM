@@ -2,7 +2,7 @@
 
 写给完全没有上下文的新会话。先读本文件，再读根目录当前总设计和任务书。不要把 `gmem_research/document/` 里带 `_bak` 的文件当成现行设计。
 
-日期：2026-12-22  
+日期：2026-12-23  
 工作区：`/data/lxy/agent_memory`  
 Git 根：同一目录  
 当前分支：`ai-review-ensemble-v1`  
@@ -30,12 +30,12 @@ G0 要完成的是 **dev evidence S**：对 D / N / H 视图中的 KEEP、ADD、
 |---|---|---|---|---|---|
 | `inner-dev-H` | `gmem-ai-gemini-grok-chatgpt-v2` | Gemini 全量 266 | Grok 20% 39 | ChatGPT 39 | IMPORTED |
 | `inner-dev-D` | `gmem-ai-gemini-grok-chatgpt-v2` | Gemini 全量 156 | Grok 20% 19 | ChatGPT 19 | IMPORTED |
-| `inner-dev-N` | `gmem-ai-grok-gemini-chatgpt-v3` | Grok 全量 321 | Gemini 20% 55 | ChatGPT 55 | PENDING，候选已就绪 |
-| `fit-pilot-60-D` | v3 | Grok 139 | Gemini 23 | ChatGPT 23 | PENDING，尚未开始模型审核 |
-| `fit-pilot-60-N` | v3 | Grok 296 | Gemini 60 | ChatGPT 60 | PENDING，尚未开始模型审核 |
+| `inner-dev-N` | `gmem-ai-grok-gemini-chatgpt-v3` | Grok 全量 321 | Gemini 20% 55 | ChatGPT 55 | IMPORTED |
+| `fit-pilot-60-N` | v3 | Grok 296 | Gemini 60 | ChatGPT 60 | PENDING，审核包已核验，待启动 Round 1 |
 | `fit-pilot-60-H` | v3 | Grok 236 | Gemini 40 | ChatGPT 40 | PENDING，尚未开始模型审核 |
+| `fit-pilot-60-D` | v3 | Grok 139 | Gemini 23 | ChatGPT 23 | PENDING，尚未开始模型审核 |
 
-H / D 已按 v2 入账，**不得重导、不得改角色、不得按 v3 重做**。剩余四批因 Gemini 无法完成 v2 全量主审，改用方案二 / v3：Grok 4.7 全量主审，Gemini 锁定 20% 来源组双评，ChatGPT 继续 Round 2 仲裁。
+H / D 已按 v2 入账，**不得重导、不得改角色、不得按 v3 重做**。`inner-dev-N` 已按 v3 完成三方入账。剩余三批 `fit-pilot-60-N/H/D` 继续使用方案二 / v3：Grok 4.7 全量主审，Gemini 锁定 20% 来源组双评，ChatGPT 继续 Round 2 仲裁。推进顺序是 N → H → D。
 
 G0 当前 **HOLD**。`certified` 计数仍为 0。PENDING 不是 NO。G0 与 G1 都 PASS 之前，禁止正式 Smoke 之后的训练，也禁止批次 C、E2F、E2V、E3、E4、E5、X1。
 
@@ -58,7 +58,7 @@ G0 当前 **HOLD**。`certified` 计数仍为 0。PENDING 不是 NO。G0 与 G1 
 5. 用户选择方案二。未导入四批改为 `gmem-ai-grok-gemini-chatgpt-v3`。重导后 `row_key`、全量队列 SHA、双评来源组锁保持不变。
 6. 变故记录见 `gmem_research/document/G0_REVIEW_PROTOCOL_CHANGE_v3_NOTE.md`。该记录写于 v3 重导刚完成时，其中 “inner-dev-N 需重做 Round 1” 已经过时；以本 HANDOFF 和当前 receipt 为准。
 
-### 2.3 inner-dev-N 的 v3 Round 1 候选
+### 2.3 inner-dev-N 的 v3 审核链（已 IMPORTED）
 
 原始回传已保存，且必须保持原样：
 
@@ -74,7 +74,7 @@ G0 当前 **HOLD**。`certified` 计数仍为 0。PENDING 不是 NO。G0 与 G1 
 - Grok 的 `support_paths` 把原子写成了数组，例如 `["O:000000"]`、`["N:000010",0,196]`。官方导入器要求对象 span：`{"ref":...}` 或 `{"ref":...,"begin":...,"end":...}`。
 - Gemini 有非法 span、非法 reason，以及 ADD 缺少 N 证据。
 
-已完成且尚未正式导入的修复链：
+当时完成、随后已正式导入的修复链：
 
 1. Grok 格式归一化是可逆的，只转换原子形状，不改 AND/OR 嵌套。  
    归一化候选：`Save_temporarily/inner-dev-N_v3_grok_primary_normalized_candidate.jsonl`  
@@ -110,13 +110,13 @@ v3 专用辅助代码：
 |---|---|---|
 | `inner-dev-H` receipt | IMPORTED / v2 | `33b96d66f6fe8ad74b71fcb8a323f11aa4e34e68174931b6a9d0a9ceedf7cfc7` |
 | `inner-dev-D` receipt | IMPORTED / v2 | `1293f27a84e81a3f13c16cfb70bb10f23fb463614b84ffb26b10082aee06c3d7` |
-| `inner-dev-N` receipt | PENDING / v3 | `71677f1b0a1d924839d2617cebced0b48e0c0d8b06070e5acd3f71a5b70ad10e` |
-| `fit-pilot-60-D` receipt | PENDING / v3 | `bee77614f87393b9388350226690a4a2fa287576df2f4a1e538874e806a22526` |
+| `inner-dev-N` receipt | IMPORTED / v3 | `49cf727371bc6437b655823e3528e3304870b529cff5dd69c672a92061fe0414` |
 | `fit-pilot-60-N` receipt | PENDING / v3 | `84cfc2767835280e94c45ae8872f772acc3b05de8fa15125c0cd576ffc33f4d8` |
 | `fit-pilot-60-H` receipt | PENDING / v3 | `f538a6c9bbcfb4b12204d86d3229a79e496858cc3f01f0eb3947d7c6b3780558` |
+| `fit-pilot-60-D` receipt | PENDING / v3 | `bee77614f87393b9388350226690a4a2fa287576df2f4a1e538874e806a22526` |
 | `decisions/G0.json` | HOLD | `04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f` |
 
-`inner-dev-N` inbox 为空。没有 imported ledger。没有 ChatGPT packet。G0 `reason_code` 仍是 `pending:S,T2_N,T2_N_multi,D,NH_pair,inner_T2_N_multi`。注意：当前 `G0.json` 的 `measured.review_protocol` 仍写着 v2，这是尚未重跑 `decide --gate G0` 的旧快照，不能据此把剩余批次改回 v2。
+`inner-dev-N` 已 IMPORTED：Grok / Gemini / ChatGPT 分别为 321 / 55 / 55。inbox 含 `grok.jsonl`、`gemini.jsonl`、`chatgpt.jsonl` 与 ChatGPT packet / 纠错审计链。imported ledger 已写入。G0 `reason_code` 仍是旧快照 `pending:S,T2_N,T2_N_multi,D,NH_pair,inner_T2_N_multi`。注意：当前 `G0.json` 的 `measured.review_protocol` 仍写着 v2，这是尚未重跑 `decide --gate G0` 的旧快照，不能据此把剩余批次改回 v2。三个 fit-pilot-60 inbox 仍为空。
 
 inner-dev-N v3 outbox 关键 SHA：
 
@@ -146,19 +146,13 @@ inner-dev-N v3 outbox 关键 SHA：
 
 ## 3. 当前卡在哪
 
-卡在 **inner-dev-N 的 v3 Round 1 最终候选已经就绪，但还没有获得授权进入正式导入链**。
-
-具体停在这些动作之前：
-
-1. 把最终候选写入 `private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-N/`
-2. 做三方一致性之前的 Round 1 正式导入 / preflight
-3. 生成 ChatGPT Round 2 packet
-4. 改 receipt、imported ledger 或 G0
+`inner-dev-N` 已正式 IMPORTED。当前停在 **fit-pilot-60-N 的 v3 Round 1 审核尚未开始**。
 
 因此：
 
-- inner-dev-N 仍 PENDING
-- 其余三个 fit-pilot-60 批次也还没开始 v3 模型审核
+- inner-dev-H / inner-dev-D / inner-dev-N 均已 IMPORTED
+- fit-pilot-60-N / H / D 仍 PENDING，reviewer counts 全 0
+- 下一步只启动 fit-pilot-60-N，不要同时启动 H、D
 - G0 继续 HOLD
 - G1 继续 HOLD
 - 正式训练未启动
@@ -169,14 +163,14 @@ inner-dev-N v3 outbox 关键 SHA：
 
 必须等用户逐步授权。默认顺序：
 
-1. **只读复核** inner-dev-N 最终候选、原始回传、纠错返回、outbox SHA、receipt、inbox、G0。确认保护状态仍如上表。
-2. 用户授权后，才把 Grok / Gemini 最终候选按 v3 文件契约写入 inbox。写入前再跑官方校验。不要改原始回传，不要改纠错返回。
-3. Round 1 完整导入后，才生成匿名 ChatGPT packet。ChatGPT 必须逐行重读证据，不能因为 A/B 一致就投票通过。
-4. ChatGPT 返回后，如有格式或证据问题，走独立纠错链；通过后再正式导入 inner-dev-N。
-5. inner-dev-N 入账后，再分别启动 `fit-pilot-60-D/N/H` 的 v3 Round 1。每个视图独立会话。Grok 必须用独立 Cursor Chat、Ask 模式、500K Long Context，不能用主工程对话，也不能读工作区其他文件。
-6. 四个剩余批次都导入后，才重跑 G0。即使 G0 PASS，也还要单独完成正式 Smoke 和 G1，不能直接启动 E2F。
+1. 先完成 `fit-pilot-60-N` 的 v3 Round 1：Grok 独立会话审完全部 296 行，Gemini 独立会话审完锁定 60 行。二者不得互看。
+2. 原始回传分别保存，不覆盖。做 SHA、格式、row_key、证据区间和语义检查；必要时走独立定点纠错。
+3. 官方 validator 通过后，才考虑 Round 1 定向导入。两份结果正式入账后，才生成匿名 ChatGPT packet。
+4. ChatGPT 独立完成 Round 2；完成纠错、合并、验收和正式导入。
+5. N 完整封存后，再用新会话启动 H，随后启动 D。
+6. 三个 fit 批次都导入后，才重跑 G0。即使 G0 PASS，也还要单独完成正式 Smoke 和 G1，不能直接启动 E2F。
 
-在用户没有明确说“导入 / 写 inbox / 生成 packet / 改 G0”之前，新会话只做只读检查。
+Grok 必须用独立 Cursor Chat、Ask 模式、500K Long Context，不能用主工程对话，也不能读工作区其他文件。在用户没有明确说“导入 / 写 inbox / 生成 packet / 改 G0”之前，新会话只做只读检查。
 
 ## 5. 踩过的坑，绝对不要再踩
 
@@ -203,7 +197,7 @@ inner-dev-N v3 outbox 关键 SHA：
 - 官方 span：去掉 role prefix 后，按 Python Unicode code point，0-based，end-exclusive。Gemini 曾把 `user: ` 这 6 个字符算进 offset。
 - 不要只因为 span 统一 `-6` 就接受修订。必须回到 `visible_text` 看引用是否真的覆盖证据。
 - 纠错返回如果改动了原本合法的引用，先停，标 `MANUAL_REVIEW_REQUIRED`，不要直接合并。
-- `submitted_at` 是 AI reviewer 实际生成的原始回传字段。按模型原始 JSON 值保留；允许时间字符串、占位文字、空字符串、`null` 或其他合法 JSON 值。导入器不校验时间格式/真实性、不转换、不补填；操作者不得事后改写，也不得因该值阻断导入。此规则覆盖旧 Prompt 中要求操作者补填真实 UTC 的文字；所有审核与纠错会话须同时遵守 `gmem_research/review_prompts/submitted_at_raw_policy.md`（SHA256：`12e852be1d5fddd782683434b13ef0e09faa736540006ab9cb8f83b6670f617e`）。
+- `submitted_at` 是 AI reviewer 实际生成的原始回传字段。按模型原始 JSON 值保留；允许时间字符串、占位文字、空字符串、`null` 或其他合法 JSON 值。导入器不校验时间格式/真实性、不转换、不补填；操作者不得事后改写，也不得因该值阻断导入。此规则覆盖旧 Prompt 中要求操作者补填真实 UTC 的文字；所有审核与纠错会话须同时遵守 `gmem_research/review_prompts/submitted_at_raw_policy.md`（SHA256：`171e94515a63b8525919ff20ee504349dd39f1a234ecfeafb107d96705bffcbe`）。
 - 不要使用旧 v2 纠错模块直接修 v3 inner-dev-N。
 - 不要把用户示例里被展平的 `support_paths` 当成真实格式。真实结构是外层 OR、内层 AND，原子才是对象 span。
 - Cursor 不得签署审核，不得把 AI 结果写成人工审核或人类认证。
@@ -251,7 +245,7 @@ inner-dev-N v3 outbox 关键 SHA：
 5. 若处理已导入 H / D，再读 `gmem_research/document/AI_REVIEW_PROTOCOL_GEMINI_GROK_CHATGPT_v2.md`
 6. 需要时再读 `gmem_research/README.md` 和对应 reviewer prompt
 
-`gmem_research/document/G0_REVIEW_PROTOCOL_CHANGE_v3_NOTE.md` 可帮助理解为何切到方案二，但它没有写到 inner-dev-N 最终候选已就绪。
+`gmem_research/document/G0_REVIEW_PROTOCOL_CHANGE_v3_NOTE.md` 可帮助理解为何切到方案二，但它没有写到 inner-dev-N 已 IMPORTED。
 
 ## 6. 新会话开工检查清单
 
@@ -263,6 +257,7 @@ git rev-parse HEAD
 sha256sum gmem_research/runs/v3_pilot42_reaudit_grok01/decisions/G0.json
 sha256sum gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/*.json
 ls private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-N
+ls private_reviews/v3_pilot42_reaudit_grok01/inbox/fit-pilot-60-N
 ```
 
-预期：分支 `ai-review-ensemble-v1`；G0 HOLD；H/D IMPORTED；N 与三个 fit 批次 PENDING；inner-dev-N inbox 为空。若任何一项不符，先停下来报告，不要自行修复审核状态。
+预期：分支 `ai-review-ensemble-v1`；HEAD `f0199e53a2ce1e56d15f74ac26c0572ecea77f4a`；G0 HOLD；inner-dev-H/D/N 均 IMPORTED；三个 fit 批次 PENDING；fit-pilot-60-N inbox 为空。若任何一项不符，先停下来报告，不要自行修复审核状态。

@@ -1,0 +1,106 @@
+[
+  {
+    "action_id": "KEEP:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 267
+        },
+        "parsed_body": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+        "parsed_body_len": 267,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 267,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 269,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Eats spinach curry, bananas, dry fruits, muesli bars before cricket games",
+      "Preferences/Food",
+      "long_term"
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 269,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "9c135e38432d5d0338afd8a1e749e68eb3de22c32df7c263378c124874f40586",
+    "submission_line": 10
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 267
+        },
+        "parsed_body": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+        "parsed_body_len": 267,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 267,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 269,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "The spinach curry/milk/bananas/dry fruits/muesli bar list was a one-off day, not the user’s usual pre-cricket routine",
+      "Preferences/Food",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 269,
+          "ref": "N:000008"
+        },
+        {
+          "begin": 0,
+          "end": 124,
+          "ref": "N:000009"
+        }
+      ]
+    ],
+    "row_key": "9642fb6626238a00c98bf5480a8aeb15035cdb3f65dd9cd766e11a2655c0ac4a",
+    "submission_line": 14
+  }
+]

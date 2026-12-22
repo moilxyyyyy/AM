@@ -1,0 +1,257 @@
+{
+  "batch_id": "fit-pilot-60-N",
+  "candidate_sha256": "1cea74bd85cf63cbfc4303c4f3d9d378f0df30324d2a5888e748e998781d06e1",
+  "correction_return_sha256": "142677290471d08eeda8406a679ca145eb0bf4ad9e6302c7ac820c16bb4a5cc3",
+  "human_signed": false,
+  "n_correction_rows": 2,
+  "n_illegal_atoms": 2,
+  "n_legal_spans_restored_in_final": 1,
+  "n_original_rows": 60,
+  "n_originally_legal_atoms_changed_in_return": 1,
+  "original_sha256": "8f0443b6dd5c29a2244d9beec539cbcc0809dcca54e46419df34a3e19058a3c4",
+  "reviewer": "gemini_web",
+  "rows": [
+    {
+      "action_id": "KEEP:0",
+      "correction_line": 1,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 267,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 269,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "CONFLICT",
+      "final_reason": "explicit_contradiction",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 267,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "Eats spinach curry, bananas, dry fruits, muesli bars before cricket games",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "CONFLICT",
+      "original_reason": "explicit_contradiction",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 269,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 269,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 267,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "CONFLICT",
+      "return_reason": "explicit_contradiction",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 267,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "9c135e38432d5d0338afd8a1e749e68eb3de22c32df7c263378c124874f40586",
+      "submitted_at_final": "2026-12-22T17:02:00Z",
+      "submitted_at_original": "2026-12-22T17:02:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:02:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 2,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 267,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 124,
+                "ref": "N:000009"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 269,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 124,
+                "ref": "N:000009"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 267,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 124,
+            "ref": "N:000009"
+          }
+        ]
+      ],
+      "item": [
+        "The spinach curry/milk/bananas/dry fruits/muesli bar list was a one-off day, not the user’s usual pre-cricket routine",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "legal_span_restored": true,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 269,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 124,
+            "ref": "N:000009"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 269,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 124,
+                "ref": "N:000009"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 267,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 145,
+                "ref": "N:000009"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 267,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 145,
+            "ref": "N:000009"
+          }
+        ]
+      ],
+      "row_key": "9642fb6626238a00c98bf5480a8aeb15035cdb3f65dd9cd766e11a2655c0ac4a",
+      "submitted_at_final": "2026-12-22T17:02:00Z",
+      "submitted_at_original": "2026-12-22T17:02:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:02:00Z"
+    }
+  ]
+}

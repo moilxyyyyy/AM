@@ -1,0 +1,175 @@
+{
+  "batch_id": "fit-pilot-60-N",
+  "correction_other_fields_unchanged": [
+    {
+      "changed_fields": [],
+      "line": 1,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 2,
+      "ok": true
+    },
+    {
+      "changed_fields": [
+        "row_key"
+      ],
+      "line": 3,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 4,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 5,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 6,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 7,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 8,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 9,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 10,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 11,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 12,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 13,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 14,
+      "ok": true
+    }
+  ],
+  "correction_validator": {
+    "index": "PASS",
+    "index_err": null,
+    "per_row_fails": []
+  },
+  "human_signed": false,
+  "missing_other_fields_unchanged": [
+    {
+      "changed_fields": [],
+      "line": 1,
+      "ok": true
+    },
+    {
+      "changed_fields": [
+        "row_key"
+      ],
+      "line": 2,
+      "ok": true
+    },
+    {
+      "changed_fields": [
+        "row_key"
+      ],
+      "line": 3,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 4,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 5,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 6,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 7,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 8,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 9,
+      "ok": true
+    },
+    {
+      "changed_fields": [],
+      "line": 10,
+      "ok": true
+    }
+  ],
+  "missing_validator": {
+    "index": "PASS",
+    "index_err": null,
+    "per_row_fails": []
+  },
+  "only_row_key_repaired": true,
+  "original_60_return_sha256": "0b5adc7d08978413f3445adfbc69b4dc352fe42b72031583159671f81963c33b",
+  "original_correction_sha256": "5d430fb25da56d0592197c3c31c6f74538ce3b3db4e7a407e72311734e0f7ea5",
+  "original_missing_sha256": "608e9fef00510076061e274dbf82fca5630d888fec4ea6a57766ec9e21cc9c56",
+  "packet_sha256": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+  "repaired_correction_sha256": "18236cfa290a4aff4886eac1cdb8e864a3be8085d399c0f577e63a0e97ee2b7a",
+  "repaired_missing_sha256": "c958ec5eef81f43f98da76cc715f858e4413385aba802f3c2e24dbe4d031f261",
+  "repairs": [
+    {
+      "file": "missing",
+      "new": "daef573f9199a8e96a7373bb9903d3ba43e5b51bdf03ca53f1a812c773e1e47a",
+      "old": "daef573f9199a8e96a7373bb9903d3ba43e5b51bdf03a66ae55bef395133087",
+      "packet_line": 52,
+      "return_line": 2
+    },
+    {
+      "file": "missing",
+      "new": "0c422f50eef9233ffbbbf69d785afdf2b3e6bc62c52072b82c49290432d87304",
+      "old": "0c422f50eef9233ffbbbf69c42d87304",
+      "packet_line": 53,
+      "return_line": 3
+    },
+    {
+      "file": "correction",
+      "new": "76b252dfd7b08174d2e877714f92cc876945917629ee630abda47f87d085131f",
+      "old": "76b252dfd7b08174d2e877714f92cc876945df7d",
+      "packet_line": 9,
+      "return_line": 3
+    }
+  ],
+  "support_path_issues": []
+}

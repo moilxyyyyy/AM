@@ -1,0 +1,33 @@
+{
+  "batch_id": "fit-pilot-60-N",
+  "correction_prompt_file": "gemini_secondary_correction.md",
+  "correction_prompt_sha256": "c0191ffa2a3c0362696c460541605f68cdfbcc279597b6317e9f154be20f641a",
+  "correction_queue_sha256": "e67e29707320d3fde4dd6533f4719cde2df8505338ca3797f9b760d8ef0cb6ce",
+  "flagged_citations_sha256": "d4e4d80d0d7e483dd509dea9c9a92e90dadfdee5d8fd620bb7ee3eba86a02899",
+  "human_signed": false,
+  "import_prompt_sha256_must_remain": "15e2da05898b0396aec2c64eae8b9cc3e022ad4a4cb97f417283da2f5d0ffe82",
+  "import_queue_sha256_must_remain": "a426737edb8c3e1cca537bd6bc71a6f49898295ca98ed73b58d8e13df7900f12",
+  "import_round_must_remain": 1,
+  "manifest_sha256": "b51a3685a6ff3be5020fa13c69b9eff32da7165bf77a0b601edf77fa3b246f6b",
+  "n_illegal_atoms": 2,
+  "n_rows": 2,
+  "note": "Correction prompt SHA is for audit only. Returned records that may later be merged must keep the original prompt_sha256, queue_sha256, round=1, and the original submitted_at. Reviewers must independently re-read each flagged row; this package does not authorize mechanical span edits.",
+  "original_complete_submission_sha256": "8f0443b6dd5c29a2244d9beec539cbcc0809dcca54e46419df34a3e19058a3c4",
+  "original_prompt_file": "gemini_secondary.md",
+  "original_prompt_sha256": "15e2da05898b0396aec2c64eae8b9cc3e022ad4a4cb97f417283da2f5d0ffe82",
+  "original_queue_sha256": "a426737edb8c3e1cca537bd6bc71a6f49898295ca98ed73b58d8e13df7900f12",
+  "package_original_submission_sha256": "28f6c63353e7f9883e67257941d12af1363e116fc2325579a0c9a5d59b2cbdf2",
+  "purpose": "targeted_round1_correction",
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "reviewer": "gemini_web",
+  "reviewer_role": "secondary",
+  "row_keys": [
+    "9c135e38432d5d0338afd8a1e749e68eb3de22c32df7c263378c124874f40586",
+    "9642fb6626238a00c98bf5480a8aeb15035cdb3f65dd9cd766e11a2655c0ac4a"
+  ],
+  "run": "v3_pilot42_reaudit_grok01",
+  "signed_by_agent": false,
+  "submitted_at_policy_file": "submitted_at_raw_policy.md",
+  "submitted_at_policy_sha256": "171e94515a63b8525919ff20ee504349dd39f1a234ecfeafb107d96705bffcbe",
+  "view": "N"
+}

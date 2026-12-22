@@ -1,6 +1,6 @@
 # DLM as Generative Memory｜研究总设计 v3.2
 
-> **AI Review Protocol v3（2026-12-22）**：G0 dev evidence S 采用 Grok 4.7 全量主审、Gemini 对哈希锁定的 20% 来源组独立双评、ChatGPT 对双评子集全部行逐行盲化仲裁。这是 AI 模型联合审核，不是人工审核。Grok 与 Gemini 不互看输出；ChatGPT 看到的两份候选仅标为 A/B，不显示模型身份和角色。D/N/H 使用独立队列与审核会话，同一逻辑批次的双评来源组锁在三个视图间复用。本协议仅适用于 G0 dev evidence S；label-null、validation 语义审核和 E4 QA 仍须专用 schema，当前 PENDING。`inner-dev-H/D` 已按 v2 导入并保持不变；`inner-dev-N` 与 `fit-pilot-60-D/N/H` 按 v3 执行。`inner-dev-N` 的 321 条 Grok 主审和 55 条 Gemini 双评最终候选已通过校验，待 ChatGPT Round 2 和正式导入；G0 仍为 HOLD。证据标准、数据划分、20% 来源组比例及各 gate 数值门槛不变。协议 ID：`gmem-ai-grok-gemini-chatgpt-v3`。
+> **AI Review Protocol v3（2026-12-22）**：G0 dev evidence S 采用 Grok 4.7 全量主审、Gemini 对哈希锁定的 20% 来源组独立双评、ChatGPT 对双评子集全部行逐行盲化仲裁。这是 AI 模型联合审核，不是人工审核。Grok 与 Gemini 不互看输出；ChatGPT 看到的两份候选仅标为 A/B，不显示模型身份和角色。D/N/H 使用独立队列与审核会话，同一逻辑批次的双评来源组锁在三个视图间复用。本协议仅适用于 G0 dev evidence S；label-null、validation 语义审核和 E4 QA 仍须专用 schema，当前 PENDING。`inner-dev-H/D` 已按 v2 导入并保持不变；`inner-dev-N` 已按 v3 正式导入，Grok/Gemini/ChatGPT 分别为 321/55/55。`fit-pilot-60-D/N/H` 仍为 PENDING，下一步按 N → H → D 推进。G0 仍为 HOLD，G1 仍为 HOLD。证据标准、数据划分、20% 来源组比例及各 gate 数值门槛不变。协议 ID：`gmem-ai-grok-gemini-chatgpt-v3`。
 
 ## Changelog
 - 将全研究记忆表示统一为三字段 `value`、`label`、`time_scope`，不再使用六字段内部表示。

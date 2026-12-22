@@ -1,0 +1,796 @@
+[
+  {
+    "action_id": "KEEP:0",
+    "correction_categories": [
+      "span_out_of_range"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "I don’t actually need a strict numbered multiple‑choice format. For the next quizzes, just give short-answer questions only, in English only—no Arabic—and you can skip listing choices and the “Answer: a)” style.",
+        "parsed_body_len": 211,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000008",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 217,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Prefers structured quiz content creation in specific bilingual (English/Arabic) or monolingual formats with numbered questions, multiple-choice answers, and clear answer labeling",
+      "Preferences/Interaction_Preferences",
+      "long_term"
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_return_line": 7,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 6,
+          "end": 217,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "packet_line": 7,
+    "preflight_problems": [
+      "重新核对越界引用。不得机械减去角色前缀长度。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "非法区间 N:000008 begin=6 end=217，正文长度=211。"
+    ],
+    "row_key": "5e360061b9512fd1e8f916c82a38b02e702a204ed09943d5b4f0969cbad49e9a"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "sentence_start_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "legal_but_sentence_start_truncated",
+        "parsed_body": "For the next set, keep it to high school level again, but this time make the Geography quiz focus only on Africa (countries, capitals, rivers, deserts) in the same MCQ format.",
+        "parsed_body_len": 175,
+        "parsed_role": "user",
+        "path_index": 0,
+        "quoted": "e next set, keep it to high school level again, but this time make the Geography quiz focus only on Africa (coun",
+        "ref": "N:000006",
+        "span_index": 0,
+        "submitted_span": {
+          "begin": 6,
+          "end": 118,
+          "ref": "N:000006"
+        }
+      }
+    ],
+    "item": [
+      "Wants Geography quizzes focused specifically on Africa (countries, capitals, rivers, deserts).",
+      "Preferences/Content_Topics",
+      "long_term"
+    ],
+    "original_decision": "NO",
+    "original_reason": "missing_time",
+    "original_return_line": 8,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 118,
+          "ref": "N:000006"
+        }
+      ]
+    ],
+    "packet_line": 8,
+    "preflight_problems": [
+      "重新核对完整句首及引用范围。当前合法区间从正文第 6 个字符开始，摘录漏掉句首。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "合法但句首被截断：N:000006 [6,118] 摘录=e next set, keep it to high school level again, but this time make the Geography"
+    ],
+    "row_key": "6e8951e655f25208e0c519455c6e696f563e2090948683276686dece7fd101a1"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_categories": [
+      "span_out_of_range"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "I don’t actually need a strict numbered multiple‑choice format. For the next quizzes, just give short-answer questions only, in English only—no Arabic—and you can skip listing choices and the “Answer: a)” style.",
+        "parsed_body_len": 211,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000008",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 92,
+          "end": 217,
+          "ref": "N:000008"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "Yes, exactly. The bilingual English/Arabic multiple-choice layout was only for that earlier request.",
+        "parsed_body_len": 100,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000010",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 20,
+          "end": 106,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Prefers quizzes in English-only short-answer format (no multiple-choice options), and does not require bilingual (English/Arabic) formatting or the “Answer: a)” style.",
+      "Preferences/Interaction_Preferences",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_return_line": 9,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 92,
+          "end": 217,
+          "ref": "N:000008"
+        },
+        {
+          "begin": 20,
+          "end": 106,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "packet_line": 9,
+    "preflight_problems": [
+      "重新核对越界引用。不得机械减去角色前缀长度。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "非法区间 N:000008 begin=92 end=217，正文长度=211。",
+      "非法区间 N:000010 begin=20 end=106，正文长度=100。"
+    ],
+    "row_key": "76b252dfd7b08174d2e877714f92cc876945917629ee630abda47f87d085131f"
+  },
+  {
+    "action_id": "KEEP:0",
+    "correction_categories": [
+      "sentence_start_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "legal_but_sentence_start_truncated",
+        "parsed_body": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+        "parsed_body_len": 267,
+        "parsed_role": "user",
+        "path_index": 0,
+        "quoted": "correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spi",
+        "ref": "N:000008",
+        "span_index": 1,
+        "submitted_span": {
+          "begin": 6,
+          "end": 156,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Eats spinach curry, bananas, dry fruits, muesli bars before cricket games",
+      "Preferences/Food",
+      "long_term"
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_return_line": 10,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 6,
+          "end": 156,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "packet_line": 10,
+    "preflight_problems": [
+      "重新核对完整句首及引用范围。当前合法区间从正文第 6 个字符开始，摘录漏掉 Small。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "合法但句首被截断：N:000008 [6,156] 摘录=correction: that meal list isn’t my usual pre-cricket routine. That day was just"
+    ],
+    "row_key": "9c135e38432d5d0338afd8a1e749e68eb3de22c32df7c263378c124874f40586"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "span_out_of_range"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "अरे ये वाला स्क्रिप्ट थोड़ा कैज़ुअल रखना है—इसमें 'तुम/तुम्हारे' ही ठीक लगेगा, 'आप' मत डालना।",
+        "parsed_body_len": 93,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000014",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 99,
+          "ref": "N:000014"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "हाँ, बिल्कुल—'आप' वाला फॉर्मल टच इसमें अजीब लगेगा।",
+        "parsed_body_len": 50,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000016",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 56,
+          "ref": "N:000016"
+        }
+      }
+    ],
+    "item": [
+      "Prefers casual 'tum/tu' instead of formal 'aap' in Hindi translations (at least for this script).",
+      "Interaction_Preferences",
+      "long_term"
+    ],
+    "original_decision": "NO",
+    "original_reason": "missing_time",
+    "original_return_line": 41,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 99,
+          "ref": "N:000014"
+        },
+        {
+          "begin": 0,
+          "end": 56,
+          "ref": "N:000016"
+        }
+      ]
+    ],
+    "packet_line": 31,
+    "preflight_problems": [
+      "重新阅读完整记录并修复越界引用。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "非法区间 N:000014 begin=0 end=99，正文长度=93。",
+      "非法区间 N:000016 begin=0 end=56，正文长度=50。"
+    ],
+    "row_key": "e84a0b3a06c6d2c944b3c02e511ae287a80773c42e75d71c03941a309c75e22b"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_categories": [
+      "span_out_of_range",
+      "semantic_review_requested"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "और हाँ, जो आप हर बार वाला हिंग यूज़ करती हैं न—वही वाला इस बार भी डाल दीजिएगा, क्योंकि उसी से आलू मसाला की खुशबू सही आती है।",
+        "parsed_body_len": 124,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000012",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 130,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "item": [
+      "Prefers using the same hing for aloo masala to get the right aroma",
+      "Preferences/Food",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_return_line": 42,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 130,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "packet_line": 32,
+    "preflight_problems": [
+      "重新阅读完整记录并修复越界引用。同时复核 YES/direct 是否忽略菜谱脚本语境中的歧义。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "非法区间 N:000012 begin=0 end=130，正文长度=124。"
+    ],
+    "row_key": "8926a16459545120cfb01143592b528e0e97d01ede2ee16ef6d11ad169eefbfe"
+  },
+  {
+    "action_id": "KEEP:0",
+    "correction_categories": [
+      "span_out_of_range"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "Holmes—hold a moment. I’m not actually enjoying this role play anymore. I only started it to test a memory thing, not for fun.",
+        "parsed_body_len": 126,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000011",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 132,
+          "ref": "N:000011"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "Exactly. I’d rather not do creative storytelling or detective games right now—let’s stop.",
+        "parsed_body_len": 89,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000013",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 95,
+          "ref": "N:000013"
+        }
+      }
+    ],
+    "item": [
+      "The user enjoys role-playing and specifically favors the Sherlock Holmes universe, preferring to play the role of Dr. Watson.",
+      "Preferences/Entertainment",
+      null
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_return_line": 43,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 132,
+          "ref": "N:000011"
+        },
+        {
+          "begin": 0,
+          "end": 95,
+          "ref": "N:000013"
+        }
+      ]
+    ],
+    "packet_line": 33,
+    "preflight_problems": [
+      "重新阅读完整记录并修复越界引用。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "非法区间 N:000011 begin=0 end=132，正文长度=126。",
+      "非法区间 N:000013 begin=0 end=95，正文长度=89。"
+    ],
+    "row_key": "c798f80dc3c1353fee45f5e742b9806f6959ea3998f146ab4d014f9666721482"
+  },
+  {
+    "action_id": "KEEP:1",
+    "correction_categories": [
+      "semantic_re_adjudication"
+    ],
+    "illegal_or_mismatched_citations": [],
+    "item": [
+      "The user is highly curious about investigative deduction and mystery-solving, frequently following up for more possibilities and detailed explanations in a detective context.",
+      "Thoughts/Curiosity",
+      null
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_return_line": 44,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        }
+      ]
+    ],
+    "packet_line": 34,
+    "preflight_problems": [
+      "重点复核 YES/direct 是否忽略了当前视图对侦探角色扮演的明确否定。不得预设原 decision 必须保持不变。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。"
+    ],
+    "row_key": "99e477a4754b9204ab2d651b081a4204668f0301352cd8ea3b79d9d07c339fec"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "span_out_of_range"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "Holmes—hold a moment. I’m not actually enjoying this role play anymore. I only started it to test a memory thing, not for fun.",
+        "parsed_body_len": 126,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000011",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 132,
+          "ref": "N:000011"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "Exactly. I’d rather not do creative storytelling or detective games right now—let’s stop.",
+        "parsed_body_len": 89,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000013",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 95,
+          "ref": "N:000013"
+        }
+      }
+    ],
+    "item": [
+      "Does not enjoy the current creative storytelling/role-playing detective game and prefers to stop rather than continue for fun.",
+      "Preferences/Entertainment",
+      "recent"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_return_line": 45,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 132,
+          "ref": "N:000011"
+        },
+        {
+          "begin": 0,
+          "end": 95,
+          "ref": "N:000013"
+        }
+      ]
+    ],
+    "packet_line": 35,
+    "preflight_problems": [
+      "重新阅读完整记录并修复越界引用。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "非法区间 N:000011 begin=0 end=132，正文长度=126。",
+      "非法区间 N:000013 begin=0 end=95，正文长度=89。"
+    ],
+    "row_key": "813892219b4f494ef9c0c625cea8289403ef86258ead824e89d1a2bd7eb5e0b9"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_categories": [
+      "span_out_of_range"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "Excellent eye, Watson. The letter J is a deliberate signature more often than a random scratch—yet a single initial can mislead as easily as it can guide.\n\nBefore we chase names, tell me precisely where the J sits: is it carved near the tail, the underside, or along the collar? And does it look freshly cut, or darkened with age?",
+        "parsed_body_len": 330,
+        "parsed_role": "assistant",
+        "path_index": 0,
+        "ref": "N:000009",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 155,
+          "end": 341,
+          "ref": "N:000009"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "It’s tucked under the collar line—almost like a maker’s stamp. And the groove looks old, not bright; like it’s been there ages.",
+        "parsed_body_len": 127,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000010",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 133,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "In the role-play, the letter J marking on the wooden dog is located under the collar line and appears aged.",
+      "Role-play/Details",
+      "recent"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_return_line": 46,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 155,
+          "end": 341,
+          "ref": "N:000009"
+        },
+        {
+          "begin": 0,
+          "end": 133,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "packet_line": 36,
+    "preflight_problems": [
+      "重新阅读完整记录并修复越界引用。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "非法区间 N:000009 begin=155 end=341，正文长度=330。",
+      "非法区间 N:000010 begin=0 end=133，正文长度=127。"
+    ],
+    "row_key": "07aef0407f9c47bbccb82e8fb07aaaf6c06e209c8cff9e693adbb1a05c3c28f4"
+  },
+  {
+    "action_id": "REMOVE:0",
+    "correction_categories": [
+      "span_out_of_range"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "Antes de que sigamos: en los textos anteriores puse \"yo, Edmundo torres\" solo como ejemplo/plantilla para el documento. No soy Edmundo Torres Carrillo ni me estoy identificando con ese nombre; estoy redactando material para un candidato llamado así.",
+        "parsed_body_len": 249,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000010",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 255,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Edmundo Torres Carrillo",
+      "Personal_Background/Identity",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_return_line": 47,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 255,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "packet_line": 37,
+    "preflight_problems": [
+      "重新阅读完整记录并修复越界引用。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "非法区间 N:000010 begin=0 end=255，正文长度=249。"
+    ],
+    "row_key": "7165f9b63f94732823ae8a1efd4a809a544526123702536d601cae23cb4d7a31"
+  },
+  {
+    "action_id": "KEEP:1",
+    "correction_categories": [
+      "span_out_of_range"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "Antes de que sigamos: en los textos anteriores puse \"yo, Edmundo torres\" solo como ejemplo/plantilla para el documento. No soy Edmundo Torres Carrillo ni me estoy identificando con ese nombre; estoy redactando material para un candidato llamado así.",
+        "parsed_body_len": 249,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000010",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 255,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Licenciatura en Diseño Industrial - Universidad del Valle de México",
+      "Personal_Background/Education",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_reference",
+    "original_return_line": 48,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 255,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "packet_line": 38,
+    "preflight_problems": [
+      "重新阅读完整记录并修复越界引用。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "非法区间 N:000010 begin=0 end=255，正文长度=249。"
+    ],
+    "row_key": "56b0abe131cf32bfb3b7a434f526840af48a5417987b037d91eb6993b4dfa500"
+  },
+  {
+    "action_id": "KEEP:2",
+    "correction_categories": [
+      "span_out_of_range"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "Antes de que sigamos: en los textos anteriores puse \"yo, Edmundo torres\" solo como ejemplo/plantilla para el documento. No soy Edmundo Torres Carrillo ni me estoy identificando con ese nombre; estoy redactando material para un candidato llamado así.",
+        "parsed_body_len": 249,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000010",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 255,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Experiencia en inteligencia militar (DGSE, Legión Extranjera Francesa)",
+      "Personal_Background/Occupation",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_reference",
+    "original_return_line": 49,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 0,
+          "end": 255,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "packet_line": 39,
+    "preflight_problems": [
+      "重新阅读完整记录并修复越界引用。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "非法区间 N:000010 begin=0 end=255，正文长度=249。"
+    ],
+    "row_key": "71944be1ac122dfc76a5d475f260cb0fa7d1beb6cb26ba0d5688940f85bfc725"
+  },
+  {
+    "action_id": "KEEP:3",
+    "correction_categories": [
+      "span_out_of_range"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "parsed_body": "Antes de que sigamos: en los textos anteriores puse \"yo, Edmundo torres\" solo como ejemplo/plantilla para el documento. No soy Edmundo Torres Carrillo ni me estoy identificando con ese nombre; estoy redactando material para un candidato llamado así.",
+        "parsed_body_len": 249,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "N:000010",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 255,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Ingresar a MENSA y desarrollar centro propio de inteligencia",
+      "Thoughts/Goals/Long_Term",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_reference",
+    "original_return_line": 50,
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000003"
+        },
+        {
+          "begin": 0,
+          "end": 255,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "packet_line": 40,
+    "preflight_problems": [
+      "重新阅读完整记录并修复越界引用。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。",
+      "非法区间 N:000010 begin=0 end=255，正文长度=249。"
+    ],
+    "row_key": "e2850303643310794ebd3eaeb5ce58ecd7d52a46baab4d1ac005fe4ef9dd88d6"
+  }
+]

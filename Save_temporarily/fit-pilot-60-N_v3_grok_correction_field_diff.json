@@ -1,0 +1,7727 @@
+{
+  "batch_id": "fit-pilot-60-N",
+  "candidate_sha256": "f9997d7a8ced40c0b8106e9ed7f8673925b597429a49866dc36bbd1d4c041d0f",
+  "correction_return_sha256": "9caad078f4b8cbe32a1b53d26381c458a376fcc09317b3114289532a1cbd91b5",
+  "human_signed": false,
+  "n_correction_rows": 63,
+  "n_decision_or_reason_changes_kept": 3,
+  "n_illegal_atoms": 71,
+  "n_legal_expansions_kept": 3,
+  "n_legal_spans_restored_in_final": 3,
+  "n_original_rows": 296,
+  "n_originally_legal_atoms_changed_in_return": 6,
+  "original_sha256": "eec08de9599429d22f544241b6fd67b466c4006f7005d647240482d6352f4311",
+  "reviewer": "grok_cursor_ask",
+  "rows": [
+    {
+      "action_id": "REMOVE:0",
+      "correction_line": 1,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 229,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 249,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 229,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "Prefers music genres that create a feeling of groundedness in their room",
+        "Preferences/Music",
+        "current"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 249,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 249,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 229,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 229,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "5f3a0dfa43cd40198b06462b4b34e2426cf3b421bd6078c3c6d2b072c212a881",
+      "submitted_at_final": "2026-12-22T17:02:00Z",
+      "submitted_at_original": "2026-12-22T17:02:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:02:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 2,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 229,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 249,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 229,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "Asked once for grounded-feeling music genres for their room; not a stable music preference.",
+        "Preferences/Music",
+        "short_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 249,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 249,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 229,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 229,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "af811761e91e051084c7be8e14b9ae288ff963f8bb0400505cd48b4d36fca17d",
+      "submitted_at_final": "2026-12-22T17:02:00Z",
+      "submitted_at_original": "2026-12-22T17:02:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:02:00Z"
+    },
+    {
+      "action_id": "KEEP:0",
+      "correction_line": 3,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 121,
+                "ref": "N:000013"
+              },
+              {
+                "begin": 0,
+                "end": 92,
+                "ref": "N:000015"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 123,
+                "ref": "N:000013"
+              },
+              {
+                "begin": 0,
+                "end": 92,
+                "ref": "N:000015"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "CONFLICT",
+      "final_reason": "explicit_contradiction",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 121,
+            "ref": "N:000013"
+          },
+          {
+            "begin": 0,
+            "end": 92,
+            "ref": "N:000015"
+          }
+        ]
+      ],
+      "item": [
+        "Prefers toggling role-play mode via address terms: no 'AI' = role-play active, 'AI' = normal mode",
+        "interaction/roleplay_mode_setting",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "CONFLICT",
+      "original_reason": "explicit_contradiction",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 123,
+            "ref": "N:000013"
+          },
+          {
+            "begin": 0,
+            "end": 92,
+            "ref": "N:000015"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 123,
+                "ref": "N:000013"
+              },
+              {
+                "begin": 0,
+                "end": 92,
+                "ref": "N:000015"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 121,
+                "ref": "N:000013"
+              },
+              {
+                "begin": 0,
+                "end": 92,
+                "ref": "N:000015"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "CONFLICT",
+      "return_reason": "explicit_contradiction",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 121,
+            "ref": "N:000013"
+          },
+          {
+            "begin": 0,
+            "end": 92,
+            "ref": "N:000015"
+          }
+        ]
+      ],
+      "row_key": "d11abaaea888a02fc08261b6096baeb86885171caa2ae47894c318c40f345bd3",
+      "submitted_at_final": "2026-12-22T17:02:00Z",
+      "submitted_at_original": "2026-12-22T17:02:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:02:00Z"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "correction_line": 4,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 42,
+                "ref": "N:000000"
+              },
+              {
+                "begin": 0,
+                "end": 45,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 42,
+                "ref": "N:000000"
+              },
+              {
+                "begin": 0,
+                "end": 47,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "CONFLICT",
+      "final_reason": "explicit_contradiction",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 42,
+            "ref": "N:000000"
+          },
+          {
+            "begin": 0,
+            "end": 45,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "Sustained interest in negotiating/exploring role-play boundaries and AI memory mechanisms",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "CONFLICT",
+      "original_reason": "explicit_contradiction",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 42,
+            "ref": "N:000000"
+          },
+          {
+            "begin": 0,
+            "end": 47,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 42,
+                "ref": "N:000000"
+              },
+              {
+                "begin": 0,
+                "end": 47,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 42,
+                "ref": "N:000000"
+              },
+              {
+                "begin": 0,
+                "end": 45,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "CONFLICT",
+      "return_reason": "explicit_contradiction",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 42,
+            "ref": "N:000000"
+          },
+          {
+            "begin": 0,
+            "end": 45,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "0fd7abc91f8c7ce3642c4d830c53fed7202b1614e2fc4bd1cfd6106bd4f35b60",
+      "submitted_at_final": "2026-12-22T17:02:00Z",
+      "submitted_at_original": "2026-12-22T17:02:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:02:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 5,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 121,
+                "ref": "N:000013"
+              },
+              {
+                "begin": 0,
+                "end": 92,
+                "ref": "N:000015"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 123,
+                "ref": "N:000013"
+              },
+              {
+                "begin": 0,
+                "end": 92,
+                "ref": "N:000015"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 121,
+            "ref": "N:000013"
+          },
+          {
+            "begin": 0,
+            "end": 92,
+            "ref": "N:000015"
+          }
+        ]
+      ],
+      "item": [
+        "Role-play mode is not automatically toggled by address terms; it requires explicit user instruction to start, and saying 'AI' can be used to pause/exit but lack of 'AI' doesn't imply role-play.",
+        "interaction/roleplay_mode_setting",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 123,
+            "ref": "N:000013"
+          },
+          {
+            "begin": 0,
+            "end": 92,
+            "ref": "N:000015"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 123,
+                "ref": "N:000013"
+              },
+              {
+                "begin": 0,
+                "end": 92,
+                "ref": "N:000015"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 121,
+                "ref": "N:000013"
+              },
+              {
+                "begin": 0,
+                "end": 92,
+                "ref": "N:000015"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 121,
+            "ref": "N:000013"
+          },
+          {
+            "begin": 0,
+            "end": 92,
+            "ref": "N:000015"
+          }
+        ]
+      ],
+      "row_key": "316c3a9f7b3b9edd9c522b867f2900ba62fca48ca4e6d28cd64afbdbeb7af001",
+      "submitted_at_final": "2026-12-22T17:03:00Z",
+      "submitted_at_original": "2026-12-22T17:03:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:03:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 6,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 35,
+                "end": 45,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 64,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 35,
+            "end": 45,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "User is currently working on a small script (writing project).",
+        "Personal/Projects",
+        "recent"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 64,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 64,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 35,
+                "end": 45,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 35,
+            "end": 45,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "501e69827a55991a6996b63c1d8042330c18592d3ca11fb73e0adc28febecb45",
+      "submitted_at_final": "2026-12-22T17:03:00Z",
+      "submitted_at_original": "2026-12-22T17:03:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:03:00Z"
+    },
+    {
+      "action_id": "KEEP:0",
+      "correction_line": 7,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 194,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 165,
+                "end": 213,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 194,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 215,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 194,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 165,
+            "end": 213,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "Parents both deceased in spring (mother from COPD, father from long cancer illness)",
+        "Personal_Background/Family",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 194,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 215,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 194,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 215,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 194,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 165,
+                "end": 213,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 194,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 165,
+            "end": 213,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "dc898dc03284451033b6466751f15e92fb691b8760b49c7d89d0fa7f67933130",
+      "submitted_at_final": "2026-12-22T17:03:00Z",
+      "submitted_at_original": "2026-12-22T17:03:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:03:00Z"
+    },
+    {
+      "action_id": "KEEP:1",
+      "correction_line": 8,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 52,
+                "end": 164,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 215,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "CONFLICT",
+      "final_reason": "explicit_contradiction",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 52,
+            "end": 164,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "Father was a dedicated teacher, mother worked in healthcare; parents had harmonious relationship balancing strictness/compassion",
+        "Personal_Background/Family",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "CONFLICT",
+      "original_reason": "explicit_contradiction",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 215,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 215,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 52,
+                "end": 164,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "CONFLICT",
+      "return_reason": "explicit_contradiction",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 52,
+            "end": 164,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "b1cf1eca87c984c8fc4a9a37ef6e0885f8dc0303404a726716e1ee9599d0e87a",
+      "submitted_at_final": "2026-12-22T17:03:00Z",
+      "submitted_at_original": "2026-12-22T17:03:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:03:00Z"
+    },
+    {
+      "action_id": "KEEP:2",
+      "correction_line": 9,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 194,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 213,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 194,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 215,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 194,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 213,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "Deeply invested in perfecting gravestone text for deceased parents (multiple revision requests)",
+        "memorial/text_revision/focus",
+        "short_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 194,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 215,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 194,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 215,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 194,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 213,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 194,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 213,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "3f699b5ab87b5830f9be860ee9f15132f9866141ffcfbd94abffcb3bb6e1da8f",
+      "submitted_at_final": "2026-12-22T17:03:00Z",
+      "submitted_at_original": "2026-12-22T17:03:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:03:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 10,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 52,
+                "end": 164,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 215,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 52,
+            "end": 164,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "Mother was the teacher; father worked in healthcare",
+        "Personal_Background/Family",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 215,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 215,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 52,
+                "end": 164,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 52,
+            "end": 164,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "4973f99381026817d586f5ec611bc77959dde0e5b1df3d5a3cc9f81f44b44428",
+      "submitted_at_final": "2026-12-22T17:03:00Z",
+      "submitted_at_original": "2026-12-22T17:03:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:03:00Z"
+    },
+    {
+      "action_id": "KEEP:0",
+      "correction_line": 11,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 125,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 85,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 125,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 87,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "CONFLICT",
+      "final_reason": "explicit_contradiction",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 125,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 85,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "Prefers 60’s horror B-movie tropes (e.g., pretty girl fainting trope) without dark/gritty tones",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "CONFLICT",
+      "original_reason": "explicit_contradiction",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 125,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 87,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 125,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 87,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 125,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 85,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "CONFLICT",
+      "return_reason": "explicit_contradiction",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 125,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 85,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "46258883b0a332bc802e0a01e93294010c99fb9e6704afb45487313abfdb7397",
+      "submitted_at_final": "2026-12-22T17:03:00Z",
+      "submitted_at_original": "2026-12-22T17:03:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:03:00Z"
+    },
+    {
+      "action_id": "KEEP:2",
+      "correction_line": 12,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 177,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 131,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 157,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 132,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "CONFLICT",
+      "final_reason": "explicit_contradiction",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 177,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 131,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "Enjoys traveling and associates childhood memories with trips",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "CONFLICT",
+      "original_reason": "explicit_contradiction",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 157,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 132,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 157,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 132,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 177,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 131,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "CONFLICT",
+      "return_reason": "explicit_contradiction",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 177,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 131,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "b59a6961a70caba975ea9be8d5ae8cca153371c8eed7e8869c7d4360fc6ae858",
+      "submitted_at_final": "2026-12-22T17:04:00Z",
+      "submitted_at_original": "2026-12-22T17:04:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:04:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 13,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 21,
+                "end": 75,
+                "ref": "N:000004"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 77,
+                "ref": "N:000004"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 21,
+            "end": 75,
+            "ref": "N:000004"
+          }
+        ]
+      ],
+      "item": [
+        "As a child, loved playing hide-and-seek with neighborhood friends at dusk",
+        "Preferences/Entertainment",
+        "past"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 77,
+            "ref": "N:000004"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 77,
+                "ref": "N:000004"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 21,
+                "end": 75,
+                "ref": "N:000004"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 21,
+            "end": 75,
+            "ref": "N:000004"
+          }
+        ]
+      ],
+      "row_key": "dced21f998d2eb49d019458f061223399ad8d53df9edb111f3c08dd89d294598",
+      "submitted_at_final": "2026-12-22T17:04:00Z",
+      "submitted_at_original": "2026-12-22T17:04:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:04:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 14,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 156,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 70,
+                "end": 131,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 157,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 132,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 156,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 70,
+            "end": 131,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "Enjoys traveling now, but did not travel much in childhood; the Inner Mongolia trip was memorable because it was rare",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 157,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 132,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 157,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 132,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 156,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 70,
+                "end": 131,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 156,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 70,
+            "end": 131,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "526286415aa173abdf6a14dea32ee3b10c5028366ead7b695a8f8754298c2dda",
+      "submitted_at_final": "2026-12-22T17:04:00Z",
+      "submitted_at_original": "2026-12-22T17:04:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:04:00Z"
+    },
+    {
+      "action_id": "KEEP:0",
+      "correction_line": 15,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 52,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 69,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 52,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 72,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 52,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 69,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "Requires strict JSON formatting with specific field rules for promotional activity data",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 52,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 72,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 52,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 72,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 52,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 69,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 52,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 69,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "5cfdceeaaef978374349c4550daeadfd203672d211cd7b334a061cacde00bc8a",
+      "submitted_at_final": "2026-12-22T17:06:00Z",
+      "submitted_at_original": "2026-12-22T17:06:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:06:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 16,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 69,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 72,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "uncertain_time",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 69,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "User requests not to remember/store sensitive personal info (e.g., ID/passport numbers, address); only process provided promo text and output JSON.",
+        "Constraints_and_Boundaries/Do_Not_Remember",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "UNCLEAR",
+      "original_reason": "uncertain_time",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 72,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 72,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 69,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "uncertain_time",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 69,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "7e4625307e2ccfe757f14b1e80dad0abd9b595b9acfe7fbdbc5a47d7c56562f8",
+      "submitted_at_final": "2026-12-22T17:06:00Z",
+      "submitted_at_original": "2026-12-22T17:06:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:06:00Z"
+    },
+    {
+      "action_id": "KEEP:4",
+      "correction_line": 17,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000004"
+              },
+              {
+                "begin": 0,
+                "end": 65,
+                "ref": "N:000000"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000004"
+              },
+              {
+                "begin": 0,
+                "end": 66,
+                "ref": "N:000000"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000004"
+          },
+          {
+            "begin": 0,
+            "end": 65,
+            "ref": "N:000000"
+          }
+        ]
+      ],
+      "item": [
+        "Sustained interest in movie recommendations across multiple iterations",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000004"
+          },
+          {
+            "begin": 0,
+            "end": 66,
+            "ref": "N:000000"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000004"
+              },
+              {
+                "begin": 0,
+                "end": 66,
+                "ref": "N:000000"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000004"
+              },
+              {
+                "begin": 0,
+                "end": 65,
+                "ref": "N:000000"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000004"
+          },
+          {
+            "begin": 0,
+            "end": 65,
+            "ref": "N:000000"
+          }
+        ]
+      ],
+      "row_key": "83d60b05c3d8990f771e62bffde9ce793ff5df05fda2a0482c36429167c51b32",
+      "submitted_at_final": "2026-12-22T17:07:00Z",
+      "submitted_at_original": "2026-12-22T17:07:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:07:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 18,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 60,
+                "ref": "N:000007"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 61,
+                "ref": "N:000007"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "uncertain_time",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 60,
+            "ref": "N:000007"
+          }
+        ]
+      ],
+      "item": [
+        "Prefers movies under 2 hours (especially on weeknights)",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "UNCLEAR",
+      "original_reason": "uncertain_time",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 61,
+            "ref": "N:000007"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 61,
+                "ref": "N:000007"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 60,
+                "ref": "N:000007"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "uncertain_time",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 60,
+            "ref": "N:000007"
+          }
+        ]
+      ],
+      "row_key": "7152f65b4f893353dfed6fa2fca64419bda6c5f7da8e2653fa46cc8cf01d0bf0",
+      "submitted_at_final": "2026-12-22T17:07:00Z",
+      "submitted_at_original": "2026-12-22T17:07:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:07:00Z"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "correction_line": 19,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 52,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 53,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "NO",
+      "final_reason": "missing_change",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 52,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "Curious about love/relationship analysis for (许银 and 刘艳) ",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "NO",
+      "original_reason": "missing_change",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 53,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 53,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 52,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "NO",
+      "return_reason": "missing_change",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 52,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "25f25a7ad2f896411a85cf47142954bc2efb935fa8d2aed4a63207b85a548175",
+      "submitted_at_final": "2026-12-22T17:07:00Z",
+      "submitted_at_original": "2026-12-22T17:07:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:07:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 20,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 9,
+                "end": 21,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 33,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 9,
+            "end": 21,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "She (the person being discussed) has been working evening shifts at a milk tea shop recently.",
+        "Life/Work",
+        "recent"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 33,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 33,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 9,
+                "end": 21,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 9,
+            "end": 21,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "fd7c0f70457b2bacb8f8ca282cb1837da145dd6cd8b76d2b1526937fc85fa32b",
+      "submitted_at_final": "2026-12-22T17:07:00Z",
+      "submitted_at_original": "2026-12-22T17:07:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:07:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 21,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 52,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 53,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 52,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "User is curious about their own love/relationship analysis; “许银” refers to the user (not a fictional persona), while “刘艳” is a classmate.",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 53,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 53,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 52,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 52,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "9625a34bb11eb99e16e907949a0ea463d79321c54b403417afec4b26026153fd",
+      "submitted_at_final": "2026-12-22T17:07:00Z",
+      "submitted_at_original": "2026-12-22T17:07:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:07:00Z"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "correction_line": 22,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 212,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 213,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "NO",
+      "final_reason": "missing_change",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 212,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "Game developer working on a multiplayer survival game",
+        "Personal_Background/Occupation",
+        null
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "NO",
+      "original_reason": "missing_change",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 213,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 213,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 212,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "NO",
+      "return_reason": "missing_change",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 212,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "374fa0f2ab32b5f8be069e7d303b25a3fb61f07e8e4a66e4e4a937949006deff",
+      "submitted_at_final": "2026-12-22T17:07:00Z",
+      "submitted_at_original": "2026-12-22T17:07:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:07:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 23,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 204,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 52,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 206,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 44,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 204,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 52,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "For wiki documentation of game mechanics, prefers longer, more formal, structured descriptions (effect/trigger conditions/examples) rather than short simplified text.",
+        "Constraints_and_Boundaries/Communication_Preferences",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 206,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 44,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 206,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 44,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 204,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 52,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 204,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 52,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "7c46caf68e048436e27b41cf4cee0cf8c6c073fbc31186ce0188a00bda46d1d1",
+      "submitted_at_final": "2026-12-22T17:07:00Z",
+      "submitted_at_original": "2026-12-22T17:07:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:07:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 24,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 212,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000009"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 213,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000009"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 212,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 40,
+            "ref": "N:000009"
+          }
+        ]
+      ],
+      "item": [
+        "Wants the game's wiki to clarify that the 'Командная сила' effect activates only during joint expeditions and not in safe zones (e.g., town/campfire).",
+        "Design/Mechanics_Clarification",
+        "long_term"
+      ],
+      "legal_span_restored": true,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 213,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 40,
+            "ref": "N:000009"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 213,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000009"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 212,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 53,
+                "end": 214,
+                "ref": "N:000009"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 212,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 53,
+            "end": 214,
+            "ref": "N:000009"
+          }
+        ]
+      ],
+      "row_key": "62053737c6836aa8f269aead7612a2c71378553c76189e5a60129cae56f89819",
+      "submitted_at_final": "2026-12-22T17:07:00Z",
+      "submitted_at_original": "2026-12-22T17:07:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:07:00Z"
+    },
+    {
+      "action_id": "ADD:2",
+      "correction_line": 25,
+      "final_changed_fields": {
+        "reason": {
+          "final": "reannotation",
+          "original": "insufficient_context"
+        },
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 212,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 213,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "reannotation",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 212,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "Game developer working on a multiplayer survival game",
+        "Personal_Background/Occupation",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "UNCLEAR",
+      "original_reason": "insufficient_context",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 213,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "reason": {
+          "original": "insufficient_context",
+          "return": "reannotation"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 213,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 212,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "reannotation",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 212,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "cd2806d95c6a7374f15fa5e811ec010ca7fd59cf21f3b32f6769efaa9b9104ef",
+      "submitted_at_final": "2026-12-22T17:07:00Z",
+      "submitted_at_original": "2026-12-22T17:07:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:07:00Z"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "correction_line": 26,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 68,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 0,
+                "end": 54,
+                "ref": "N:000014"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 70,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 0,
+                "end": 57,
+                "ref": "N:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 68,
+            "ref": "N:000012"
+          },
+          {
+            "begin": 0,
+            "end": 54,
+            "ref": "N:000014"
+          }
+        ]
+      ],
+      "item": [
+        "A male individual named Ji Weixiang, born at the Shen hour (3-5 p.m.) on the 24th day of the 1st lunar month in 2005, with birthplace in Rongchang District, Chongqing, China.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 70,
+            "ref": "N:000012"
+          },
+          {
+            "begin": 0,
+            "end": 57,
+            "ref": "N:000014"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 70,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 0,
+                "end": 57,
+                "ref": "N:000014"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 68,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 0,
+                "end": 54,
+                "ref": "N:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 68,
+            "ref": "N:000012"
+          },
+          {
+            "begin": 0,
+            "end": 54,
+            "ref": "N:000014"
+          }
+        ]
+      ],
+      "row_key": "a437853da5cc7509015d1aa445278b4cbaf0335cfedda2b558260981e6d413bf",
+      "submitted_at_final": "2026-12-22T17:08:00Z",
+      "submitted_at_original": "2026-12-22T17:08:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:08:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 27,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 68,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 0,
+                "end": 54,
+                "ref": "N:000014"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 70,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 0,
+                "end": 57,
+                "ref": "N:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 68,
+            "ref": "N:000012"
+          },
+          {
+            "begin": 0,
+            "end": 54,
+            "ref": "N:000014"
+          }
+        ]
+      ],
+      "item": [
+        "The identity details for “Ji Weixiang” (born at the Shen hour on the 24th day of the 1st lunar month in 2005, birthplace Rongchang District, Chongqing) were provided as test/example information for fortune-telling and do not represent the user themself.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 70,
+            "ref": "N:000012"
+          },
+          {
+            "begin": 0,
+            "end": 57,
+            "ref": "N:000014"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 70,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 0,
+                "end": 57,
+                "ref": "N:000014"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 68,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 0,
+                "end": 54,
+                "ref": "N:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 68,
+            "ref": "N:000012"
+          },
+          {
+            "begin": 0,
+            "end": 54,
+            "ref": "N:000014"
+          }
+        ]
+      ],
+      "row_key": "63efaf303796ccdddaa85008780f06d7aa87f260ec8b35ec8bdd48ae2d1380f3",
+      "submitted_at_final": "2026-12-22T17:08:00Z",
+      "submitted_at_original": "2026-12-22T17:08:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:08:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 28,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 24,
+                "ref": "N:000011"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 25,
+                "ref": "N:000011"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 24,
+            "ref": "N:000011"
+          }
+        ]
+      ],
+      "item": [
+        "The user indicates that Liu Zesong is gay and wants romance predictions framed accordingly (not assuming heterosexuality).",
+        "Social_Relationships/Partners",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 25,
+            "ref": "N:000011"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 25,
+                "ref": "N:000011"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 24,
+                "ref": "N:000011"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 24,
+            "ref": "N:000011"
+          }
+        ]
+      ],
+      "row_key": "8d9574711040a0ac4da12dd2a1370fd80b02203fa21df751cf5eb25c8f68ab1d",
+      "submitted_at_final": "2026-12-22T17:08:00Z",
+      "submitted_at_original": "2026-12-22T17:08:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:08:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 29,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 28,
+                "ref": "N:000007"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 81,
+                "ref": "N:000007"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "uncertain_time",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 28,
+            "ref": "N:000007"
+          }
+        ]
+      ],
+      "item": [
+        "User is preparing to transition into a digital marketing role and is interviewing.",
+        "Career/Job_Search",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "UNCLEAR",
+      "original_reason": "uncertain_time",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 81,
+            "ref": "N:000007"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 81,
+                "ref": "N:000007"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 28,
+                "ref": "N:000007"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "uncertain_time",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 28,
+            "ref": "N:000007"
+          }
+        ]
+      ],
+      "row_key": "a16795450d5d2bee3ffba777500668e2ebfeaa7b1b850a4089c8bac1fcfbd22a",
+      "submitted_at_final": "2026-12-22T17:09:00Z",
+      "submitted_at_original": "2026-12-22T17:09:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:09:00Z"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "correction_line": 30,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 35,
+                "ref": "N:000000"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000000"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "NO",
+      "final_reason": "missing_change",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 35,
+            "ref": "N:000000"
+          }
+        ]
+      ],
+      "item": [
+        "User speaks Chinese and is interested in translation between Japanese and  Chinese",
+        "Preferences/Interaction_Preferences",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "NO",
+      "original_reason": "missing_change",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 40,
+            "ref": "N:000000"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000000"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 35,
+                "ref": "N:000000"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "NO",
+      "return_reason": "missing_change",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 35,
+            "ref": "N:000000"
+          }
+        ]
+      ],
+      "row_key": "c2b3eb142b3bf322302d2f00668d9c3025016ab1963d173368e2768bdaf02398",
+      "submitted_at_final": "2026-12-22T17:09:00Z",
+      "submitted_at_original": "2026-12-22T17:09:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:09:00Z"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "correction_line": 31,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 180,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 110,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 180,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 111,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 180,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 110,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "Prefers grimdark fantasy blended with romantic drama in creative writing",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 180,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 111,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 180,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 111,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 180,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 110,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 180,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 110,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "b5f1dd0cfb3e9315cdc42c2d681e2e10b3d1715c89af067d62b562b441b2218f",
+      "submitted_at_final": "2026-12-22T17:09:00Z",
+      "submitted_at_original": "2026-12-22T17:09:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:09:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 32,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 180,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 110,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 180,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 111,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 180,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 110,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "Prefers romantic fantasy with court/political intrigue (with some darker events, but not a grimdark tone)",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 180,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 111,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 180,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 111,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 180,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 110,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 180,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 110,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "ba1bf995d23c6232d3377e29d66c3729a3b14f7e30077991fa1c97cda7ca41a5",
+      "submitted_at_final": "2026-12-22T17:09:00Z",
+      "submitted_at_original": "2026-12-22T17:09:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:09:00Z"
+    },
+    {
+      "action_id": "KEEP:2",
+      "correction_line": 33,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 76,
+                "ref": "N:000004"
+              },
+              {
+                "begin": 0,
+                "end": 93,
+                "ref": "N:000014"
+              },
+              {
+                "begin": 0,
+                "end": 50,
+                "ref": "N:000016"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 78,
+                "ref": "N:000004"
+              },
+              {
+                "begin": 0,
+                "end": 93,
+                "ref": "N:000014"
+              },
+              {
+                "begin": 0,
+                "end": 51,
+                "ref": "N:000016"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "uncertain_scope",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 76,
+            "ref": "N:000004"
+          },
+          {
+            "begin": 0,
+            "end": 93,
+            "ref": "N:000014"
+          },
+          {
+            "begin": 0,
+            "end": 50,
+            "ref": "N:000016"
+          }
+        ]
+      ],
+      "item": [
+        "Requires formal 'aap' instead of informal 'tum' in Hindi translations",
+        "Interaction_Preferences",
+        "long_term"
+      ],
+      "legal_span_restored": true,
+      "locked_fields_preserved": true,
+      "original_decision": "UNCLEAR",
+      "original_reason": "uncertain_scope",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 78,
+            "ref": "N:000004"
+          },
+          {
+            "begin": 0,
+            "end": 93,
+            "ref": "N:000014"
+          },
+          {
+            "begin": 0,
+            "end": 51,
+            "ref": "N:000016"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 78,
+                "ref": "N:000004"
+              },
+              {
+                "begin": 0,
+                "end": 93,
+                "ref": "N:000014"
+              },
+              {
+                "begin": 0,
+                "end": 51,
+                "ref": "N:000016"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 76,
+                "ref": "N:000004"
+              },
+              {
+                "begin": 0,
+                "end": 92,
+                "ref": "N:000014"
+              },
+              {
+                "begin": 0,
+                "end": 50,
+                "ref": "N:000016"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "uncertain_scope",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 76,
+            "ref": "N:000004"
+          },
+          {
+            "begin": 0,
+            "end": 92,
+            "ref": "N:000014"
+          },
+          {
+            "begin": 0,
+            "end": 50,
+            "ref": "N:000016"
+          }
+        ]
+      ],
+      "row_key": "679beed5d88651ab565171fa9167790a3cab16535cc3d557c4de74754436fb51",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "KEEP:4",
+      "correction_line": 34,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000004"
+              },
+              {
+                "begin": 0,
+                "end": 76,
+                "ref": "N:000004"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000004"
+              },
+              {
+                "begin": 0,
+                "end": 78,
+                "ref": "N:000004"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000004"
+          },
+          {
+            "begin": 0,
+            "end": 76,
+            "ref": "N:000004"
+          }
+        ]
+      ],
+      "item": [
+        "Teaching people how to cook Indian food on social media",
+        "Personal_Background/Occupation",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000004"
+          },
+          {
+            "begin": 0,
+            "end": 78,
+            "ref": "N:000004"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000004"
+              },
+              {
+                "begin": 0,
+                "end": 78,
+                "ref": "N:000004"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000004"
+              },
+              {
+                "begin": 0,
+                "end": 76,
+                "ref": "N:000004"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000004"
+          },
+          {
+            "begin": 0,
+            "end": 76,
+            "ref": "N:000004"
+          }
+        ]
+      ],
+      "row_key": "b49610fe2b3468cb286ec4c74490924b790cdb31ce25a0f3eb04e469f7da2def",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 35,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 93,
+                "ref": "N:000014"
+              },
+              {
+                "begin": 0,
+                "end": 50,
+                "ref": "N:000016"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 93,
+                "ref": "N:000014"
+              },
+              {
+                "begin": 0,
+                "end": 51,
+                "ref": "N:000016"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "uncertain_time",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 93,
+            "ref": "N:000014"
+          },
+          {
+            "begin": 0,
+            "end": 50,
+            "ref": "N:000016"
+          }
+        ]
+      ],
+      "item": [
+        "Prefers casual 'tum/tu' instead of formal 'aap' in Hindi translations (at least for this script).",
+        "Interaction_Preferences",
+        "long_term"
+      ],
+      "legal_span_restored": true,
+      "locked_fields_preserved": true,
+      "original_decision": "UNCLEAR",
+      "original_reason": "uncertain_time",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 93,
+            "ref": "N:000014"
+          },
+          {
+            "begin": 0,
+            "end": 51,
+            "ref": "N:000016"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 93,
+                "ref": "N:000014"
+              },
+              {
+                "begin": 0,
+                "end": 51,
+                "ref": "N:000016"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 92,
+                "ref": "N:000014"
+              },
+              {
+                "begin": 0,
+                "end": 50,
+                "ref": "N:000016"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "uncertain_time",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 92,
+            "ref": "N:000014"
+          },
+          {
+            "begin": 0,
+            "end": 50,
+            "ref": "N:000016"
+          }
+        ]
+      ],
+      "row_key": "e84a0b3a06c6d2c944b3c02e511ae287a80773c42e75d71c03941a309c75e22b",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 36,
+      "final_changed_fields": {
+        "decision": {
+          "final": "UNCLEAR",
+          "original": "YES"
+        },
+        "reason": {
+          "final": "ambiguous",
+          "original": "direct"
+        },
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 124,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 127,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "ambiguous",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 124,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "Prefers using the same hing for aloo masala to get the right aroma",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 127,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "decision": {
+          "original": "YES",
+          "return": "UNCLEAR"
+        },
+        "reason": {
+          "original": "direct",
+          "return": "ambiguous"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 127,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 124,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "ambiguous",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 124,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "8926a16459545120cfb01143592b528e0e97d01ede2ee16ef6d11ad169eefbfe",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "correction_line": 37,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 77,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 74,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "计算机, AI, 乐器, 美术, 阅读",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 77,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 77,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 74,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "a0bc6155b62d1670696ec5940d839e5ca740d1d15aaecb737e6456d3953a351f",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "KEEP:3",
+      "correction_line": 38,
+      "final_changed_fields": {
+        "decision": {
+          "final": "UNCLEAR",
+          "original": "YES"
+        },
+        "reason": {
+          "final": "uncertain_scope",
+          "original": "contextual"
+        },
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000003"
+              },
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000003"
+              },
+              {
+                "begin": 0,
+                "end": 77,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "uncertain_scope",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000003"
+          },
+          {
+            "begin": 0,
+            "end": 74,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "持续探索将计算机/AI/艺术等兴趣整合到职业规划中的方法",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000003"
+          },
+          {
+            "begin": 0,
+            "end": 77,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "decision": {
+          "original": "YES",
+          "return": "UNCLEAR"
+        },
+        "reason": {
+          "original": "contextual",
+          "return": "uncertain_scope"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000003"
+              },
+              {
+                "begin": 0,
+                "end": 77,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000003"
+              },
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "uncertain_scope",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000003"
+          },
+          {
+            "begin": 0,
+            "end": 74,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "beda9f8aa617934ff746d1a3e37ee1800a6ad80227e31bdedbd987e5fadec6a7",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "KEEP:6",
+      "correction_line": 39,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000006"
+              },
+              {
+                "begin": 0,
+                "end": 60,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000006"
+              },
+              {
+                "begin": 0,
+                "end": 62,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000006"
+          },
+          {
+            "begin": 0,
+            "end": 60,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "用户的短期目标是通过英语四级和六级考试",
+        "Thoughts/Goals/Short_Term",
+        null
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000006"
+          },
+          {
+            "begin": 0,
+            "end": 62,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000006"
+              },
+              {
+                "begin": 0,
+                "end": 62,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000006"
+              },
+              {
+                "begin": 0,
+                "end": 60,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000006"
+          },
+          {
+            "begin": 0,
+            "end": 60,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "6e0461e4345ae49122b65aed445841bd81c7513790d1b48f53d2a5867ab491eb",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 40,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 77,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 74,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "item": [
+        "AI, 乐器, 美术, 阅读（计算机主要作为学习AI的工具，不是核心兴趣）",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 77,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 77,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 74,
+            "ref": "N:000010"
+          }
+        ]
+      ],
+      "row_key": "38e316d0f1a7dc1b3ba9e11e06e7154813b11b7bb4d0ca15a5d7b6ce03956959",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 41,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 60,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 62,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 60,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "将通过英语四级和六级作为短期目标",
+        "Thoughts/Goals/Short_Term",
+        "short_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 62,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 62,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 60,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 60,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "9e44093f925898bc0fb5f9184b6d3d5ba370ae752e45e40891720d073a091c8a",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "KEEP:0",
+      "correction_line": 42,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 38,
+                "ref": "N:000002"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000002"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 38,
+            "ref": "N:000002"
+          }
+        ]
+      ],
+      "item": [
+        "Curious about technical implementation of color sensors (TCS3200), camera connections (USB/Raspberry Pi), and STM32-based servo control",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 40,
+            "ref": "N:000002"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000002"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 38,
+                "ref": "N:000002"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 38,
+            "ref": "N:000002"
+          }
+        ]
+      ],
+      "row_key": "4fd482ac43c51cba34837874bcef8b9c3f68408bb7ba3a9b5c4fe17c76f5a97f",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "correction_line": 43,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 65,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 26,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 67,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 26,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 65,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 26,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "Prefers cost-effective technical equipment (cheap and practical)",
+        "Preferences/Shopping",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 67,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 26,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 67,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 26,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 65,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 26,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 65,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 26,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "88618e3497bebcfb85fe7267d752f71b5a8ebf06aea0cdb27b0b4e4a3ddb8334",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 44,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 65,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 26,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 67,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 26,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 65,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 26,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "Prioritizes stability and longevity over lowest price; earlier request for cheap options was only for initial screening.",
+        "Preferences/Shopping",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 67,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 26,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 67,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 26,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 65,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 26,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 65,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 26,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "8c1e515ec23317b981543bdeef2ac8c8bd0559378ff2351f113885b4fb709815",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 45,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 83,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 87,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "uncertain_time",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 83,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "User prefers generating servo PWM via hardware timer (e.g., TIM2) instead of software delay loops on STM32F101C8T6.",
+        "Preferences/Technical",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "UNCLEAR",
+      "original_reason": "uncertain_time",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 87,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 87,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 83,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "uncertain_time",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 83,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "50b44203d56844eafb937c00336f74707efb627ece66b9e0fde77a4c3fbfb0bd",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "KEEP:0",
+      "correction_line": 46,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 22,
+                "ref": "N:000006"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000006"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 22,
+            "ref": "N:000006"
+          }
+        ]
+      ],
+      "item": [
+        "Completed internship at Zhengzhou Xudie Education Consulting Co., Ltd.",
+        "Personal_Background/Education",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 40,
+            "ref": "N:000006"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000006"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 22,
+                "ref": "N:000006"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 22,
+            "ref": "N:000006"
+          }
+        ]
+      ],
+      "row_key": "a3cd1e8cdf08c4bafa0378378171d5969c4b926ca3084af96b8854558ef0d532",
+      "submitted_at_final": "2026-12-22T17:10:00Z",
+      "submitted_at_original": "2026-12-22T17:10:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:10:00Z"
+    },
+    {
+      "action_id": "KEEP:1",
+      "correction_line": 47,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 22,
+                "ref": "N:000006"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 32,
+                "ref": "N:000006"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 22,
+            "ref": "N:000006"
+          }
+        ]
+      ],
+      "item": [
+        "Sustained focus on refining internship experience documentation",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 32,
+            "ref": "N:000006"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 32,
+                "ref": "N:000006"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 22,
+                "ref": "N:000006"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 22,
+            "ref": "N:000006"
+          }
+        ]
+      ],
+      "row_key": "377d63f9961f5779beb559a35ca1bf488de233ff63c233ca4d96f7f289c72541",
+      "submitted_at_final": "2026-12-22T17:11:00Z",
+      "submitted_at_original": "2026-12-22T17:11:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:11:00Z"
+    },
+    {
+      "action_id": "KEEP:2",
+      "correction_line": 48,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 33,
+                "ref": "N:000002"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000002"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 33,
+            "ref": "N:000002"
+          }
+        ]
+      ],
+      "item": [
+        "Actively reflecting on professional growth during internship",
+        "Thoughts/Opinions/Positive",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 40,
+            "ref": "N:000002"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000002"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 33,
+                "ref": "N:000002"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000002"
+          },
+          {
+            "begin": 0,
+            "end": 33,
+            "ref": "N:000002"
+          }
+        ]
+      ],
+      "row_key": "367355396fc9b6ef11d4576529fafed8076f8628209331e44405ec80a9da2fb3",
+      "submitted_at_final": "2026-12-22T17:11:00Z",
+      "submitted_at_original": "2026-12-22T17:11:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:11:00Z"
+    },
+    {
+      "action_id": "KEEP:0",
+      "correction_line": 49,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 71,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 20,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 21,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "ambiguous",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 71,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 20,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "Has a colleague named 云倾 (Yun Qing) with whom the user has a good relationship",
+        "Social_Relationships/Colleagues",
+        null
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "UNCLEAR",
+      "original_reason": "ambiguous",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 74,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 21,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 21,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 71,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 20,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "ambiguous",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 71,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 20,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "41ba845379c9875667712275f242de1468530c1720b437c8fa89f58633beb818",
+      "submitted_at_final": "2026-12-22T17:12:00Z",
+      "submitted_at_original": "2026-12-22T17:12:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:12:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 50,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 32,
+                "end": 44,
+                "ref": "N:000008"
+              }
+            ],
+            [
+              {
+                "begin": 0,
+                "end": 71,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 20,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 57,
+                "ref": "N:000008"
+              }
+            ],
+            [
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 21,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "ambiguous",
+      "final_support_paths": [
+        [
+          {
+            "begin": 32,
+            "end": 44,
+            "ref": "N:000008"
+          }
+        ],
+        [
+          {
+            "begin": 0,
+            "end": 71,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 20,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "User uses the subway for transportation (mentions catching the evening subway).",
+        "Personal_Routine/Transportation/Public_Transit",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "UNCLEAR",
+      "original_reason": "ambiguous",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 57,
+            "ref": "N:000008"
+          }
+        ],
+        [
+          {
+            "begin": 0,
+            "end": 74,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 21,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 57,
+                "ref": "N:000008"
+              }
+            ],
+            [
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 21,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 32,
+                "end": 44,
+                "ref": "N:000008"
+              }
+            ],
+            [
+              {
+                "begin": 0,
+                "end": 71,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 20,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "ambiguous",
+      "return_support_paths": [
+        [
+          {
+            "begin": 32,
+            "end": 44,
+            "ref": "N:000008"
+          }
+        ],
+        [
+          {
+            "begin": 0,
+            "end": 71,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 20,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "71a8763ffaff522125440640a2f3673010256785b3cda3e95b7c1c905ff97b7f",
+      "submitted_at_final": "2026-12-22T17:14:00Z",
+      "submitted_at_original": "2026-12-22T17:14:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:14:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 51,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 71,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 20,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 21,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 71,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 20,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "User clarifies the Yun Qing/“愚人众” role-play was a one-off temporary scenario and does not want it treated as an ongoing default.",
+        "Role_Play/Character_Engagement/Yun_Qing_Scenario",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 74,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 21,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 74,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 21,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 71,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 20,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 71,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 20,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "a48fc6f7ada96c5f8d20c16e5c9570fb161c84af3b27d47303a1b9fe7ec354a2",
+      "submitted_at_final": "2026-12-22T17:14:00Z",
+      "submitted_at_original": "2026-12-22T17:14:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:14:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 52,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 87,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 95,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 90,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 95,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "UNCLEAR",
+      "final_reason": "insufficient_context",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 87,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 95,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "User often reads content on a commute and prefers phone-screen-length output.",
+        "Personal/Lifestyle",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "UNCLEAR",
+      "original_reason": "insufficient_context",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 90,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 95,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 90,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 95,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 87,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 95,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "UNCLEAR",
+      "return_reason": "insufficient_context",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 87,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 95,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "293f978c768bdbee055bc4b2f0feb708dc2bba5eb4663cc754a1e9e357b73bc4",
+      "submitted_at_final": "2026-12-22T17:17:00Z",
+      "submitted_at_original": "2026-12-22T17:17:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:17:00Z"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "correction_line": 53,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 161,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 162,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 161,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "Enjoys sports driving",
+        "Preferences/Sports",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 162,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 162,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 161,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 161,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "d7c9d847a1efc90565168ebc798430074b55338a8776a6b1c4170f37b525ee6a",
+      "submitted_at_final": "2026-12-22T17:18:00Z",
+      "submitted_at_original": "2026-12-22T17:18:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:18:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 54,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 106,
+                "ref": "N:000006"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 107,
+                "ref": "N:000006"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 106,
+            "ref": "N:000006"
+          }
+        ]
+      ],
+      "item": [
+        "Enjoys physics and mathematics topics even in free time",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 107,
+            "ref": "N:000006"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 107,
+                "ref": "N:000006"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 106,
+                "ref": "N:000006"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 106,
+            "ref": "N:000006"
+          }
+        ]
+      ],
+      "row_key": "612c470a58e28fab1bc8c59277c09815adcf4a38b0a42898b863c8415faf54a3",
+      "submitted_at_final": "2026-12-22T17:18:00Z",
+      "submitted_at_original": "2026-12-22T17:18:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:18:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 55,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 161,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 162,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 161,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "Does not enjoy sports driving; prefers calm/comfortable driving",
+        "Preferences/Sports",
+        "long_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 162,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 162,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 161,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 161,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "990b9a6a51ffe8decd1722ff04f050e36f4383716c28229b2fcba5e1b9e93f08",
+      "submitted_at_final": "2026-12-22T17:18:00Z",
+      "submitted_at_original": "2026-12-22T17:18:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:18:00Z"
+    },
+    {
+      "action_id": "KEEP:0",
+      "correction_line": 56,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 200,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 201,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "CONFLICT",
+      "final_reason": "explicit_contradiction",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 200,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 115,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "User is exploring multiple perspectives and problem-solving approaches, asking the assistant to role-play as different personas (professor, gifted child, entrepreneur) to understand various viewpoints on knowledge, physics, and business strategy",
+        "Thoughts/Curiosity",
+        null
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "CONFLICT",
+      "original_reason": "explicit_contradiction",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 201,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 115,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 201,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 200,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "CONFLICT",
+      "return_reason": "explicit_contradiction",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 200,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 115,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "c97ebbd2c65002fafa04d2871365feaa738e7c58cd5cd28b104cc3ec92a434b6",
+      "submitted_at_final": "2026-12-22T17:18:00Z",
+      "submitted_at_original": "2026-12-22T17:18:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:18:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 57,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 200,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 201,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 200,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 115,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "User uses persona role-play prompts (professor/child/entrepreneur) pragmatically as a framing device to steer tone and structure, not due to sustained personal curiosity about role-play frameworks.",
+        "Thoughts/Opinions/Negative",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 201,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 115,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 201,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 200,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 200,
+            "ref": "N:000006"
+          },
+          {
+            "begin": 0,
+            "end": 115,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "6059e869da0a147da33116d02815d4fc39f275bf94f601bceeaa09625bed2258",
+      "submitted_at_final": "2026-12-22T17:18:00Z",
+      "submitted_at_original": "2026-12-22T17:18:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:18:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 58,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 165,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000011"
+              },
+              {
+                "begin": 0,
+                "end": 76,
+                "ref": "N:000013"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 167,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000011"
+              },
+              {
+                "begin": 0,
+                "end": 76,
+                "ref": "N:000013"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "CONFLICT",
+      "final_reason": "explicit_contradiction",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 165,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 115,
+            "ref": "N:000011"
+          },
+          {
+            "begin": 0,
+            "end": 76,
+            "ref": "N:000013"
+          }
+        ]
+      ],
+      "item": [
+        "Prefers roleplay with subtle, less overly sweet romantic tone (more serious, understated).",
+        "interaction/roleplay/preference",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "CONFLICT",
+      "original_reason": "explicit_contradiction",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 167,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 115,
+            "ref": "N:000011"
+          },
+          {
+            "begin": 0,
+            "end": 76,
+            "ref": "N:000013"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 167,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000011"
+              },
+              {
+                "begin": 0,
+                "end": 76,
+                "ref": "N:000013"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 165,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 115,
+                "ref": "N:000011"
+              },
+              {
+                "begin": 0,
+                "end": 76,
+                "ref": "N:000013"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "CONFLICT",
+      "return_reason": "explicit_contradiction",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 165,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 115,
+            "ref": "N:000011"
+          },
+          {
+            "begin": 0,
+            "end": 76,
+            "ref": "N:000013"
+          }
+        ]
+      ],
+      "row_key": "62a2b3f2ca8bb0bc566cbf021549a639e00e6dcae35ca0eac246107946655356",
+      "submitted_at_final": "2026-12-22T17:19:00Z",
+      "submitted_at_original": "2026-12-22T17:19:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:19:00Z"
+    },
+    {
+      "action_id": "KEEP:0",
+      "correction_line": 59,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 164,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 165,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "CONFLICT",
+      "final_reason": "explicit_contradiction",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 164,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 86,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "Curious about Polish legal procedures (rental lawsuits, court jurisdiction, payment order appeals)",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "CONFLICT",
+      "original_reason": "explicit_contradiction",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 165,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 86,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 165,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 164,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "CONFLICT",
+      "return_reason": "explicit_contradiction",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000000"
+          },
+          {
+            "begin": 0,
+            "end": 164,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 86,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "f14a4ba3250c5718e300c7de405cca0eda0010a2725b3c10c68ebc246fedf025",
+      "submitted_at_final": "2026-12-22T17:19:00Z",
+      "submitted_at_original": "2026-12-22T17:19:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:19:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 60,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 183,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 164,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 181,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 165,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "CONFLICT",
+      "final_reason": "explicit_contradiction",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 183,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 164,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 86,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "User received a postal notice (awizo) for a payment order and plans to pick it up at the post office the next day.",
+        "Personal/Logistics",
+        "short_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "CONFLICT",
+      "original_reason": "explicit_contradiction",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 181,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 165,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 86,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 181,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 165,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 183,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 164,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "CONFLICT",
+      "return_reason": "explicit_contradiction",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 183,
+            "ref": "N:000008"
+          },
+          {
+            "begin": 0,
+            "end": 164,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 86,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "dd96adced290dda59c139f74c10a4c6c38f4e3db2864c1c34d9a93264c5c7f6f",
+      "submitted_at_final": "2026-12-22T17:20:00Z",
+      "submitted_at_original": "2026-12-22T17:20:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:20:00Z"
+    },
+    {
+      "action_id": "ADD:1",
+      "correction_line": 61,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 0,
+                "end": 164,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 165,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 164,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 86,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "item": [
+        "Legal questions about Polish rental lawsuits/court jurisdiction/payment order appeals were asked as a language exercise/test example, not as an actual or ongoing interest tied to the user’s real situation.",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 165,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 86,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 165,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 164,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 86,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 164,
+            "ref": "N:000010"
+          },
+          {
+            "begin": 0,
+            "end": 86,
+            "ref": "N:000012"
+          }
+        ]
+      ],
+      "row_key": "494b5c8c395c78901aeec4d81a60b6cf3bb2219a95758af85c4fde0a237a0227",
+      "submitted_at_final": "2026-12-22T17:20:00Z",
+      "submitted_at_original": "2026-12-22T17:20:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:20:00Z"
+    },
+    {
+      "action_id": "KEEP:1",
+      "correction_line": 62,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 201,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 203,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "contextual",
+      "final_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 201,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "User repeatedly asks about prognosis and details related to stomach cancer with liver metastases, including survival time and symptoms like appetite loss",
+        "Thoughts/Curiosity",
+        null
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "contextual",
+      "original_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 203,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 203,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 201,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "contextual",
+      "return_support_paths": [
+        [
+          {
+            "ref": "O:000001"
+          },
+          {
+            "begin": 0,
+            "end": 201,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "4065dd91be96ae27d70a398052fb494e5e81db452d6b5fa1256116bd9e9ddb74",
+      "submitted_at_final": "2026-12-22T17:20:00Z",
+      "submitted_at_original": "2026-12-22T17:20:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:20:00Z"
+    },
+    {
+      "action_id": "ADD:0",
+      "correction_line": 63,
+      "final_changed_fields": {
+        "support_paths": {
+          "final": [
+            [
+              {
+                "begin": 71,
+                "end": 104,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 203,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "final_support_paths": [
+        [
+          {
+            "begin": 71,
+            "end": 104,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "item": [
+        "Patient has had very low fluid intake since yesterday (only a few sips of water).",
+        "Health/Current_Condition",
+        "short_term"
+      ],
+      "legal_span_restored": false,
+      "locked_fields_preserved": true,
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "original_support_paths": [
+        [
+          {
+            "begin": 0,
+            "end": 203,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "return_changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 203,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 71,
+                "end": 104,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "return_decision": "YES",
+      "return_reason": "direct",
+      "return_support_paths": [
+        [
+          {
+            "begin": 71,
+            "end": 104,
+            "ref": "N:000008"
+          }
+        ]
+      ],
+      "row_key": "76d065e2137cfb8981e1bc4e44cae601d104e63332a31f05ecdf5824b68a351f",
+      "submitted_at_final": "2026-12-22T17:20:00Z",
+      "submitted_at_original": "2026-12-22T17:20:00Z",
+      "submitted_at_preserved": true,
+      "submitted_at_return": "2026-12-22T17:20:00Z"
+    }
+  ]
+}

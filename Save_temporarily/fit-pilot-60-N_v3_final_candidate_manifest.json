@@ -1,0 +1,65 @@
+{
+  "audit_files": {
+    "fit-pilot-60-N_v3_gemini_correction_field_diff.json": "5e49af70e01400a37a482514278108a179d21f7280f6ff48a388d3520d53e3ba",
+    "fit-pilot-60-N_v3_gemini_correction_semantic_audit.json": "71032ce54db5ee9b1f01c30c057af97a3ae0940d0bda5d6e825502e238e8a3fd",
+    "fit-pilot-60-N_v3_grok_correction_field_diff.json": "1cf8d8fee7d8bb41328503e6cebcce1eac5d29fa8b5e21d845a60ce1e25b1e3b",
+    "fit-pilot-60-N_v3_grok_correction_semantic_audit.json": "73c6b7966caf5fbd91b00f886891c219c44e8220ec54e5a5c6f01c48612d26c4"
+  },
+  "batch_id": "fit-pilot-60-N",
+  "gemini": {
+    "candidate_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_gemini_secondary_final_candidate.jsonl",
+    "candidate_sha256": "1cea74bd85cf63cbfc4303c4f3d9d378f0df30324d2a5888e748e998781d06e1",
+    "correction_return_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_gemini_secondary_correction_returned.jsonl",
+    "correction_return_sha256": "142677290471d08eeda8406a679ca145eb0bf4ad9e6302c7ac820c16bb4a5cc3",
+    "n_correction_rows": 2,
+    "n_illegal_atoms": 2,
+    "n_legal_spans_restored": 1,
+    "n_rows": 60,
+    "n_unchanged_rows": 58,
+    "official_validator": "PASS",
+    "official_validator_rows": "60/60",
+    "original_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_gemini_secondary.jsonl",
+    "original_sha256": "8f0443b6dd5c29a2244d9beec539cbcc0809dcca54e46419df34a3e19058a3c4"
+  },
+  "grok": {
+    "candidate_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_grok_primary_final_candidate.jsonl",
+    "candidate_sha256": "f9997d7a8ced40c0b8106e9ed7f8673925b597429a49866dc36bbd1d4c041d0f",
+    "correction_return_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_grok_primary_correction_returned.jsonl",
+    "correction_return_sha256": "9caad078f4b8cbe32a1b53d26381c458a376fcc09317b3114289532a1cbd91b5",
+    "n_correction_rows": 63,
+    "n_decision_or_reason_changes_kept": 3,
+    "n_end_equals_body_len_after_illegal_revision": 64,
+    "n_illegal_atoms": 71,
+    "n_legal_expansions_kept": 3,
+    "n_legal_spans_restored": 3,
+    "n_rows": 296,
+    "n_unchanged_rows": 233,
+    "official_validator": "PASS",
+    "official_validator_rows": "296/296",
+    "original_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_grok_primary.jsonl",
+    "original_sha256": "eec08de9599429d22f544241b6fd67b466c4006f7005d647240482d6352f4311"
+  },
+  "human_signed": false,
+  "protection": {
+    "chatgpt_packet_generated": false,
+    "g0_sha256": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f",
+    "g0_status": "HOLD",
+    "import_executed": false,
+    "inbox_empty": true,
+    "inbox_written": false,
+    "inner_dev_N_final_candidate_manifest_untouched": true,
+    "originals_untouched": true,
+    "receipt_sha256": "84cfc2767835280e94c45ae8872f772acc3b05de8fa15125c0cd576ffc33f4d8",
+    "receipt_status": "PENDING"
+  },
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "signed_by_agent": false,
+  "status": "PASS — FIT_PILOT_60_N_V3_FINAL_CANDIDATES_READY",
+  "trace": {
+    "gemini_correction_queue_sha256": "e67e29707320d3fde4dd6533f4719cde2df8505338ca3797f9b760d8ef0cb6ce",
+    "gemini_queue_sha256": "a426737edb8c3e1cca537bd6bc71a6f49898295ca98ed73b58d8e13df7900f12",
+    "grok_correction_queue_sha256": "97dce5386345e74e5bc986e51c6861c4b76983091fabb50b1a05b9f841a1d0a1",
+    "grok_queue_sha256": "fa3bd64c5a74a9f0977aa0c23bb83ded0d0fe6023fb1810956761e6b0b29cd60",
+    "submitted_at_policy_sha256": "171e94515a63b8525919ff20ee504349dd39f1a234ecfeafb107d96705bffcbe"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "accepted_rows": 2,
+  "batch_id": "fit-pilot-60-N",
+  "human_signed": false,
+  "n_correction_rows": 2,
+  "n_illegal_atoms_audited": 2,
+  "notes": [
+    "两处原非法 N:000008 均修订为完整用户更正 turn [0,267]，正文长度 267。",
+    "9642fb66 的原本合法 N:000009 [0,124] 被恢复；N:000008 已直接表达用户更正。",
+    "两行 decision/reason/scope/dependency 均未改变。"
+  ],
+  "originally_legal_citation_audit": {
+    "action": "RESTORE_ORIGINAL_LEGAL",
+    "body_len": 342,
+    "final": {
+      "begin": 0,
+      "end": 124,
+      "ref": "N:000009"
+    },
+    "final_quote": "Got it—so the spinach curry with tortilla and the milk/bananas/dry fruits/muesli bar was a one-off example, not your consist",
+    "original": {
+      "begin": 0,
+      "end": 124,
+      "ref": "N:000009"
+    },
+    "original_quote": "Got it—so the spinach curry with tortilla and the milk/bananas/dry fruits/muesli bar was a one-off example, not your consist",
+    "reason": "N:000008 已由用户直接更正：那份餐单不是赛前常规。N:000009 只是助手复述。原始 [0,124] 合法，扩展到 [0,145] 没有必要。恢复 [0,124]。",
+    "ref": "N:000009",
+    "return": {
+      "begin": 0,
+      "end": 145,
+      "ref": "N:000009"
+    },
+    "return_quote": "Got it—so the spinach curry with tortilla and the milk/bananas/dry fruits/muesli bar was a one-off example, not your consistent pre-game routine.",
+    "row_key": "9642fb6626238a00c98bf5480a8aeb15035cdb3f65dd9cd766e11a2655c0ac4a"
+  },
+  "rejected_rows": 0,
+  "reviewer": "gemini_web",
+  "rows": [
+    {
+      "action_id": "KEEP:0",
+      "atoms": [
+        {
+          "body_len": null,
+          "end_equals_body_len": false,
+          "final": {
+            "ref": "O:000000"
+          },
+          "final_quote": "[\"Eats spinach curry, bananas, dry fruits, muesli bars before cricket games\",\"Preferences/Food\",\"long_term\"]",
+          "full_turn": "[\"Eats spinach curry, bananas, dry fruits, muesli bars before cricket games\",\"Preferences/Food\",\"long_term\"]",
+          "meaning_changed_by_return": false,
+          "original": {
+            "ref": "O:000000"
+          },
+          "original_quote": "[\"Eats spinach curry, bananas, dry fruits, muesli bars before cricket games\",\"Preferences/Food\",\"long_term\"]",
+          "originally_illegal": false,
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000000",
+          "return": {
+            "ref": "O:000000"
+          },
+          "return_quote": "[\"Eats spinach curry, bananas, dry fruits, muesli bars before cricket games\",\"Preferences/Food\",\"long_term\"]",
+          "role": null,
+          "semantic_decision": "ACCEPT",
+          "semantic_reason": "该原子未改，或改动后仍支持原判断。",
+          "span_index": 0,
+          "status": "unchanged",
+          "supports_item_action_decision": true
+        },
+        {
+          "body_len": 267,
+          "end_equals_body_len": true,
+          "final": {
+            "begin": 0,
+            "end": 267,
+            "ref": "N:000008"
+          },
+          "final_quote": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+          "full_turn": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+          "meaning_changed_by_return": false,
+          "original": {
+            "begin": 0,
+            "end": 269,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 0,
+            "end": 267,
+            "ref": "N:000008"
+          },
+          "return_quote": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+          "role": "user",
+          "semantic_decision": "ACCEPT",
+          "semantic_reason": "原 end 越界 2 个字符。修订后引用完整正文，摘录覆盖原判断所需事实，不是只为通过校验而截断语义。",
+          "span_index": 1,
+          "status": "revised_illegal",
+          "supports_item_action_decision": true
+        }
+      ],
+      "correction_line": 1,
+      "final_decision": "CONFLICT",
+      "final_reason": "explicit_contradiction",
+      "item": [
+        "Eats spinach curry, bananas, dry fruits, muesli bars before cricket games",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "original_decision": "CONFLICT",
+      "original_reason": "explicit_contradiction",
+      "row_key": "9c135e38432d5d0338afd8a1e749e68eb3de22c32df7c263378c124874f40586",
+      "semantic_decision": "ACCEPT"
+    },
+    {
+      "action_id": "ADD:0",
+      "atoms": [
+        {
+          "body_len": 267,
+          "end_equals_body_len": true,
+          "final": {
+            "begin": 0,
+            "end": 267,
+            "ref": "N:000008"
+          },
+          "final_quote": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+          "full_turn": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+          "meaning_changed_by_return": false,
+          "original": {
+            "begin": 0,
+            "end": 269,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 0,
+            "end": 267,
+            "ref": "N:000008"
+          },
+          "return_quote": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+          "role": "user",
+          "semantic_decision": "ACCEPT",
+          "semantic_reason": "原 end 越界 2 个字符。修订后引用完整正文，摘录覆盖原判断所需事实，不是只为通过校验而截断语义。",
+          "span_index": 0,
+          "status": "revised_illegal",
+          "supports_item_action_decision": true
+        },
+        {
+          "body_len": 342,
+          "end_equals_body_len": false,
+          "final": {
+            "begin": 0,
+            "end": 124,
+            "ref": "N:000009"
+          },
+          "final_quote": "Got it—so the spinach curry with tortilla and the milk/bananas/dry fruits/muesli bar was a one-off example, not your consist",
+          "full_turn": "Got it—so the spinach curry with tortilla and the milk/bananas/dry fruits/muesli bar was a one-off example, not your consistent pre-game routine. If you’re often going into 6–7 hours with only a light snack (or skipping food), that changes the picture a lot compared with the earlier impression that you reliably eat those foods before games.",
+          "meaning_changed_by_return": true,
+          "original": {
+            "begin": 0,
+            "end": 124,
+            "ref": "N:000009"
+          },
+          "original_quote": "Got it—so the spinach curry with tortilla and the milk/bananas/dry fruits/muesli bar was a one-off example, not your consist",
+          "originally_illegal": false,
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000009",
+          "return": {
+            "begin": 0,
+            "end": 145,
+            "ref": "N:000009"
+          },
+          "return_quote": "Got it—so the spinach curry with tortilla and the milk/bananas/dry fruits/muesli bar was a one-off example, not your consistent pre-game routine.",
+          "role": "assistant",
+          "semantic_decision": "ACCEPT",
+          "semantic_reason": "N:000008 已由用户直接更正：那份餐单不是赛前常规。N:000009 只是助手复述。原始 [0,124] 合法，扩展到 [0,145] 没有必要。恢复 [0,124]。",
+          "span_index": 1,
+          "status": "restored_original_legal",
+          "supports_item_action_decision": true
+        }
+      ],
+      "correction_line": 2,
+      "final_decision": "YES",
+      "final_reason": "direct",
+      "item": [
+        "The spinach curry/milk/bananas/dry fruits/muesli bar list was a one-off day, not the user’s usual pre-cricket routine",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "original_decision": "YES",
+      "original_reason": "direct",
+      "row_key": "9642fb6626238a00c98bf5480a8aeb15035cdb3f65dd9cd766e11a2655c0ac4a",
+      "semantic_decision": "ACCEPT"
+    }
+  ],
+  "signed_by_agent": false,
+  "span_audits": [
+    {
+      "action_id": "KEEP:0",
+      "body_len": 267,
+      "correction_line": 1,
+      "decision": "CONFLICT",
+      "final_begin": 0,
+      "final_end": 267,
+      "final_quote": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+      "item": [
+        "Eats spinach curry, bananas, dry fruits, muesli bars before cricket games",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "meaning_changed": false,
+      "original_begin": 0,
+      "original_end": 269,
+      "original_quote": null,
+      "reason": "explicit_contradiction",
+      "ref": "N:000008",
+      "return_begin": 0,
+      "return_end": 267,
+      "return_quote": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+      "row_key": "9c135e38432d5d0338afd8a1e749e68eb3de22c32df7c263378c124874f40586",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "原 end=269 超出正文 267。修订为完整用户更正 turn [0,267]，直接支持原 CONFLICT/YES 判断。",
+      "status": "revised_illegal",
+      "supports_item_action_decision": true
+    },
+    {
+      "action_id": "ADD:0",
+      "body_len": 267,
+      "correction_line": 2,
+      "decision": "YES",
+      "final_begin": 0,
+      "final_end": 267,
+      "final_quote": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+      "item": [
+        "The spinach curry/milk/bananas/dry fruits/muesli bar list was a one-off day, not the user’s usual pre-cricket routine",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "meaning_changed": false,
+      "original_begin": 0,
+      "original_end": 269,
+      "original_quote": null,
+      "reason": "direct",
+      "ref": "N:000008",
+      "return_begin": 0,
+      "return_end": 267,
+      "return_quote": "Small correction: that meal list isn’t my usual pre-cricket routine. That day was just what I happened to eat. Normally before a long match I don’t have spinach curry or milk at all—I usually just have a light snack, and sometimes I even skip proper food until after.",
+      "row_key": "9642fb6626238a00c98bf5480a8aeb15035cdb3f65dd9cd766e11a2655c0ac4a",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "原 end=269 超出正文 267。修订为完整用户更正 turn [0,267]，直接支持原 CONFLICT/YES 判断。",
+      "status": "revised_illegal",
+      "supports_item_action_decision": true
+    },
+    {
+      "action_id": "ADD:0",
+      "body_len": 342,
+      "correction_line": 2,
+      "decision": "YES",
+      "final_begin": 0,
+      "final_end": 124,
+      "final_quote": "Got it—so the spinach curry with tortilla and the milk/bananas/dry fruits/muesli bar was a one-off example, not your consist",
+      "item": [
+        "The spinach curry/milk/bananas/dry fruits/muesli bar list was a one-off day, not the user’s usual pre-cricket routine",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "meaning_changed": true,
+      "original_begin": 0,
+      "original_end": 124,
+      "original_quote": "Got it—so the spinach curry with tortilla and the milk/bananas/dry fruits/muesli bar was a one-off example, not your consist",
+      "reason": "direct",
+      "ref": "N:000009",
+      "return_begin": 0,
+      "return_end": 145,
+      "return_quote": "Got it—so the spinach curry with tortilla and the milk/bananas/dry fruits/muesli bar was a one-off example, not your consistent pre-game routine.",
+      "row_key": "9642fb6626238a00c98bf5480a8aeb15035cdb3f65dd9cd766e11a2655c0ac4a",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000008 已由用户直接更正：那份餐单不是赛前常规。N:000009 只是助手复述。原始 [0,124] 合法，扩展到 [0,145] 没有必要。恢复 [0,124]。",
+      "status": "restored_original_legal",
+      "supports_item_action_decision": true
+    }
+  ]
+}

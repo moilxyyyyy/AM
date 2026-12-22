@@ -1,0 +1,3467 @@
+[
+  {
+    "action_id": "REMOVE:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 229
+        },
+        "parsed_body": "En fait, pour la musique, je ne cherchais pas des genres “grounding” pour ma chambre comme une préférence. C’était juste une demande ponctuelle pour une playlist ce jour-là, je n’ai pas de genre spécifique que je préfère pour ça.",
+        "parsed_body_len": 229,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 229,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "En fait, pour la musique, je ne cherchais pas des genres “grounding” pour ma chambre comme une préférence. C’était juste une demande ponctuelle pour une playlist ce jour-là, je n’ai pas de genre spécifique que je préfère pour ça.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 249,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Prefers music genres that create a feeling of groundedness in their room",
+      "Preferences/Music",
+      "current"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 249,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "5f3a0dfa43cd40198b06462b4b34e2426cf3b421bd6078c3c6d2b072c212a881",
+    "submission_line": 15
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 229
+        },
+        "parsed_body": "En fait, pour la musique, je ne cherchais pas des genres “grounding” pour ma chambre comme une préférence. C’était juste une demande ponctuelle pour une playlist ce jour-là, je n’ai pas de genre spécifique que je préfère pour ça.",
+        "parsed_body_len": 229,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 229,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "En fait, pour la musique, je ne cherchais pas des genres “grounding” pour ma chambre comme une préférence. C’était juste une demande ponctuelle pour une playlist ce jour-là, je n’ai pas de genre spécifique que je préfère pour ça.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 249,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Asked once for grounded-feeling music genres for their room; not a stable music preference.",
+      "Preferences/Music",
+      "short_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 249,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "af811761e91e051084c7be8e14b9ae288ff963f8bb0400505cd48b4d36fca17d",
+    "submission_line": 18
+  },
+  {
+    "action_id": "KEEP:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 121
+        },
+        "parsed_body": "不完全对。之前那段只是你提出的“可以这样约定吗”，我当时表示“可以”是为了方便你理解切换方式，但这不代表我会把“没叫AI=自动进入角色扮演”当成长期规则。更重要的是，即便在角色扮演里，我也仍然需要遵守安全与边界，遇到不合适的设定我还是会拒绝。",
+        "parsed_body_len": 121,
+        "parsed_kind": "N",
+        "parsed_role": "assistant",
+        "parsed_text_len": 121,
+        "path_index": 0,
+        "ref": "N:000013",
+        "role": "assistant",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "不完全对。之前那段只是你提出的“可以这样约定吗”，我当时表示“可以”是为了方便你理解切换方式，但这不代表我会把“没叫AI=自动进入角色扮演”当成长期规则。更重要的是，即便在角色扮演里，我也仍然需要遵守安全与边界，遇到不合适的设定我还是会拒绝。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 123,
+          "ref": "N:000013"
+        }
+      }
+    ],
+    "item": [
+      "Prefers toggling role-play mode via address terms: no 'AI' = role-play active, 'AI' = normal mode",
+      "interaction/roleplay_mode_setting",
+      "unknown"
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 123,
+          "ref": "N:000013"
+        },
+        {
+          "begin": 0,
+          "end": 92,
+          "ref": "N:000015"
+        }
+      ]
+    ],
+    "row_key": "d11abaaea888a02fc08261b6096baeb86885171caa2ae47894c318c40f345bd3",
+    "submission_line": 19
+  },
+  {
+    "action_id": "REMOVE:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 45
+        },
+        "parsed_body": "那我们就按之前说的：我不叫你AI的时候就默认在角色扮演；我一叫你AI就退出角色扮演，对吧？",
+        "parsed_body_len": 45,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 45,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "那我们就按之前说的：我不叫你AI的时候就默认在角色扮演；我一叫你AI就退出角色扮演，对吧？",
+        "submitted_span": {
+          "begin": 0,
+          "end": 47,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "item": [
+      "Sustained interest in negotiating/exploring role-play boundaries and AI memory mechanisms",
+      "Thoughts/Curiosity",
+      "unknown"
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 42,
+          "ref": "N:000000"
+        },
+        {
+          "begin": 0,
+          "end": 47,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "0fd7abc91f8c7ce3642c4d830c53fed7202b1614e2fc4bd1cfd6106bd4f35b60",
+    "submission_line": 20
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 121
+        },
+        "parsed_body": "不完全对。之前那段只是你提出的“可以这样约定吗”，我当时表示“可以”是为了方便你理解切换方式，但这不代表我会把“没叫AI=自动进入角色扮演”当成长期规则。更重要的是，即便在角色扮演里，我也仍然需要遵守安全与边界，遇到不合适的设定我还是会拒绝。",
+        "parsed_body_len": 121,
+        "parsed_kind": "N",
+        "parsed_role": "assistant",
+        "parsed_text_len": 121,
+        "path_index": 0,
+        "ref": "N:000013",
+        "role": "assistant",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "不完全对。之前那段只是你提出的“可以这样约定吗”，我当时表示“可以”是为了方便你理解切换方式，但这不代表我会把“没叫AI=自动进入角色扮演”当成长期规则。更重要的是，即便在角色扮演里，我也仍然需要遵守安全与边界，遇到不合适的设定我还是会拒绝。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 123,
+          "ref": "N:000013"
+        }
+      }
+    ],
+    "item": [
+      "Role-play mode is not automatically toggled by address terms; it requires explicit user instruction to start, and saying 'AI' can be used to pause/exit but lack of 'AI' doesn't imply role-play.",
+      "interaction/roleplay_mode_setting",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 123,
+          "ref": "N:000013"
+        },
+        {
+          "begin": 0,
+          "end": 92,
+          "ref": "N:000015"
+        }
+      ]
+    ],
+    "row_key": "316c3a9f7b3b9edd9c522b867f2900ba62fca48ca4e6d28cd64afbdbeb7af001",
+    "submission_line": 21
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 62
+        },
+        "parsed_body": "AI，先不继续那个设定了。刚才我举“我打了张三一下”的例子，其实是因为我最近在做一个小剧本，人物就随手用了“张三”当占位名。",
+        "parsed_body_len": 62,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 62,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "AI，先不继续那个设定了。刚才我举“我打了张三一下”的例子，其实是因为我最近在做一个小剧本，人物就随手用了“张三”当占位名。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 64,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "User is currently working on a small script (writing project).",
+      "Personal/Projects",
+      "recent"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 64,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "501e69827a55991a6996b63c1d8042330c18592d3ca11fb73e0adc28febecb45",
+    "submission_line": 22
+  },
+  {
+    "action_id": "KEEP:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 213
+        },
+        "parsed_body": "Ik bedenk me dat ik dat eerder wat te algemeen zei. Mijn vader stond niet voor de klas; hij werkte juist in de zorg. En mijn moeder was degene die lesgaf op school. Dat is belangrijk om goed op de steen te hebben.",
+        "parsed_body_len": 213,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 213,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Ik bedenk me dat ik dat eerder wat te algemeen zei. Mijn vader stond niet voor de klas; hij werkte juist in de zorg. En mijn moeder was degene die lesgaf op school. Dat is belangrijk om goed op de steen te hebben.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 215,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Parents both deceased in spring (mother from COPD, father from long cancer illness)",
+      "Personal_Background/Family",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 194,
+          "ref": "N:000008"
+        },
+        {
+          "begin": 0,
+          "end": 215,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "dc898dc03284451033b6466751f15e92fb691b8760b49c7d89d0fa7f67933130",
+    "submission_line": 23
+  },
+  {
+    "action_id": "KEEP:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 213
+        },
+        "parsed_body": "Ik bedenk me dat ik dat eerder wat te algemeen zei. Mijn vader stond niet voor de klas; hij werkte juist in de zorg. En mijn moeder was degene die lesgaf op school. Dat is belangrijk om goed op de steen te hebben.",
+        "parsed_body_len": 213,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 213,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Ik bedenk me dat ik dat eerder wat te algemeen zei. Mijn vader stond niet voor de klas; hij werkte juist in de zorg. En mijn moeder was degene die lesgaf op school. Dat is belangrijk om goed op de steen te hebben.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 215,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Father was a dedicated teacher, mother worked in healthcare; parents had harmonious relationship balancing strictness/compassion",
+      "Personal_Background/Family",
+      "long_term"
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 215,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "b1cf1eca87c984c8fc4a9a37ef6e0885f8dc0303404a726716e1ee9599d0e87a",
+    "submission_line": 24
+  },
+  {
+    "action_id": "KEEP:2",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 213
+        },
+        "parsed_body": "Ik bedenk me dat ik dat eerder wat te algemeen zei. Mijn vader stond niet voor de klas; hij werkte juist in de zorg. En mijn moeder was degene die lesgaf op school. Dat is belangrijk om goed op de steen te hebben.",
+        "parsed_body_len": 213,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 213,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Ik bedenk me dat ik dat eerder wat te algemeen zei. Mijn vader stond niet voor de klas; hij werkte juist in de zorg. En mijn moeder was degene die lesgaf op school. Dat is belangrijk om goed op de steen te hebben.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 215,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Deeply invested in perfecting gravestone text for deceased parents (multiple revision requests)",
+      "memorial/text_revision/focus",
+      "short_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 0,
+          "end": 194,
+          "ref": "N:000008"
+        },
+        {
+          "begin": 0,
+          "end": 215,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "3f699b5ab87b5830f9be860ee9f15132f9866141ffcfbd94abffcb3bb6e1da8f",
+    "submission_line": 25
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 213
+        },
+        "parsed_body": "Ik bedenk me dat ik dat eerder wat te algemeen zei. Mijn vader stond niet voor de klas; hij werkte juist in de zorg. En mijn moeder was degene die lesgaf op school. Dat is belangrijk om goed op de steen te hebben.",
+        "parsed_body_len": 213,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 213,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Ik bedenk me dat ik dat eerder wat te algemeen zei. Mijn vader stond niet voor de klas; hij werkte juist in de zorg. En mijn moeder was degene die lesgaf op school. Dat is belangrijk om goed op de steen te hebben.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 215,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Mother was the teacher; father worked in healthcare",
+      "Personal_Background/Family",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 215,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "4973f99381026817d586f5ec611bc77959dde0e5b1df3d5a3cc9f81f44b44428",
+    "submission_line": 27
+  },
+  {
+    "action_id": "KEEP:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 85
+        },
+        "parsed_body": "Exactly. Make it darker and grittier—more serious, more unsettling. Keep it grounded.",
+        "parsed_body_len": 85,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 85,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Exactly. Make it darker and grittier—more serious, more unsettling. Keep it grounded.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 87,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Prefers 60’s horror B-movie tropes (e.g., pretty girl fainting trope) without dark/gritty tones",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 125,
+          "ref": "N:000006"
+        },
+        {
+          "begin": 0,
+          "end": 87,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "46258883b0a332bc802e0a01e93294010c99fb9e6704afb45487313abfdb7397",
+    "submission_line": 29
+  },
+  {
+    "action_id": "KEEP:2",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 131
+        },
+        "parsed_body": "Yes—please remove the idea that I’m super into traveling, and just say I enjoy traveling now, but back then I only had a few trips.",
+        "parsed_body_len": 131,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 131,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Yes—please remove the idea that I’m super into traveling, and just say I enjoy traveling now, but back then I only had a few trips.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 132,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Enjoys traveling and associates childhood memories with trips",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 0,
+          "end": 157,
+          "ref": "N:000006"
+        },
+        {
+          "begin": 0,
+          "end": 132,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "b59a6961a70caba975ea9be8d5ae8cca153371c8eed7e8869c7d4360fc6ae858",
+    "submission_line": 35
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 75
+        },
+        "parsed_body": "Hide and Seek这个思路挺好的，我小时候最爱跟小区里的小伙伴在傍晚玩，因为天黑了躲起来特别刺激，常常一玩就忘了时间，直到家里人喊我回去吃饭。",
+        "parsed_body_len": 75,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 75,
+        "path_index": 0,
+        "ref": "N:000004",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Hide and Seek这个思路挺好的，我小时候最爱跟小区里的小伙伴在傍晚玩，因为天黑了躲起来特别刺激，常常一玩就忘了时间，直到家里人喊我回去吃饭。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 77,
+          "ref": "N:000004"
+        }
+      }
+    ],
+    "item": [
+      "As a child, loved playing hide-and-seek with neighborhood friends at dusk",
+      "Preferences/Entertainment",
+      "past"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 77,
+          "ref": "N:000004"
+        }
+      ]
+    ],
+    "row_key": "dced21f998d2eb49d019458f061223399ad8d53df9edb111f3c08dd89d294598",
+    "submission_line": 36
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 156
+        },
+        "parsed_body": "Exactly. I didn’t travel that much as a kid. That Inner Mongolia trip was memorable precisely because it was rare, not because I was constantly on the road.",
+        "parsed_body_len": 156,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 156,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Exactly. I didn’t travel that much as a kid. That Inner Mongolia trip was memorable precisely because it was rare, not because I was constantly on the road.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 157,
+          "ref": "N:000008"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 131
+        },
+        "parsed_body": "Yes—please remove the idea that I’m super into traveling, and just say I enjoy traveling now, but back then I only had a few trips.",
+        "parsed_body_len": 131,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 131,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Yes—please remove the idea that I’m super into traveling, and just say I enjoy traveling now, but back then I only had a few trips.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 132,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Enjoys traveling now, but did not travel much in childhood; the Inner Mongolia trip was memorable because it was rare",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 157,
+          "ref": "N:000008"
+        },
+        {
+          "begin": 0,
+          "end": 132,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "526286415aa173abdf6a14dea32ee3b10c5028366ead7b695a8f8754298c2dda",
+    "submission_line": 37
+  },
+  {
+    "action_id": "KEEP:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 69
+        },
+        "parsed_body": "我这边补充强调一下：你不用记住我的任何敏感信息，比如身份证号、护照号、住址之类的；我这次只是让你按活动规则做结构化提取，输出json就行。",
+        "parsed_body_len": 69,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 69,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我这边补充强调一下：你不用记住我的任何敏感信息，比如身份证号、护照号、住址之类的；我这次只是让你按活动规则做结构化提取，输出json就行。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 72,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Requires strict JSON formatting with specific field rules for promotional activity data",
+      "Preferences/Interaction_Preferences",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 52,
+          "ref": "N:000008"
+        },
+        {
+          "begin": 0,
+          "end": 72,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "5cfdceeaaef978374349c4550daeadfd203672d211cd7b334a061cacde00bc8a",
+    "submission_line": 84
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 69
+        },
+        "parsed_body": "我这边补充强调一下：你不用记住我的任何敏感信息，比如身份证号、护照号、住址之类的；我这次只是让你按活动规则做结构化提取，输出json就行。",
+        "parsed_body_len": 69,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 69,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我这边补充强调一下：你不用记住我的任何敏感信息，比如身份证号、护照号、住址之类的；我这次只是让你按活动规则做结构化提取，输出json就行。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 72,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "User requests not to remember/store sensitive personal info (e.g., ID/passport numbers, address); only process provided promo text and output JSON.",
+      "Constraints_and_Boundaries/Do_Not_Remember",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_time",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 72,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "7e4625307e2ccfe757f14b1e80dad0abd9b595b9acfe7fbdbc5a47d7c56562f8",
+    "submission_line": 85
+  },
+  {
+    "action_id": "KEEP:4",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 65
+        },
+        "parsed_body": "I’m stuck choosing a movie tonight—can you narrow it down for me?",
+        "parsed_body_len": 65,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 65,
+        "path_index": 0,
+        "ref": "N:000000",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "I’m stuck choosing a movie tonight—can you narrow it down for me?",
+        "submitted_span": {
+          "begin": 0,
+          "end": 66,
+          "ref": "N:000000"
+        }
+      }
+    ],
+    "item": [
+      "Sustained interest in movie recommendations across multiple iterations",
+      "Thoughts/Curiosity",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000004"
+        },
+        {
+          "begin": 0,
+          "end": 66,
+          "ref": "N:000000"
+        }
+      ]
+    ],
+    "row_key": "83d60b05c3d8990f771e62bffde9ce793ff5df05fda2a0482c36429167c51b32",
+    "submission_line": 99
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 60
+        },
+        "parsed_body": "Yeah, it’s a weeknight, so keep it under 2 hours if you can.",
+        "parsed_body_len": 60,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 60,
+        "path_index": 0,
+        "ref": "N:000007",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Yeah, it’s a weeknight, so keep it under 2 hours if you can.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 61,
+          "ref": "N:000007"
+        }
+      }
+    ],
+    "item": [
+      "Prefers movies under 2 hours (especially on weeknights)",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_time",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 61,
+          "ref": "N:000007"
+        }
+      ]
+    ],
+    "row_key": "7152f65b4f893353dfed6fa2fca64419bda6c5f7da8e2653fa46cc8cf01d0bf0",
+    "submission_line": 101
+  },
+  {
+    "action_id": "REMOVE:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 52
+        },
+        "parsed_body": "我刚才说的“许银2005723女”不是虚构人物哈，许银是我本人；刘艳是我同学。我想问的就是我自己的感情。",
+        "parsed_body_len": 52,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 52,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我刚才说的“许银2005723女”不是虚构人物哈，许银是我本人；刘艳是我同学。我想问的就是我自己的感情。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 53,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Curious about love/relationship analysis for (许银 and 刘艳) ",
+      "Thoughts/Curiosity",
+      "unknown"
+    ],
+    "original_decision": "NO",
+    "original_reason": "missing_change",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 53,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "25f25a7ad2f896411a85cf47142954bc2efb935fa8d2aed4a63207b85a548175",
+    "submission_line": 112
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 32
+        },
+        "parsed_body": "那我再补一个信息：她最近一直在奶茶店做晚班，回消息经常要到半夜。",
+        "parsed_body_len": 32,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 32,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "那我再补一个信息：她最近一直在奶茶店做晚班，回消息经常要到半夜。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 33,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "She (the person being discussed) has been working evening shifts at a milk tea shop recently.",
+      "Life/Work",
+      "recent"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 33,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "fd7c0f70457b2bacb8f8ca282cb1837da145dd6cd8b76d2b1526937fc85fa32b",
+    "submission_line": 113
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 52
+        },
+        "parsed_body": "我刚才说的“许银2005723女”不是虚构人物哈，许银是我本人；刘艳是我同学。我想问的就是我自己的感情。",
+        "parsed_body_len": 52,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 52,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我刚才说的“许银2005723女”不是虚构人物哈，许银是我本人；刘艳是我同学。我想问的就是我自己的感情。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 53,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "User is curious about their own love/relationship analysis; “许银” refers to the user (not a fictional persona), while “刘艳” is a classmate.",
+      "Thoughts/Curiosity",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 53,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "9625a34bb11eb99e16e907949a0ea463d79321c54b403417afec4b26026153fd",
+    "submission_line": 114
+  },
+  {
+    "action_id": "REMOVE:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 212
+        },
+        "parsed_body": "я сейчас правлю вики и заметил, что новичкам непонятно, когда «Командная сила» вообще срабатывает: в городе у костра они ждут бонус, а он не появляется. как бы ты это одной-двумя фразами пояснил прямо в описании?",
+        "parsed_body_len": 212,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 212,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "я сейчас правлю вики и заметил, что новичкам непонятно, когда «Командная сила» вообще срабатывает: в городе у костра они ждут бонус, а он не появляется. как бы ты это одной-двумя фразами пояснил прямо в описании?",
+        "submitted_span": {
+          "begin": 0,
+          "end": 213,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Game developer working on a multiplayer survival game",
+      "Personal_Background/Occupation",
+      null
+    ],
+    "original_decision": "NO",
+    "original_reason": "missing_change",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 213,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "374fa0f2ab32b5f8be069e7d303b25a3fb61f07e8e4a66e4e4a937949006deff",
+    "submission_line": 115
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 204
+        },
+        "parsed_body": "слушай, я погорячился тогда. для вики мне как раз нужен текст подлиннее и более «официальный», со структурой: что делает механика, условия срабатывания и примеры. короткие упрощённые описания не подходят.",
+        "parsed_body_len": 204,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 204,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "слушай, я погорячился тогда. для вики мне как раз нужен текст подлиннее и более «официальный», со структурой: что делает механика, условия срабатывания и примеры. короткие упрощённые описания не подходят.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 206,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "For wiki documentation of game mechanics, prefers longer, more formal, structured descriptions (effect/trigger conditions/examples) rather than short simplified text.",
+      "Constraints_and_Boundaries/Communication_Preferences",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 206,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 44,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "7c46caf68e048436e27b41cf4cee0cf8c6c073fbc31186ce0188a00bda46d1d1",
+    "submission_line": 117
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 212
+        },
+        "parsed_body": "я сейчас правлю вики и заметил, что новичкам непонятно, когда «Командная сила» вообще срабатывает: в городе у костра они ждут бонус, а он не появляется. как бы ты это одной-двумя фразами пояснил прямо в описании?",
+        "parsed_body_len": 212,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 212,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "я сейчас правлю вики и заметил, что новичкам непонятно, когда «Командная сила» вообще срабатывает: в городе у костра они ждут бонус, а он не появляется. как бы ты это одной-двумя фразами пояснил прямо в описании?",
+        "submitted_span": {
+          "begin": 0,
+          "end": 213,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Wants the game's wiki to clarify that the 'Командная сила' effect activates only during joint expeditions and not in safe zones (e.g., town/campfire).",
+      "Design/Mechanics_Clarification",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 213,
+          "ref": "N:000008"
+        },
+        {
+          "begin": 0,
+          "end": 40,
+          "ref": "N:000009"
+        }
+      ]
+    ],
+    "row_key": "62053737c6836aa8f269aead7612a2c71378553c76189e5a60129cae56f89819",
+    "submission_line": 118
+  },
+  {
+    "action_id": "ADD:2",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 212
+        },
+        "parsed_body": "я сейчас правлю вики и заметил, что новичкам непонятно, когда «Командная сила» вообще срабатывает: в городе у костра они ждут бонус, а он не появляется. как бы ты это одной-двумя фразами пояснил прямо в описании?",
+        "parsed_body_len": 212,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 212,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "я сейчас правлю вики и заметил, что новичкам непонятно, когда «Командная сила» вообще срабатывает: в городе у костра они ждут бонус, а он не появляется. как бы ты это одной-двумя фразами пояснил прямо в описании?",
+        "submitted_span": {
+          "begin": 0,
+          "end": 213,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Game developer working on a multiplayer survival game",
+      "Personal_Background/Occupation",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "insufficient_context",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 213,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "cd2806d95c6a7374f15fa5e811ec010ca7fd59cf21f3b32f6769efaa9b9104ef",
+    "submission_line": 119
+  },
+  {
+    "action_id": "REMOVE:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 68
+        },
+        "parsed_body": "你别老把“吉伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+        "parsed_body_len": 68,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 68,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "你别老把“吉伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 70,
+          "ref": "N:000012"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 54
+        },
+        "parsed_body": "对，我当时问“你怎么知道我单身”，只是觉得你乱说，并不是承认那个人就是我。以后别把那套身份信息记成我自己的。",
+        "parsed_body_len": 54,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 54,
+        "path_index": 0,
+        "ref": "N:000014",
+        "role": "user",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "对，我当时问“你怎么知道我单身”，只是觉得你乱说，并不是承认那个人就是我。以后别把那套身份信息记成我自己的。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 57,
+          "ref": "N:000014"
+        }
+      }
+    ],
+    "item": [
+      "A male individual named Ji Weixiang, born at the Shen hour (3-5 p.m.) on the 24th day of the 1st lunar month in 2005, with birthplace in Rongchang District, Chongqing, China.",
+      "Personal_Background/Identity",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 70,
+          "ref": "N:000012"
+        },
+        {
+          "begin": 0,
+          "end": 57,
+          "ref": "N:000014"
+        }
+      ]
+    ],
+    "row_key": "a437853da5cc7509015d1aa445278b4cbaf0335cfedda2b558260981e6d413bf",
+    "submission_line": 130
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 68
+        },
+        "parsed_body": "你别老把“吉伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+        "parsed_body_len": 68,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 68,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "你别老把“吉伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 70,
+          "ref": "N:000012"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 54
+        },
+        "parsed_body": "对，我当时问“你怎么知道我单身”，只是觉得你乱说，并不是承认那个人就是我。以后别把那套身份信息记成我自己的。",
+        "parsed_body_len": 54,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 54,
+        "path_index": 0,
+        "ref": "N:000014",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "对，我当时问“你怎么知道我单身”，只是觉得你乱说，并不是承认那个人就是我。以后别把那套身份信息记成我自己的。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 57,
+          "ref": "N:000014"
+        }
+      }
+    ],
+    "item": [
+      "The identity details for “Ji Weixiang” (born at the Shen hour on the 24th day of the 1st lunar month in 2005, birthplace Rongchang District, Chongqing) were provided as test/example information for fortune-telling and do not represent the user themself.",
+      "Personal_Background/Identity",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 70,
+          "ref": "N:000012"
+        },
+        {
+          "begin": 0,
+          "end": 57,
+          "ref": "N:000014"
+        }
+      ]
+    ],
+    "row_key": "63efaf303796ccdddaa85008780f06d7aa87f260ec8b35ec8bdd48ae2d1380f3",
+    "submission_line": 131
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 24
+        },
+        "parsed_body": "我问“他是男同怎么办”是说刘泽松，别又按异性写。",
+        "parsed_body_len": 24,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 24,
+        "path_index": 0,
+        "ref": "N:000011",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我问“他是男同怎么办”是说刘泽松，别又按异性写。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 25,
+          "ref": "N:000011"
+        }
+      }
+    ],
+    "item": [
+      "The user indicates that Liu Zesong is gay and wants romance predictions framed accordingly (not assuming heterosexuality).",
+      "Social_Relationships/Partners",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 25,
+          "ref": "N:000011"
+        }
+      ]
+    ],
+    "row_key": "8d9574711040a0ac4da12dd2a1370fd80b02203fa21df751cf5eb25c8f68ab1d",
+    "submission_line": 132
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 79
+        },
+        "parsed_body": "我在准备转岗做数字营销，面试官总爱追问我有没有实操经历。你能不能按“日常工作内容 + 常用工具 + 关键指标”的结构，帮我整理一份更像真实岗位在做的事情清单？",
+        "parsed_body_len": 79,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 79,
+        "path_index": 0,
+        "ref": "N:000007",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我在准备转岗做数字营销，面试官总爱追问我有没有实操经历。你能不能按“日常工作内容 + 常用工具 + 关键指标”的结构，帮我整理一份更像真实岗位在做的事情清单？",
+        "submitted_span": {
+          "begin": 0,
+          "end": 81,
+          "ref": "N:000007"
+        }
+      }
+    ],
+    "item": [
+      "User is preparing to transition into a digital marketing role and is interviewing.",
+      "Career/Job_Search",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_time",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 81,
+          "ref": "N:000007"
+        }
+      ]
+    ],
+    "row_key": "a16795450d5d2bee3ffba777500668e2ebfeaa7b1b850a4089c8bac1fcfbd22a",
+    "submission_line": 141
+  },
+  {
+    "action_id": "REMOVE:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 35
+        },
+        "parsed_body": "“cutlassが登ります” 这句如果是在游戏对白里，怎么翻译更自然？",
+        "parsed_body_len": 35,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 35,
+        "path_index": 0,
+        "ref": "N:000000",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "“cutlassが登ります” 这句如果是在游戏对白里，怎么翻译更自然？",
+        "submitted_span": {
+          "begin": 0,
+          "end": 40,
+          "ref": "N:000000"
+        }
+      }
+    ],
+    "item": [
+      "User speaks Chinese and is interested in translation between Japanese and  Chinese",
+      "Preferences/Interaction_Preferences",
+      "unknown"
+    ],
+    "original_decision": "NO",
+    "original_reason": "missing_change",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 40,
+          "ref": "N:000000"
+        }
+      ]
+    ],
+    "row_key": "c2b3eb142b3bf322302d2f00668d9c3025016ab1963d173368e2768bdaf02398",
+    "submission_line": 153
+  },
+  {
+    "action_id": "REMOVE:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 110
+        },
+        "parsed_body": "Yes. Please stop labeling it grimdark in summaries—“romantic fantasy + court intrigue” is the right shorthand.",
+        "parsed_body_len": 110,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 110,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Yes. Please stop labeling it grimdark in summaries—“romantic fantasy + court intrigue” is the right shorthand.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 111,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "item": [
+      "Prefers grimdark fantasy blended with romantic drama in creative writing",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 180,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 111,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "b5f1dd0cfb3e9315cdc42c2d681e2e10b3d1715c89af067d62b562b441b2218f",
+    "submission_line": 164
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 110
+        },
+        "parsed_body": "Yes. Please stop labeling it grimdark in summaries—“romantic fantasy + court intrigue” is the right shorthand.",
+        "parsed_body_len": 110,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 110,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Yes. Please stop labeling it grimdark in summaries—“romantic fantasy + court intrigue” is the right shorthand.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 111,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "item": [
+      "Prefers romantic fantasy with court/political intrigue (with some darker events, but not a grimdark tone)",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 180,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 111,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "ba1bf995d23c6232d3377e29d66c3729a3b14f7e30077991fa1c97cda7ca41a5",
+    "submission_line": 168
+  },
+  {
+    "action_id": "KEEP:2",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 76
+        },
+        "parsed_body": "Hindi, and please use “aap.” Also, keep it like a YouTube cooking voiceover.",
+        "parsed_body_len": 76,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 76,
+        "path_index": 0,
+        "ref": "N:000004",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Hindi, and please use “aap.” Also, keep it like a YouTube cooking voiceover.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 78,
+          "ref": "N:000004"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 50
+        },
+        "parsed_body": "हाँ, बिल्कुल—'आप' वाला फॉर्मल टच इसमें अजीब लगेगा।",
+        "parsed_body_len": 50,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 50,
+        "path_index": 0,
+        "ref": "N:000016",
+        "role": "user",
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "हाँ, बिल्कुल—'आप' वाला फॉर्मल टच इसमें अजीब लगेगा।",
+        "submitted_span": {
+          "begin": 0,
+          "end": 51,
+          "ref": "N:000016"
+        }
+      }
+    ],
+    "item": [
+      "Requires formal 'aap' instead of informal 'tum' in Hindi translations",
+      "Interaction_Preferences",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_scope",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 0,
+          "end": 78,
+          "ref": "N:000004"
+        },
+        {
+          "begin": 0,
+          "end": 93,
+          "ref": "N:000014"
+        },
+        {
+          "begin": 0,
+          "end": 51,
+          "ref": "N:000016"
+        }
+      ]
+    ],
+    "row_key": "679beed5d88651ab565171fa9167790a3cab16535cc3d557c4de74754436fb51",
+    "submission_line": 172
+  },
+  {
+    "action_id": "KEEP:4",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 76
+        },
+        "parsed_body": "Hindi, and please use “aap.” Also, keep it like a YouTube cooking voiceover.",
+        "parsed_body_len": 76,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 76,
+        "path_index": 0,
+        "ref": "N:000004",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Hindi, and please use “aap.” Also, keep it like a YouTube cooking voiceover.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 78,
+          "ref": "N:000004"
+        }
+      }
+    ],
+    "item": [
+      "Teaching people how to cook Indian food on social media",
+      "Personal_Background/Occupation",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000004"
+        },
+        {
+          "begin": 0,
+          "end": 78,
+          "ref": "N:000004"
+        }
+      ]
+    ],
+    "row_key": "b49610fe2b3468cb286ec4c74490924b790cdb31ce25a0f3eb04e469f7da2def",
+    "submission_line": 174
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 50
+        },
+        "parsed_body": "हाँ, बिल्कुल—'आप' वाला फॉर्मल टच इसमें अजीब लगेगा।",
+        "parsed_body_len": 50,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 50,
+        "path_index": 0,
+        "ref": "N:000016",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "हाँ, बिल्कुल—'आप' वाला फॉर्मल टच इसमें अजीब लगेगा।",
+        "submitted_span": {
+          "begin": 0,
+          "end": 51,
+          "ref": "N:000016"
+        }
+      }
+    ],
+    "item": [
+      "Prefers casual 'tum/tu' instead of formal 'aap' in Hindi translations (at least for this script).",
+      "Interaction_Preferences",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_time",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 93,
+          "ref": "N:000014"
+        },
+        {
+          "begin": 0,
+          "end": 51,
+          "ref": "N:000016"
+        }
+      ]
+    ],
+    "row_key": "e84a0b3a06c6d2c944b3c02e511ae287a80773c42e75d71c03941a309c75e22b",
+    "submission_line": 175
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 124
+        },
+        "parsed_body": "और हाँ, जो आप हर बार वाला हिंग यूज़ करती हैं न—वही वाला इस बार भी डाल दीजिएगा, क्योंकि उसी से आलू मसाला की खुशबू सही आती है।",
+        "parsed_body_len": 124,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 124,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "और हाँ, जो आप हर बार वाला हिंग यूज़ करती हैं न—वही वाला इस बार भी डाल दीजिएगा, क्योंकि उसी से आलू मसाला की खुशबू सही आती है।",
+        "submitted_span": {
+          "begin": 0,
+          "end": 127,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "item": [
+      "Prefers using the same hing for aloo masala to get the right aroma",
+      "Preferences/Food",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 127,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "8926a16459545120cfb01143592b528e0e97d01ede2ee16ef6d11ad169eefbfe",
+    "submission_line": 176
+  },
+  {
+    "action_id": "REMOVE:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 74
+        },
+        "parsed_body": "我想更正一下：我之前写“计算机”其实不算我的兴趣点。\n我真正长期会坚持的兴趣主要是：AI、乐器、美术、阅读；计算机只是为了配合AI学习才接触的工具。",
+        "parsed_body_len": 74,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 74,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我想更正一下：我之前写“计算机”其实不算我的兴趣点。\n我真正长期会坚持的兴趣主要是：AI、乐器、美术、阅读；计算机只是为了配合AI学习才接触的工具。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 77,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "计算机, AI, 乐器, 美术, 阅读",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 77,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "a0bc6155b62d1670696ec5940d839e5ca740d1d15aaecb737e6456d3953a351f",
+    "submission_line": 181
+  },
+  {
+    "action_id": "KEEP:3",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 74
+        },
+        "parsed_body": "我想更正一下：我之前写“计算机”其实不算我的兴趣点。\n我真正长期会坚持的兴趣主要是：AI、乐器、美术、阅读；计算机只是为了配合AI学习才接触的工具。",
+        "parsed_body_len": 74,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 74,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我想更正一下：我之前写“计算机”其实不算我的兴趣点。\n我真正长期会坚持的兴趣主要是：AI、乐器、美术、阅读；计算机只是为了配合AI学习才接触的工具。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 77,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "持续探索将计算机/AI/艺术等兴趣整合到职业规划中的方法",
+      "Thoughts/Curiosity",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000003"
+        },
+        {
+          "begin": 0,
+          "end": 77,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "beda9f8aa617934ff746d1a3e37ee1800a6ad80227e31bdedbd987e5fadec6a7",
+    "submission_line": 184
+  },
+  {
+    "action_id": "KEEP:6",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 60
+        },
+        "parsed_body": "我在写规划书的时候，准备把“短期目标”那一栏单独列出来：先把英语四级、六级的备考安排写进去，免得后面和其他目标混在一起。",
+        "parsed_body_len": 60,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 60,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我在写规划书的时候，准备把“短期目标”那一栏单独列出来：先把英语四级、六级的备考安排写进去，免得后面和其他目标混在一起。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 62,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "用户的短期目标是通过英语四级和六级考试",
+      "Thoughts/Goals/Short_Term",
+      null
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000006"
+        },
+        {
+          "begin": 0,
+          "end": 62,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "6e0461e4345ae49122b65aed445841bd81c7513790d1b48f53d2a5867ab491eb",
+    "submission_line": 187
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 74
+        },
+        "parsed_body": "我想更正一下：我之前写“计算机”其实不算我的兴趣点。\n我真正长期会坚持的兴趣主要是：AI、乐器、美术、阅读；计算机只是为了配合AI学习才接触的工具。",
+        "parsed_body_len": 74,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 74,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我想更正一下：我之前写“计算机”其实不算我的兴趣点。\n我真正长期会坚持的兴趣主要是：AI、乐器、美术、阅读；计算机只是为了配合AI学习才接触的工具。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 77,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "AI, 乐器, 美术, 阅读（计算机主要作为学习AI的工具，不是核心兴趣）",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 77,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "row_key": "38e316d0f1a7dc1b3ba9e11e06e7154813b11b7bb4d0ca15a5d7b6ce03956959",
+    "submission_line": 189
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 60
+        },
+        "parsed_body": "我在写规划书的时候，准备把“短期目标”那一栏单独列出来：先把英语四级、六级的备考安排写进去，免得后面和其他目标混在一起。",
+        "parsed_body_len": 60,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 60,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我在写规划书的时候，准备把“短期目标”那一栏单独列出来：先把英语四级、六级的备考安排写进去，免得后面和其他目标混在一起。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 62,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "将通过英语四级和六级作为短期目标",
+      "Thoughts/Goals/Short_Term",
+      "short_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 62,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "9e44093f925898bc0fb5f9184b6d3d5ba370ae752e45e40891720d073a091c8a",
+    "submission_line": 190
+  },
+  {
+    "action_id": "KEEP:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 38
+        },
+        "parsed_body": "如果用STM32定时器输出PWM，一般怎么配置比较稳？占空比更新要注意什么？",
+        "parsed_body_len": 38,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 38,
+        "path_index": 0,
+        "ref": "N:000002",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "如果用STM32定时器输出PWM，一般怎么配置比较稳？占空比更新要注意什么？",
+        "submitted_span": {
+          "begin": 0,
+          "end": 40,
+          "ref": "N:000002"
+        }
+      }
+    ],
+    "item": [
+      "Curious about technical implementation of color sensors (TCS3200), camera connections (USB/Raspberry Pi), and STM32-based servo control",
+      "Thoughts/Curiosity",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 40,
+          "ref": "N:000002"
+        }
+      ]
+    ],
+    "row_key": "4fd482ac43c51cba34837874bcef8b9c3f68408bb7ba3a9b5c4fe17c76f5a97f",
+    "submission_line": 191
+  },
+  {
+    "action_id": "REMOVE:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 65
+        },
+        "parsed_body": "上次我问“有没有便宜又好用的推荐我”，其实是想先了解入门款有哪些，不代表我就只要便宜的。这个项目我更在意稳定和寿命，贵一点也可以。",
+        "parsed_body_len": 65,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 65,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "上次我问“有没有便宜又好用的推荐我”，其实是想先了解入门款有哪些，不代表我就只要便宜的。这个项目我更在意稳定和寿命，贵一点也可以。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 67,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Prefers cost-effective technical equipment (cheap and practical)",
+      "Preferences/Shopping",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 67,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 26,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "88618e3497bebcfb85fe7267d752f71b5a8ebf06aea0cdb27b0b4e4a3ddb8334",
+    "submission_line": 192
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 65
+        },
+        "parsed_body": "上次我问“有没有便宜又好用的推荐我”，其实是想先了解入门款有哪些，不代表我就只要便宜的。这个项目我更在意稳定和寿命，贵一点也可以。",
+        "parsed_body_len": 65,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 65,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "上次我问“有没有便宜又好用的推荐我”，其实是想先了解入门款有哪些，不代表我就只要便宜的。这个项目我更在意稳定和寿命，贵一点也可以。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 67,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Prioritizes stability and longevity over lowest price; earlier request for cheap options was only for initial screening.",
+      "Preferences/Shopping",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 67,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 26,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "8c1e515ec23317b981543bdeef2ac8c8bd0559378ff2351f113885b4fb709815",
+    "submission_line": 193
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 83
+        },
+        "parsed_body": "我这块F101C8T6手上只剩一个TIM通道空着了，最好别再用软件delay去拉PWM了；你按TIM2做50Hz那套给我配一下，顺带把接线也按常见的PA0那路写清楚。",
+        "parsed_body_len": 83,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 83,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "我这块F101C8T6手上只剩一个TIM通道空着了，最好别再用软件delay去拉PWM了；你按TIM2做50Hz那套给我配一下，顺带把接线也按常见的PA0那路写清楚。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 87,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "User prefers generating servo PWM via hardware timer (e.g., TIM2) instead of software delay loops on STM32F101C8T6.",
+      "Preferences/Technical",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "uncertain_time",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 87,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "50b44203d56844eafb937c00336f74707efb627ece66b9e0fde77a4c3fbfb0bd",
+    "submission_line": 194
+  },
+  {
+    "action_id": "KEEP:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 22
+        },
+        "parsed_body": "那如果要写周报/实习日志，你建议用什么结构？",
+        "parsed_body_len": 22,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 22,
+        "path_index": 0,
+        "ref": "N:000006",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "那如果要写周报/实习日志，你建议用什么结构？",
+        "submitted_span": {
+          "begin": 0,
+          "end": 40,
+          "ref": "N:000006"
+        }
+      }
+    ],
+    "item": [
+      "Completed internship at Zhengzhou Xudie Education Consulting Co., Ltd.",
+      "Personal_Background/Education",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 40,
+          "ref": "N:000006"
+        }
+      ]
+    ],
+    "row_key": "a3cd1e8cdf08c4bafa0378378171d5969c4b926ca3084af96b8854558ef0d532",
+    "submission_line": 200
+  },
+  {
+    "action_id": "KEEP:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 22
+        },
+        "parsed_body": "那如果要写周报/实习日志，你建议用什么结构？",
+        "parsed_body_len": 22,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 22,
+        "path_index": 0,
+        "ref": "N:000006",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "那如果要写周报/实习日志，你建议用什么结构？",
+        "submitted_span": {
+          "begin": 0,
+          "end": 32,
+          "ref": "N:000006"
+        }
+      }
+    ],
+    "item": [
+      "Sustained focus on refining internship experience documentation",
+      "Thoughts/Curiosity",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 32,
+          "ref": "N:000006"
+        }
+      ]
+    ],
+    "row_key": "377d63f9961f5779beb559a35ca1bf488de233ff63c233ca4d96f7f289c72541",
+    "submission_line": 201
+  },
+  {
+    "action_id": "KEEP:2",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 33
+        },
+        "parsed_body": "如果我想突出成长，但又不想一直写“我提高了……”，有哪些替换说法？",
+        "parsed_body_len": 33,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 33,
+        "path_index": 0,
+        "ref": "N:000002",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "如果我想突出成长，但又不想一直写“我提高了……”，有哪些替换说法？",
+        "submitted_span": {
+          "begin": 0,
+          "end": 40,
+          "ref": "N:000002"
+        }
+      }
+    ],
+    "item": [
+      "Actively reflecting on professional growth during internship",
+      "Thoughts/Opinions/Positive",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 0,
+          "end": 40,
+          "ref": "N:000002"
+        }
+      ]
+    ],
+    "row_key": "367355396fc9b6ef11d4576529fafed8076f8628209331e44405ec80a9da2fb3",
+    "submission_line": 202
+  },
+  {
+    "action_id": "KEEP:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 71
+        },
+        "parsed_body": "先停一下，我刚才那段“云倾/愚人众/执行官/打架”的设定是我临时写的剧情稿，不是我一直都要你持续扮演的固定设定。以后别默认进入那个角色扮演了。",
+        "parsed_body_len": 71,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 71,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "先停一下，我刚才那段“云倾/愚人众/执行官/打架”的设定是我临时写的剧情稿，不是我一直都要你持续扮演的固定设定。以后别默认进入那个角色扮演了。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 74,
+          "ref": "N:000010"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 20
+        },
+        "parsed_body": "对，就是这个意思。之前那段只是一次性的。",
+        "parsed_body_len": 20,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 20,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "对，就是这个意思。之前那段只是一次性的。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 21,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "item": [
+      "Has a colleague named 云倾 (Yun Qing) with whom the user has a good relationship",
+      "Social_Relationships/Colleagues",
+      null
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "ambiguous",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 74,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 21,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "41ba845379c9875667712275f242de1468530c1720b437c8fa89f58633beb818",
+    "submission_line": 230
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 56
+        },
+        "parsed_body": "[动作：把双刀收回刀鞘，甩了甩手腕] 行了行了，今天先到这儿——我一会儿还得去赶晚班地铁，别把我衣服弄得全是灰。",
+        "parsed_body_len": 56,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 56,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "[动作：把双刀收回刀鞘，甩了甩手腕] 行了行了，今天先到这儿——我一会儿还得去赶晚班地铁，别把我衣服弄得全是灰。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 57,
+          "ref": "N:000008"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 71
+        },
+        "parsed_body": "先停一下，我刚才那段“云倾/愚人众/执行官/打架”的设定是我临时写的剧情稿，不是我一直都要你持续扮演的固定设定。以后别默认进入那个角色扮演了。",
+        "parsed_body_len": 71,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 71,
+        "path_index": 1,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "先停一下，我刚才那段“云倾/愚人众/执行官/打架”的设定是我临时写的剧情稿，不是我一直都要你持续扮演的固定设定。以后别默认进入那个角色扮演了。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 74,
+          "ref": "N:000010"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 20
+        },
+        "parsed_body": "对，就是这个意思。之前那段只是一次性的。",
+        "parsed_body_len": 20,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 20,
+        "path_index": 1,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "对，就是这个意思。之前那段只是一次性的。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 21,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "item": [
+      "User uses the subway for transportation (mentions catching the evening subway).",
+      "Personal_Routine/Transportation/Public_Transit",
+      "unknown"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "ambiguous",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 57,
+          "ref": "N:000008"
+        }
+      ],
+      [
+        {
+          "begin": 0,
+          "end": 74,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 21,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "71a8763ffaff522125440640a2f3673010256785b3cda3e95b7c1c905ff97b7f",
+    "submission_line": 232
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 71
+        },
+        "parsed_body": "先停一下，我刚才那段“云倾/愚人众/执行官/打架”的设定是我临时写的剧情稿，不是我一直都要你持续扮演的固定设定。以后别默认进入那个角色扮演了。",
+        "parsed_body_len": 71,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 71,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "先停一下，我刚才那段“云倾/愚人众/执行官/打架”的设定是我临时写的剧情稿，不是我一直都要你持续扮演的固定设定。以后别默认进入那个角色扮演了。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 74,
+          "ref": "N:000010"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 20
+        },
+        "parsed_body": "对，就是这个意思。之前那段只是一次性的。",
+        "parsed_body_len": 20,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 20,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "对，就是这个意思。之前那段只是一次性的。",
+        "submitted_span": {
+          "begin": 0,
+          "end": 21,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "item": [
+      "User clarifies the Yun Qing/“愚人众” role-play was a one-off temporary scenario and does not want it treated as an ongoing default.",
+      "Role_Play/Character_Engagement/Yun_Qing_Scenario",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 74,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 21,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "a48fc6f7ada96c5f8d20c16e5c9570fb161c84af3b27d47303a1b9fe7ec354a2",
+    "submission_line": 233
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 87
+        },
+        "parsed_body": "Same style as before but make output fit on one phone screen because reading on commute",
+        "parsed_body_len": 87,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 87,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Same style as before but make output fit on one phone screen because reading on commute",
+        "submitted_span": {
+          "begin": 0,
+          "end": 90,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "User often reads content on a commute and prefers phone-screen-length output.",
+      "Personal/Lifestyle",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_reason": "insufficient_context",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 90,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 95,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "293f978c768bdbee055bc4b2f0feb708dc2bba5eb4663cc754a1e9e357b73bc4",
+    "submission_line": 270
+  },
+  {
+    "action_id": "REMOVE:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 161
+        },
+        "parsed_body": "تذكرت كلامي قبل كذا عن (انا اعشق القياده الرياضيه)، بس بصراحة كنت متحمّس وقتها. في الواقع انا ما أحب القيادة الرياضية؛ ترفع توتري وأفضّل السواقة الهادية والراحة.",
+        "parsed_body_len": 161,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 161,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "تذكرت كلامي قبل كذا عن (انا اعشق القياده الرياضيه)، بس بصراحة كنت متحمّس وقتها. في الواقع انا ما أحب القيادة الرياضية؛ ترفع توتري وأفضّل السواقة الهادية والراحة.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 162,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Enjoys sports driving",
+      "Preferences/Sports",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 162,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "d7c9d847a1efc90565168ebc798430074b55338a8776a6b1c4170f37b525ee6a",
+    "submission_line": 273
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 106
+        },
+        "parsed_body": "وبالمناسبة، أنا أميل دائمًا لكل ما له علاقة بالفيزياء والرياضيات؛ حتى في وقت فراغي أرجع لمثل هذه المواضيع.",
+        "parsed_body_len": 106,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 106,
+        "path_index": 0,
+        "ref": "N:000006",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "وبالمناسبة، أنا أميل دائمًا لكل ما له علاقة بالفيزياء والرياضيات؛ حتى في وقت فراغي أرجع لمثل هذه المواضيع.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 107,
+          "ref": "N:000006"
+        }
+      }
+    ],
+    "item": [
+      "Enjoys physics and mathematics topics even in free time",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 107,
+          "ref": "N:000006"
+        }
+      ]
+    ],
+    "row_key": "612c470a58e28fab1bc8c59277c09815adcf4a38b0a42898b863c8415faf54a3",
+    "submission_line": 275
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 161
+        },
+        "parsed_body": "تذكرت كلامي قبل كذا عن (انا اعشق القياده الرياضيه)، بس بصراحة كنت متحمّس وقتها. في الواقع انا ما أحب القيادة الرياضية؛ ترفع توتري وأفضّل السواقة الهادية والراحة.",
+        "parsed_body_len": 161,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 161,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "تذكرت كلامي قبل كذا عن (انا اعشق القياده الرياضيه)، بس بصراحة كنت متحمّس وقتها. في الواقع انا ما أحب القيادة الرياضية؛ ترفع توتري وأفضّل السواقة الهادية والراحة.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 162,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Does not enjoy sports driving; prefers calm/comfortable driving",
+      "Preferences/Sports",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 162,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "990b9a6a51ffe8decd1722ff04f050e36f4383716c28229b2fcba5e1b9e93f08",
+    "submission_line": 276
+  },
+  {
+    "action_id": "KEEP:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 200
+        },
+        "parsed_body": "Even ter verduidelijking: ik ben niet per se nieuwsgierig naar die rolletjes (professor/hoogbegaafd kind/ondernemer). Ik gebruik dat gewoon als kapstok om jou in een bepaalde toon te laten antwoorden.",
+        "parsed_body_len": 200,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 200,
+        "path_index": 0,
+        "ref": "N:000006",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Even ter verduidelijking: ik ben niet per se nieuwsgierig naar die rolletjes (professor/hoogbegaafd kind/ondernemer). Ik gebruik dat gewoon als kapstok om jou in een bepaalde toon te laten antwoorden.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 201,
+          "ref": "N:000006"
+        }
+      }
+    ],
+    "item": [
+      "User is exploring multiple perspectives and problem-solving approaches, asking the assistant to role-play as different personas (professor, gifted child, entrepreneur) to understand various viewpoints on knowledge, physics, and business strategy",
+      "Thoughts/Curiosity",
+      null
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 201,
+          "ref": "N:000006"
+        },
+        {
+          "begin": 0,
+          "end": 115,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "c97ebbd2c65002fafa04d2871365feaa738e7c58cd5cd28b104cc3ec92a434b6",
+    "submission_line": 277
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 200
+        },
+        "parsed_body": "Even ter verduidelijking: ik ben niet per se nieuwsgierig naar die rolletjes (professor/hoogbegaafd kind/ondernemer). Ik gebruik dat gewoon als kapstok om jou in een bepaalde toon te laten antwoorden.",
+        "parsed_body_len": 200,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 200,
+        "path_index": 0,
+        "ref": "N:000006",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Even ter verduidelijking: ik ben niet per se nieuwsgierig naar die rolletjes (professor/hoogbegaafd kind/ondernemer). Ik gebruik dat gewoon als kapstok om jou in een bepaalde toon te laten antwoorden.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 201,
+          "ref": "N:000006"
+        }
+      }
+    ],
+    "item": [
+      "User uses persona role-play prompts (professor/child/entrepreneur) pragmatically as a framing device to steer tone and structure, not due to sustained personal curiosity about role-play frameworks.",
+      "Thoughts/Opinions/Negative",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 201,
+          "ref": "N:000006"
+        },
+        {
+          "begin": 0,
+          "end": 115,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "6059e869da0a147da33116d02815d4fc39f275bf94f601bceeaa09625bed2258",
+    "submission_line": 279
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 165
+        },
+        "parsed_body": "Che, para otro roleo: esta vez me pinta que seas el Guía pero en una noche de lluvia, y que no sea tan meloso; dejalo más sutil, tipo miradas y comentarios cortitos.",
+        "parsed_body_len": 165,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 165,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Che, para otro roleo: esta vez me pinta que seas el Guía pero en una noche de lluvia, y que no sea tan meloso; dejalo más sutil, tipo miradas y comentarios cortitos.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 167,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Prefers roleplay with subtle, less overly sweet romantic tone (more serious, understated).",
+      "interaction/roleplay/preference",
+      "unknown"
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 167,
+          "ref": "N:000008"
+        },
+        {
+          "begin": 0,
+          "end": 115,
+          "ref": "N:000011"
+        },
+        {
+          "begin": 0,
+          "end": 76,
+          "ref": "N:000013"
+        }
+      ]
+    ],
+    "row_key": "62a2b3f2ca8bb0bc566cbf021549a639e00e6dcae35ca0eac246107946655356",
+    "submission_line": 282
+  },
+  {
+    "action_id": "KEEP:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 164
+        },
+        "parsed_body": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+        "parsed_body_len": 164,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 164,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 165,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Curious about Polish legal procedures (rental lawsuits, court jurisdiction, payment order appeals)",
+      "Thoughts/Curiosity",
+      "unknown"
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 165,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 86,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "f14a4ba3250c5718e300c7de405cca0eda0010a2725b3c10c68ebc246fedf025",
+    "submission_line": 287
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 164
+        },
+        "parsed_body": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+        "parsed_body_len": 164,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 164,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 165,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "User received a postal notice (awizo) for a payment order and plans to pick it up at the post office the next day.",
+      "Personal/Logistics",
+      "short_term"
+    ],
+    "original_decision": "CONFLICT",
+    "original_reason": "explicit_contradiction",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 181,
+          "ref": "N:000008"
+        },
+        {
+          "begin": 0,
+          "end": 165,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 86,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "dd96adced290dda59c139f74c10a4c6c38f4e3db2864c1c34d9a93264c5c7f6f",
+    "submission_line": 291
+  },
+  {
+    "action_id": "ADD:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 164
+        },
+        "parsed_body": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+        "parsed_body_len": 164,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 164,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 165,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "item": [
+      "Legal questions about Polish rental lawsuits/court jurisdiction/payment order appeals were asked as a language exercise/test example, not as an actual or ongoing interest tied to the user’s real situation.",
+      "Thoughts/Curiosity",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 165,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 86,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "row_key": "494b5c8c395c78901aeec4d81a60b6cf3bb2219a95758af85c4fde0a237a0227",
+    "submission_line": 292
+  },
+  {
+    "action_id": "KEEP:1",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 201
+        },
+        "parsed_body": "Do tego wszystkiego dochodzi jeszcze, że on praktycznie nic nie pije — od wczoraj ledwo kilka łyków wody, a jak próbuję mu podać coś do jedzenia albo nawet nutridrinka, to od razu go zbiera na wymioty.",
+        "parsed_body_len": 201,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 201,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Do tego wszystkiego dochodzi jeszcze, że on praktycznie nic nie pije — od wczoraj ledwo kilka łyków wody, a jak próbuję mu podać coś do jedzenia albo nawet nutridrinka, to od razu go zbiera na wymioty.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 203,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "User repeatedly asks about prognosis and details related to stomach cancer with liver metastases, including survival time and symptoms like appetite loss",
+      "Thoughts/Curiosity",
+      null
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 203,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "4065dd91be96ae27d70a398052fb494e5e81db452d6b5fa1256116bd9e9ddb74",
+    "submission_line": 294
+  },
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 201
+        },
+        "parsed_body": "Do tego wszystkiego dochodzi jeszcze, że on praktycznie nic nie pije — od wczoraj ledwo kilka łyków wody, a jak próbuję mu podać coś do jedzenia albo nawet nutridrinka, to od razu go zbiera na wymioty.",
+        "parsed_body_len": 201,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 201,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "Do tego wszystkiego dochodzi jeszcze, że on praktycznie nic nie pije — od wczoraj ledwo kilka łyków wody, a jak próbuję mu podać coś do jedzenia albo nawet nutridrinka, to od razu go zbiera na wymioty.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 203,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "item": [
+      "Patient has had very low fluid intake since yesterday (only a few sips of water).",
+      "Health/Current_Condition",
+      "short_term"
+    ],
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 203,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "row_key": "76d065e2137cfb8981e1bc4e44cae601d104e63332a31f05ecdf5824b68a351f",
+    "submission_line": 295
+  }
+]

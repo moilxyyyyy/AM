@@ -15,9 +15,9 @@
 
 研究设计由配套总设计锁定。Cursor 负责实现、测试和复审到首个真实停止点；不可自选模型、缩减不利样本、用验证标签调参或伪造 AI 审核身份、输出及完成状态。当前 `v3_pilot42` 是不可覆盖的历史工件；本版复审使用新 run。G0、G1 均 PASS 前，禁止启动 E2F 正式训练或批次 C。
 
-## 当前 AI Review 执行状态（2026-12-22）
+## 当前 AI Review 执行状态（2026-12-23）
 
-G0 dev evidence S 使用协议 `gmem-ai-grok-gemini-chatgpt-v3`。`inner-dev-H` 与 `inner-dev-D` 已按 v2 导入，保持原协议和入账结果，不重做；它们与下表的 `fit-pilot-60-D/H` 是不同批次。其余四批按 v3 执行：
+G0 dev evidence S 使用协议 `gmem-ai-grok-gemini-chatgpt-v3`。`inner-dev-H` 与 `inner-dev-D` 已按 v2 导入，保持原协议和入账结果，不重做；它们与下表的 `fit-pilot-60-D/H` 是不同批次。`inner-dev-N` 已按 v3 正式导入。其余三批按 v3 执行：
 
 | 批次 | Grok 4.7 全量主审 | Gemini 锁定 20% 来源组双评 | ChatGPT Round 2 仲裁 |
 |---|---:|---:|---:|
@@ -27,7 +27,7 @@ G0 dev evidence S 使用协议 `gmem-ai-grok-gemini-chatgpt-v3`。`inner-dev-H` 
 | `fit-pilot-60-H` | 236 | 40 | 40 |
 | **合计** | **992** | **178** | **178** |
 
-20% 按预先哈希锁定的来源组抽样，不按行抽样。ChatGPT 对双评子集的全部行逐行仲裁。`inner-dev-N` 的 321 条 Grok 主审和 55 条 Gemini 双评最终候选已通过官方校验，但尚未生成 ChatGPT Round 2 packet，未写入 inbox，也未正式导入；旧 v2 的 N 回传不得改角色后复用。其余批次按各自 v3 manifest、receipt 和审核包状态推进。G0 仍为 HOLD。
+20% 按预先哈希锁定的来源组抽样，不按行抽样。ChatGPT 对双评子集的全部行逐行仲裁。`inner-dev-N` 已 IMPORTED，Grok/Gemini/ChatGPT 分别为 321/55/55；旧 v2 的 N 回传不得改角色后复用。`fit-pilot-60-D/N/H` 均为 PENDING。下一步按 N → H → D 推进，先只启动 `fit-pilot-60-N`。G0 仍为 HOLD，G1 仍为 HOLD。
 
 ## 当前 pilot 审计基线（`ef4ef72`）
 
@@ -286,7 +286,7 @@ D/N/H 的共同可装入条件为第 4 节真实输入的三种最坏模式都�
 | Gemini 20% 独立双评 | `gemini_web` | `secondary` | `gemini_secondary.md` | `15e2da05898b0396aec2c64eae8b9cc3e022ad4a4cb97f417283da2f5d0ffe82` |
 | ChatGPT 仲裁 | manifest 中预先锁定的 reviewer ID | `adjudicator` | `chatgpt_adjudication.md` | `cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992` |
 
-`prompt_sha256` 与 `queue_sha256` 必须从对应 manifest 原样读取。`submitted_at` 是 AI reviewer 的原始输出字段，按模型实际回传的 JSON 值原样保留；允许 ISO-8601、模型生成的占位文字、空字符串、`null` 或其他合法 JSON 值。导入器不验证时间格式/真实性，不转换、不补填、不标准化；不得因该值拒绝导入。此规则优先于旧 Prompt 中要求操作者补填真实 UTC 的文字，并适用于 Grok、Gemini、ChatGPT 及纠错回合。统一规则见 `gmem_research/review_prompts/submitted_at_raw_policy.md`（SHA256：`12e852be1d5fddd782683434b13ef0e09faa736540006ab9cb8f83b6670f617e`）。SHA 只校验内容完整性，不认证网页端模型身份。
+`prompt_sha256` 与 `queue_sha256` 必须从对应 manifest 原样读取。`submitted_at` 是 AI reviewer 的原始输出字段，按模型实际回传的 JSON 值原样保留；允许 ISO-8601、模型生成的占位文字、空字符串、`null` 或其他合法 JSON 值。导入器不验证时间格式/真实性，不转换、不补填、不标准化；不得因该值拒绝导入。此规则优先于旧 Prompt 中要求操作者补填真实 UTC 的文字，并适用于 Grok、Gemini、ChatGPT 及纠错回合。统一规则见 `gmem_research/review_prompts/submitted_at_raw_policy.md`（SHA256：`171e94515a63b8525919ff20ee504349dd39f1a234ecfeafb107d96705bffcbe`）。SHA 只校验内容完整性，不认证网页端模型身份。
 
 support_paths 外层为 OR，内层为 AND。每条路径必须独立足够，至少一条完整路径才可 YES。对旧项引用检查索引范围，对原文确认区间和角色。决策如下。
 

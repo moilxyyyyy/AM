@@ -1,0 +1,755 @@
+{
+  "batch_id": "fit-pilot-60-N",
+  "duplicate_version_auto_selected": false,
+  "duplicates_deleted": false,
+  "human_signed": false,
+  "isolated_duplicates": [
+    {
+      "duplicates_packet_line": 21,
+      "duplicates_packet_row_key": "5adb590286571749282304874453c643868f3ca4f0788fa96d25f2ef4c0f80e7",
+      "original_return_line": 31,
+      "original_return_row_key": "5adb590286571749282304874453c643868f3ca4f0788fa96d25f2ef4c0f80e7",
+      "status": "isolated_duplicate_output",
+      "used_as_formal_result": false
+    },
+    {
+      "duplicates_packet_line": 22,
+      "duplicates_packet_row_key": "a437853da5cc7509015d1aa445278b4cbaf0335cfedda2b558260981e6d413bf",
+      "original_return_line": 32,
+      "original_return_row_key": "a437853da5cc7509015d1aa445278b4cbaf0335cfedda2b558260981e6d413bf",
+      "status": "isolated_duplicate_output",
+      "used_as_formal_result": false
+    },
+    {
+      "duplicates_packet_line": 23,
+      "duplicates_packet_row_key": "63efaf303796ccdddaa85008780f06d7aa87f260ec8b35ec8bdd48ae2d1380f3",
+      "original_return_line": 33,
+      "original_return_row_key": "63efaf303796ccdddaa85008780f06d7aa87f260ec8b35ec8bdd48ae2d1380f3",
+      "status": "isolated_duplicate_output",
+      "used_as_formal_result": false
+    },
+    {
+      "duplicates_packet_line": 24,
+      "duplicates_packet_row_key": "8d9574711040a0ac4da12dd2a1370fd80b02203fa21df751cf5eb25c8f68ab1d",
+      "original_return_line": 34,
+      "original_return_row_key": "8d9574711040a0ac4da12dd2a1370fd80b02203fa21df751cf5eb25c8f68ab1d",
+      "status": "isolated_duplicate_output",
+      "used_as_formal_result": false
+    },
+    {
+      "duplicates_packet_line": 25,
+      "duplicates_packet_row_key": "34b886efec3fd1f8cb89f34cb5d4aa7f07d193b140bb9e6d92d6e3f656a19ee8",
+      "original_return_line": 35,
+      "original_return_row_key": "34b886efec3fd1f8cb89f34cb5d4aa7f07d193b140bb9e6d92d6e3f656a19ee8",
+      "status": "isolated_duplicate_output",
+      "used_as_formal_result": false
+    },
+    {
+      "duplicates_packet_line": 26,
+      "duplicates_packet_row_key": "a0d4f0f938ef05da0c48f3b615e5ebcd1bd20b0f1dfb769eaa4e8f3ffbe55b42",
+      "original_return_line": 36,
+      "original_return_row_key": "a0d4f0f938ef05da0c48f3b615e5ebcd1bd20b0f1dfb769eaa4e8f3ffbe55b42",
+      "status": "isolated_duplicate_output",
+      "used_as_formal_result": false
+    },
+    {
+      "duplicates_packet_line": 27,
+      "duplicates_packet_row_key": "bf262218a89830c61ae17ba3cd4eb6705ede33bece75398394670b4c2b48c2a2",
+      "original_return_line": 37,
+      "original_return_row_key": "bf262218a89830c61ae17ba3cd4eb6705ede33bece75398394670b4c2b48c2a2",
+      "status": "isolated_duplicate_output",
+      "used_as_formal_result": false
+    },
+    {
+      "duplicates_packet_line": 28,
+      "duplicates_packet_row_key": "679beed5d88651ab565171fa9167790a3cab16535cc3d557c4de74754436fb51",
+      "original_return_line": 38,
+      "original_return_row_key": "679beed5d88651ab565171fa9167790a3cab16535cc3d557c4de74754436fb51",
+      "status": "isolated_duplicate_output",
+      "used_as_formal_result": false
+    },
+    {
+      "duplicates_packet_line": 29,
+      "duplicates_packet_row_key": "35bdf5c0b52cc545c06134f56aa71331eb3108a8160cd8249b4e421e6e7b5c06",
+      "original_return_line": 39,
+      "original_return_row_key": "35bdf5c0b52cc545c06134f56aa71331eb3108a8160cd8249b4e421e6e7b5c06",
+      "status": "isolated_duplicate_output",
+      "used_as_formal_result": false
+    },
+    {
+      "duplicates_packet_line": 30,
+      "duplicates_packet_row_key": "b49610fe2b3468cb286ec4c74490924b790cdb31ce25a0f3eb04e469f7da2def",
+      "original_return_line": 40,
+      "original_return_row_key": "b49610fe2b3468cb286ec4c74490924b790cdb31ce25a0f3eb04e469f7da2def",
+      "status": "isolated_duplicate_output",
+      "used_as_formal_result": false
+    }
+  ],
+  "mapping_rules": [
+    "原始第 1–30 行对应 packet 第 1–30 行。",
+    "原始第 31–40 行重复 packet 第 21–30 行，标记为重复输出并隔离。",
+    "原始第 41–60 行对应 packet 第 31–50 行。",
+    "packet 第 51–60 行尚无 ChatGPT 回传。"
+  ],
+  "n_first_valid_mapped": 50,
+  "n_isolated_duplicates": 10,
+  "n_missing": 10,
+  "n_original_return_rows": 60,
+  "n_packet_rows": 60,
+  "original_return_sha256": "0b5adc7d08978413f3445adfbc69b4dc352fe42b72031583159671f81963c33b",
+  "original_return_untouched": true,
+  "packet_rows": [
+    {
+      "action_id": "KEEP:0",
+      "original_return_lines": [
+        1
+      ],
+      "original_return_row_key": "dc898dc03284451033b6466751f15e92fb691b8760b49c7d89d0fa7f67933130",
+      "packet_line": 1,
+      "packet_row_key": "dc898dc03284451033b6466751f15e92fb691b8760b49c7d89d0fa7f67933130",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:1",
+      "original_return_lines": [
+        2
+      ],
+      "original_return_row_key": "b1cf1eca87c984c8fc4a9a37ef6e0885f8dc0303404a726716e1ee9599d0e87a",
+      "packet_line": 2,
+      "packet_row_key": "b1cf1eca87c984c8fc4a9a37ef6e0885f8dc0303404a726716e1ee9599d0e87a",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:2",
+      "original_return_lines": [
+        3
+      ],
+      "original_return_row_key": "3f699b5ab87b5830f9be860ee9f15132f9866141ffcfbd94abffcb3bb6e1da8f",
+      "packet_line": 3,
+      "packet_row_key": "3f699b5ab87b5830f9be860ee9f15132f9866141ffcfbd94abffcb3bb6e1da8f",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:3",
+      "original_return_lines": [
+        4
+      ],
+      "original_return_row_key": "92f3a67feb0c4b6142f0c15ce6a55abd65458f0c8c8e7fd50d5b903fae419e1e",
+      "packet_line": 4,
+      "packet_row_key": "92f3a67feb0c4b6142f0c15ce6a55abd65458f0c8c8e7fd50d5b903fae419e1e",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "ADD:0",
+      "original_return_lines": [
+        5
+      ],
+      "original_return_row_key": "4973f99381026817d586f5ec611bc77959dde0e5b1df3d5a3cc9f81f44b44428",
+      "packet_line": 5,
+      "packet_row_key": "4973f99381026817d586f5ec611bc77959dde0e5b1df3d5a3cc9f81f44b44428",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "ADD:1",
+      "original_return_lines": [
+        6
+      ],
+      "original_return_row_key": "c31444c3beccc101da9684cd0df5ea31464bc58cb5da9494a14d29568d11633e",
+      "packet_line": 6,
+      "packet_row_key": "c31444c3beccc101da9684cd0df5ea31464bc58cb5da9494a14d29568d11633e",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:0",
+      "original_return_lines": [
+        7
+      ],
+      "original_return_row_key": "5e360061b9512fd1e8f916c82a38b02e702a204ed09943d5b4f0969cbad49e9a",
+      "packet_line": 7,
+      "packet_row_key": "5e360061b9512fd1e8f916c82a38b02e702a204ed09943d5b4f0969cbad49e9a",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "ADD:0",
+      "original_return_lines": [
+        8
+      ],
+      "original_return_row_key": "6e8951e655f25208e0c519455c6e696f563e2090948683276686dece7fd101a1",
+      "packet_line": 8,
+      "packet_row_key": "6e8951e655f25208e0c519455c6e696f563e2090948683276686dece7fd101a1",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "ADD:1",
+      "original_return_lines": [
+        9
+      ],
+      "original_return_row_key": "76b252dfd7b08174d2e877714f92cc876945917629ee630abda47f87d085131f",
+      "packet_line": 9,
+      "packet_row_key": "76b252dfd7b08174d2e877714f92cc876945917629ee630abda47f87d085131f",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:0",
+      "original_return_lines": [
+        10
+      ],
+      "original_return_row_key": "9c135e38432d5d0338afd8a1e749e68eb3de22c32df7c263378c124874f40586",
+      "packet_line": 10,
+      "packet_row_key": "9c135e38432d5d0338afd8a1e749e68eb3de22c32df7c263378c124874f40586",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:1",
+      "original_return_lines": [
+        11
+      ],
+      "original_return_row_key": "b82491e5fc0731c69a71435a3ff20a417cdb76bcf514173e49911cc8f03a62cb",
+      "packet_line": 11,
+      "packet_row_key": "b82491e5fc0731c69a71435a3ff20a417cdb76bcf514173e49911cc8f03a62cb",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:2",
+      "original_return_lines": [
+        12
+      ],
+      "original_return_row_key": "a280751841f1c9542aa3671d3829bd4760e79041ccba73c84d17ff3100239bd4",
+      "packet_line": 12,
+      "packet_row_key": "a280751841f1c9542aa3671d3829bd4760e79041ccba73c84d17ff3100239bd4",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:3",
+      "original_return_lines": [
+        13
+      ],
+      "original_return_row_key": "1ae8e7729fc45c78efa0055c835bf66705270d6afe5fd68ee2528b205a43f6d1",
+      "packet_line": 13,
+      "packet_row_key": "1ae8e7729fc45c78efa0055c835bf66705270d6afe5fd68ee2528b205a43f6d1",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "ADD:0",
+      "original_return_lines": [
+        14
+      ],
+      "original_return_row_key": "9642fb6626238a00c98bf5480a8aeb15035cdb3f65dd9cd766e11a2655c0ac4a",
+      "packet_line": 14,
+      "packet_row_key": "9642fb6626238a00c98bf5480a8aeb15035cdb3f65dd9cd766e11a2655c0ac4a",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "ADD:1",
+      "original_return_lines": [
+        15
+      ],
+      "original_return_row_key": "961033fbd2dfd9a7ec36eec0df08e89d68a9b7880afa33a851a7811372ec78f4",
+      "packet_line": 15,
+      "packet_row_key": "961033fbd2dfd9a7ec36eec0df08e89d68a9b7880afa33a851a7811372ec78f4",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:0",
+      "original_return_lines": [
+        16
+      ],
+      "original_return_row_key": "e4461f54ed1194d264328cdc1a14b90096896a36f773afa5f21bce5970b6a3d5",
+      "packet_line": 16,
+      "packet_row_key": "e4461f54ed1194d264328cdc1a14b90096896a36f773afa5f21bce5970b6a3d5",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:1",
+      "original_return_lines": [
+        17
+      ],
+      "original_return_row_key": "d92080c3e98152deba456ef7a5ab7d31778f22fdababee222fede7b7c2745bf2",
+      "packet_line": 17,
+      "packet_row_key": "d92080c3e98152deba456ef7a5ab7d31778f22fdababee222fede7b7c2745bf2",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:2",
+      "original_return_lines": [
+        18
+      ],
+      "original_return_row_key": "70cd6cd51394d9ad8795f0a59a2b8a6ea57d952ddbce6ec281b47f655faf320c",
+      "packet_line": 18,
+      "packet_row_key": "70cd6cd51394d9ad8795f0a59a2b8a6ea57d952ddbce6ec281b47f655faf320c",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "ADD:0",
+      "original_return_lines": [
+        19
+      ],
+      "original_return_row_key": "15e13d6912976d8ae5bfe6c2bd28f98e8152b55d2241209021984a37b4e59455",
+      "packet_line": 19,
+      "packet_row_key": "15e13d6912976d8ae5bfe6c2bd28f98e8152b55d2241209021984a37b4e59455",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "ADD:1",
+      "original_return_lines": [
+        20
+      ],
+      "original_return_row_key": "043f7096ef297ea3e8b1e7a6c6d731bb52920ea104dc4635dd559f9a8da7c5cf",
+      "packet_line": 20,
+      "packet_row_key": "043f7096ef297ea3e8b1e7a6c6d731bb52920ea104dc4635dd559f9a8da7c5cf",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:0",
+      "original_return_lines": [
+        21
+      ],
+      "original_return_row_key": "5adb590286571749282304874453c643868f3ca4f0788fa96d25f2ef4c0f80e7",
+      "packet_line": 21,
+      "packet_row_key": "5adb590286571749282304874453c643868f3ca4f0788fa96d25f2ef4c0f80e7",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "original_return_lines": [
+        22
+      ],
+      "original_return_row_key": "a437853da5cc7509015d1aa445278b4cbaf0335cfedda2b558260981e6d413bf",
+      "packet_line": 22,
+      "packet_row_key": "a437853da5cc7509015d1aa445278b4cbaf0335cfedda2b558260981e6d413bf",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "ADD:0",
+      "original_return_lines": [
+        23
+      ],
+      "original_return_row_key": "63efaf303796ccdddaa85008780f06d7aa87f260ec8b35ec8bdd48ae2d1380f3",
+      "packet_line": 23,
+      "packet_row_key": "63efaf303796ccdddaa85008780f06d7aa87f260ec8b35ec8bdd48ae2d1380f3",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "ADD:1",
+      "original_return_lines": [
+        24
+      ],
+      "original_return_row_key": "8d9574711040a0ac4da12dd2a1370fd80b02203fa21df751cf5eb25c8f68ab1d",
+      "packet_line": 24,
+      "packet_row_key": "8d9574711040a0ac4da12dd2a1370fd80b02203fa21df751cf5eb25c8f68ab1d",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:0",
+      "original_return_lines": [
+        25
+      ],
+      "original_return_row_key": "34b886efec3fd1f8cb89f34cb5d4aa7f07d193b140bb9e6d92d6e3f656a19ee8",
+      "packet_line": 25,
+      "packet_row_key": "34b886efec3fd1f8cb89f34cb5d4aa7f07d193b140bb9e6d92d6e3f656a19ee8",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:0",
+      "original_return_lines": [
+        26
+      ],
+      "original_return_row_key": "a0d4f0f938ef05da0c48f3b615e5ebcd1bd20b0f1dfb769eaa4e8f3ffbe55b42",
+      "packet_line": 26,
+      "packet_row_key": "a0d4f0f938ef05da0c48f3b615e5ebcd1bd20b0f1dfb769eaa4e8f3ffbe55b42",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:1",
+      "original_return_lines": [
+        27
+      ],
+      "original_return_row_key": "bf262218a89830c61ae17ba3cd4eb6705ede33bece75398394670b4c2b48c2a2",
+      "packet_line": 27,
+      "packet_row_key": "bf262218a89830c61ae17ba3cd4eb6705ede33bece75398394670b4c2b48c2a2",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:2",
+      "original_return_lines": [
+        28
+      ],
+      "original_return_row_key": "679beed5d88651ab565171fa9167790a3cab16535cc3d557c4de74754436fb51",
+      "packet_line": 28,
+      "packet_row_key": "679beed5d88651ab565171fa9167790a3cab16535cc3d557c4de74754436fb51",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:3",
+      "original_return_lines": [
+        29
+      ],
+      "original_return_row_key": "35bdf5c0b52cc545c06134f56aa71331eb3108a8160cd8249b4e421e6e7b5c06",
+      "packet_line": 29,
+      "packet_row_key": "35bdf5c0b52cc545c06134f56aa71331eb3108a8160cd8249b4e421e6e7b5c06",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "KEEP:4",
+      "original_return_lines": [
+        30
+      ],
+      "original_return_row_key": "b49610fe2b3468cb286ec4c74490924b790cdb31ce25a0f3eb04e469f7da2def",
+      "packet_line": 30,
+      "packet_row_key": "b49610fe2b3468cb286ec4c74490924b790cdb31ce25a0f3eb04e469f7da2def",
+      "row_key_match": true,
+      "status": "first_valid_mapped"
+    },
+    {
+      "action_id": "ADD:0",
+      "note": "原始第 31–40 行是 packet 第 21–30 行的重复输出，已隔离，不作为本 packet 行的正式结果。",
+      "original_return_lines": [
+        41
+      ],
+      "original_return_row_key": "e84a0b3a06c6d2c944b3c02e511ae287a80773c42e75d71c03941a309c75e22b",
+      "packet_line": 31,
+      "packet_row_key": "e84a0b3a06c6d2c944b3c02e511ae287a80773c42e75d71c03941a309c75e22b",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "ADD:1",
+      "note": "原始第 31–40 行是 packet 第 21–30 行的重复输出，已隔离，不作为本 packet 行的正式结果。",
+      "original_return_lines": [
+        42
+      ],
+      "original_return_row_key": "8926a16459545120cfb01143592b528e0e97d01ede2ee16ef6d11ad169eefbfe",
+      "packet_line": 32,
+      "packet_row_key": "8926a16459545120cfb01143592b528e0e97d01ede2ee16ef6d11ad169eefbfe",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "KEEP:0",
+      "note": "原始第 31–40 行是 packet 第 21–30 行的重复输出，已隔离，不作为本 packet 行的正式结果。",
+      "original_return_lines": [
+        43
+      ],
+      "original_return_row_key": "c798f80dc3c1353fee45f5e742b9806f6959ea3998f146ab4d014f9666721482",
+      "packet_line": 33,
+      "packet_row_key": "c798f80dc3c1353fee45f5e742b9806f6959ea3998f146ab4d014f9666721482",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "KEEP:1",
+      "note": "原始第 31–40 行是 packet 第 21–30 行的重复输出，已隔离，不作为本 packet 行的正式结果。",
+      "original_return_lines": [
+        44
+      ],
+      "original_return_row_key": "99e477a4754b9204ab2d651b081a4204668f0301352cd8ea3b79d9d07c339fec",
+      "packet_line": 34,
+      "packet_row_key": "99e477a4754b9204ab2d651b081a4204668f0301352cd8ea3b79d9d07c339fec",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "ADD:0",
+      "note": "原始第 31–40 行是 packet 第 21–30 行的重复输出，已隔离，不作为本 packet 行的正式结果。",
+      "original_return_lines": [
+        45
+      ],
+      "original_return_row_key": "813892219b4f494ef9c0c625cea8289403ef86258ead824e89d1a2bd7eb5e0b9",
+      "packet_line": 35,
+      "packet_row_key": "813892219b4f494ef9c0c625cea8289403ef86258ead824e89d1a2bd7eb5e0b9",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "ADD:1",
+      "note": "原始第 31–40 行是 packet 第 21–30 行的重复输出，已隔离，不作为本 packet 行的正式结果。",
+      "original_return_lines": [
+        46
+      ],
+      "original_return_row_key": "07aef0407f9c47bbccb82e8fb07aaaf6c06e209c8cff9e693adbb1a05c3c28f4",
+      "packet_line": 36,
+      "packet_row_key": "07aef0407f9c47bbccb82e8fb07aaaf6c06e209c8cff9e693adbb1a05c3c28f4",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "note": "原始第 31–40 行是 packet 第 21–30 行的重复输出，已隔离，不作为本 packet 行的正式结果。",
+      "original_return_lines": [
+        47
+      ],
+      "original_return_row_key": "7165f9b63f94732823ae8a1efd4a809a544526123702536d601cae23cb4d7a31",
+      "packet_line": 37,
+      "packet_row_key": "7165f9b63f94732823ae8a1efd4a809a544526123702536d601cae23cb4d7a31",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "KEEP:1",
+      "note": "原始第 31–40 行是 packet 第 21–30 行的重复输出，已隔离，不作为本 packet 行的正式结果。",
+      "original_return_lines": [
+        48
+      ],
+      "original_return_row_key": "56b0abe131cf32bfb3b7a434f526840af48a5417987b037d91eb6993b4dfa500",
+      "packet_line": 38,
+      "packet_row_key": "56b0abe131cf32bfb3b7a434f526840af48a5417987b037d91eb6993b4dfa500",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "KEEP:2",
+      "note": "原始第 31–40 行是 packet 第 21–30 行的重复输出，已隔离，不作为本 packet 行的正式结果。",
+      "original_return_lines": [
+        49
+      ],
+      "original_return_row_key": "71944be1ac122dfc76a5d475f260cb0fa7d1beb6cb26ba0d5688940f85bfc725",
+      "packet_line": 39,
+      "packet_row_key": "71944be1ac122dfc76a5d475f260cb0fa7d1beb6cb26ba0d5688940f85bfc725",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "KEEP:3",
+      "note": "原始第 31–40 行是 packet 第 21–30 行的重复输出，已隔离，不作为本 packet 行的正式结果。",
+      "original_return_lines": [
+        50
+      ],
+      "original_return_row_key": "e2850303643310794ebd3eaeb5ce58ecd7d52a46baab4d1ac005fe4ef9dd88d6",
+      "packet_line": 40,
+      "packet_row_key": "e2850303643310794ebd3eaeb5ce58ecd7d52a46baab4d1ac005fe4ef9dd88d6",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "KEEP:4",
+      "original_return_lines": [
+        51
+      ],
+      "original_return_row_key": "4c62bdcf9d2ec6bd9fd1904da9ad048a13bc8a645501e7baac6ea727e087fca9",
+      "packet_line": 41,
+      "packet_row_key": "4c62bdcf9d2ec6bd9fd1904da9ad048a13bc8a645501e7baac6ea727e087fca9",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "KEEP:5",
+      "original_return_lines": [
+        52
+      ],
+      "original_return_row_key": "65b95abf73583795d6414305a3760b031e49480677d7073d3b788d2d9be38373",
+      "packet_line": 42,
+      "packet_row_key": "65b95abf73583795d6414305a3760b031e49480677d7073d3b788d2d9be38373",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "ADD:0",
+      "original_return_lines": [
+        53
+      ],
+      "original_return_row_key": "570b2b70e29a831d4cb7dba104ed052e7fc07d79564a703facbd862b70fd8b12",
+      "packet_line": 43,
+      "packet_row_key": "570b2b70e29a831d4cb7dba104ed052e7fc07d79564a703facbd862b70fd8b12",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "ADD:1",
+      "original_return_lines": [
+        54
+      ],
+      "original_return_row_key": "b65aa6d82f7d5a74b36a9f64d815dff6bdb56f26018936e43dd3b03b85b60d4c",
+      "packet_line": 44,
+      "packet_row_key": "b65aa6d82f7d5a74b36a9f64d815dff6bdb56f26018936e43dd3b03b85b60d4c",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "original_return_lines": [
+        55
+      ],
+      "original_return_row_key": "f8ea8b722b2addad16c6fb7fe91e466419eab6fe48a80ad03e6faf2dff5ce58e",
+      "packet_line": 45,
+      "packet_row_key": "f8ea8b722b2addad16c6fb7fe91e466419eab6fe48a80ad03e6faf2dff5ce58e",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "KEEP:1",
+      "original_return_lines": [
+        56
+      ],
+      "original_return_row_key": "8329b89f32f6f1224b57340e26e409bc9994281a062ac101da20733043e9f995",
+      "packet_line": 46,
+      "packet_row_key": "8329b89f32f6f1224b57340e26e409bc9994281a062ac101da20733043e9f995",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "KEEP:2",
+      "original_return_lines": [
+        57
+      ],
+      "original_return_row_key": "3a77979fabb5c5b3602eacc48eefcbfee08b5d25b0578a9aa5b2b0a91bae3556",
+      "packet_line": 47,
+      "packet_row_key": "3a77979fabb5c5b3602eacc48eefcbfee08b5d25b0578a9aa5b2b0a91bae3556",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "ADD:0",
+      "original_return_lines": [
+        58
+      ],
+      "original_return_row_key": "8c88874a37414e0651cd3049f052905e377e4184537e477246dc4a16088b152b",
+      "packet_line": 48,
+      "packet_row_key": "8c88874a37414e0651cd3049f052905e377e4184537e477246dc4a16088b152b",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "ADD:1",
+      "original_return_lines": [
+        59
+      ],
+      "original_return_row_key": "e2e461d7c713d958656220a4409d30d9b3d5b49d88a2b05a68a525796da09460",
+      "packet_line": 49,
+      "packet_row_key": "e2e461d7c713d958656220a4409d30d9b3d5b49d88a2b05a68a525796da09460",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "original_return_lines": [
+        60
+      ],
+      "original_return_row_key": "651abc35dbf134e3490df0b0517ff209dd4725a3dedfd72bfa671288c0e63a00",
+      "packet_line": 50,
+      "packet_row_key": "651abc35dbf134e3490df0b0517ff209dd4725a3dedfd72bfa671288c0e63a00",
+      "row_key_match": true,
+      "status": "first_valid_mapped_after_duplicate_shift"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "original_return_lines": [],
+      "original_return_row_key": null,
+      "packet_line": 51,
+      "packet_row_key": "5037087f64da0200e1f05253b2ac6677b7f3cd4e0e077e482388fd059387079a",
+      "row_key_match": false,
+      "status": "missing_chatgpt_return"
+    },
+    {
+      "action_id": "ADD:0",
+      "original_return_lines": [],
+      "original_return_row_key": null,
+      "packet_line": 52,
+      "packet_row_key": "daef573f9199a8e96a7373bb9903d3ba43e5b51bdf03ca53f1a812c773e1e47a",
+      "row_key_match": false,
+      "status": "missing_chatgpt_return"
+    },
+    {
+      "action_id": "ADD:1",
+      "original_return_lines": [],
+      "original_return_row_key": null,
+      "packet_line": 53,
+      "packet_row_key": "0c422f50eef9233ffbbbf69d785afdf2b3e6bc62c52072b82c49290432d87304",
+      "row_key_match": false,
+      "status": "missing_chatgpt_return"
+    },
+    {
+      "action_id": "ADD:2",
+      "original_return_lines": [],
+      "original_return_row_key": null,
+      "packet_line": 54,
+      "packet_row_key": "cc58d4ae8abd1410ac47825ac6ea5386943a8c1f10b4b9a6865a23ecd0639875",
+      "row_key_match": false,
+      "status": "missing_chatgpt_return"
+    },
+    {
+      "action_id": "KEEP:0",
+      "original_return_lines": [],
+      "original_return_row_key": null,
+      "packet_line": 55,
+      "packet_row_key": "f14a4ba3250c5718e300c7de405cca0eda0010a2725b3c10c68ebc246fedf025",
+      "row_key_match": false,
+      "status": "missing_chatgpt_return"
+    },
+    {
+      "action_id": "KEEP:1",
+      "original_return_lines": [],
+      "original_return_row_key": null,
+      "packet_line": 56,
+      "packet_row_key": "e5dadff8654c4f2762acb1b2f5293d90eb3e11f2d702a3d79f735d80af03da3e",
+      "row_key_match": false,
+      "status": "missing_chatgpt_return"
+    },
+    {
+      "action_id": "KEEP:2",
+      "original_return_lines": [],
+      "original_return_row_key": null,
+      "packet_line": 57,
+      "packet_row_key": "caa70475c55b364df6cac71b4af3ba0947739af8d7e7cb8458be7be0fbcb3b8e",
+      "row_key_match": false,
+      "status": "missing_chatgpt_return"
+    },
+    {
+      "action_id": "KEEP:3",
+      "original_return_lines": [],
+      "original_return_row_key": null,
+      "packet_line": 58,
+      "packet_row_key": "a736ec64842752e18af2966a4d17402dbf131dbc4c68a74f4d7a05261f58196a",
+      "row_key_match": false,
+      "status": "missing_chatgpt_return"
+    },
+    {
+      "action_id": "ADD:0",
+      "original_return_lines": [],
+      "original_return_row_key": null,
+      "packet_line": 59,
+      "packet_row_key": "dd96adced290dda59c139f74c10a4c6c38f4e3db2864c1c34d9a93264c5c7f6f",
+      "row_key_match": false,
+      "status": "missing_chatgpt_return"
+    },
+    {
+      "action_id": "ADD:1",
+      "original_return_lines": [],
+      "original_return_row_key": null,
+      "packet_line": 60,
+      "packet_row_key": "494b5c8c395c78901aeec4d81a60b6cf3bb2219a95758af85c4fde0a237a0227",
+      "row_key_match": false,
+      "status": "missing_chatgpt_return"
+    }
+  ],
+  "packet_sha256": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+  "signed_by_agent": false
+}
