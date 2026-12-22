@@ -1,0 +1,1876 @@
+{
+  "human_signed": false,
+  "n_correction_rows": 27,
+  "n_illegal_atoms": 26,
+  "n_original_rows": 55,
+  "n_originally_legal_atoms_changed_in_return": 1,
+  "n_originally_legal_atoms_on_correction_rows": 8,
+  "restored_legal_atoms": [
+    {
+      "body_len": 186,
+      "changed": true,
+      "original": {
+        "begin": 14,
+        "end": 104,
+        "ref": "N:000012"
+      },
+      "original_line": 12,
+      "original_quote": "ше не хочу эти длинные вступления про «конец зимы, ослаблен иммунитет и пик вирусов». Сейч",
+      "originally_illegal": false,
+      "originally_legal": true,
+      "path_index": 0,
+      "ref": "N:000012",
+      "return": {
+        "begin": 8,
+        "end": 99,
+        "ref": "N:000012"
+      },
+      "return_legal": true,
+      "return_quote": "я больше не хочу эти длинные вступления про «конец зимы, ослаблен иммунитет и пик вирусов».",
+      "role": "user",
+      "row_key": "05c971c8fc0f55a334894d813184a212055e25ebefaaa0a5cce9f3e71d88ba4d",
+      "span_index": 0
+    }
+  ],
+  "rows": [
+    {
+      "action_id": "ADD:0",
+      "atoms": [
+        {
+          "body_len": 284,
+          "changed": true,
+          "original": {
+            "begin": 166,
+            "end": 290,
+            "ref": "N:000010"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000010",
+          "return": {
+            "begin": 160,
+            "end": 284,
+            "ref": "N:000010"
+          },
+          "return_legal": true,
+          "return_quote": "I’m not attached to that mechanic; if anything I’d rather the travel rules feel more like real constraints than a coin shop.",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 166,
+                "end": 290,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 160,
+                "end": 284,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Not specifically attached to the 'earn coins to unlock travel modes' mechanic; open to other travel-constraint approaches.",
+        "Preferences/Entertainment",
+        "unknown"
+      ],
+      "original_line": 3,
+      "row_key": "49c1aa9fd356d30cb31276ecd3a6a6d64ee73cad89f2228ed45910ec7468d801",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 154,
+          "changed": true,
+          "original": {
+            "begin": 6,
+            "end": 160,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 0,
+            "end": 154,
+            "ref": "N:000008"
+          },
+          "return_legal": true,
+          "return_quote": "If we keep it vanilla, I'd rather not rely on Elytra at all—when my friends and I test-run stuff, whoever gets wings first just snowballs the whole chase.",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 160,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 154,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Prefers not to use Elytra in the vanilla Minecraft Jet Lag adaptation due to balance concerns in playtests",
+        "Preferences/Gaming",
+        "long_term"
+      ],
+      "original_line": 4,
+      "row_key": "7e37614a94b4a3203d803ae39fd646cb0fcecc8d8242f77c3fd396e0f6ae3f4c",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "REMOVE:0",
+      "atoms": [
+        {
+          "body_len": null,
+          "changed": false,
+          "original": {
+            "ref": "O:000000"
+          },
+          "original_quote": "[\"Prefers family-friendly travel with budget constraints: free/low-cost parks/attractions, economical lodging (min 4-star rating), minimal walking due to young children (3yo & 1.2yo)\",\"Preferences/Travel_Mode\",\"long_term\"]",
+          "originally_illegal": false,
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000000",
+          "return": {
+            "ref": "O:000000"
+          },
+          "return_legal": true,
+          "return_quote": "[\"Prefers family-friendly travel with budget constraints: free/low-cost parks/attractions, economical lodging (min 4-star rating), minimal walking due to young children (3yo & 1.2yo)\",\"Preferences/Travel_Mode\",\"long_term\"]",
+          "role": null,
+          "span_index": 0
+        },
+        {
+          "body_len": 217,
+          "changed": true,
+          "original": {
+            "begin": 31,
+            "end": 223,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 25,
+            "end": 217,
+            "ref": "N:000008"
+          },
+          "return_legal": true,
+          "return_quote": "no vamos con niñas ni buscamos cosas gratis necesariamente. Al final somos 4 adultos y queremos un viaje más cómodo, incluso pagando entradas si vale la pena. Y no me importa caminar bastante.",
+          "role": "user",
+          "span_index": 1
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 31,
+                "end": 223,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 25,
+                "end": 217,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Prefers family-friendly travel with budget constraints: free/low-cost parks/attractions, economical lodging (min 4-star rating), minimal walking due to young children (3yo & 1.2yo)",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "original_line": 5,
+      "row_key": "a827065014de494e3e84a6e71ce983a386fffe5c4365c820d33730ddf093d6c1",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 217,
+          "changed": true,
+          "original": {
+            "begin": 31,
+            "end": 223,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 25,
+            "end": 217,
+            "ref": "N:000008"
+          },
+          "return_legal": true,
+          "return_quote": "no vamos con niñas ni buscamos cosas gratis necesariamente. Al final somos 4 adultos y queremos un viaje más cómodo, incluso pagando entradas si vale la pena. Y no me importa caminar bastante.",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 31,
+                "end": 223,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 25,
+                "end": 217,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Prefers a comfortable trip for 4 adults; willing to pay for worthwhile attractions and is fine with substantial walking (no longer prioritizing free/low-cost or minimal walking for young children).",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "original_line": 9,
+      "row_key": "974165a7ba7280bf5754a2c639c4082fc3014ee3595f62bb8866f281f4984772",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:0",
+      "atoms": [
+        {
+          "body_len": 186,
+          "changed": true,
+          "original": {
+            "begin": 14,
+            "end": 104,
+            "ref": "N:000012"
+          },
+          "original_quote": "ше не хочу эти длинные вступления про «конец зимы, ослаблен иммунитет и пик вирусов». Сейч",
+          "originally_illegal": false,
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000012",
+          "return": {
+            "begin": 8,
+            "end": 99,
+            "ref": "N:000012"
+          },
+          "return_legal": true,
+          "return_quote": "я больше не хочу эти длинные вступления про «конец зимы, ослаблен иммунитет и пик вирусов».",
+          "role": "user",
+          "span_index": 0
+        },
+        {
+          "body_len": 120,
+          "changed": true,
+          "original": {
+            "begin": 22,
+            "end": 126,
+            "ref": "N:000014"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000014",
+          "return": {
+            "begin": 16,
+            "end": 120,
+            "ref": "N:000014"
+          },
+          "return_legal": true,
+          "return_quote": "никаких упоминаний про иммунитет и вирусы, и без длинных вступлений — максимум 2–3 предложения в начале.",
+          "role": "user",
+          "span_index": 1
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 14,
+                "end": 104,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 22,
+                "end": 126,
+                "ref": "N:000014"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 8,
+                "end": 99,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 16,
+                "end": 120,
+                "ref": "N:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Prefers concise promotional texts without seasonal health framing (no mentions of weakened immunity/peak viral infections); introductions should be brief (2–3 sentences).",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "original_line": 12,
+      "row_key": "05c971c8fc0f55a334894d813184a212055e25ebefaaa0a5cce9f3e71d88ba4d",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 182,
+          "changed": true,
+          "original": {
+            "begin": 27,
+            "end": 188,
+            "ref": "N:000010"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000010",
+          "return": {
+            "begin": 21,
+            "end": 182,
+            "ref": "N:000010"
+          },
+          "return_legal": true,
+          "return_quote": "чтобы звучало не «сухо по пунктам»: нужно чуть больше «премиум-ритуал» и мягкий акцент на том, что средство спокойно подойдет даже тем, у кого кожа капризничает.",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 27,
+                "end": 188,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 21,
+                "end": 182,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Prefers promotional copy in a 'premium ritual' tone rather than dry bullet-point style, with a gentle emphasis that products are suitable for sensitive/temperamental skin.",
+        "Preferences/Writing_Preferences",
+        "long_term"
+      ],
+      "original_line": 13,
+      "row_key": "59b9c904a7b51819bbb46018e70575e173e56e3203ff5b69cee8b0b2be946c5a",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "KEEP:2",
+      "atoms": [
+        {
+          "body_len": null,
+          "changed": false,
+          "original": {
+            "ref": "O:000002"
+          },
+          "original_quote": "[\"Develops experimental music notation systems\",\"Preferences/Entertainment\",\"long_term\"]",
+          "originally_illegal": false,
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000002",
+          "return": {
+            "ref": "O:000002"
+          },
+          "return_legal": true,
+          "return_quote": "[\"Develops experimental music notation systems\",\"Preferences/Entertainment\",\"long_term\"]",
+          "role": null,
+          "span_index": 0
+        },
+        {
+          "body_len": 59,
+          "changed": true,
+          "original": {
+            "begin": 21,
+            "end": 65,
+            "ref": "N:000012"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000012",
+          "return": {
+            "begin": 15,
+            "end": 59,
+            "ref": "N:000012"
+          },
+          "return_legal": true,
+          "return_quote": "No experimental notation system in progress.",
+          "role": "user",
+          "span_index": 1
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 21,
+                "end": 65,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 15,
+                "end": 59,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Develops experimental music notation systems",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "original_line": 16,
+      "row_key": "db3d4f39d615ee85b46ab8c942869be8bab0ecde313ad125379a4487ced64f8f",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:0",
+      "atoms": [
+        {
+          "body_len": 132,
+          "changed": true,
+          "original": {
+            "begin": 48,
+            "end": 138,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 42,
+            "end": 132,
+            "ref": "N:000008"
+          },
+          "return_legal": true,
+          "return_quote": "I’ve been jotting down little range badges too—kind of like a character sheet for singers.",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 48,
+                "end": 138,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 42,
+                "end": 132,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Enjoys worldbuilding-like systems for music, adding “range badges” as character-sheet-style descriptors for singers",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "original_line": 17,
+      "row_key": "b7a87d142e422d13203875d7c8e5618ad40c6573bdc06620219392343906151d",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 168,
+          "changed": true,
+          "original": {
+            "begin": 48,
+            "end": 174,
+            "ref": "N:000010"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000010",
+          "return": {
+            "begin": 42,
+            "end": 168,
+            "ref": "N:000010"
+          },
+          "return_legal": true,
+          "return_quote": "I'm not actually developing one. I just meant I was joking around and adding fake note names to match the made-up voice types.",
+          "role": "user",
+          "span_index": 0
+        },
+        {
+          "body_len": 59,
+          "changed": true,
+          "original": {
+            "begin": 21,
+            "end": 65,
+            "ref": "N:000012"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000012",
+          "return": {
+            "begin": 15,
+            "end": 59,
+            "ref": "N:000012"
+          },
+          "return_legal": true,
+          "return_quote": "No experimental notation system in progress.",
+          "role": "user",
+          "span_index": 1
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 48,
+                "end": 174,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 21,
+                "end": 65,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 42,
+                "end": 168,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 15,
+                "end": 59,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Not developing an experimental music notation system; the “new note system” comment was a joke tied to the fictional voice types",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "original_line": 18,
+      "row_key": "5f714d62898dfaff1ff7c47c61b648ffa5df61a8df4da8a4dda4c1fd293aa749",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:0",
+      "atoms": [
+        {
+          "body_len": 171,
+          "changed": true,
+          "original": {
+            "begin": 87,
+            "end": 177,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 81,
+            "end": 171,
+            "ref": "N:000008"
+          },
+          "return_legal": true,
+          "return_quote": "please tighten it up for a voiceover—I'm dropping it into my script right before I record.",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 87,
+                "end": 177,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 81,
+                "end": 171,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "User is preparing/recording a voiceover and is inserting rewritten lines into a script.",
+        "Projects/Work",
+        "recent"
+      ],
+      "original_line": 20,
+      "row_key": "4568bbe213d4faeb035536762b8e903795d6f8a81de383cecb2e5b777d532491",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 116,
+          "changed": true,
+          "original": {
+            "begin": 6,
+            "end": 122,
+            "ref": "N:000010"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000010",
+          "return": {
+            "begin": 0,
+            "end": 116,
+            "ref": "N:000010"
+          },
+          "return_legal": true,
+          "return_quote": "I don’t need you to rephrase anything this time. Stop rewriting my text—just extract the key points as bullet notes.",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 122,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 116,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "User does not want text rephrasing; they want key-point extraction in bullet notes without changing phrasing.",
+        "Thoughts/Curiosity",
+        "recent"
+      ],
+      "original_line": 21,
+      "row_key": "f505f24c27dbf9e85123efdb58538d62b8acaa5b95650a88a394d5086ff6d4da",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "REMOVE:0",
+      "atoms": [
+        {
+          "body_len": null,
+          "changed": false,
+          "original": {
+            "ref": "O:000000"
+          },
+          "original_quote": "[\"Prefers Windows11旗舰版 serial number recitation from grandparent role-play for sleep comfort\",\"interaction/role_play/preference\",\"long_term\"]",
+          "originally_illegal": false,
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000000",
+          "return": {
+            "ref": "O:000000"
+          },
+          "return_legal": true,
+          "return_quote": "[\"Prefers Windows11旗舰版 serial number recitation from grandparent role-play for sleep comfort\",\"interaction/role_play/preference\",\"long_term\"]",
+          "role": null,
+          "span_index": 0
+        },
+        {
+          "body_len": 65,
+          "changed": true,
+          "original": {
+            "begin": 38,
+            "end": 71,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 32,
+            "end": 65,
+            "ref": "N:000008"
+          },
+          "return_legal": true,
+          "return_quote": "我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+          "role": "user",
+          "span_index": 1
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 38,
+                "end": 71,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 32,
+                "end": 65,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Prefers Windows11旗舰版 serial number recitation from grandparent role-play for sleep comfort",
+        "interaction/role_play/preference",
+        "long_term"
+      ],
+      "original_line": 22,
+      "row_key": "ff1f4d170347a6bbc2543315e84f78de997fe1fd8181bad33fede484129ab617",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "REMOVE:1",
+      "atoms": [
+        {
+          "body_len": null,
+          "changed": false,
+          "original": {
+            "ref": "O:000001"
+          },
+          "original_quote": "[\"Repeatedly references and shows interest in Windows 11 Flagship Edition serial numbers.\",\"Thoughts/Curiosity\",null]",
+          "originally_illegal": false,
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000001",
+          "return": {
+            "ref": "O:000001"
+          },
+          "return_legal": true,
+          "return_quote": "[\"Repeatedly references and shows interest in Windows 11 Flagship Edition serial numbers.\",\"Thoughts/Curiosity\",null]",
+          "role": null,
+          "span_index": 0
+        },
+        {
+          "body_len": 65,
+          "changed": true,
+          "original": {
+            "begin": 38,
+            "end": 71,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 32,
+            "end": 65,
+            "ref": "N:000008"
+          },
+          "return_legal": true,
+          "return_quote": "我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+          "role": "user",
+          "span_index": 1
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 38,
+                "end": 71,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 32,
+                "end": 65,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Repeatedly references and shows interest in Windows 11 Flagship Edition serial numbers.",
+        "Thoughts/Curiosity",
+        null
+      ],
+      "original_line": 23,
+      "row_key": "409b66514d56736545deea13812977fb2c880f35d3fee21c2ec5e8c587d26e15",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:0",
+      "atoms": [
+        {
+          "body_len": 65,
+          "changed": true,
+          "original": {
+            "begin": 6,
+            "end": 71,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 0,
+            "end": 65,
+            "ref": "N:000008"
+          },
+          "return_legal": true,
+          "return_quote": "别再按“奶奶/爷爷念Windows11旗舰版序列号”那套哄我了，我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 6,
+                "end": 71,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 0,
+                "end": 65,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Does not actually prefer Windows11旗舰版 serial number recitation from grandparent role-play for sleep; earlier requests were just joking role-play.",
+        "interaction/role_play/preference",
+        "long_term"
+      ],
+      "original_line": 24,
+      "row_key": "704875134dd423dae3a4efc693636430805fd16469a394cea9ad675924f5d009",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 67,
+          "changed": true,
+          "original": {
+            "begin": 47,
+            "end": 73,
+            "ref": "N:000006"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000006",
+          "return": {
+            "begin": 41,
+            "end": 67,
+            "ref": "N:000006"
+          },
+          "return_legal": true,
+          "return_quote": "别用普通话，像以前那样用粤语哄两句，我听着更容易困。",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 47,
+                "end": 73,
+                "ref": "N:000006"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 41,
+                "end": 67,
+                "ref": "N:000006"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "User prefers being soothed in Cantonese (粤语) rather than Mandarin at bedtime",
+        "preference/language/dialect",
+        "long_term"
+      ],
+      "original_line": 25,
+      "row_key": "25f153ff13f610fddf896c38abaa52f50e4e5bd8ae0c1c9545a8488454496a01",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "REMOVE:0",
+      "atoms": [
+        {
+          "body_len": null,
+          "changed": false,
+          "original": {
+            "ref": "O:000000"
+          },
+          "original_quote": "[\"Prefers using PyTorch and Hugging Face Transformers for model development\",\"Preferences/Technical_Tools\",\"long_term\"]",
+          "originally_illegal": false,
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000000",
+          "return": {
+            "ref": "O:000000"
+          },
+          "return_legal": true,
+          "return_quote": "[\"Prefers using PyTorch and Hugging Face Transformers for model development\",\"Preferences/Technical_Tools\",\"long_term\"]",
+          "role": null,
+          "span_index": 0
+        },
+        {
+          "body_len": 139,
+          "changed": true,
+          "original": {
+            "begin": 6,
+            "end": 145,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 0,
+            "end": 139,
+            "ref": "N:000008"
+          },
+          "return_legal": true,
+          "return_quote": "Thật ra tôi không dùng PyTorch nữa. Tôi chuyển sang TensorFlow/Keras rồi, nên các bước theo hướng Transformers + PyTorch không hợp với tôi.",
+          "role": "user",
+          "span_index": 1
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 6,
+                "end": 145,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 139,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Prefers using PyTorch and Hugging Face Transformers for model development",
+        "Preferences/Technical_Tools",
+        "long_term"
+      ],
+      "original_line": 26,
+      "row_key": "1f31a8e327e20748f8ee18344b3526488658e04fc82c3ed5fd55a3df767848d7",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:0",
+      "atoms": [
+        {
+          "body_len": 175,
+          "changed": true,
+          "original": {
+            "begin": 46,
+            "end": 181,
+            "ref": "N:000006"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000006",
+          "return": {
+            "begin": 40,
+            "end": 175,
+            "ref": "N:000006"
+          },
+          "return_legal": true,
+          "return_quote": "I’m not doing role-play anymore. I’m asking about real-world legislative procedure and real election timelines, not continuing a story.",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 46,
+                "end": 181,
+                "ref": "N:000006"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 40,
+                "end": 175,
+                "ref": "N:000006"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "User does not want role-play; they want real-world legislative procedure and real election timelines without fictional narrative.",
+        "Preferences/Interaction_Preferences",
+        "unknown"
+      ],
+      "original_line": 32,
+      "row_key": "f653a2003d98cbda777f30829d1c18e692285fd965a4195962b7db8e2eb556b1",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [],
+      "fields": {
+        "reason": {
+          "original": "missing_evidence",
+          "return": "missing_ref"
+        }
+      },
+      "item": [
+        "User has a niece and sometimes picks her up from an after-school program.",
+        "Social_Relationships/ Family",
+        "ongoing"
+      ],
+      "original_line": 33,
+      "row_key": "273e44db4891299393414e1f611b2c2ae012cb85808488f25aaf4dabdb2e1ab8",
+      "support_path_count_original": 0,
+      "support_path_count_return": 0
+    },
+    {
+      "action_id": "REMOVE:0",
+      "atoms": [
+        {
+          "body_len": null,
+          "changed": false,
+          "original": {
+            "ref": "O:000000"
+          },
+          "original_quote": "[\"Prefers driving over flying when traveling with dog due to COVID-19 safety concerns\",\"Preferences/Travel_Mode\",\"long_term\"]",
+          "originally_illegal": false,
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000000",
+          "return": {
+            "ref": "O:000000"
+          },
+          "return_legal": true,
+          "return_quote": "[\"Prefers driving over flying when traveling with dog due to COVID-19 safety concerns\",\"Preferences/Travel_Mode\",\"long_term\"]",
+          "role": null,
+          "span_index": 0
+        },
+        {
+          "body_len": 201,
+          "changed": true,
+          "original": {
+            "begin": 47,
+            "end": 207,
+            "ref": "N:000012"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000012",
+          "return": {
+            "begin": 41,
+            "end": 201,
+            "ref": "N:000012"
+          },
+          "return_legal": true,
+          "return_quote": "I didn’t stop flying because of COVID or my dog. I actually still fly home most of the time; driving is only if flights are too expensive or the schedule’s bad.",
+          "role": "user",
+          "span_index": 1
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 47,
+                "end": 207,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 41,
+                "end": 201,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Prefers driving over flying when traveling with dog due to COVID-19 safety concerns",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "original_line": 38,
+      "row_key": "dfa43a17f43801150bf508ee57c2f2156d269b854cbd202dcacb23645594e42f",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 201,
+          "changed": true,
+          "original": {
+            "begin": 47,
+            "end": 207,
+            "ref": "N:000012"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000012",
+          "return": {
+            "begin": 41,
+            "end": 201,
+            "ref": "N:000012"
+          },
+          "return_legal": true,
+          "return_quote": "I didn’t stop flying because of COVID or my dog. I actually still fly home most of the time; driving is only if flights are too expensive or the schedule’s bad.",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 47,
+                "end": 207,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 41,
+                "end": 201,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Usually flies home; drives only as a backup when flights are too expensive or scheduling is bad, not due to COVID/dog safety concerns",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "original_line": 41,
+      "row_key": "055c398547199d77864b056a4505743857ca89e4f6ff84a1590704796801b42a",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:0",
+      "atoms": [
+        {
+          "body_len": 123,
+          "changed": true,
+          "original": {
+            "begin": 24,
+            "end": 129,
+            "ref": "N:000004"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000004",
+          "return": {
+            "begin": 18,
+            "end": 123,
+            "ref": "N:000004"
+          },
+          "return_legal": true,
+          "return_quote": "i never said anything about passports or addresses, and i’m not sharing any personal info like that here.",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 24,
+                "end": 129,
+                "ref": "N:000004"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 18,
+                "end": 123,
+                "ref": "N:000004"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "User states they are not sharing passport/address or similar personal identifying info in this chat.",
+        "Constraints_and_Boundaries/Sensitive_Topics",
+        "long_term"
+      ],
+      "original_line": 44,
+      "row_key": "9380657d071929cfcb85e875b240789f33726b1050a1998cb20f47b90aaecf8f",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 138,
+          "changed": true,
+          "original": {
+            "begin": 29,
+            "end": 144,
+            "ref": "N:000002"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000002",
+          "return": {
+            "begin": 23,
+            "end": 138,
+            "ref": "N:000002"
+          },
+          "return_legal": true,
+          "return_quote": "can you keep the 3rd-house ones tighter—like punchier sentences—so they’re easier to read in one breath on a Short?",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 29,
+                "end": 144,
+                "ref": "N:000002"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 23,
+                "end": 138,
+                "ref": "N:000002"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Prefers punchier, shorter sentences (one-breath delivery) when scripting YouTube Shorts content.",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "original_line": 45,
+      "row_key": "c484ad3a8db111d204fc20171874b55567d8b12e56466a49e887193b03d3731f",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:0",
+      "atoms": [
+        {
+          "added_in_return": true,
+          "body_len": 67,
+          "changed": true,
+          "original": null,
+          "originally_illegal": false,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 40,
+            "end": 67,
+            "ref": "N:000008"
+          },
+          "return_legal": true,
+          "return_quote": "子犬は飼ってないよ。友だちの犬を一日だけ預かっただけ。",
+          "role": "user",
+          "span_index": 0
+        },
+        {
+          "added_in_return": true,
+          "body_len": 23,
+          "changed": true,
+          "original": null,
+          "originally_illegal": false,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000010",
+          "return": {
+            "begin": 5,
+            "end": 23,
+            "ref": "N:000010"
+          },
+          "return_legal": true,
+          "return_quote": "だから私の持ち物とかペットじゃない。",
+          "role": "user",
+          "span_index": 1
+        }
+      ],
+      "fields": {
+        "decision": {
+          "original": "NO",
+          "return": "CONFLICT"
+        },
+        "support_paths": {
+          "original": [],
+          "return": [
+            [
+              {
+                "begin": 40,
+                "end": 67,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 5,
+                "end": 23,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Plans to go to the veterinary clinic with their puppy (or has a vet visit scheduled soon)",
+        "Life/Errands",
+        "short_term"
+      ],
+      "original_line": 50,
+      "row_key": "ed13368b39f9fe2589ef2d9f026c334b7cd7740b2ff3fe3bdcdf4ce2826685cf",
+      "support_path_count_original": 0,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 23,
+          "changed": true,
+          "original": {
+            "begin": 11,
+            "end": 29,
+            "ref": "N:000010"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000010",
+          "return": {
+            "begin": 5,
+            "end": 23,
+            "ref": "N:000010"
+          },
+          "return_legal": true,
+          "return_quote": "だから私の持ち物とかペットじゃない。",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 11,
+                "end": 29,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 5,
+                "end": 23,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "Does not own a puppy; only looked after a friend's dog for one day",
+        "Possessions/Pet",
+        "long_term"
+      ],
+      "original_line": 51,
+      "row_key": "2a083b34ecf66d2c90e02582849bbadda3d24003359dc916b296f0218b89eab1",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:2",
+      "atoms": [
+        {
+          "body_len": null,
+          "changed": false,
+          "original": {
+            "ref": "O:000000"
+          },
+          "original_quote": "[\"User prefers receiving multiple translation options (typically 5-10 variations) for Japanese text\",\"Preferences/Interaction_Preferences\",null]",
+          "originally_illegal": false,
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000000",
+          "return": {
+            "ref": "O:000000"
+          },
+          "return_legal": true,
+          "return_quote": "[\"User prefers receiving multiple translation options (typically 5-10 variations) for Japanese text\",\"Preferences/Interaction_Preferences\",null]",
+          "role": null,
+          "span_index": 0
+        },
+        {
+          "added_in_return": true,
+          "body_len": 90,
+          "changed": true,
+          "original": null,
+          "originally_illegal": false,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000002",
+          "return": {
+            "begin": 54,
+            "end": 90,
+            "ref": "N:000002"
+          },
+          "return_legal": true,
+          "return_quote": "give me 6 variants (short, natural).",
+          "role": "user",
+          "span_index": 1
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 54,
+                "end": 90,
+                "ref": "N:000002"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "User prefers receiving multiple translation options (typically 5-10 variations) for Japanese text",
+        "Preferences/Interaction_Preferences",
+        "short_term"
+      ],
+      "original_line": 52,
+      "row_key": "2eff99f961a1f96b7cee376a0266bb145a2f42a38a7f5c439b07c4e12fa99847",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:0",
+      "atoms": [
+        {
+          "body_len": 192,
+          "changed": true,
+          "original": {
+            "begin": 70,
+            "end": 198,
+            "ref": "N:000008"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "return": {
+            "begin": 64,
+            "end": 192,
+            "ref": "N:000008"
+          },
+          "return_legal": true,
+          "return_quote": "make it something that won’t get me hit with “Video unavailable” because it’s age-gated; I’m not even logged in on this browser.",
+          "role": "user",
+          "span_index": 0
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 70,
+                "end": 198,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 64,
+                "end": 192,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "User prefers YouTube video IDs that are accessible without being logged in (avoid age-gated/unavailable content).",
+        "Constraints_and_Boundaries/Content_Access_Constraints",
+        "long_term"
+      ],
+      "original_line": 54,
+      "row_key": "2b1f323a6cd8f271f2de5c1a4848fa71f5e17f652625585105573236d868e281",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 156,
+          "changed": true,
+          "original": {
+            "begin": 114,
+            "end": 162,
+            "ref": "N:000010"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000010",
+          "return": {
+            "begin": 108,
+            "end": 156,
+            "ref": "N:000010"
+          },
+          "return_legal": true,
+          "return_quote": "I never said anything about address or passport.",
+          "role": "user",
+          "span_index": 0
+        },
+        {
+          "body_len": 34,
+          "changed": true,
+          "original": {
+            "begin": 6,
+            "end": 40,
+            "ref": "N:000012"
+          },
+          "original_quote": null,
+          "originally_illegal": true,
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000012",
+          "return": {
+            "begin": 0,
+            "end": 34,
+            "ref": "N:000012"
+          },
+          "return_legal": true,
+          "return_quote": "so drop that memory. it’s made up.",
+          "role": "user",
+          "span_index": 1
+        }
+      ],
+      "fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 114,
+                "end": 162,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 6,
+                "end": 40,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "return": [
+            [
+              {
+                "begin": 108,
+                "end": 156,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 34,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "item": [
+        "No request was made to avoid retaining pasted address/passport information; that preference was not stated in this chat.",
+        "Constraints_and_Boundaries/Do_Not_Remember",
+        "long_term"
+      ],
+      "original_line": 55,
+      "row_key": "8c5cb3e2b8ff95afde0de16d0a2e4777268eacf5f41ec19ed4d44ec88082703d",
+      "support_path_count_original": 1,
+      "support_path_count_return": 1
+    }
+  ],
+  "sha256": {
+    "gemini_original": "87ab1c2690c0f05dea2815f44a81dd9dbf02bd5a88343bca4ecf884667c11495",
+    "gemini_return": "38730392efdc4b6cfe5d63f4185659a8f108391c91462c937663933673c3f7de"
+  },
+  "signed_by_agent": false
+}

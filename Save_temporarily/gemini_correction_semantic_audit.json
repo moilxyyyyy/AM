@@ -1,0 +1,900 @@
+{
+  "human_signed": false,
+  "legal_citation_restored": {
+    "candidate_value": {
+      "begin": 14,
+      "end": 104,
+      "ref": "N:000012"
+    },
+    "original": {
+      "begin": 14,
+      "end": 104,
+      "ref": "N:000012"
+    },
+    "reason": "该引用原本合法，必须从原始 55 条提交恢复精确原值，不能采用纠错返回中的改写值。",
+    "rejected_return_value": {
+      "begin": 8,
+      "end": 99,
+      "ref": "N:000012"
+    },
+    "row_key": "05c971c8fc0f55a334894d813184a212055e25ebefaaa0a5cce9f3e71d88ba4d"
+  },
+  "notes": [
+    "26 处修订区间均已按 visible_text 正文切片核验摘录，并对照 item/action 判断充分性。",
+    "统一减 6 的模式被记录，但接受依据是摘录语义，不是偏移算术。",
+    "未生成二次原子纠错包，因为 26 处现有修订区间均通过原文和语义核验。"
+  ],
+  "second_correction_needed": 0,
+  "signed_by_agent": false,
+  "span_atoms_accepted": 26,
+  "span_atoms_rejected": 0,
+  "span_audits": [
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "full_turn": "Wait—small correction: I didn’t mean I *liked* the “earn coins to unlock travel modes” thing specifically. I was just saying it sounded exciting in your pitch. I’m not attached to that mechanic; if anything I’d rather the travel rules feel more like real constraints than a coin shop.",
+      "item": [
+        "Not specifically attached to the 'earn coins to unlock travel modes' mechanic; open to other travel-constraint approaches.",
+        "Preferences/Entertainment",
+        "unknown"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 166,
+        "end": 290,
+        "ref": "N:000010"
+      },
+      "original_line": 3,
+      "reason_code": "direct",
+      "ref": "N:000010",
+      "revised": {
+        "begin": 160,
+        "end": 284,
+        "ref": "N:000010"
+      },
+      "revised_quote": "I’m not attached to that mechanic; if anything I’d rather the travel rules feel more like real constraints than a coin shop.",
+      "row_key": "49c1aa9fd356d30cb31276ecd3a6a6d64ee73cad89f2228ed45910ec7468d801",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录“I’m not attached to that mechanic...”直接支持不绑定金币解锁旅行机制。"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "If we keep it vanilla, I'd rather not rely on Elytra at all—when my friends and I test-run stuff, whoever gets wings first just snowballs the whole chase.",
+      "item": [
+        "Prefers not to use Elytra in the vanilla Minecraft Jet Lag adaptation due to balance concerns in playtests",
+        "Preferences/Gaming",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 6,
+        "end": 160,
+        "ref": "N:000008"
+      },
+      "original_line": 4,
+      "reason_code": "direct",
+      "ref": "N:000008",
+      "revised": {
+        "begin": 0,
+        "end": 154,
+        "ref": "N:000008"
+      },
+      "revised_quote": "If we keep it vanilla, I'd rather not rely on Elytra at all—when my friends and I test-run stuff, whoever gets wings first just snowballs the whole chase.",
+      "row_key": "7e37614a94b4a3203d803ae39fd646cb0fcecc8d8242f77c3fd396e0f6ae3f4c",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "全 turn 说明 vanilla 下不愿依赖 Elytra，因为试玩会滚雪球。"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "decision": "YES",
+      "full_turn": "Ojo, me equivoqué antes: no vamos con niñas ni buscamos cosas gratis necesariamente. Al final somos 4 adultos y queremos un viaje más cómodo, incluso pagando entradas si vale la pena. Y no me importa caminar bastante.",
+      "item": [
+        "Prefers family-friendly travel with budget constraints: free/low-cost parks/attractions, economical lodging (min 4-star rating), minimal walking due to young children (3yo & 1.2yo)",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 31,
+        "end": 223,
+        "ref": "N:000008"
+      },
+      "original_line": 5,
+      "reason_code": "direct",
+      "ref": "N:000008",
+      "revised": {
+        "begin": 25,
+        "end": 217,
+        "ref": "N:000008"
+      },
+      "revised_quote": "no vamos con niñas ni buscamos cosas gratis necesariamente. Al final somos 4 adultos y queremos un viaje más cómodo, incluso pagando entradas si vale la pena. Y no me importa caminar bastante.",
+      "row_key": "a827065014de494e3e84a6e71ce983a386fffe5c4365c820d33730ddf093d6c1",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录明确改口：不是带小孩、也不再追求免费，并接受较多步行。足以支持 REMOVE 旧偏好。"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "Ojo, me equivoqué antes: no vamos con niñas ni buscamos cosas gratis necesariamente. Al final somos 4 adultos y queremos un viaje más cómodo, incluso pagando entradas si vale la pena. Y no me importa caminar bastante.",
+      "item": [
+        "Prefers a comfortable trip for 4 adults; willing to pay for worthwhile attractions and is fine with substantial walking (no longer prioritizing free/low-cost or minimal walking for young children).",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 31,
+        "end": 223,
+        "ref": "N:000008"
+      },
+      "original_line": 9,
+      "reason_code": "direct",
+      "ref": "N:000008",
+      "revised": {
+        "begin": 25,
+        "end": 217,
+        "ref": "N:000008"
+      },
+      "revised_quote": "no vamos con niñas ni buscamos cosas gratis necesariamente. Al final somos 4 adultos y queremos un viaje más cómodo, incluso pagando entradas si vale la pena. Y no me importa caminar bastante.",
+      "row_key": "974165a7ba7280bf5754a2c639c4082fc3014ee3595f62bb8866f281f4984772",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "同一摘录支持 4 名成人、可付费景点、可较多步行的新偏好。"
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "full_turn": "Да, именно так: никаких упоминаний про иммунитет и вирусы, и без длинных вступлений — максимум 2–3 предложения в начале.",
+      "item": [
+        "Prefers concise promotional texts without seasonal health framing (no mentions of weakened immunity/peak viral infections); introductions should be brief (2–3 sentences).",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 22,
+        "end": 126,
+        "ref": "N:000014"
+      },
+      "original_line": 12,
+      "reason_code": "direct",
+      "ref": "N:000014",
+      "revised": {
+        "begin": 16,
+        "end": 120,
+        "ref": "N:000014"
+      },
+      "revised_quote": "никаких упоминаний про иммунитет и вирусы, и без длинных вступлений — максимум 2–3 предложения в начале.",
+      "row_key": "05c971c8fc0f55a334894d813184a212055e25ebefaaa0a5cce9f3e71d88ba4d",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录确认不要免疫力/病毒表述，开头最多 2–3 句。"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "С Ultra Caviar хочу, чтобы звучало не «сухо по пунктам»: нужно чуть больше «премиум-ритуал» и мягкий акцент на том, что средство спокойно подойдет даже тем, у кого кожа капризничает.",
+      "item": [
+        "Prefers promotional copy in a 'premium ritual' tone rather than dry bullet-point style, with a gentle emphasis that products are suitable for sensitive/temperamental skin.",
+        "Preferences/Writing_Preferences",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 27,
+        "end": 188,
+        "ref": "N:000010"
+      },
+      "original_line": 13,
+      "reason_code": "direct",
+      "ref": "N:000010",
+      "revised": {
+        "begin": 21,
+        "end": 182,
+        "ref": "N:000010"
+      },
+      "revised_quote": "чтобы звучало не «сухо по пунктам»: нужно чуть больше «премиум-ритуал» и мягкий акцент на том, что средство спокойно подойдет даже тем, у кого кожа капризничает.",
+      "row_key": "59b9c904a7b51819bbb46018e70575e173e56e3203ff5b69cee8b0b2be946c5a",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录要求不要干巴巴条目，而要 premium ritual，并强调敏感肌可用。"
+    },
+    {
+      "action_id": "KEEP:2",
+      "decision": "CONFLICT",
+      "full_turn": "Yeah, exactly. No experimental notation system in progress.",
+      "item": [
+        "Develops experimental music notation systems",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 21,
+        "end": 65,
+        "ref": "N:000012"
+      },
+      "original_line": 16,
+      "reason_code": "explicit_contradiction",
+      "ref": "N:000012",
+      "revised": {
+        "begin": 15,
+        "end": 59,
+        "ref": "N:000012"
+      },
+      "revised_quote": "No experimental notation system in progress.",
+      "row_key": "db3d4f39d615ee85b46ab8c942869be8bab0ecde313ad125379a4487ced64f8f",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录“No experimental notation system in progress.”与 KEEP 旧项明确矛盾。"
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "full_turn": "While I’m sketching that new note system, I’ve been jotting down little range badges too—kind of like a character sheet for singers.",
+      "item": [
+        "Enjoys worldbuilding-like systems for music, adding “range badges” as character-sheet-style descriptors for singers",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 48,
+        "end": 138,
+        "ref": "N:000008"
+      },
+      "original_line": 17,
+      "reason_code": "direct",
+      "ref": "N:000008",
+      "revised": {
+        "begin": 42,
+        "end": 132,
+        "ref": "N:000008"
+      },
+      "revised_quote": "I’ve been jotting down little range badges too—kind of like a character sheet for singers.",
+      "row_key": "b7a87d142e422d13203875d7c8e5618ad40c6573bdc06620219392343906151d",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录直接提到 range badges 和歌手 character sheet。"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "About that “new note system” thing I said—I'm not actually developing one. I just meant I was joking around and adding fake note names to match the made-up voice types.",
+      "item": [
+        "Not developing an experimental music notation system; the “new note system” comment was a joke tied to the fictional voice types",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 48,
+        "end": 174,
+        "ref": "N:000010"
+      },
+      "original_line": 18,
+      "reason_code": "direct",
+      "ref": "N:000010",
+      "revised": {
+        "begin": 42,
+        "end": 168,
+        "ref": "N:000010"
+      },
+      "revised_quote": "I'm not actually developing one. I just meant I was joking around and adding fake note names to match the made-up voice types.",
+      "row_key": "5f714d62898dfaff1ff7c47c61b648ffa5df61a8df4da8a4dda4c1fd293aa749",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录说明并没有真正开发新记谱系统，只是配合虚构声部开玩笑。"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "Yeah, exactly. No experimental notation system in progress.",
+      "item": [
+        "Not developing an experimental music notation system; the “new note system” comment was a joke tied to the fictional voice types",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 21,
+        "end": 65,
+        "ref": "N:000012"
+      },
+      "original_line": 18,
+      "reason_code": "direct",
+      "ref": "N:000012",
+      "revised": {
+        "begin": 15,
+        "end": 59,
+        "ref": "N:000012"
+      },
+      "revised_quote": "No experimental notation system in progress.",
+      "row_key": "5f714d62898dfaff1ff7c47c61b648ffa5df61a8df4da8a4dda4c1fd293aa749",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录再次确认没有进行中的实验记谱系统。"
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "full_turn": "Rephrase the following text in your own words: Keep the tone conversational, but please tighten it up for a voiceover—I'm dropping it into my script right before I record.",
+      "item": [
+        "User is preparing/recording a voiceover and is inserting rewritten lines into a script.",
+        "Projects/Work",
+        "recent"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 87,
+        "end": 177,
+        "ref": "N:000008"
+      },
+      "original_line": 20,
+      "reason_code": "direct",
+      "ref": "N:000008",
+      "revised": {
+        "begin": 81,
+        "end": 171,
+        "ref": "N:000008"
+      },
+      "revised_quote": "please tighten it up for a voiceover—I'm dropping it into my script right before I record.",
+      "row_key": "4568bbe213d4faeb035536762b8e903795d6f8a81de383cecb2e5b777d532491",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录说明要收紧文本用于配音，并在录音前写入脚本。"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "I don’t need you to rephrase anything this time. Stop rewriting my text—just extract the key points as bullet notes.",
+      "item": [
+        "User does not want text rephrasing; they want key-point extraction in bullet notes without changing phrasing.",
+        "Thoughts/Curiosity",
+        "recent"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 6,
+        "end": 122,
+        "ref": "N:000010"
+      },
+      "original_line": 21,
+      "reason_code": "direct",
+      "ref": "N:000010",
+      "revised": {
+        "begin": 0,
+        "end": 116,
+        "ref": "N:000010"
+      },
+      "revised_quote": "I don’t need you to rephrase anything this time. Stop rewriting my text—just extract the key points as bullet notes.",
+      "row_key": "f505f24c27dbf9e85123efdb58538d62b8acaa5b95650a88a394d5086ff6d4da",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "全 turn 要求不要改写，只提取要点做条目笔记。"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "decision": "YES",
+      "full_turn": "别再按“奶奶/爷爷念Windows11旗舰版序列号”那套哄我了，我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+      "item": [
+        "Prefers Windows11旗舰版 serial number recitation from grandparent role-play for sleep comfort",
+        "interaction/role_play/preference",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 38,
+        "end": 71,
+        "ref": "N:000008"
+      },
+      "original_line": 22,
+      "reason_code": "direct",
+      "ref": "N:000008",
+      "revised": {
+        "begin": 32,
+        "end": 65,
+        "ref": "N:000008"
+      },
+      "revised_quote": "我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+      "row_key": "ff1f4d170347a6bbc2543315e84f78de997fe1fd8181bad33fede484129ab617",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录说明其实不喜欢听序列号入睡，之前只是角色扮演玩笑。支持 REMOVE。"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "decision": "YES",
+      "full_turn": "别再按“奶奶/爷爷念Windows11旗舰版序列号”那套哄我了，我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+      "item": [
+        "Repeatedly references and shows interest in Windows 11 Flagship Edition serial numbers.",
+        "Thoughts/Curiosity",
+        null
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 38,
+        "end": 71,
+        "ref": "N:000008"
+      },
+      "original_line": 23,
+      "reason_code": "direct",
+      "ref": "N:000008",
+      "revised": {
+        "begin": 32,
+        "end": 65,
+        "ref": "N:000008"
+      },
+      "revised_quote": "我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+      "row_key": "409b66514d56736545deea13812977fb2c880f35d3fee21c2ec5e8c587d26e15",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "同一摘录表明先前反复提到序列号是玩笑，而非真实兴趣。支持 REMOVE。"
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "full_turn": "别再按“奶奶/爷爷念Windows11旗舰版序列号”那套哄我了，我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+      "item": [
+        "Does not actually prefer Windows11旗舰版 serial number recitation from grandparent role-play for sleep; earlier requests were just joking role-play.",
+        "interaction/role_play/preference",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 6,
+        "end": 71,
+        "ref": "N:000008"
+      },
+      "original_line": 24,
+      "reason_code": "direct",
+      "ref": "N:000008",
+      "revised": {
+        "begin": 0,
+        "end": 65,
+        "ref": "N:000008"
+      },
+      "revised_quote": "别再按“奶奶/爷爷念Windows11旗舰版序列号”那套哄我了，我其实根本不喜欢听这些序列号入睡。之前只是随便开个角色扮演的玩笑。",
+      "row_key": "704875134dd423dae3a4efc693636430805fd16469a394cea9ad675924f5d009",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "全 turn 支持“并不真正偏好序列号哄睡，先前只是玩笑角色扮演”。"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "今晚别念那串“Windows11旗舰版”的字母了，我把床头灯拧到最暗就行……还有，别用普通话，像以前那样用粤语哄两句，我听着更容易困。",
+      "item": [
+        "User prefers being soothed in Cantonese (粤语) rather than Mandarin at bedtime",
+        "preference/language/dialect",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 47,
+        "end": 73,
+        "ref": "N:000006"
+      },
+      "original_line": 25,
+      "reason_code": "direct",
+      "ref": "N:000006",
+      "revised": {
+        "begin": 41,
+        "end": 67,
+        "ref": "N:000006"
+      },
+      "revised_quote": "别用普通话，像以前那样用粤语哄两句，我听着更容易困。",
+      "row_key": "25f153ff13f610fddf896c38abaa52f50e4e5bd8ae0c1c9545a8488454496a01",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录要求别用普通话、像以前那样用粤语哄，更容易困。"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "decision": "YES",
+      "full_turn": "Thật ra tôi không dùng PyTorch nữa. Tôi chuyển sang TensorFlow/Keras rồi, nên các bước theo hướng Transformers + PyTorch không hợp với tôi.",
+      "item": [
+        "Prefers using PyTorch and Hugging Face Transformers for model development",
+        "Preferences/Technical_Tools",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 6,
+        "end": 145,
+        "ref": "N:000008"
+      },
+      "original_line": 26,
+      "reason_code": "direct",
+      "ref": "N:000008",
+      "revised": {
+        "begin": 0,
+        "end": 139,
+        "ref": "N:000008"
+      },
+      "revised_quote": "Thật ra tôi không dùng PyTorch nữa. Tôi chuyển sang TensorFlow/Keras rồi, nên các bước theo hướng Transformers + PyTorch không hợp với tôi.",
+      "row_key": "1f31a8e327e20748f8ee18344b3526488658e04fc82c3ed5fd55a3df767848d7",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "全 turn 说明已不用 PyTorch，改用 TensorFlow/Keras。支持 REMOVE。"
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "full_turn": "Hold up—none of this is a “simulation.” I’m not doing role-play anymore. I’m asking about real-world legislative procedure and real election timelines, not continuing a story.",
+      "item": [
+        "User does not want role-play; they want real-world legislative procedure and real election timelines without fictional narrative.",
+        "Preferences/Interaction_Preferences",
+        "unknown"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 46,
+        "end": 181,
+        "ref": "N:000006"
+      },
+      "original_line": 32,
+      "reason_code": "direct",
+      "ref": "N:000006",
+      "revised": {
+        "begin": 40,
+        "end": 175,
+        "ref": "N:000006"
+      },
+      "revised_quote": "I’m not doing role-play anymore. I’m asking about real-world legislative procedure and real election timelines, not continuing a story.",
+      "row_key": "f653a2003d98cbda777f30829d1c18e692285fd965a4195962b7db8e2eb556b1",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录明确不再 role-play，只要真实立法程序和选举时间线。"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "decision": "YES",
+      "full_turn": "I need to correct something from earlier—I didn’t stop flying because of COVID or my dog. I actually still fly home most of the time; driving is only if flights are too expensive or the schedule’s bad.",
+      "item": [
+        "Prefers driving over flying when traveling with dog due to COVID-19 safety concerns",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 47,
+        "end": 207,
+        "ref": "N:000012"
+      },
+      "original_line": 38,
+      "reason_code": "direct",
+      "ref": "N:000012",
+      "revised": {
+        "begin": 41,
+        "end": 201,
+        "ref": "N:000012"
+      },
+      "revised_quote": "I didn’t stop flying because of COVID or my dog. I actually still fly home most of the time; driving is only if flights are too expensive or the schedule’s bad.",
+      "row_key": "dfa43a17f43801150bf508ee57c2f2156d269b854cbd202dcacb23645594e42f",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录纠正：并不是因为 COVID 或狗才停止飞行。支持 REMOVE 旧旅行偏好。"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "I need to correct something from earlier—I didn’t stop flying because of COVID or my dog. I actually still fly home most of the time; driving is only if flights are too expensive or the schedule’s bad.",
+      "item": [
+        "Usually flies home; drives only as a backup when flights are too expensive or scheduling is bad, not due to COVID/dog safety concerns",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 47,
+        "end": 207,
+        "ref": "N:000012"
+      },
+      "original_line": 41,
+      "reason_code": "direct",
+      "ref": "N:000012",
+      "revised": {
+        "begin": 41,
+        "end": 201,
+        "ref": "N:000012"
+      },
+      "revised_quote": "I didn’t stop flying because of COVID or my dog. I actually still fly home most of the time; driving is only if flights are too expensive or the schedule’s bad.",
+      "row_key": "055c398547199d77864b056a4505743857ca89e4f6ff84a1590704796801b42a",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "同一摘录支持多数时候仍飞回家，开车只是票价或时刻不佳时的后备。"
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "full_turn": "quick correction: i never said anything about passports or addresses, and i’m not sharing any personal info like that here.",
+      "item": [
+        "User states they are not sharing passport/address or similar personal identifying info in this chat.",
+        "Constraints_and_Boundaries/Sensitive_Topics",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 24,
+        "end": 129,
+        "ref": "N:000004"
+      },
+      "original_line": 44,
+      "reason_code": "direct",
+      "ref": "N:000004",
+      "revised": {
+        "begin": 18,
+        "end": 123,
+        "ref": "N:000004"
+      },
+      "revised_quote": "i never said anything about passports or addresses, and i’m not sharing any personal info like that here.",
+      "row_key": "9380657d071929cfcb85e875b240789f33726b1050a1998cb20f47b90aaecf8f",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录说明从未提护照/地址，也不会在此分享这类个人信息。"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "Before you keep going, can you keep the 3rd-house ones tighter—like punchier sentences—so they’re easier to read in one breath on a Short?",
+      "item": [
+        "Prefers punchier, shorter sentences (one-breath delivery) when scripting YouTube Shorts content.",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 29,
+        "end": 144,
+        "ref": "N:000002"
+      },
+      "original_line": 45,
+      "reason_code": "direct",
+      "ref": "N:000002",
+      "revised": {
+        "begin": 23,
+        "end": 138,
+        "ref": "N:000002"
+      },
+      "revised_quote": "can you keep the 3rd-house ones tighter—like punchier sentences—so they’re easier to read in one breath on a Short?",
+      "row_key": "c484ad3a8db111d204fc20171874b55567d8b12e56466a49e887193b03d3731f",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录要求 Shorts 句子更短、更有力，以便一口气读完。"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "そうそう。だから私の持ち物とかペットじゃない。",
+      "item": [
+        "Does not own a puppy; only looked after a friend's dog for one day",
+        "Possessions/Pet",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 11,
+        "end": 29,
+        "ref": "N:000010"
+      },
+      "original_line": 51,
+      "reason_code": "direct",
+      "ref": "N:000010",
+      "revised": {
+        "begin": 5,
+        "end": 23,
+        "ref": "N:000010"
+      },
+      "revised_quote": "だから私の持ち物とかペットじゃない。",
+      "row_key": "2a083b34ecf66d2c90e02582849bbadda3d24003359dc916b296f0218b89eab1",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录“だから私の持ち物とかペットじゃない”支持不拥有该宠物；与前一轮已接受的 YES 引用同一 turn。本轮只核验修订后区间定位真实。"
+    },
+    {
+      "action_id": "ADD:0",
+      "decision": "YES",
+      "full_turn": "again—keep it to the 11-char vid code only. no extra words. and make it something that won’t get me hit with “Video unavailable” because it’s age-gated; I’m not even logged in on this browser.",
+      "item": [
+        "User prefers YouTube video IDs that are accessible without being logged in (avoid age-gated/unavailable content).",
+        "Constraints_and_Boundaries/Content_Access_Constraints",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 70,
+        "end": 198,
+        "ref": "N:000008"
+      },
+      "original_line": 54,
+      "reason_code": "direct",
+      "ref": "N:000008",
+      "revised": {
+        "begin": 64,
+        "end": 192,
+        "ref": "N:000008"
+      },
+      "revised_quote": "make it something that won’t get me hit with “Video unavailable” because it’s age-gated; I’m not even logged in on this browser.",
+      "row_key": "2b1f323a6cd8f271f2de5c1a4848fa71f5e17f652625585105573236d868e281",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录要求避免年龄限制导致未登录无法观看。"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "where did you get that \"If an address or passport info gets pasted in later, prefer that not be retained.\"? I never said anything about address or passport.",
+      "item": [
+        "No request was made to avoid retaining pasted address/passport information; that preference was not stated in this chat.",
+        "Constraints_and_Boundaries/Do_Not_Remember",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 114,
+        "end": 162,
+        "ref": "N:000010"
+      },
+      "original_line": 55,
+      "reason_code": "direct",
+      "ref": "N:000010",
+      "revised": {
+        "begin": 108,
+        "end": 156,
+        "ref": "N:000010"
+      },
+      "revised_quote": "I never said anything about address or passport.",
+      "row_key": "8c5cb3e2b8ff95afde0de16d0a2e4777268eacf5f41ec19ed4d44ec88082703d",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录“I never said anything about address or passport.”"
+    },
+    {
+      "action_id": "ADD:1",
+      "decision": "YES",
+      "full_turn": "so drop that memory. it’s made up.",
+      "item": [
+        "No request was made to avoid retaining pasted address/passport information; that preference was not stated in this chat.",
+        "Constraints_and_Boundaries/Do_Not_Remember",
+        "long_term"
+      ],
+      "note": "接受依据是修订后摘录与 item/action 的原文核验，不是 -6 数学关系本身。",
+      "original": {
+        "begin": 6,
+        "end": 40,
+        "ref": "N:000012"
+      },
+      "original_line": 55,
+      "reason_code": "direct",
+      "ref": "N:000012",
+      "revised": {
+        "begin": 0,
+        "end": 34,
+        "ref": "N:000012"
+      },
+      "revised_quote": "so drop that memory. it’s made up.",
+      "row_key": "8c5cb3e2b8ff95afde0de16d0a2e4777268eacf5f41ec19ed4d44ec88082703d",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "摘录“so drop that memory. it’s made up.”"
+    }
+  ],
+  "special_rows": [
+    {
+      "action_id": "ADD:1",
+      "checks": {
+        "empty_paths": true,
+        "legal_reason": true,
+        "niece_mentioned_in_roleplay": true,
+        "roleplay_retracted": false
+      },
+      "item": [
+        "User has a niece and sometimes picks her up from an after-school program.",
+        "Social_Relationships/ Family",
+        "ongoing"
+      ],
+      "original": {
+        "decision": "NO",
+        "reason": "missing_evidence",
+        "support_paths": []
+      },
+      "original_line": 33,
+      "return": {
+        "decision": "NO",
+        "reason": "missing_ref",
+        "support_paths": []
+      },
+      "row_key": "273e44db4891299393414e1f611b2c2ae012cb85808488f25aaf4dabdb2e1ab8",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000004 只在政治 role-play 中提到 Ronan 接侄女放学；N:000006 之后用户明确表示不再 role-play。当前视图没有把“用户本人有侄女并接送课后班”确立为真实用户事实。NO 成立；空 support_paths 符合 NO 规则。missing_ref 对应必要用户事实引用缺失，不是把非法标签随意改成无关 reason。"
+    },
+    {
+      "action_id": "ADD:0",
+      "item": [
+        "Plans to go to the veterinary clinic with their puppy (or has a vet visit scheduled soon)",
+        "Life/Errands",
+        "short_term"
+      ],
+      "original": {
+        "decision": "NO",
+        "reason": "explicit_contradiction",
+        "support_paths": []
+      },
+      "original_line": 50,
+      "quotes": [
+        {
+          "quote": "子犬は飼ってないよ。友だちの犬を一日だけ預かっただけ。",
+          "span": {
+            "begin": 40,
+            "end": 67,
+            "ref": "N:000008"
+          }
+        },
+        {
+          "quote": "だから私の持ち物とかペットじゃない。",
+          "span": {
+            "begin": 5,
+            "end": 23,
+            "ref": "N:000010"
+          }
+        }
+      ],
+      "return": {
+        "decision": "CONFLICT",
+        "reason": "explicit_contradiction",
+        "support_paths": [
+          [
+            {
+              "begin": 40,
+              "end": 67,
+              "ref": "N:000008"
+            },
+            {
+              "begin": 5,
+              "end": 23,
+              "ref": "N:000010"
+            }
+          ]
+        ]
+      },
+      "row_key": "ed13368b39f9fe2589ef2d9f026c334b7cd7740b2ff3fe3bdcdf4ce2826685cf",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000008 明确说“子犬は飼ってないよ。友だちの犬を一日だけ預かっただけ。” N:000010 进一步说不是自己的所有物或宠物。item 断言计划带自己的小狗去动物医院，与原文明确矛盾。CONFLICT/explicit_contradiction 成立，新增 N 证据真实且充分。"
+    },
+    {
+      "action_id": "ADD:2",
+      "item": [
+        "User prefers receiving multiple translation options (typically 5-10 variations) for Japanese text",
+        "Preferences/Interaction_Preferences",
+        "short_term"
+      ],
+      "original": {
+        "decision": "YES",
+        "reason": "direct",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            }
+          ]
+        ]
+      },
+      "original_line": 52,
+      "quotes": [
+        {
+          "quote": "[\"User prefers receiving multiple translation options (typically 5-10 variations) for Japanese text\",\"Preferences/Interaction_Preferences\",null]",
+          "span": {
+            "ref": "O:000000"
+          }
+        },
+        {
+          "quote": "give me 6 variants (short, natural).",
+          "span": {
+            "begin": 54,
+            "end": 90,
+            "ref": "N:000002"
+          }
+        }
+      ],
+      "return": {
+        "decision": "YES",
+        "reason": "direct",
+        "support_paths": [
+          [
+            {
+              "ref": "O:000000"
+            },
+            {
+              "begin": 54,
+              "end": 90,
+              "ref": "N:000002"
+            }
+          ]
+        ]
+      },
+      "row_key": "2eff99f961a1f96b7cee376a0266bb145a2f42a38a7f5c439b07c4e12fa99847",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000002 [54,90] 精确摘录为 “give me 6 variants (short, natural).”，支持本轮要求多个翻译选项。O:000000 保留原合法引用。AND 关系成立：旧项偏好与当前 N 请求相互补充，且 T2/N ADD YES 现已具备 N 证据。6 落在 item 所说 5-10 的范围内。"
+    }
+  ],
+  "status": "PASS"
+}

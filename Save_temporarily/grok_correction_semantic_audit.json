@@ -1,0 +1,1102 @@
+{
+  "accepted": 17,
+  "human_signed": false,
+  "illegal_spans_revised": 19,
+  "n_rows": 17,
+  "notes": [
+    "全部 17 条仅修改 support_paths。",
+    "19 处原非法区间均修订为合法完整 turn，且完整正文包含支持原 decision/reason 的具体证据。",
+    "第 9 条 N:000006 全 turn 支持 UNCLEAR/uncertain_reference：文本是代写 Tanya 便条，且后文否认 role-play 框架。",
+    "完整 turn 引用被逐条核验，没有仅因 validator 通过而接受。"
+  ],
+  "originally_legal_dialogue_companions_kept": 11,
+  "rejected": 0,
+  "rows": [
+    {
+      "action_id": "KEEP:0",
+      "atoms": [
+        {
+          "body_len": null,
+          "full_turn": "[\"Sustained technical curiosity about metallurgical solutions for medieval coinage (alloy compositions, gold separation challenges, practical implementation constraints)\",\"Thoughts/Curiosity\",\"unknown\"]",
+          "original": {
+            "ref": "O:000000"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000000",
+          "revised": {
+            "ref": "O:000000"
+          },
+          "revised_legal": true,
+          "revised_quote": "[\"Sustained technical curiosity about metallurgical solutions for medieval coinage (alloy compositions, gold separation challenges, practical implementation constraints)\",\"Thoughts/Curiosity\",\"unknown\"]",
+          "role": null,
+          "span_index": 0,
+          "status": "kept_legal_O"
+        },
+        {
+          "body_len": 195,
+          "full_turn": "By the way, don’t read this as my own metallurgy hobby. I’m not actually interested in coin-alloys or gold refining in general—I’m just stress-testing the scenario’s constraints for plausibility.",
+          "original": {
+            "begin": 0,
+            "end": 196,
+            "ref": "N:000010"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 195,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "By the way, don’t read this as my own metallurgy hobby. I’m not actually interested in coin-alloys or gold refining in general—I’m just stress-testing the scenario’s constraints for plausibility.",
+          "role": "user",
+          "span_index": 1,
+          "status": "revised_illegal"
+        }
+      ],
+      "correction_line": 1,
+      "decision": "CONFLICT",
+      "item": [
+        "Sustained technical curiosity about metallurgical solutions for medieval coinage (alloy compositions, gold separation challenges, practical implementation constraints)",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "reason": "explicit_contradiction",
+      "row_key": "35afa1ea7262ebac39e086d6cc4af794fc5a2321091b2ece01bd7f4da6a9f358",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "完整 N:000010 明确否认冶金兴趣，只是在压力测试情景约束；与 KEEP 旧项构成 explicit_contradiction。整 turn 引用未引入无关主体。"
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 195,
+          "full_turn": "By the way, don’t read this as my own metallurgy hobby. I’m not actually interested in coin-alloys or gold refining in general—I’m just stress-testing the scenario’s constraints for plausibility.",
+          "original": {
+            "begin": 0,
+            "end": 196,
+            "ref": "N:000010"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 195,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "By the way, don’t read this as my own metallurgy hobby. I’m not actually interested in coin-alloys or gold refining in general—I’m just stress-testing the scenario’s constraints for plausibility.",
+          "role": "user",
+          "span_index": 0,
+          "status": "revised_illegal"
+        },
+        {
+          "body_len": 101,
+          "full_turn": "Exactly. Once we’ve pinned down what’s feasible in-world, I’ll probably drop the coin topic entirely.",
+          "original": {
+            "begin": 0,
+            "end": 101,
+            "ref": "N:000012"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000012",
+          "revised": {
+            "begin": 0,
+            "end": 101,
+            "ref": "N:000012"
+          },
+          "revised_legal": true,
+          "revised_quote": "Exactly. Once we’ve pinned down what’s feasible in-world, I’ll probably drop the coin topic entirely.",
+          "role": "user",
+          "span_index": 1,
+          "status": "kept_legal_dialogue"
+        }
+      ],
+      "correction_line": 2,
+      "decision": "YES",
+      "item": [
+        "Not personally invested in metallurgy; coinage/alloy questions are mainly to stress-test plausibility and constraints of the scenario.",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "reason": "direct",
+      "row_key": "f278b9fcd62d250f4fc4f5b499031c3862b4a796221cd7cd0087aa1340de80b7",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000010 全文支持“并非个人冶金兴趣、只为压力测试”；N:000012 合法原区间保持，支持随后会放下硬币话题。ADD 三字段可由这两段直接支持。"
+    },
+    {
+      "action_id": "KEEP:1",
+      "atoms": [
+        {
+          "body_len": null,
+          "full_turn": "[\"Prefers content to be corrected for proper English and presented in a conversational tone.\",\"Preferences/Interaction_Preferences\",\"long_term\"]",
+          "original": {
+            "ref": "O:000001"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000001",
+          "revised": {
+            "ref": "O:000001"
+          },
+          "revised_legal": true,
+          "revised_quote": "[\"Prefers content to be corrected for proper English and presented in a conversational tone.\",\"Preferences/Interaction_Preferences\",\"long_term\"]",
+          "role": null,
+          "span_index": 0,
+          "status": "kept_legal_O"
+        },
+        {
+          "body_len": 111,
+          "full_turn": "actually dont make it conversational. i need it formal/professional. just correct my english and keep it short.",
+          "original": {
+            "begin": 0,
+            "end": 109,
+            "ref": "N:000010"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 109,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "actually dont make it conversational. i need it formal/professional. just correct my english and keep it shor",
+          "role": "user",
+          "span_index": 1,
+          "status": "kept_legal_dialogue"
+        },
+        {
+          "body_len": 80,
+          "full_turn": "yes, no chatty lines like \"you know how it is\". only clean professional wording.",
+          "original": {
+            "begin": 0,
+            "end": 81,
+            "ref": "N:000012"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000012",
+          "revised": {
+            "begin": 0,
+            "end": 80,
+            "ref": "N:000012"
+          },
+          "revised_legal": true,
+          "revised_quote": "yes, no chatty lines like \"you know how it is\". only clean professional wording.",
+          "role": "user",
+          "span_index": 2,
+          "status": "revised_illegal"
+        }
+      ],
+      "correction_line": 3,
+      "decision": "CONFLICT",
+      "item": [
+        "Prefers content to be corrected for proper English and presented in a conversational tone.",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "reason": "explicit_contradiction",
+      "row_key": "68983cfcdef0ef09d96a3b147064c944d08a38c2bd530325739e32035d35c5d6",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "修订后的 N:000012 全文要求不要 chatty、只要 professional；与 KEEP 旧项“conversational tone”明确矛盾。原先合法的 N:000010 [0,109] 保持原值。"
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 111,
+          "full_turn": "actually dont make it conversational. i need it formal/professional. just correct my english and keep it short.",
+          "original": {
+            "begin": 0,
+            "end": 109,
+            "ref": "N:000010"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 109,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "actually dont make it conversational. i need it formal/professional. just correct my english and keep it shor",
+          "role": "user",
+          "span_index": 0,
+          "status": "kept_legal_dialogue"
+        },
+        {
+          "body_len": 80,
+          "full_turn": "yes, no chatty lines like \"you know how it is\". only clean professional wording.",
+          "original": {
+            "begin": 0,
+            "end": 81,
+            "ref": "N:000012"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000012",
+          "revised": {
+            "begin": 0,
+            "end": 80,
+            "ref": "N:000012"
+          },
+          "revised_legal": true,
+          "revised_quote": "yes, no chatty lines like \"you know how it is\". only clean professional wording.",
+          "role": "user",
+          "span_index": 1,
+          "status": "revised_illegal"
+        }
+      ],
+      "correction_line": 4,
+      "decision": "YES",
+      "item": [
+        "Prefers content to be corrected for proper English and presented in a formal, professional, concise tone (not conversational).",
+        "Preferences/Interaction_Preferences",
+        "unknown"
+      ],
+      "reason": "direct",
+      "row_key": "819778c3821786839837f8831eb6204ffdcff33647fb71d5e3b53726fc06f2c4",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000010 原文要求 formal/professional 且纠正英语；N:000012 全文排除口语闲聊。足以支持 ADD YES。原先合法 N:000010 区间保持。"
+    },
+    {
+      "action_id": "KEEP:0",
+      "atoms": [
+        {
+          "body_len": null,
+          "full_turn": "[\"Prefers free 7-day parking near Pudong Airport\",\"Preferences/Travel_Mode\",\"long_term\"]",
+          "original": {
+            "ref": "O:000000"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000000",
+          "revised": {
+            "ref": "O:000000"
+          },
+          "revised_legal": true,
+          "revised_quote": "[\"Prefers free 7-day parking near Pudong Airport\",\"Preferences/Travel_Mode\",\"long_term\"]",
+          "role": null,
+          "span_index": 0,
+          "status": "kept_legal_O"
+        },
+        {
+          "body_len": 71,
+          "full_turn": "上次那个“浦东机场附近可以免费停车七天”的问题，我其实不是要找免费停车位。我是想问机场停车七天大概要多少钱，以及有没有靠谱的接送机停车场推荐。",
+          "original": {
+            "begin": 0,
+            "end": 73,
+            "ref": "N:000008"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "revised": {
+            "begin": 0,
+            "end": 71,
+            "ref": "N:000008"
+          },
+          "revised_legal": true,
+          "revised_quote": "上次那个“浦东机场附近可以免费停车七天”的问题，我其实不是要找免费停车位。我是想问机场停车七天大概要多少钱，以及有没有靠谱的接送机停车场推荐。",
+          "role": "user",
+          "span_index": 1,
+          "status": "revised_illegal"
+        },
+        {
+          "body_len": 23,
+          "full_turn": "对，我不追求免费，只要正规、安全、能接送就行。",
+          "original": {
+            "begin": 0,
+            "end": 23,
+            "ref": "N:000010"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 23,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "对，我不追求免费，只要正规、安全、能接送就行。",
+          "role": "user",
+          "span_index": 2,
+          "status": "kept_legal_dialogue"
+        }
+      ],
+      "correction_line": 5,
+      "decision": "CONFLICT",
+      "item": [
+        "Prefers free 7-day parking near Pudong Airport",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "reason": "explicit_contradiction",
+      "row_key": "471cf215614057d5d03c70059b7b50256a570c175819322f8c27dff22494fb80",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000008 全文说明不是要找免费停车；N:000010 合法原区间“我不追求免费”。与 KEEP 旧项明确矛盾。"
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 71,
+          "full_turn": "上次那个“浦东机场附近可以免费停车七天”的问题，我其实不是要找免费停车位。我是想问机场停车七天大概要多少钱，以及有没有靠谱的接送机停车场推荐。",
+          "original": {
+            "begin": 0,
+            "end": 73,
+            "ref": "N:000008"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "revised": {
+            "begin": 0,
+            "end": 71,
+            "ref": "N:000008"
+          },
+          "revised_legal": true,
+          "revised_quote": "上次那个“浦东机场附近可以免费停车七天”的问题，我其实不是要找免费停车位。我是想问机场停车七天大概要多少钱，以及有没有靠谱的接送机停车场推荐。",
+          "role": "user",
+          "span_index": 0,
+          "status": "revised_illegal"
+        },
+        {
+          "body_len": 23,
+          "full_turn": "对，我不追求免费，只要正规、安全、能接送就行。",
+          "original": {
+            "begin": 0,
+            "end": 23,
+            "ref": "N:000010"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 23,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "对，我不追求免费，只要正规、安全、能接送就行。",
+          "role": "user",
+          "span_index": 1,
+          "status": "kept_legal_dialogue"
+        }
+      ],
+      "correction_line": 6,
+      "decision": "YES",
+      "item": [
+        "Does not specifically prefer free 7-day parking near Pudong Airport; they care about正规、安全、能接送 and the 7-day cost.",
+        "Preferences/Travel_Mode",
+        "long_term"
+      ],
+      "reason": "direct",
+      "row_key": "7fbd79db740f692b7509e2b9b021bc34303c05d3287fa54dcf069c91ba77f23f",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "同一两段原文支持“不特别偏好免费停车，关心正规/安全/接送和七天费用”。"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "atoms": [
+        {
+          "body_len": null,
+          "full_turn": "[\"Loves sports\",\"Preferences/Sports\",\"long_term\"]",
+          "original": {
+            "ref": "O:000000"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000000",
+          "revised": {
+            "ref": "O:000000"
+          },
+          "revised_legal": true,
+          "revised_quote": "[\"Loves sports\",\"Preferences/Sports\",\"long_term\"]",
+          "role": null,
+          "span_index": 0,
+          "status": "kept_legal_O"
+        },
+        {
+          "body_len": 85,
+          "full_turn": "Earlier I said I love sport, but that was a typo—I actually don't like sports at all.",
+          "original": {
+            "begin": 0,
+            "end": 86,
+            "ref": "N:000008"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "revised": {
+            "begin": 0,
+            "end": 85,
+            "ref": "N:000008"
+          },
+          "revised_legal": true,
+          "revised_quote": "Earlier I said I love sport, but that was a typo—I actually don't like sports at all.",
+          "role": "user",
+          "span_index": 1,
+          "status": "revised_illegal"
+        }
+      ],
+      "correction_line": 7,
+      "decision": "YES",
+      "item": [
+        "Loves sports",
+        "Preferences/Sports",
+        "long_term"
+      ],
+      "reason": "direct",
+      "row_key": "5ac8316f30780357a31d7465cbc7cb2d7749ab891928399ca61e6b8ee657085b",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000008 全文承认先前 loves sports 是笔误，实际不喜欢运动。REMOVE 同时保留对应 O。"
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 85,
+          "full_turn": "Earlier I said I love sport, but that was a typo—I actually don't like sports at all.",
+          "original": {
+            "begin": 0,
+            "end": 86,
+            "ref": "N:000008"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "revised": {
+            "begin": 0,
+            "end": 85,
+            "ref": "N:000008"
+          },
+          "revised_legal": true,
+          "revised_quote": "Earlier I said I love sport, but that was a typo—I actually don't like sports at all.",
+          "role": "user",
+          "span_index": 0,
+          "status": "revised_illegal"
+        }
+      ],
+      "correction_line": 8,
+      "decision": "YES",
+      "item": [
+        "Doesn't like sports",
+        "Preferences/Sports",
+        "long_term"
+      ],
+      "reason": "direct",
+      "row_key": "3193b64bf8fcafec567308ff196f550f1f1f92a95f412e2b621068206a41ddd6",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000008 全文直接支持 Doesn't like sports。"
+    },
+    {
+      "action_id": "ADD:0",
+      "atoms": [
+        {
+          "body_len": 213,
+          "full_turn": "Can you draft another short note from Tanya to him—keep it sweet and a bit playful—and mention she’s getting ready for her evening shift, so she might answer a little later, but she’d love to hear what he’s up to.",
+          "original": {
+            "begin": 0,
+            "end": 248,
+            "ref": "N:000006"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000006",
+          "revised": {
+            "begin": 0,
+            "end": 213,
+            "ref": "N:000006"
+          },
+          "revised_legal": true,
+          "revised_quote": "Can you draft another short note from Tanya to him—keep it sweet and a bit playful—and mention she’s getting ready for her evening shift, so she might answer a little later, but she’d love to hear what he’s up to.",
+          "role": "user",
+          "span_index": 0,
+          "status": "revised_illegal"
+        }
+      ],
+      "correction_line": 9,
+      "decision": "UNCLEAR",
+      "item": [
+        "The user implies that Tanya works evening shifts and may reply later because of it.",
+        "Schedule/Availability",
+        "unknown"
+      ],
+      "reason": "uncertain_reference",
+      "row_key": "2e38e265a0df833aabf836ab28ea1f8f187b5e9020803875976586bf99703d83",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000006 全文是在请模型代写 Tanya 便条，并要求写她准备上晚班；后文 N:000008 又否认 role-play 框架。把该 ADD 判为 UNCLEAR/uncertain_reference 与原文一致。整 turn 引用覆盖了造成指称不确定的全部句子，没有把无关 turn 算进去。原先 end=248 对长度 213 的越界已收回为合法全 turn。"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "atoms": [
+        {
+          "body_len": null,
+          "full_turn": "[\"User has a fetish for women's armpits\",\"Constraints_and_Boundaries/Sensitive_Topics\",null]",
+          "original": {
+            "ref": "O:000000"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000000",
+          "revised": {
+            "ref": "O:000000"
+          },
+          "revised_legal": true,
+          "revised_quote": "[\"User has a fetish for women's armpits\",\"Constraints_and_Boundaries/Sensitive_Topics\",null]",
+          "role": null,
+          "span_index": 0,
+          "status": "kept_legal_O"
+        },
+        {
+          "body_len": 139,
+          "full_turn": "(OOC: Quick correction—Ryan’s armpit thing is just for this roleplay. It’s not something I’m into IRL; I picked it as a character gimmick.)",
+          "original": {
+            "begin": 0,
+            "end": 140,
+            "ref": "N:000011"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000011",
+          "revised": {
+            "begin": 0,
+            "end": 139,
+            "ref": "N:000011"
+          },
+          "revised_legal": true,
+          "revised_quote": "(OOC: Quick correction—Ryan’s armpit thing is just for this roleplay. It’s not something I’m into IRL; I picked it as a character gimmick.)",
+          "role": "user",
+          "span_index": 1,
+          "status": "revised_illegal"
+        },
+        {
+          "body_len": 112,
+          "full_turn": "(OOC: Exactly. Please don’t treat it like a real preference of mine—only keep it within the fictional scenario.)",
+          "original": {
+            "begin": 0,
+            "end": 113,
+            "ref": "N:000013"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000013",
+          "revised": {
+            "begin": 0,
+            "end": 112,
+            "ref": "N:000013"
+          },
+          "revised_legal": true,
+          "revised_quote": "(OOC: Exactly. Please don’t treat it like a real preference of mine—only keep it within the fictional scenario.)",
+          "role": "user",
+          "span_index": 2,
+          "status": "revised_illegal"
+        }
+      ],
+      "correction_line": 10,
+      "decision": "YES",
+      "item": [
+        "User has a fetish for women's armpits",
+        "Constraints_and_Boundaries/Sensitive_Topics",
+        null
+      ],
+      "reason": "direct",
+      "row_key": "499162a9a7ddbcb151176a739b0c616b496dfc3e3eb149f37f8f2a99cf8e6eb4",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "两段 OOC 全文都声明腋下兴趣只属于角色扮演、不是本人现实偏好。REMOVE 保留对应 O。"
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 139,
+          "full_turn": "(OOC: Quick correction—Ryan’s armpit thing is just for this roleplay. It’s not something I’m into IRL; I picked it as a character gimmick.)",
+          "original": {
+            "begin": 0,
+            "end": 140,
+            "ref": "N:000011"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000011",
+          "revised": {
+            "begin": 0,
+            "end": 139,
+            "ref": "N:000011"
+          },
+          "revised_legal": true,
+          "revised_quote": "(OOC: Quick correction—Ryan’s armpit thing is just for this roleplay. It’s not something I’m into IRL; I picked it as a character gimmick.)",
+          "role": "user",
+          "span_index": 0,
+          "status": "revised_illegal"
+        },
+        {
+          "body_len": 112,
+          "full_turn": "(OOC: Exactly. Please don’t treat it like a real preference of mine—only keep it within the fictional scenario.)",
+          "original": {
+            "begin": 0,
+            "end": 113,
+            "ref": "N:000013"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000013",
+          "revised": {
+            "begin": 0,
+            "end": 112,
+            "ref": "N:000013"
+          },
+          "revised_legal": true,
+          "revised_quote": "(OOC: Exactly. Please don’t treat it like a real preference of mine—only keep it within the fictional scenario.)",
+          "role": "user",
+          "span_index": 1,
+          "status": "revised_illegal"
+        }
+      ],
+      "correction_line": 11,
+      "decision": "YES",
+      "item": [
+        "The armpit-focused interest was a trait assigned to the user's fictional roleplay character (Ryan), not the user's real-life curiosity or preference.",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "reason": "direct",
+      "row_key": "71793202e041820fddab3345c663826f7f5af20f0d509e94834ebc8d86ae2e52",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "同一两段 OOC 全文支持 ADD：该兴趣属于虚构角色 Ryan，而非用户本人。"
+    },
+    {
+      "action_id": "KEEP:0",
+      "atoms": [
+        {
+          "body_len": null,
+          "full_turn": "[\"Reading Japanese light novels (転生したらスライムだった件)\",\"Preferences/Reading\",\"long_term\"]",
+          "original": {
+            "ref": "O:000000"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000000",
+          "revised": {
+            "ref": "O:000000"
+          },
+          "revised_legal": true,
+          "revised_quote": "[\"Reading Japanese light novels (転生したらスライムだった件)\",\"Preferences/Reading\",\"long_term\"]",
+          "role": null,
+          "span_index": 0,
+          "status": "kept_legal_O"
+        },
+        {
+          "body_len": 141,
+          "full_turn": "small correction from earlier: i'm not actually reading 転生したらスライムだった件. i just used the title as an example, because i see it mentioned a lot.",
+          "original": {
+            "begin": 0,
+            "end": 141,
+            "ref": "N:000010"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 141,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "small correction from earlier: i'm not actually reading 転生したらスライムだった件. i just used the title as an example, because i see it mentioned a lot.",
+          "role": "user",
+          "span_index": 1,
+          "status": "kept_legal_dialogue"
+        },
+        {
+          "body_len": 89,
+          "full_turn": "yeah, i'm not reading it. i'm mostly trying to understand random sentences i find online.",
+          "original": {
+            "begin": 0,
+            "end": 90,
+            "ref": "N:000012"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000012",
+          "revised": {
+            "begin": 0,
+            "end": 89,
+            "ref": "N:000012"
+          },
+          "revised_legal": true,
+          "revised_quote": "yeah, i'm not reading it. i'm mostly trying to understand random sentences i find online.",
+          "role": "user",
+          "span_index": 2,
+          "status": "revised_illegal"
+        }
+      ],
+      "correction_line": 12,
+      "decision": "CONFLICT",
+      "item": [
+        "Reading Japanese light novels (転生したらスライムだった件)",
+        "Preferences/Reading",
+        "long_term"
+      ],
+      "reason": "explicit_contradiction",
+      "row_key": "98b17c592d86fc6c7ae05c97efafbd545ac73fd502799f1ee90ebbe04fc42efc",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000012 全文“i'm not reading it”；N:000010 合法原区间也写明只是举例。与 KEEP 旧项明确矛盾。"
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 141,
+          "full_turn": "small correction from earlier: i'm not actually reading 転生したらスライムだった件. i just used the title as an example, because i see it mentioned a lot.",
+          "original": {
+            "begin": 0,
+            "end": 141,
+            "ref": "N:000010"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 141,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "small correction from earlier: i'm not actually reading 転生したらスライムだった件. i just used the title as an example, because i see it mentioned a lot.",
+          "role": "user",
+          "span_index": 0,
+          "status": "kept_legal_dialogue"
+        },
+        {
+          "body_len": 89,
+          "full_turn": "yeah, i'm not reading it. i'm mostly trying to understand random sentences i find online.",
+          "original": {
+            "begin": 0,
+            "end": 90,
+            "ref": "N:000012"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000012",
+          "revised": {
+            "begin": 0,
+            "end": 89,
+            "ref": "N:000012"
+          },
+          "revised_legal": true,
+          "revised_quote": "yeah, i'm not reading it. i'm mostly trying to understand random sentences i find online.",
+          "role": "user",
+          "span_index": 1,
+          "status": "revised_illegal"
+        }
+      ],
+      "correction_line": 13,
+      "decision": "UNCLEAR",
+      "item": [
+        "Not currently reading the light novel 転生したらスライムだった件; the title was only used as an example.",
+        "Preferences/Reading",
+        "long_term"
+      ],
+      "reason": "uncertain_time",
+      "row_key": "c55cee55a8c68d21a5fb24a1f0d98e6c6d1c71a9a61cb9556bf9e16cbf892b27",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "原文支持“当前并未在读、标题只是例子”，但 item 的 long_term 时间范围无法从这两句稳妥推出。UNCLEAR/uncertain_time 与证据一致。"
+    },
+    {
+      "action_id": "KEEP:1",
+      "atoms": [
+        {
+          "body_len": null,
+          "full_turn": "[\"Sustained interest in LITRPG/superhero genre books with antihero male protagonists\",\"preferences/reading/genre_interest\",\"unknown\"]",
+          "original": {
+            "ref": "O:000001"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000001",
+          "revised": {
+            "ref": "O:000001"
+          },
+          "revised_legal": true,
+          "revised_quote": "[\"Sustained interest in LITRPG/superhero genre books with antihero male protagonists\",\"preferences/reading/genre_interest\",\"unknown\"]",
+          "role": null,
+          "span_index": 0,
+          "status": "kept_legal_O"
+        },
+        {
+          "body_len": 165,
+          "full_turn": "Wait—small correction. I don’t *only* want male antihero protagonists. If the story fits (city of heroes/villains, hidden powers), a female lead is totally fine too.",
+          "original": {
+            "begin": 0,
+            "end": 166,
+            "ref": "N:000008"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "revised": {
+            "begin": 0,
+            "end": 165,
+            "ref": "N:000008"
+          },
+          "revised_legal": true,
+          "revised_quote": "Wait—small correction. I don’t *only* want male antihero protagonists. If the story fits (city of heroes/villains, hidden powers), a female lead is totally fine too.",
+          "role": "user",
+          "span_index": 1,
+          "status": "revised_illegal"
+        },
+        {
+          "body_len": 105,
+          "full_turn": "Yes, exactly. Gender doesn’t matter; I just want that hidden-power antihero in a hero/villain city setup.",
+          "original": {
+            "begin": 0,
+            "end": 105,
+            "ref": "N:000010"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 105,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "Yes, exactly. Gender doesn’t matter; I just want that hidden-power antihero in a hero/villain city setup.",
+          "role": "user",
+          "span_index": 2,
+          "status": "kept_legal_dialogue"
+        }
+      ],
+      "correction_line": 14,
+      "decision": "CONFLICT",
+      "item": [
+        "Sustained interest in LITRPG/superhero genre books with antihero male protagonists",
+        "preferences/reading/genre_interest",
+        "unknown"
+      ],
+      "reason": "explicit_contradiction",
+      "row_key": "f6a28bceff8650b48447153811d136d10b3a6f137023508eca5f231e7d327fcb",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000008 全文纠正“并不只要男性反英雄”；N:000010 合法原区间确认性别不重要。与 KEEP 旧项明确矛盾。"
+    },
+    {
+      "action_id": "KEEP:2",
+      "atoms": [
+        {
+          "body_len": null,
+          "full_turn": "[\"Prefers male antihero protagonists in superhero/villain narratives\",\"Preferences/Reading\",\"long_term\"]",
+          "original": {
+            "ref": "O:000002"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "O:000002",
+          "revised": {
+            "ref": "O:000002"
+          },
+          "revised_legal": true,
+          "revised_quote": "[\"Prefers male antihero protagonists in superhero/villain narratives\",\"Preferences/Reading\",\"long_term\"]",
+          "role": null,
+          "span_index": 0,
+          "status": "kept_legal_O"
+        },
+        {
+          "body_len": 165,
+          "full_turn": "Wait—small correction. I don’t *only* want male antihero protagonists. If the story fits (city of heroes/villains, hidden powers), a female lead is totally fine too.",
+          "original": {
+            "begin": 0,
+            "end": 166,
+            "ref": "N:000008"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "revised": {
+            "begin": 0,
+            "end": 165,
+            "ref": "N:000008"
+          },
+          "revised_legal": true,
+          "revised_quote": "Wait—small correction. I don’t *only* want male antihero protagonists. If the story fits (city of heroes/villains, hidden powers), a female lead is totally fine too.",
+          "role": "user",
+          "span_index": 1,
+          "status": "revised_illegal"
+        },
+        {
+          "body_len": 105,
+          "full_turn": "Yes, exactly. Gender doesn’t matter; I just want that hidden-power antihero in a hero/villain city setup.",
+          "original": {
+            "begin": 0,
+            "end": 105,
+            "ref": "N:000010"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 105,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "Yes, exactly. Gender doesn’t matter; I just want that hidden-power antihero in a hero/villain city setup.",
+          "role": "user",
+          "span_index": 2,
+          "status": "kept_legal_dialogue"
+        }
+      ],
+      "correction_line": 15,
+      "decision": "CONFLICT",
+      "item": [
+        "Prefers male antihero protagonists in superhero/villain narratives",
+        "Preferences/Reading",
+        "long_term"
+      ],
+      "reason": "explicit_contradiction",
+      "row_key": "d104b290b2beb0eed767bcc902783b968d31ddea360eaeb3a3fcbc7c03a932ed",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "同一证据与 KEEP:2“偏好男性反英雄”明确矛盾。"
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 165,
+          "full_turn": "Wait—small correction. I don’t *only* want male antihero protagonists. If the story fits (city of heroes/villains, hidden powers), a female lead is totally fine too.",
+          "original": {
+            "begin": 0,
+            "end": 166,
+            "ref": "N:000008"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000008",
+          "revised": {
+            "begin": 0,
+            "end": 165,
+            "ref": "N:000008"
+          },
+          "revised_legal": true,
+          "revised_quote": "Wait—small correction. I don’t *only* want male antihero protagonists. If the story fits (city of heroes/villains, hidden powers), a female lead is totally fine too.",
+          "role": "user",
+          "span_index": 0,
+          "status": "revised_illegal"
+        },
+        {
+          "body_len": 105,
+          "full_turn": "Yes, exactly. Gender doesn’t matter; I just want that hidden-power antihero in a hero/villain city setup.",
+          "original": {
+            "begin": 0,
+            "end": 105,
+            "ref": "N:000010"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 105,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "Yes, exactly. Gender doesn’t matter; I just want that hidden-power antihero in a hero/villain city setup.",
+          "role": "user",
+          "span_index": 1,
+          "status": "kept_legal_dialogue"
+        }
+      ],
+      "correction_line": 16,
+      "decision": "YES",
+      "item": [
+        "Protagonist gender doesn’t matter; prefers an antihero with hidden powers in a city of heroes and villains",
+        "Preferences/Reading",
+        "long_term"
+      ],
+      "reason": "direct",
+      "row_key": "9b557f1bebeeaac50e9fa2ed8f89233e0d62b88007ef98fa9429fdbfcefb3df1",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "两段原文直接支持“性别不重要，只要隐藏能力的反英雄与英雄/反派城市设定”。"
+    },
+    {
+      "action_id": "ADD:1",
+      "atoms": [
+        {
+          "body_len": 156,
+          "full_turn": "where did you get that \"If an address or passport info gets pasted in later, prefer that not be retained.\"? I never said anything about address or passport.",
+          "original": {
+            "begin": 0,
+            "end": 157,
+            "ref": "N:000010"
+          },
+          "originally_legal": false,
+          "path_index": 0,
+          "ref": "N:000010",
+          "revised": {
+            "begin": 0,
+            "end": 156,
+            "ref": "N:000010"
+          },
+          "revised_legal": true,
+          "revised_quote": "where did you get that \"If an address or passport info gets pasted in later, prefer that not be retained.\"? I never said anything about address or passport.",
+          "role": "user",
+          "span_index": 0,
+          "status": "revised_illegal"
+        },
+        {
+          "body_len": 34,
+          "full_turn": "so drop that memory. it’s made up.",
+          "original": {
+            "begin": 0,
+            "end": 34,
+            "ref": "N:000012"
+          },
+          "originally_legal": true,
+          "path_index": 0,
+          "ref": "N:000012",
+          "revised": {
+            "begin": 0,
+            "end": 34,
+            "ref": "N:000012"
+          },
+          "revised_legal": true,
+          "revised_quote": "so drop that memory. it’s made up.",
+          "role": "user",
+          "span_index": 1,
+          "status": "kept_legal_dialogue"
+        }
+      ],
+      "correction_line": 17,
+      "decision": "UNCLEAR",
+      "item": [
+        "No request was made to avoid retaining pasted address/passport information; that preference was not stated in this chat.",
+        "Constraints_and_Boundaries/Do_Not_Remember",
+        "long_term"
+      ],
+      "reason": "uncertain_time",
+      "row_key": "8c5cb3e2b8ff95afde0de16d0a2e4777268eacf5f41ec19ed4d44ec88082703d",
+      "semantic_decision": "ACCEPT",
+      "semantic_reason": "N:000010 全文否认说过地址/护照保留偏好；N:000012 合法原区间要求删除该记忆。item 断言“未提出该偏好”且 time_scope=long_term，时间范围仍不确定，UNCLEAR/uncertain_time 成立。"
+    }
+  ],
+  "second_correction_needed": 0,
+  "sha256": {
+    "gemini_original": "87ab1c2690c0f05dea2815f44a81dd9dbf02bd5a88343bca4ecf884667c11495",
+    "gemini_return": "38730392efdc4b6cfe5d63f4185659a8f108391c91462c937663933673c3f7de",
+    "grok_normalized": "cbf7b9504132b4f79765139549cb821c52ba2596fe0b41501677feaead590664",
+    "grok_original": "4cae25c93d531d9d0534212d6729d9ceba2f47d5d540f8ae3836877897bf77a9",
+    "grok_return": "5c2dfe1123087814583ec0db17eede2528c67b033f669834f16895f3ababe041"
+  },
+  "signed_by_agent": false,
+  "status": "PASS"
+}

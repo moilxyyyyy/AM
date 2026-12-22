@@ -1,0 +1,995 @@
+[
+  {
+    "action_id": "ADD:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 284
+        },
+        "parsed_text_len": 284,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 166,
+          "end": 290,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "line": 3,
+    "original_support_paths": [
+      [
+        {
+          "begin": 166,
+          "end": 290,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "49c1aa9fd356d30cb31276ecd3a6a6d64ee73cad89f2228ed45910ec7468d801"
+  },
+  {
+    "action_id": "ADD:1",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 154
+        },
+        "parsed_text_len": 154,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 160,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "line": 4,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 160,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "7e37614a94b4a3203d803ae39fd646cb0fcecc8d8242f77c3fd396e0f6ae3f4c"
+  },
+  {
+    "action_id": "REMOVE:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 217
+        },
+        "parsed_text_len": 217,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 31,
+          "end": 223,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "line": 5,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 31,
+          "end": 223,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "a827065014de494e3e84a6e71ce983a386fffe5c4365c820d33730ddf093d6c1"
+  },
+  {
+    "action_id": "ADD:1",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 217
+        },
+        "parsed_text_len": 217,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 31,
+          "end": 223,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "line": 9,
+    "original_support_paths": [
+      [
+        {
+          "begin": 31,
+          "end": 223,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "974165a7ba7280bf5754a2c639c4082fc3014ee3595f62bb8866f281f4984772"
+  },
+  {
+    "action_id": "ADD:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 120
+        },
+        "parsed_text_len": 120,
+        "path_index": 0,
+        "ref": "N:000014",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 22,
+          "end": 126,
+          "ref": "N:000014"
+        }
+      }
+    ],
+    "line": 12,
+    "original_support_paths": [
+      [
+        {
+          "begin": 14,
+          "end": 104,
+          "ref": "N:000012"
+        },
+        {
+          "begin": 22,
+          "end": 126,
+          "ref": "N:000014"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "05c971c8fc0f55a334894d813184a212055e25ebefaaa0a5cce9f3e71d88ba4d"
+  },
+  {
+    "action_id": "ADD:1",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 182
+        },
+        "parsed_text_len": 182,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 27,
+          "end": 188,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "line": 13,
+    "original_support_paths": [
+      [
+        {
+          "begin": 27,
+          "end": 188,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "59b9c904a7b51819bbb46018e70575e173e56e3203ff5b69cee8b0b2be946c5a"
+  },
+  {
+    "action_id": "KEEP:2",
+    "decision": "CONFLICT",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 59
+        },
+        "parsed_text_len": 59,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 21,
+          "end": 65,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "line": 16,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 21,
+          "end": 65,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "reason": "explicit_contradiction",
+    "row_key": "db3d4f39d615ee85b46ab8c942869be8bab0ecde313ad125379a4487ced64f8f"
+  },
+  {
+    "action_id": "ADD:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 132
+        },
+        "parsed_text_len": 132,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 48,
+          "end": 138,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "line": 17,
+    "original_support_paths": [
+      [
+        {
+          "begin": 48,
+          "end": 138,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "b7a87d142e422d13203875d7c8e5618ad40c6573bdc06620219392343906151d"
+  },
+  {
+    "action_id": "ADD:1",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 168
+        },
+        "parsed_text_len": 168,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 48,
+          "end": 174,
+          "ref": "N:000010"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 59
+        },
+        "parsed_text_len": 59,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 21,
+          "end": 65,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "line": 18,
+    "original_support_paths": [
+      [
+        {
+          "begin": 48,
+          "end": 174,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 21,
+          "end": 65,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "5f714d62898dfaff1ff7c47c61b648ffa5df61a8df4da8a4dda4c1fd293aa749"
+  },
+  {
+    "action_id": "ADD:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 171
+        },
+        "parsed_text_len": 171,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 87,
+          "end": 177,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "line": 20,
+    "original_support_paths": [
+      [
+        {
+          "begin": 87,
+          "end": 177,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "4568bbe213d4faeb035536762b8e903795d6f8a81de383cecb2e5b777d532491"
+  },
+  {
+    "action_id": "ADD:1",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 116
+        },
+        "parsed_text_len": 116,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 122,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "line": 21,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 122,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "f505f24c27dbf9e85123efdb58538d62b8acaa5b95650a88a394d5086ff6d4da"
+  },
+  {
+    "action_id": "REMOVE:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 65
+        },
+        "parsed_text_len": 65,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 38,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "line": 22,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 38,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "ff1f4d170347a6bbc2543315e84f78de997fe1fd8181bad33fede484129ab617"
+  },
+  {
+    "action_id": "REMOVE:1",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 65
+        },
+        "parsed_text_len": 65,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 38,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "line": 23,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 38,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "409b66514d56736545deea13812977fb2c880f35d3fee21c2ec5e8c587d26e15"
+  },
+  {
+    "action_id": "ADD:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 65
+        },
+        "parsed_text_len": 65,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "line": 24,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 71,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "704875134dd423dae3a4efc693636430805fd16469a394cea9ad675924f5d009"
+  },
+  {
+    "action_id": "ADD:1",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 67
+        },
+        "parsed_text_len": 67,
+        "path_index": 0,
+        "ref": "N:000006",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 47,
+          "end": 73,
+          "ref": "N:000006"
+        }
+      }
+    ],
+    "line": 25,
+    "original_support_paths": [
+      [
+        {
+          "begin": 47,
+          "end": 73,
+          "ref": "N:000006"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "25f153ff13f610fddf896c38abaa52f50e4e5bd8ae0c1c9545a8488454496a01"
+  },
+  {
+    "action_id": "REMOVE:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 139
+        },
+        "parsed_text_len": 139,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 145,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "line": 26,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 6,
+          "end": 145,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "1f31a8e327e20748f8ee18344b3526488658e04fc82c3ed5fd55a3df767848d7"
+  },
+  {
+    "action_id": "ADD:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 175
+        },
+        "parsed_text_len": 175,
+        "path_index": 0,
+        "ref": "N:000006",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 46,
+          "end": 181,
+          "ref": "N:000006"
+        }
+      }
+    ],
+    "line": 32,
+    "original_support_paths": [
+      [
+        {
+          "begin": 46,
+          "end": 181,
+          "ref": "N:000006"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "f653a2003d98cbda777f30829d1c18e692285fd965a4195962b7db8e2eb556b1"
+  },
+  {
+    "action_id": "ADD:1",
+    "decision": "NO",
+    "error": "reason is not allowed for this decision",
+    "illegal_spans": [],
+    "line": 33,
+    "original_support_paths": [],
+    "reason": "missing_evidence",
+    "row_key": "273e44db4891299393414e1f611b2c2ae012cb85808488f25aaf4dabdb2e1ab8"
+  },
+  {
+    "action_id": "REMOVE:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 201
+        },
+        "parsed_text_len": 201,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 47,
+          "end": 207,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "line": 38,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 47,
+          "end": 207,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "dfa43a17f43801150bf508ee57c2f2156d269b854cbd202dcacb23645594e42f"
+  },
+  {
+    "action_id": "ADD:1",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 201
+        },
+        "parsed_text_len": 201,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 47,
+          "end": 207,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "line": 41,
+    "original_support_paths": [
+      [
+        {
+          "begin": 47,
+          "end": 207,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "055c398547199d77864b056a4505743857ca89e4f6ff84a1590704796801b42a"
+  },
+  {
+    "action_id": "ADD:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 123
+        },
+        "parsed_text_len": 123,
+        "path_index": 0,
+        "ref": "N:000004",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 24,
+          "end": 129,
+          "ref": "N:000004"
+        }
+      }
+    ],
+    "line": 44,
+    "original_support_paths": [
+      [
+        {
+          "begin": 24,
+          "end": 129,
+          "ref": "N:000004"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "9380657d071929cfcb85e875b240789f33726b1050a1998cb20f47b90aaecf8f"
+  },
+  {
+    "action_id": "ADD:1",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 138
+        },
+        "parsed_text_len": 138,
+        "path_index": 0,
+        "ref": "N:000002",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 29,
+          "end": 144,
+          "ref": "N:000002"
+        }
+      }
+    ],
+    "line": 45,
+    "original_support_paths": [
+      [
+        {
+          "begin": 29,
+          "end": 144,
+          "ref": "N:000002"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "c484ad3a8db111d204fc20171874b55567d8b12e56466a49e887193b03d3731f"
+  },
+  {
+    "action_id": "ADD:0",
+    "decision": "NO",
+    "error": "reason is not allowed for this decision",
+    "illegal_spans": [],
+    "line": 50,
+    "original_support_paths": [],
+    "reason": "explicit_contradiction",
+    "row_key": "ed13368b39f9fe2589ef2d9f026c334b7cd7740b2ff3fe3bdcdf4ce2826685cf"
+  },
+  {
+    "action_id": "ADD:1",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 23
+        },
+        "parsed_text_len": 23,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 11,
+          "end": 29,
+          "ref": "N:000010"
+        }
+      }
+    ],
+    "line": 51,
+    "original_support_paths": [
+      [
+        {
+          "begin": 11,
+          "end": 29,
+          "ref": "N:000010"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "2a083b34ecf66d2c90e02582849bbadda3d24003359dc916b296f0218b89eab1"
+  },
+  {
+    "action_id": "ADD:2",
+    "decision": "YES",
+    "error": "T2/N ADD YES must cite N evidence",
+    "illegal_spans": [],
+    "line": 52,
+    "original_support_paths": [
+      [
+        {
+          "ref": "O:000000"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "2eff99f961a1f96b7cee376a0266bb145a2f42a38a7f5c439b07c4e12fa99847"
+  },
+  {
+    "action_id": "ADD:0",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 192
+        },
+        "parsed_text_len": 192,
+        "path_index": 0,
+        "ref": "N:000008",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 70,
+          "end": 198,
+          "ref": "N:000008"
+        }
+      }
+    ],
+    "line": 54,
+    "original_support_paths": [
+      [
+        {
+          "begin": 70,
+          "end": 198,
+          "ref": "N:000008"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "2b1f323a6cd8f271f2de5c1a4848fa71f5e17f652625585105573236d868e281"
+  },
+  {
+    "action_id": "ADD:1",
+    "decision": "YES",
+    "error": "dialogue begin/end is out of range",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 156
+        },
+        "parsed_text_len": 156,
+        "path_index": 0,
+        "ref": "N:000010",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 114,
+          "end": 162,
+          "ref": "N:000010"
+        }
+      },
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 34
+        },
+        "parsed_text_len": 34,
+        "path_index": 0,
+        "ref": "N:000012",
+        "role": "user",
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 40,
+          "ref": "N:000012"
+        }
+      }
+    ],
+    "line": 55,
+    "original_support_paths": [
+      [
+        {
+          "begin": 114,
+          "end": 162,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 6,
+          "end": 40,
+          "ref": "N:000012"
+        }
+      ]
+    ],
+    "reason": "direct",
+    "row_key": "8c5cb3e2b8ff95afde0de16d0a2e4777268eacf5f41ec19ed4d44ec88082703d"
+  }
+]
