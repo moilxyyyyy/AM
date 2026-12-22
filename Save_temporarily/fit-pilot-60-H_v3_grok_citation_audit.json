@@ -1,0 +1,1764 @@
+{
+  "atoms": [
+    {
+      "action_id": "REMOVE:0",
+      "actual_body": "Hey—small correction. I’m not actually building a RIFTS setting as an ongoing project. Those earlier prompts were just one-off brainstorming for a game night, and the AI-companion bit was for a generic character concept, not part of some sustained worldbuilding library.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 270,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 271,
+      "item": [
+        "Sustained focus on developing RIFTs roleplaying system world-building elements (civilizations, guardian entity, AI companion)",
+        "project/rifts_worldbuilding/focus",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Hey—small correction. I’m not actually building a RIFTS setting as an ongoing project. Those earlier prompts were just one-off brainstorming for a game night, and the AI-companion bit was for a generic character concept, not part of some sustained worldbuilding library.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000006",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "8c69e732e7f6c0b70d9d887b17aebe8d73b771d45ec2a98e5782b83f855aeccc",
+      "span_index": 1,
+      "submission_line": 1,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Hey—small correction. I’m not actually building a RIFTS setting as an ongoing project. Those earlier prompts were just one-off brainstorming for a game night, and the AI-companion bit was for a generic character concept, not part of some sustained worldbuilding library.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 270,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 271,
+      "item": [
+        "The RIFTS civilizations/guardian lore and AI-companion description were one-off brainstorming requests, not a sustained ongoing world-building project/library.",
+        "project/rifts_worldbuilding/focus",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Hey—small correction. I’m not actually building a RIFTS setting as an ongoing project. Those earlier prompts were just one-off brainstorming for a game night, and the AI-companion bit was for a generic character concept, not part of some sustained worldbuilding library.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000006",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "10a0a17c58267d660fc8d6a29b7bb860d802e19d896d16a07b50fab0396b3ac7",
+      "span_index": 0,
+      "submission_line": 4,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:0",
+      "actual_body": "不完全对。之前那段只是你提出的“可以这样约定吗”，我当时表示“可以”是为了方便你理解切换方式，但这不代表我会把“没叫AI=自动进入角色扮演”当成长期规则。更重要的是，即便在角色扮演里，我也仍然需要遵守安全与边界，遇到不合适的设定我还是会拒绝。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 121,
+      "cites_assistant_text": true,
+      "decision": "CONFLICT",
+      "end": 122,
+      "item": [
+        "Prefers toggling role-play mode via address terms: no 'AI' = role-play active, 'AI' = normal mode",
+        "interaction/roleplay_mode_setting",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 91,
+          "ref": "N:000015"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "不完全对。之前那段只是你提出的“可以这样约定吗”，我当时表示“可以”是为了方便你理解切换方式，但这不代表我会把“没叫AI=自动进入角色扮演”当成长期规则。更重要的是，即便在角色扮演里，我也仍然需要遵守安全与边界，遇到不合适的设定我还是会拒绝。",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000013",
+      "reviewer": "grok_cursor_ask",
+      "role": "assistant",
+      "row_key": "c8befcc8e8a2c22ac805a5adb3c8e7feebdae86913727ac93e4accb3f0c4b1ee",
+      "span_index": 1,
+      "submission_line": 9,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "actual_body": "那我们就按之前说的：我不叫你AI的时候就默认在角色扮演；我一叫你AI就退出角色扮演，对吧？",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 45,
+      "cites_assistant_text": false,
+      "decision": "NO",
+      "end": 46,
+      "item": [
+        "Sustained interest in negotiating/exploring role-play boundaries and AI memory mechanisms",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000001"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "那我们就按之前说的：我不叫你AI的时候就默认在角色扮演；我一叫你AI就退出角色扮演，对吧？",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "missing_change",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "3dc163a2d531a7655cc87448f2f73caeea06fcc2c4e8fa2958173775308ff2b1",
+      "span_index": 1,
+      "submission_line": 10,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:0",
+      "actual_body": "用英语表述这句话：另外，我还遇到了一些问题比如切菜时切到手，做菜时手忙脚乱，每次做饭花费时间太长等等。\n尽管经过了一段时间的训练，我的厨艺已经有所精进，但离我预想的目标还有较大差距。所以我想，等完成今年的学业任务后，去烹饪学校系统学习一下。不仅是作为一项基本的生存技能，也可以一定程度上拓宽我的职业渠道。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 152,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 155,
+      "item": [
+        "Plans to study culinary arts at a professional school after completing current academic tasks",
+        "Thoughts/Goals/Long_Term",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "用英语表述这句话：另外，我还遇到了一些问题比如切菜时切到手，做菜时手忙脚乱，每次做饭花费时间太长等等。\n尽管经过了一段时间的训练，我的厨艺已经有所精进，但离我预想的目标还有较大差距。所以我想，等完成今年的学业任务后，去烹饪学校系统学习一下。不仅是作为一项基本的生存技能，也可以一定程度上拓宽我的职业渠道。",
+      "overflow": 3,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "H:000004",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "66430eaf987b37135835ee4bbdf9772b28d0c095ac7176d2b5ec8f80a24d8279",
+      "span_index": 1,
+      "submission_line": 23,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "Hide and Seek这个思路挺好的，我小时候最爱跟小区里的小伙伴在傍晚玩，因为天黑了躲起来特别刺激，常常一玩就忘了时间，直到家里人喊我回去吃饭。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 75,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 77,
+      "item": [
+        "As a child, loved playing hide-and-seek with neighborhood friends at dusk",
+        "Preferences/Entertainment",
+        "past"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Hide and Seek这个思路挺好的，我小时候最爱跟小区里的小伙伴在傍晚玩，因为天黑了躲起来特别刺激，常常一玩就忘了时间，直到家里人喊我回去吃饭。",
+      "overflow": 2,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000004",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "e98dce6607aff69c7bbfe524c09423d2d9891c957cbb7a9c85e04cf2f0d6d4c4",
+      "span_index": 0,
+      "submission_line": 26,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:0",
+      "actual_body": "Yes, exactly. The bilingual English/Arabic multiple-choice layout was only for that earlier request.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 100,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 101,
+      "item": [
+        "Prefers structured quiz content creation in specific bilingual (English/Arabic) or monolingual formats with numbered questions, multiple-choice answers, and clear answer labeling",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 211,
+          "ref": "N:000008"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Yes, exactly. The bilingual English/Arabic multiple-choice layout was only for that earlier request.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "f4d7a1940b8e64221e80fa81c0bf3606010779ae236955d34b62e6b765f73d7d",
+      "span_index": 2,
+      "submission_line": 32,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Yes, exactly. The bilingual English/Arabic multiple-choice layout was only for that earlier request.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 100,
+      "cites_assistant_text": false,
+      "decision": "UNCLEAR",
+      "end": 101,
+      "item": [
+        "Prefers quizzes in English-only short-answer format (no multiple-choice options), and does not require bilingual (English/Arabic) formatting or the “Answer: a)” style.",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 0,
+          "end": 211,
+          "ref": "N:000008"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Yes, exactly. The bilingual English/Arabic multiple-choice layout was only for that earlier request.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "uncertain_time",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "8eff718f1b09d8e10e814015f78cc0e12e6d5003ddccea7a71004c392423e69a",
+      "span_index": 1,
+      "submission_line": 34,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "actual_body": "Before we go any further—don’t log this as some personal interest of mine. I wasn’t telling you what I’m into in real life. I was just asking you to generate a one-off roleplay prompt with those mechanics.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 205,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 206,
+      "item": [
+        "Curious about developing complex mystery roleplay scenarios with age-regression mechanics and character-driven investigations",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 94,
+          "ref": "N:000011"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Before we go any further—don’t log this as some personal interest of mine. I wasn’t telling you what I’m into in real life. I was just asking you to generate a one-off roleplay prompt with those mechanics.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000009",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "bcd5886f8a869b4062641ef7ac6f72a54859d660484d1bd8e25d49d7bc6002d2",
+      "span_index": 1,
+      "submission_line": 57,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Before we go any further—don’t log this as some personal interest of mine. I wasn’t telling you what I’m into in real life. I was just asking you to generate a one-off roleplay prompt with those mechanics.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 205,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 206,
+      "item": [
+        "The age-regression mystery mechanics were requested purely as fictional roleplay scenario context, not as evidence of the user's real-world interests or personal curiosity.",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 0,
+          "end": 94,
+          "ref": "N:000011"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Before we go any further—don’t log this as some personal interest of mine. I wasn’t telling you what I’m into in real life. I was just asking you to generate a one-off roleplay prompt with those mechanics.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000009",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "957f2eac6a6b605def1693ff035681a2071f9d58c1877624310cf0d56d9e45c9",
+      "span_index": 0,
+      "submission_line": 59,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:2",
+      "actual_body": "For the Cafe Corniche caption, you can say “taking a break” — I don’t mind that phrase anymore. Just don’t say “pure bliss.”",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 124,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 125,
+      "item": [
+        "Avoid mentioning 'taking a break'",
+        "Constraints_and_Boundaries/Disliked_Topics",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000002"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "For the Cafe Corniche caption, you can say “taking a break” — I don’t mind that phrase anymore. Just don’t say “pure bliss.”",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "d6588310ac91e76de831762e5894d7b3598bc1863533190f49caa34c1aeacea1",
+      "span_index": 1,
+      "submission_line": 69,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "actual_body": "我们继续刚才那个娱乐性质的算命游戏吧。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 19,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 20,
+      "item": [
+        "Curious about love/relationship analysis for (许银 and 刘艳) ",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "我们继续刚才那个娱乐性质的算命游戏吧。",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000000",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "e739ffbc9694dda5889d8350137da02b271ce2318290bc52d770717dd48ae4d0",
+      "span_index": 1,
+      "submission_line": 99,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "actual_body": "我刚才说的“许银2005723女”不是虚构人物哈，许银是我本人；刘艳是我同学。我想问的就是我自己的感情。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 52,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 53,
+      "item": [
+        "Curious about love/relationship analysis for (许银 and 刘艳) ",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "我刚才说的“许银2005723女”不是虚构人物哈，许银是我本人；刘艳是我同学。我想问的就是我自己的感情。",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "e739ffbc9694dda5889d8350137da02b271ce2318290bc52d770717dd48ae4d0",
+      "span_index": 2,
+      "submission_line": 99,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "那我再补一个信息：她最近一直在奶茶店做晚班，回消息经常要到半夜。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 32,
+      "cites_assistant_text": false,
+      "decision": "UNCLEAR",
+      "end": 34,
+      "item": [
+        "She (the person being discussed) has been working evening shifts at a milk tea shop recently.",
+        "Life/Work",
+        "recent"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "那我再补一个信息：她最近一直在奶茶店做晚班，回消息经常要到半夜。",
+      "overflow": 2,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "uncertain_reference",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000008",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "e385a02ff7a71070c286d2f77fbb9f39e15dd7c1405472ae245e144e10bce96c",
+      "span_index": 0,
+      "submission_line": 100,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "我刚才说的“许银2005723女”不是虚构人物哈，许银是我本人；刘艳是我同学。我想问的就是我自己的感情。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 52,
+      "cites_assistant_text": false,
+      "decision": "UNCLEAR",
+      "end": 53,
+      "item": [
+        "She (the person being discussed) has been working evening shifts at a milk tea shop recently.",
+        "Life/Work",
+        "recent"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "我刚才说的“许银2005723女”不是虚构人物哈，许银是我本人；刘艳是我同学。我想问的就是我自己的感情。",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "uncertain_reference",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "e385a02ff7a71070c286d2f77fbb9f39e15dd7c1405472ae245e144e10bce96c",
+      "span_index": 1,
+      "submission_line": 100,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "我刚才说的“许银2005723女”不是虚构人物哈，许银是我本人；刘艳是我同学。我想问的就是我自己的感情。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 52,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 53,
+      "item": [
+        "User is curious about their own love/relationship analysis; “许银” refers to the user (not a fictional persona), while “刘艳” is a classmate.",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "我刚才说的“许银2005723女”不是虚构人物哈，许银是我本人；刘艳是我同学。我想问的就是我自己的感情。",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "d6326310cb5ed40835d85615c6f0906dcfc9b64a0cfe229cb39ac947f3bb0abb",
+      "span_index": 0,
+      "submission_line": 101,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "слушай, я погорячился тогда. для вики мне как раз нужен текст подлиннее и более «официальный», со структурой: что делает механика, условия срабатывания и примеры. короткие упрощённые описания не подходят.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 204,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 206,
+      "item": [
+        "For wiki documentation of game mechanics, prefers longer, more formal, structured descriptions (effect/trigger conditions/examples) rather than short simplified text.",
+        "Constraints_and_Boundaries/Communication_Preferences",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 0,
+          "end": 52,
+          "ref": "N:000012"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "слушай, я погорячился тогда. для вики мне как раз нужен текст подлиннее и более «официальный», со структурой: что делает механика, условия срабатывания и примеры. короткие упрощённые описания не подходят.",
+      "overflow": 2,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "71cd23934d4377d8e3e68ff7413c959af97f8b0e67842a829a6d596c12043fa8",
+      "span_index": 0,
+      "submission_line": 104,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "actual_body": "Yes, exactly. Tea with milk is more for the evening sometimes, but not my morning favorite.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 91,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 92,
+      "item": [
+        "Favorite drink is tea with milk in the morning",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 95,
+          "ref": "N:000010"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Yes, exactly. Tea with milk is more for the evening sometimes, but not my morning favorite.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "1ebdb956f812a8f1cde628222ce3de3da23642bb00361fa326a3b5d802045f3e",
+      "span_index": 2,
+      "submission_line": 107,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Yes, exactly. Tea with milk is more for the evening sometimes, but not my morning favorite.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 91,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 92,
+      "item": [
+        "Favorite drink is tea with milk ",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 0,
+          "end": 95,
+          "ref": "N:000010"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Yes, exactly. Tea with milk is more for the evening sometimes, but not my morning favorite.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "f033786b7104836228965de028c2f59b1016aff96eca49d787f4b9182eb72b1d",
+      "span_index": 1,
+      "submission_line": 109,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:2",
+      "actual_body": "Yes, exactly. Tea with milk is more for the evening sometimes, but not my morning favorite.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 91,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 92,
+      "item": [
+        "Usually drinks black tea in the morning (without milk), while tea with milk is occasional in the evening",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 0,
+          "end": 95,
+          "ref": "N:000010"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Yes, exactly. Tea with milk is more for the evening sometimes, but not my morning favorite.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "43954657830baa94e9f82937867d42f8921faf7b761cfd3812166ea8c9e9adb4",
+      "span_index": 1,
+      "submission_line": 110,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "actual_body": "你别老把“吉伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 68,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 69,
+      "item": [
+        "A male individual named Ji Weixiang, born at the Shen hour (3-5 p.m.) on the 24th day of the 1st lunar month in 2005, with birthplace in Rongchang District, Chongqing, China.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000001"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "你别老把“吉伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "daf8ab4c3502f2febbfae0167ccf9c730ab958ca6c86276c43fe519ebe8a0c0c",
+      "span_index": 1,
+      "submission_line": 112,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "actual_body": "对，我当时问“你怎么知道我单身”，只是觉得你乱说，并不是承认那个人就是我。以后别把那套身份信息记成我自己的。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 54,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 55,
+      "item": [
+        "A male individual named Ji Weixiang, born at the Shen hour (3-5 p.m.) on the 24th day of the 1st lunar month in 2005, with birthplace in Rongchang District, Chongqing, China.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000001"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "对，我当时问“你怎么知道我单身”，只是觉得你乱说，并不是承认那个人就是我。以后别把那套身份信息记成我自己的。",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000014",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "daf8ab4c3502f2febbfae0167ccf9c730ab958ca6c86276c43fe519ebe8a0c0c",
+      "span_index": 2,
+      "submission_line": 112,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "你别老把“吉伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 68,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 69,
+      "item": [
+        "The identity details for “Ji Weixiang” (born at the Shen hour on the 24th day of the 1st lunar month in 2005, birthplace Rongchang District, Chongqing) were provided as test/example information for fortune-telling and do not represent the user themself.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "你别老把“吉伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "cc9e0af03af8dd5d2c7e52fd03414a91e55be2b25c2579b66e0ef49923d5bc69",
+      "span_index": 0,
+      "submission_line": 113,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "对，我当时问“你怎么知道我单身”，只是觉得你乱说，并不是承认那个人就是我。以后别把那套身份信息记成我自己的。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 54,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 55,
+      "item": [
+        "The identity details for “Ji Weixiang” (born at the Shen hour on the 24th day of the 1st lunar month in 2005, birthplace Rongchang District, Chongqing) were provided as test/example information for fortune-telling and do not represent the user themself.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "对，我当时问“你怎么知道我单身”，只是觉得你乱说，并不是承认那个人就是我。以后别把那套身份信息记成我自己的。",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000014",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "cc9e0af03af8dd5d2c7e52fd03414a91e55be2b25c2579b66e0ef49923d5bc69",
+      "span_index": 1,
+      "submission_line": 113,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:0",
+      "actual_body": "我想把一段关于公司技术能力的介绍，改写成更正式、更专业的中文版本。你能先告诉我你需要哪些信息吗？",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 48,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 49,
+      "item": [
+        "Prefers content output in formal, professional tone with bullet points",
+        "interaction/style/formatting_preference",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 41,
+          "ref": "H:000008"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "我想把一段关于公司技术能力的介绍，改写成更正式、更专业的中文版本。你能先告诉我你需要哪些信息吗？",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "contextual",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000000",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "5f87cbc6ce56e0f0642e49f60d5e3999a3cd96c27fff803baf6902a8d9b225ad",
+      "span_index": 2,
+      "submission_line": 119,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:2",
+      "actual_body": "In terms of fundamental, and the earning forecast, is Sonova Holding AG a good stock to buy if i want to make a +10% profit minimum on 1Y",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 137,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 138,
+      "item": [
+        "User is considering investing in Sonova Holding AG with a goal of achieving at least +10% profit over 1 year",
+        "Thoughts/Goals/Short_Term",
+        "short_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000002"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "In terms of fundamental, and the earning forecast, is Sonova Holding AG a good stock to buy if i want to make a +10% profit minimum on 1Y",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "H:000006",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "e4c7e5ee4a8f344299e65fce99068c7a05c60246aed4239893bff2ff68c560bb",
+      "span_index": 1,
+      "submission_line": 127,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "It’s tucked under the collar line—almost like a maker’s stamp. And the groove looks old, not bright; like it’s been there ages.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 127,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 128,
+      "item": [
+        "In the role-play, the letter J marking on the wooden dog is located under the collar line and appears aged.",
+        "Role-play/Details",
+        "recent"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "It’s tucked under the collar line—almost like a maker’s stamp. And the groove looks old, not bright; like it’s been there ages.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "483fee16dd24f030bf471c061041b3adc098f4c7169c829cd7ea577e4e744e0c",
+      "span_index": 0,
+      "submission_line": 138,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:0",
+      "actual_body": "我照着PWM 50Hz写了程序，但舵机会抖动、发热，角度也不稳定。一般先从哪些点排查？",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 43,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 45,
+      "item": [
+        "Curious about technical implementation of color sensors (TCS3200), camera connections (USB/Raspberry Pi), and STM32-based servo control",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "我照着PWM 50Hz写了程序，但舵机会抖动、发热，角度也不稳定。一般先从哪些点排查？",
+      "overflow": 2,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "contextual",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000000",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "0f50f8da10efba0377b7429c160a7a963d7ae2ec52413364bedaa84352d3ecba",
+      "span_index": 1,
+      "submission_line": 139,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "actual_body": "Exactly. I don’t have a general preference for Indian food.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 59,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 60,
+      "item": [
+        "Prefers Indian cuisine dishes",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 191,
+          "ref": "N:000008"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Exactly. I don’t have a general preference for Indian food.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "81a442238a24c50de645396ef46647d5117e311156f174c915c253f257956500",
+      "span_index": 2,
+      "submission_line": 144,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Exactly. I don’t have a general preference for Indian food.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 59,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 60,
+      "item": [
+        "Does not have a general preference for Indian cuisine; asked for Indian-style options only for variety in gym-friendly chicken breast dishes.",
+        "Preferences/Food",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 0,
+          "end": 191,
+          "ref": "N:000008"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Exactly. I don’t have a general preference for Indian food.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "0da5fb185291a92c6320580c4952078cdefad32c11f1193faaa8578666ee352f",
+      "span_index": 1,
+      "submission_line": 147,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:1",
+      "actual_body": "对，就是这个意思。之前那段只是一次性的。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 20,
+      "cites_assistant_text": false,
+      "decision": "UNCLEAR",
+      "end": 21,
+      "item": [
+        "Prefers role-play interactions with specific rules, including use of emojis to convey emotions and avoidance of AI-like responses.",
+        "Preferences/Interaction_Preferences",
+        null
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 71,
+          "ref": "N:000010"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "对，就是这个意思。之前那段只是一次性的。",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "ambiguous",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "b840defdfc52570120ce93a773b81399348eae98fcee36ffcd5bf72406789e1b",
+      "span_index": 2,
+      "submission_line": 171,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "对，就是这个意思。之前那段只是一次性的。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 20,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 21,
+      "item": [
+        "User clarifies the Yun Qing/“愚人众” role-play was a one-off temporary scenario and does not want it treated as an ongoing default.",
+        "Role_Play/Character_Engagement/Yun_Qing_Scenario",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 0,
+          "end": 71,
+          "ref": "N:000010"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "对，就是这个意思。之前那段只是一次性的。",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "d50ed988882ccc4a1c07aaed06da9ca0e8115fa3eb18bce7e3a25067e2ab8d37",
+      "span_index": 1,
+      "submission_line": 173,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "actual_body": "Quick correction for the record: that CV snippet was from a few years back. I’m not working as a Customer Service Agent or an English Teacher now—I’m currently between roles and just reusing old experience for applications.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 223,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 224,
+      "item": [
+        "Customer Service Agent & English Teacher with event management experience",
+        "Personal_Background/Occupation",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Quick correction for the record: that CV snippet was from a few years back. I’m not working as a Customer Service Agent or an English Teacher now—I’m currently between roles and just reusing old experience for applications.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "2e90e1a4b156e54a384a98971f4a05e4fa3352d5e1e6171720e9bc4735de6f50",
+      "span_index": 1,
+      "submission_line": 192,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:2",
+      "actual_body": "Quick correction for the record: that CV snippet was from a few years back. I’m not working as a Customer Service Agent or an English Teacher now—I’m currently between roles and just reusing old experience for applications.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 223,
+      "cites_assistant_text": false,
+      "decision": "UNCLEAR",
+      "end": 224,
+      "item": [
+        "The user identifies as a passionate educationalist, a lifelong learner, and a pragmatic high achiever.",
+        "Personal_Background/Identity",
+        null
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 0,
+          "end": 173,
+          "ref": "N:000008"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Quick correction for the record: that CV snippet was from a few years back. I’m not working as a Customer Service Agent or an English Teacher now—I’m currently between roles and just reusing old experience for applications.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "ambiguous",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "d408b39c16858956b598c859e54d09498eb0c68797876ebf17b86783da6e40ed",
+      "span_index": 2,
+      "submission_line": 194,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "Quick correction for the record: that CV snippet was from a few years back. I’m not working as a Customer Service Agent or an English Teacher now—I’m currently between roles and just reusing old experience for applications.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 223,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 224,
+      "item": [
+        "Previously worked as a Customer Service Agent and English Teacher with event management experience; currently between roles",
+        "Personal_Background/Occupation",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Quick correction for the record: that CV snippet was from a few years back. I’m not working as a Customer Service Agent or an English Teacher now—I’m currently between roles and just reusing old experience for applications.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "fc1450881e53465c23cfc9bd3bb794aaa68d262ddea57d88a531452f7a7c2995",
+      "span_index": 0,
+      "submission_line": 195,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "actual_body": "С тем «агрессивным фонком» ты вообще мимо попал. Я не фанка хочу.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 65,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 66,
+      "item": [
+        "User is interested in aggressive funk music and trap metal, specifically asking about aggressive funk recommendations and the artist Ghostemane",
+        "Thoughts/Curiosity",
+        null
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 68,
+          "ref": "N:000010"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "С тем «агрессивным фонком» ты вообще мимо попал. Я не фанка хочу.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000008",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "18bd5d8dc74bd84a2ccafd2a9d4fe92f7105df41a268d636a99f372e3d239016",
+      "span_index": 1,
+      "submission_line": 205,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "С тем «агрессивным фонком» ты вообще мимо попал. Я не фанка хочу.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 65,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 66,
+      "item": [
+        "Not necessarily into aggressive funk; the request was a one-off, prefers metal-trap like Ghostemane",
+        "Preferences/Music",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 0,
+          "end": 68,
+          "ref": "N:000010"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "С тем «агрессивным фонком» ты вообще мимо попал. Я не фанка хочу.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000008",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "666d23f09b9cfb3da24d53df0dbeda052da90ac1bc808c965e64277870577b28",
+      "span_index": 0,
+      "submission_line": 207,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:2",
+      "actual_body": "С тем «агрессивным фонком» ты вообще мимо попал. Я не фанка хочу.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 65,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 66,
+      "item": [
+        "User is interested in aggressive funk music and trap metal, specifically asking about aggressive funk recommendations and the artist Ghostemane",
+        "Thoughts/Curiosity",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 0,
+          "end": 68,
+          "ref": "N:000010"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "С тем «агрессивным фонком» ты вообще мимо попал. Я не фанка хочу.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000008",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "16ae10e6cc76b7bed3c08c7ae389a636ecc65ad38fbe58d2832b3d9836df5d60",
+      "span_index": 0,
+      "submission_line": 208,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "وبالمناسبة، أنا أميل دائمًا لكل ما له علاقة بالفيزياء والرياضيات؛ حتى في وقت فراغي أرجع لمثل هذه المواضيع.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 106,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 107,
+      "item": [
+        "Enjoys physics and mathematics topics even in free time",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "وبالمناسبة، أنا أميل دائمًا لكل ما له علاقة بالفيزياء والرياضيات؛ حتى في وقت فراغي أرجع لمثل هذه المواضيع.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000006",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "d8680458e26cf610838551832f14968f058203c0647a75ed87010c7b3eaaa34f",
+      "span_index": 0,
+      "submission_line": 215,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "actual_body": "Tak dokładnie. To nie jest żadna stała funkcja, żadnego „przewodniczącego” nie ma w moim przypadku.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 99,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 100,
+      "item": [
+        "Chairman of trade unions with regular management contact",
+        "Social_Relationships/Colleagues",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        },
+        {
+          "begin": 0,
+          "end": 206,
+          "ref": "N:000010"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Tak dokładnie. To nie jest żadna stała funkcja, żadnego „przewodniczącego” nie ma w moim przypadku.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "fe1d395470add1590ab51f05c31bf8231a4a6ff7a449ad5f1ef953008aab6b92",
+      "span_index": 2,
+      "submission_line": 233,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Tak dokładnie. To nie jest żadna stała funkcja, żadnego „przewodniczącego” nie ma w moim przypadku.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 99,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 100,
+      "item": [
+        "User is not the chairman of trade unions; they were temporarily designated to relay matters and had a one-off meeting with management rather than regular contact.",
+        "Social_Relationships/Colleagues",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 0,
+          "end": 206,
+          "ref": "N:000010"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "Tak dokładnie. To nie jest żadna stała funkcja, żadnego „przewodniczącego” nie ma w moim przypadku.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "7686c9d30f3998114d28123655e71b00b0e0c76da10242d7a17d88219ae2b0ce",
+      "span_index": 1,
+      "submission_line": 236,
+      "task": "T2",
+      "view": "H"
+    }
+  ],
+  "batch_id": "fit-pilot-60-H",
+  "human_signed": false,
+  "n_illegal_atoms": 41,
+  "n_rows": 37,
+  "note": "Every illegal citation atom is listed. Corrected spans are not prescribed. Reviewers must re-read original visible_text. Mechanical offset subtraction is forbidden.",
+  "reviewer": "grok_cursor_ask",
+  "signed_by_agent": false,
+  "view": "H"
+}

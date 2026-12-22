@@ -1,0 +1,41 @@
+{
+  "batch_id": "fit-pilot-60-H",
+  "citation_audit_sha256": "680842205b2a98d91d885aa61c6d0a26ad37909fe45219cb7819bed5d5a10c6f",
+  "correction_prompt_file": "grok_line215_correction.md",
+  "correction_prompt_sha256": "72818f1a448649fffb328d0c8504cb6c411a0a977ee74c4045e78076ae15327c",
+  "correction_queue_sha256": "38d6eb948b6bf560898c3863e301413c334876f6541379371d587617132241a5",
+  "failed_submission_lines": [
+    215
+  ],
+  "first_correction_return_lines": [
+    35
+  ],
+  "first_correction_return_sha256": "cdfc800efba9d8ab05ad440a94cb8863a8d5981989f399b09ece8df00fdf327c",
+  "flagged_citations_sha256": "d64830af63208e16ba48edb641ce02cfa46a5fae51a6a6e6e62fe79215883034",
+  "human_signed": false,
+  "import_prompt_sha256_must_remain": "98954393ded65f37b39603965623bc3b50680486aee811fbedd1a9bfbf90c62b",
+  "import_queue_sha256_must_remain": "2ba909333233a8d96ac1423df4e8a819a62b59915b1d34fced5d4736957e7dcf",
+  "import_round_must_remain": 1,
+  "manifest_sha256": "e62f90b85fd8b318bd9e506b4c8b60c6011b3a49b2bc7d45d3c8ca3248b91a1c",
+  "n_illegal_atoms": 1,
+  "n_rows": 1,
+  "note": "Independent second correction of Grok original line 215 only. The first 37-row correction return left this span illegal. Correction prompt SHA is for audit only. Returned records must keep original prompt/queue SHA, round=1, and original submitted_at. Reviewer must independently re-read visible_text. Mechanical span edits are forbidden. Do not reopen the other 36 first-correction rows.",
+  "original_complete_submission_sha256": "77b49ad510bad71e7723069f20b32085cc993ea8a405942d8fdc72121471d716",
+  "original_prompt_file": "grok_primary.md",
+  "original_prompt_sha256": "98954393ded65f37b39603965623bc3b50680486aee811fbedd1a9bfbf90c62b",
+  "original_queue_sha256": "2ba909333233a8d96ac1423df4e8a819a62b59915b1d34fced5d4736957e7dcf",
+  "package_original_submission_sha256": "7f9a8aaebff62e6ca124524f1d3963962137a87e976a2b105a7cb921f10e5192",
+  "purpose": "targeted_round1_correction_original_line_215",
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "reviewer": "grok_cursor_ask",
+  "reviewer_role": "primary",
+  "row_keys": [
+    "d8680458e26cf610838551832f14968f058203c0647a75ed87010c7b3eaaa34f"
+  ],
+  "run": "v3_pilot42_reaudit_grok01",
+  "signed_by_agent": false,
+  "source_mapping_audit_sha256": "ce6f399afaf26b4deca20d57309c321cb25e2db5f2f9a7ae204cd34d5f0b3f17",
+  "submitted_at_policy_file": "submitted_at_raw_policy.md",
+  "submitted_at_policy_sha256": "171e94515a63b8525919ff20ee504349dd39f1a234ecfeafb107d96705bffcbe",
+  "view": "H"
+}

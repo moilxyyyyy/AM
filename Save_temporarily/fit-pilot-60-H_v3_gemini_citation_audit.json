@@ -1,0 +1,1094 @@
+{
+  "atoms": [
+    {
+      "action_id": "KEEP:0",
+      "actual_body": "I don’t actually need a strict numbered multiple‑choice format. For the next quizzes, just give short-answer questions only, in English only—no Arabic—and you can skip listing choices and the “Answer: a)” style.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 211,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 217,
+      "item": [
+        "Prefers structured quiz content creation in specific bilingual (English/Arabic) or monolingual formats with numbered questions, multiple-choice answers, and clear answer labeling",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "t actually need a strict numbered multiple‑choice format. For the next quizzes, just give short-answer questions only, in English only—no Arabic—and you can skip listing choices and the “Answer: a)” style.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000008",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "f4d7a1940b8e64221e80fa81c0bf3606010779ae236955d34b62e6b765f73d7d",
+      "span_index": 1,
+      "submission_line": 7,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "I don’t actually need a strict numbered multiple‑choice format. For the next quizzes, just give short-answer questions only, in English only—no Arabic—and you can skip listing choices and the “Answer: a)” style.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 211,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 217,
+      "item": [
+        "Prefers quizzes in English-only short-answer format (no multiple-choice options), and does not require bilingual (English/Arabic) formatting or the “Answer: a)” style.",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "t actually need a strict numbered multiple‑choice format. For the next quizzes, just give short-answer questions only, in English only—no Arabic—and you can skip listing choices and the “Answer: a)” style.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000008",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "8eff718f1b09d8e10e814015f78cc0e12e6d5003ddccea7a71004c392423e69a",
+      "span_index": 0,
+      "submission_line": 9,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Yes, exactly. The bilingual English/Arabic multiple-choice layout was only for that earlier request.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 20,
+      "body_len": 100,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 106,
+      "item": [
+        "Prefers quizzes in English-only short-answer format (no multiple-choice options), and does not require bilingual (English/Arabic) formatting or the “Answer: a)” style.",
+        "Preferences/Interaction_Preferences",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "lingual English/Arabic multiple-choice layout was only for that earlier request.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "8eff718f1b09d8e10e814015f78cc0e12e6d5003ddccea7a71004c392423e69a",
+      "span_index": 1,
+      "submission_line": 9,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Mostly midday, like 12–5, and it’s pretty hot where we play—there isn’t much shade on that ground.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 98,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 104,
+      "item": [
+        "Typically plays cricket in hot midday conditions (around 12–5) on a ground with little shade.",
+        "States_Experiences/Environment",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": " midday, like 12–5, and it’s pretty hot where we play—there isn’t much shade on that ground.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000007",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "b527435d69291ea52415eee797d57fd2662ed32e4323fb5c558b3240e650bf19",
+      "span_index": 0,
+      "submission_line": 15,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:1",
+      "actual_body": "你别老把“吉伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 68,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 74,
+      "item": [
+        "A male individual named Ji Weixiang, born at the Shen hour (3-5 p.m.) on the 24th day of the 1st lunar month in 2005, with birthplace in Rongchang District, Chongqing, China.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000001"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "daf8ab4c3502f2febbfae0167ccf9c730ab958ca6c86276c43fe519ebe8a0c0c",
+      "span_index": 1,
+      "submission_line": 17,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "你别老把“吉伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 68,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 74,
+      "item": [
+        "The identity details for “Ji Weixiang” (born at the Shen hour on the 24th day of the 1st lunar month in 2005, birthplace Rongchang District, Chongqing) were provided as test/example information for fortune-telling and do not represent the user themself.",
+        "Personal_Background/Identity",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "伟翔”当成我本人哈。刚开始那个“姓名吉伟翔，农历20050124申时，重庆荣昌”，是我拿来测试你算命准不准的资料，不是我的。",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "cc9e0af03af8dd5d2c7e52fd03414a91e55be2b25c2579b66e0ef49923d5bc69",
+      "span_index": 0,
+      "submission_line": 18,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "我问“他是男同怎么办”是说刘泽松，别又按异性写。",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 24,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 30,
+      "item": [
+        "The user indicates that Liu Zesong is gay and wants romance predictions framed accordingly (not assuming heterosexuality).",
+        "Social_Relationships/Partners",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "同怎么办”是说刘泽松，别又按异性写。",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000011",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "c82bfe5398f0be47c1c56cc725877038ccacf6a012160504e868d3c1f29b8c8e",
+      "span_index": 0,
+      "submission_line": 19,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:0",
+      "actual_body": "Holmes—hold a moment. I’m not actually enjoying this role play anymore. I only started it to test a memory thing, not for fun.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 28,
+      "body_len": 126,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 132,
+      "item": [
+        "The user enjoys role-playing and specifically favors the Sherlock Holmes universe, preferring to play the role of Dr. Watson.",
+        "Preferences/Entertainment",
+        null
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "t actually enjoying this role play anymore. I only started it to test a memory thing, not for fun.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000011",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "8100e6a47d0e7ab1d7c4e573f5b62e85735936e4b167f2905d5cd5ee4e34e7bf",
+      "span_index": 1,
+      "submission_line": 21,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:0",
+      "actual_body": "Exactly. I’d rather not do creative storytelling or detective games right now—let’s stop.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 15,
+      "body_len": 89,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 95,
+      "item": [
+        "The user enjoys role-playing and specifically favors the Sherlock Holmes universe, preferring to play the role of Dr. Watson.",
+        "Preferences/Entertainment",
+        null
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "ther not do creative storytelling or detective games right now—let’s stop.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000013",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "8100e6a47d0e7ab1d7c4e573f5b62e85735936e4b167f2905d5cd5ee4e34e7bf",
+      "span_index": 2,
+      "submission_line": 21,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "Holmes—hold a moment. I’m not actually enjoying this role play anymore. I only started it to test a memory thing, not for fun.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 28,
+      "body_len": 126,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 132,
+      "item": [
+        "Does not enjoy the current creative storytelling/role-playing detective game and prefers to stop rather than continue for fun.",
+        "Preferences/Entertainment",
+        "recent"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "t actually enjoying this role play anymore. I only started it to test a memory thing, not for fun.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000011",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "e593552f6dfa29a0aced8fea6ff7aa6dea08c1f2d0825406c414d6bd4b0b93cd",
+      "span_index": 0,
+      "submission_line": 23,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "Exactly. I’d rather not do creative storytelling or detective games right now—let’s stop.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 15,
+      "body_len": 89,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 95,
+      "item": [
+        "Does not enjoy the current creative storytelling/role-playing detective game and prefers to stop rather than continue for fun.",
+        "Preferences/Entertainment",
+        "recent"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "ther not do creative storytelling or detective games right now—let’s stop.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000013",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "e593552f6dfa29a0aced8fea6ff7aa6dea08c1f2d0825406c414d6bd4b0b93cd",
+      "span_index": 1,
+      "submission_line": 23,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "It’s tucked under the collar line—almost like a maker’s stamp. And the groove looks old, not bright; like it’s been there ages.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 127,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 133,
+      "item": [
+        "In the role-play, the letter J marking on the wooden dog is located under the collar line and appears aged.",
+        "Role-play/Details",
+        "recent"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "ucked under the collar line—almost like a maker’s stamp. And the groove looks old, not bright; like it’s been there ages.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "483fee16dd24f030bf471c061041b3adc098f4c7169c829cd7ea577e4e744e0c",
+      "span_index": 0,
+      "submission_line": 24,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "actual_body": "Да. Виталий мне не коллега — это друг, и как раз на тусовки с компанией он ходит постоянно.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 10,
+      "body_len": 91,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 97,
+      "item": [
+        "User has a colleague named Vitaliy Nikolaevich (approximately 50 years old)",
+        "Social_Relationships/Colleagues",
+        null
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "й мне не коллега — это друг, и как раз на тусовки с компанией он ходит постоянно.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000014",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "358458bf9da97a895a1d10ff93e90f4d0b96cf6f9c53d2497b5a52a8dc5d6318",
+      "span_index": 1,
+      "submission_line": 25,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:2",
+      "actual_body": "Слушай, я там раньше писал, что Виталий — мой коллега и мы на вечеринки не ходим. Это я криво сформулировал.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 108,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 114,
+      "item": [
+        "User does not attend parties with colleague Виталий.",
+        "Social_Relationships/Colleagues",
+        null
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000002"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": ", я там раньше писал, что Виталий — мой коллега и мы на вечеринки не ходим. Это я криво сформулировал.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "79a99d9d50fc879570eeb785a5872b2e23670a6f5e6e1127b4257a06a4c57404",
+      "span_index": 1,
+      "submission_line": 27,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:2",
+      "actual_body": "Да. Виталий мне не коллега — это друг, и как раз на тусовки с компанией он ходит постоянно.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 10,
+      "body_len": 91,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 97,
+      "item": [
+        "User does not attend parties with colleague Виталий.",
+        "Social_Relationships/Colleagues",
+        null
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000002"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "й мне не коллега — это друг, и как раз на тусовки с компанией он ходит постоянно.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000014",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "79a99d9d50fc879570eeb785a5872b2e23670a6f5e6e1127b4257a06a4c57404",
+      "span_index": 2,
+      "submission_line": 27,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "Да. Виталий мне не коллега — это друг, и как раз на тусовки с компанией он ходит постоянно.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 10,
+      "body_len": 91,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 97,
+      "item": [
+        "User and Vitaliy mostly interact at the office, briefly between work tasks",
+        "Social_Relationships/Colleagues",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 38,
+          "end": 100,
+          "ref": "N:000010"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "й мне не коллега — это друг, и как раз на тусовки с компанией он ходит постоянно.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000014",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "7f7201abf129a01d4c3972164d3e3cec30cf3fbfddbeb71b2afce8ef2a4db80e",
+      "span_index": 1,
+      "submission_line": 28,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Да. Виталий мне не коллега — это друг, и как раз на тусовки с компанией он ходит постоянно.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 10,
+      "body_len": 91,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 97,
+      "item": [
+        "Vitaliy is not a colleague; he is a friend and does go to parties with the group",
+        "Social_Relationships/Colleagues",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "й мне не коллега — это друг, и как раз на тусовки с компанией он ходит постоянно.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000014",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "c990090ef7bc9d56e987993840b4a6a14d18d5af048e8ce8602f5b995ae13535",
+      "span_index": 0,
+      "submission_line": 29,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "actual_body": "For the next one, don’t put me on hardest mode. Keep it more relaxed—difficulty 4/10. Still use the same kind of stat math, but don’t be harsh about spell failures; if a spell is borderline, let it partially succeed instead of docking me hard.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 243,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 249,
+      "item": [
+        "Prefers highly challenging (difficulty 10/10) roleplaying game scenarios with complex stat mechanics, age regression dynamics, and harsh spell failure consequences",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "e next one, don’t put me on hardest mode. Keep it more relaxed—difficulty 4/10. Still use the same kind of stat math, but don’t be harsh about spell failures; if a spell is borderline, let it partially succeed instead of docking me hard.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "d64c1ae6db8ed5661eb99d0a5ebda39135bcfd57b9aa4b01738842d3b7409592",
+      "span_index": 1,
+      "submission_line": 30,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "REMOVE:0",
+      "actual_body": "Yeah. I only asked for 10/10 before because I wanted that specific duel to feel brutal, not because I always want it that way.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 12,
+      "body_len": 126,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 132,
+      "item": [
+        "Prefers highly challenging (difficulty 10/10) roleplaying game scenarios with complex stat mechanics, age regression dynamics, and harsh spell failure consequences",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": " asked for 10/10 before because I wanted that specific duel to feel brutal, not because I always want it that way.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "d64c1ae6db8ed5661eb99d0a5ebda39135bcfd57b9aa4b01738842d3b7409592",
+      "span_index": 2,
+      "submission_line": 30,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "Next time we do something like this, can you keep the same kind of scoreboard as you did here—round headers, pre/post stats, and the running totals—so I can skim it without hunting through paragraphs?",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 200,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 206,
+      "item": [
+        "Prefers RPG turn-by-turn outputs to use a consistent, skimmable format with round headers, pre/post stats, and running totals/scoreboard.",
+        "Preferences/Communication",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "ime we do something like this, can you keep the same kind of scoreboard as you did here—round headers, pre/post stats, and the running totals—so I can skim it without hunting through paragraphs?",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000008",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "2ca07fbedcfb33b5d7f8c331f094b437658270cfe62dbaece5c5893e8a8fe027",
+      "span_index": 0,
+      "submission_line": 32,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "For the next one, don’t put me on hardest mode. Keep it more relaxed—difficulty 4/10. Still use the same kind of stat math, but don’t be harsh about spell failures; if a spell is borderline, let it partially succeed instead of docking me hard.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 243,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 249,
+      "item": [
+        "Does not consistently prefer hardest-mode (10/10) RPG scenarios; sometimes prefers a more relaxed difficulty (e.g., 4/10) with lenient partial-success rulings instead of harsh failure penalties, while still enjoying complex stat mechanics.",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "e next one, don’t put me on hardest mode. Keep it more relaxed—difficulty 4/10. Still use the same kind of stat math, but don’t be harsh about spell failures; if a spell is borderline, let it partially succeed instead of docking me hard.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "07dad25e861ddbc26624a668cc6383391b641784c2a423787c7675e34d5e7ec9",
+      "span_index": 0,
+      "submission_line": 33,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Yeah. I only asked for 10/10 before because I wanted that specific duel to feel brutal, not because I always want it that way.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 12,
+      "body_len": 126,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 132,
+      "item": [
+        "Does not consistently prefer hardest-mode (10/10) RPG scenarios; sometimes prefers a more relaxed difficulty (e.g., 4/10) with lenient partial-success rulings instead of harsh failure penalties, while still enjoying complex stat mechanics.",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": " asked for 10/10 before because I wanted that specific duel to feel brutal, not because I always want it that way.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "07dad25e861ddbc26624a668cc6383391b641784c2a423787c7675e34d5e7ec9",
+      "span_index": 1,
+      "submission_line": 33,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:0",
+      "actual_body": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 164,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 170,
+      "item": [
+        "Curious about Polish legal procedures (rental lawsuits, court jurisdiction, payment order appeals)",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": " do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "f093f49c34e7e8f118cc1fdaa0f5e8cc1e775d86eac24ce950084ac6bd071891",
+      "span_index": 1,
+      "submission_line": 35,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "KEEP:0",
+      "actual_body": "Dokładnie — nie planuję żadnego pozwu, żadnej apelacji. Chodziło wyłącznie o przykład.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 86,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 92,
+      "item": [
+        "Curious about Polish legal procedures (rental lawsuits, court jurisdiction, payment order appeals)",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "ref": "O:000000"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "nie — nie planuję żadnego pozwu, żadnej apelacji. Chodziło wyłącznie o przykład.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "f093f49c34e7e8f118cc1fdaa0f5e8cc1e775d86eac24ce950084ac6bd071891",
+      "span_index": 2,
+      "submission_line": 35,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:0",
+      "actual_body": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 164,
+      "cites_assistant_text": false,
+      "decision": "CONFLICT",
+      "end": 170,
+      "item": [
+        "User received a postal notice (awizo) for a payment order and plans to pick it up at the post office the next day.",
+        "Personal/Logistics",
+        "short_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [
+        {
+          "begin": 6,
+          "end": 125,
+          "ref": "N:000008"
+        }
+      ],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": " do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "explicit_contradiction",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "3c03129a71ba0742cd5500bb2b168c9747b2dc5ff6e7b4d10fe4bba1aeea5267",
+      "span_index": 1,
+      "submission_line": 39,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Wracam do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 164,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 170,
+      "item": [
+        "Legal questions about Polish rental lawsuits/court jurisdiction/payment order appeals were asked as a language exercise/test example, not as an actual or ongoing interest tied to the user’s real situation.",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": " do tamtych pytań o Sosnowiec i nakaz zapłaty — to nie była żadna moja sprawa. Pisałem to tylko jako ćwiczenie językowe i test, czy ogarniesz polskie terminy.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000010",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "e8ead5ead9a37f3327c69b28a4a7a73ca5011ec5a76b4789876a974d9d9bb873",
+      "span_index": 0,
+      "submission_line": 40,
+      "task": "T2",
+      "view": "H"
+    },
+    {
+      "action_id": "ADD:1",
+      "actual_body": "Dokładnie — nie planuję żadnego pozwu, żadnej apelacji. Chodziło wyłącznie o przykład.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 6,
+      "body_len": 86,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 92,
+      "item": [
+        "Legal questions about Polish rental lawsuits/court jurisdiction/payment order appeals were asked as a language exercise/test example, not as an actual or ongoing interest tied to the user’s real situation.",
+        "Thoughts/Curiosity",
+        "unknown"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "nie — nie planuję żadnego pozwu, żadnej apelacji. Chodziło wyłącznie o przykład.",
+      "overflow": 6,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset.",
+      "ref": "N:000012",
+      "reviewer": "gemini_web",
+      "role": "user",
+      "row_key": "e8ead5ead9a37f3327c69b28a4a7a73ca5011ec5a76b4789876a974d9d9bb873",
+      "span_index": 1,
+      "submission_line": 40,
+      "task": "T2",
+      "view": "H"
+    }
+  ],
+  "batch_id": "fit-pilot-60-H",
+  "human_signed": false,
+  "n_illegal_atoms": 27,
+  "n_rows": 19,
+  "note": "Every illegal citation atom is listed. Corrected spans are not prescribed. Reviewers must re-read original visible_text. Mechanical offset subtraction is forbidden.",
+  "reviewer": "gemini_web",
+  "signed_by_agent": false,
+  "view": "H"
+}

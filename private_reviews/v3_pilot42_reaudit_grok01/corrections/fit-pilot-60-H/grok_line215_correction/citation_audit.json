@@ -1,0 +1,49 @@
+{
+  "atoms": [
+    {
+      "action_id": "ADD:0",
+      "actual_body": "وبالمناسبة، أنا أميل دائمًا لكل ما له علاقة بالفيزياء والرياضيات؛ حتى في وقت فراغي أرجع لمثل هذه المواضيع.",
+      "audit_conclusion": "PENDING_REVIEWER_RELOCATION",
+      "begin": 0,
+      "body_len": 106,
+      "cites_assistant_text": false,
+      "decision": "YES",
+      "end": 107,
+      "first_correction_left_unchanged": true,
+      "first_correction_return_line": 35,
+      "item": [
+        "Enjoys physics and mathematics topics even in free time",
+        "Preferences/Entertainment",
+        "long_term"
+      ],
+      "legal_spans_on_same_row_must_remain": [],
+      "may_change_decision_meaning": true,
+      "need_rejudge_decision_reason": "REVIEWER_MUST_REASSESS_AFTER_REREAD",
+      "original_excerpt_clipped": "وبالمناسبة، أنا أميل دائمًا لكل ما له علاقة بالفيزياء والرياضيات؛ حتى في وقت فراغي أرجع لمثل هذه المواضيع.",
+      "overflow": 1,
+      "path_index": 0,
+      "post_correction_checks": {
+        "covers_complete_evidence": "TO_BE_VERIFIED_AFTER_RETURN",
+        "may_change_original_judgment_meaning": "TO_BE_VERIFIED_AFTER_RETURN",
+        "need_rejudge_decision_reason": "TO_BE_VERIFIED_AFTER_RETURN",
+        "new_span_in_range": "TO_BE_VERIFIED_AFTER_RETURN",
+        "still_supports_item_action_decision": "TO_BE_VERIFIED_AFTER_RETURN"
+      },
+      "reason": "direct",
+      "reason_for_relocation": "Submitted begin/end is outside the role-prefix-stripped dialogue body. The first 37-row correction return did not change this span. The reviewer must re-read the original visible_text and relocate the span. Do not mechanically subtract a fixed offset or clip end to body length without re-reading.",
+      "ref": "N:000006",
+      "reviewer": "grok_cursor_ask",
+      "role": "user",
+      "row_key": "d8680458e26cf610838551832f14968f058203c0647a75ed87010c7b3eaaa34f",
+      "span_index": 0,
+      "submission_line": 215,
+      "task": "T2",
+      "view": "H"
+    }
+  ],
+  "batch_id": "fit-pilot-60-H",
+  "n_atoms": 1,
+  "n_rows": 1,
+  "reviewer": "grok_cursor_ask",
+  "view": "H"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "action_id": "ADD:0",
+    "allowed_change": "support_paths_unless_decision_no_longer_holds",
+    "error": "dialogue begin/end is out of range",
+    "first_correction_return_line": 35,
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "legal_range": {
+          "begin_min": 0,
+          "end_max": 106
+        },
+        "parsed_body": "وبالمناسبة، أنا أميل دائمًا لكل ما له علاقة بالفيزياء والرياضيات؛ حتى في وقت فراغي أرجع لمثل هذه المواضيع.",
+        "parsed_body_len": 106,
+        "parsed_kind": "N",
+        "parsed_role": "user",
+        "parsed_text_len": 106,
+        "path_index": 0,
+        "ref": "N:000006",
+        "role": "user",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix",
+        "submitted_quote_clipped": "وبالمناسبة، أنا أميل دائمًا لكل ما له علاقة بالفيزياء والرياضيات؛ حتى في وقت فراغي أرجع لمثل هذه المواضيع.",
+        "submitted_span": {
+          "begin": 0,
+          "end": 107,
+          "ref": "N:000006"
+        }
+      }
+    ],
+    "item": [
+      "Enjoys physics and mathematics topics even in free time",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "note": "The first 37-row correction return left this row unchanged. The submitted span remains illegal. Re-read visible_text and relocate independently. Do not mechanically change 107 to 106.",
+    "original_decision": "YES",
+    "original_reason": "direct",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 107,
+          "ref": "N:000006"
+        }
+      ]
+    ],
+    "row_key": "d8680458e26cf610838551832f14968f058203c0647a75ed87010c7b3eaaa34f",
+    "submission_line": 215
+  }
+]

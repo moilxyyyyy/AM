@@ -1,0 +1,51 @@
+{
+  "action_id": "ADD:0",
+  "batch_id": "fit-pilot-60-H",
+  "current_valid_judgment_for_this_package": {
+    "decision": "YES",
+    "dependency": "independent_same_subject",
+    "reason": "direct",
+    "scope": "personal",
+    "submitted_at": "2026-12-22T20:06:00Z",
+    "support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 107,
+          "ref": "N:000006"
+        }
+      ]
+    ],
+    "used_as_this_package_original_submission": true
+  },
+  "excluded_from_this_package": {
+    "gemini_rows": true,
+    "note": "This independent package re-corrects only Grok original line 215. Do not reopen the other 36 first-correction rows.",
+    "other_first_correction_rows": 36
+  },
+  "first_correction_package_line": 35,
+  "first_correction_return": {
+    "line_35_equals_original_line_215": true,
+    "n_rows": 37,
+    "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-H_v3_grok_primary_correction_returned.jsonl",
+    "sha256": "cdfc800efba9d8ab05ad440a94cb8863a8d5981989f399b09ece8df00fdf327c"
+  },
+  "first_correction_return_left_row_unchanged": true,
+  "first_correction_return_line": 35,
+  "human_signed": false,
+  "original_complete_submission": {
+    "n_rows": 236,
+    "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-H_v3_grok_primary.jsonl",
+    "sha256": "77b49ad510bad71e7723069f20b32085cc993ea8a405942d8fdc72121471d716"
+  },
+  "original_submission_line": 215,
+  "queue": {
+    "line": 215,
+    "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/outbox/fit-pilot-60-H/grok_queue.jsonl",
+    "sha256": "2ba909333233a8d96ac1423df4e8a819a62b59915b1d34fced5d4736957e7dcf",
+    "visible_hash": "26876d35fb68d421197cc95dc3816bc48ceffa77e81faa2c6499a0488825add7"
+  },
+  "row_key": "d8680458e26cf610838551832f14968f058203c0647a75ed87010c7b3eaaa34f",
+  "signed_by_agent": false,
+  "view": "H"
+}
