@@ -1,0 +1,24 @@
+{
+  "batch_id": "inner-dev-D",
+  "correction_prompt_file": "grok_span_correction.md",
+  "correction_prompt_sha256": "b1d327b1a717566e90fda8c1e344ce4438c79f6dfea992f12a81309a62d965ed",
+  "human_signed": false,
+  "import_prompt_sha256_must_remain": "bc63077108f79767e605d222432de7f9e36fff4f09235b7dad5f52551c7501ab",
+  "import_queue_sha256_must_remain": "a7513fa4cb83d9c962ce587f2a220d11e290926d561dbc775c5b72fc0ec975f1",
+  "import_round_must_remain": 1,
+  "manifest_sha256": "e572e618ca5c4f93e06332d7afe8cb4d9fa3d6659f800aacd2943bde778fce22",
+  "n_rows": 2,
+  "note": "Correction prompt SHA is for audit only. Returned records that will later be merged for import must keep the original prompt_sha256, queue_sha256, and round=1.",
+  "original_complete_submission_sha256": "87717a6c76d33f26e71518800b5a9a29a897f9ab9ec355b127d2f128427164b2",
+  "original_prompt_file": "grok_secondary.md",
+  "original_prompt_sha256": "bc63077108f79767e605d222432de7f9e36fff4f09235b7dad5f52551c7501ab",
+  "original_queue_sha256": "a7513fa4cb83d9c962ce587f2a220d11e290926d561dbc775c5b72fc0ec975f1",
+  "purpose": "evidence_span_correction_only",
+  "reviewer": "grok_cursor_ask",
+  "row_keys": [
+    "f06d2cf040926a7caf0c05b352caad1f7a9fffc18201b6dba42d5fc31e586587",
+    "f83560366b26ff72d1c14a3d690a847a1d03ff736495840ef5023e0d949f111f"
+  ],
+  "run": "v3_pilot42_reaudit_grok01",
+  "signed_by_agent": false
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "action_id": "ADD:0",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "path_index": 0,
+        "ref": "D:000010",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 45,
+          "ref": "D:000010"
+        }
+      }
+    ],
+    "original_decision": "YES",
+    "original_reason": "contextual",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 341,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 0,
+          "end": 19,
+          "ref": "D:000004"
+        },
+        {
+          "begin": 0,
+          "end": 45,
+          "ref": "D:000010"
+        },
+        {
+          "begin": 0,
+          "end": 95,
+          "ref": "D:000014"
+        }
+      ]
+    ],
+    "row_key": "f06d2cf040926a7caf0c05b352caad1f7a9fffc18201b6dba42d5fc31e586587",
+    "submission_line": 6,
+    "validation_error": "dialogue begin/end is out of range"
+  },
+  {
+    "action_id": "ADD:0",
+    "illegal_spans": [
+      {
+        "issue": "dialogue_begin_end_out_of_range",
+        "path_index": 0,
+        "ref": "D:000000",
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, measured on parsed dialogue body after role prefix",
+        "submitted_span": {
+          "begin": 0,
+          "end": 84,
+          "ref": "D:000000"
+        }
+      }
+    ],
+    "original_decision": "NO",
+    "original_reason": "other",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 84,
+          "ref": "D:000000"
+        }
+      ]
+    ],
+    "row_key": "f83560366b26ff72d1c14a3d690a847a1d03ff736495840ef5023e0d949f111f",
+    "submission_line": 9,
+    "validation_error": "dialogue begin/end is out of range"
+  }
+]

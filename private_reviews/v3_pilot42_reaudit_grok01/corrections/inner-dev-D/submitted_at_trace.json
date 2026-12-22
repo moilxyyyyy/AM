@@ -1,0 +1,48 @@
+{
+  "batch_id": "inner-dev-D",
+  "correction_merge_policy": "review_correction.merge_reviewer_rows requires correction submitted_at to equal original submitted_at",
+  "human_signed": false,
+  "n_rows_with_placeholder": 19,
+  "needed_from_researcher": [
+    "Cursor Ask session record or screenshot showing each Grok output segment generation/submission time",
+    "ISO-8601 UTC time for segment 1 (rows 1-10)",
+    "ISO-8601 UTC time for segment 2 (rows 11-19), even if identical to segment 1",
+    "explicit confirmation if both segments share one verified time"
+  ],
+  "placeholder": "由操作者按真实提交时间填写的 ISO-8601 UTC",
+  "recovered_times": null,
+  "rejected_substitutes": [
+    "file mtime",
+    "git commit time",
+    "file upload time",
+    "current time",
+    "guessed timestamps"
+  ],
+  "reviewer": "grok_cursor_ask",
+  "segments_expected": [
+    {
+      "n_rows": 10,
+      "segment": 1,
+      "submission_lines": [
+        1,
+        10
+      ]
+    },
+    {
+      "n_rows": 9,
+      "segment": 2,
+      "submission_lines": [
+        11,
+        19
+      ]
+    }
+  ],
+  "signed_by_agent": false,
+  "sources_checked": [
+    "Save_temporarily/grok.jsonl submitted_at fields",
+    "workspace and private_reviews files",
+    "agent transcripts for this project",
+    "local Cursor/Ask session stores under /root/.cursor and /root/.config"
+  ],
+  "status": "UNRESOLVED"
+}
