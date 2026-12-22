@@ -1,6 +1,6 @@
 # gmem_research
 
-DLM as Generative Memory。当前研究主线为 v3.3；v3.3 只修订 G0 evidence S 的审核制度和执行状态，v3.2 中未被明确修改的研究设计、数据划分、指标、门槛和停止规则继续有效。v2 入口仅保留兼容。本目录不读取旧的 MemOps 训练配置、adapter 或输出。
+DLM as Generative Memory。当前研究主线为 v3.2；G0 evidence S 的审核制度按批次分别使用 v2 / v3，研究问题、数据划分、指标、门槛和停止规则仍以 v3.2 总设计为准。v2 入口仅保留兼容。本目录不读取旧的 MemOps 训练配置、adapter 或输出。
 
 ## 安装
 
@@ -63,7 +63,7 @@ bash runs/pilot42/resume.sh
 
 ## 当前阶段与 G0 审核制度
 
-当前主线为 v3.3 G0/G1 复审。已导入的 inner-dev-H / inner-dev-D 保持 v2：Gemini 全量主审，Grok 4.7 做 20% 双评，ChatGPT 仲裁。尚未导入的 inner-dev-N 与 fit-pilot-60-D/N/H 使用 v3：
+当前主线为 v3.2 G0/G1 复审。已导入的 inner-dev-H / inner-dev-D 保持 v2：Gemini 全量主审，Grok 4.7 做 20% 双评，ChatGPT 仲裁。尚未导入的 inner-dev-N 与 fit-pilot-60-D/N/H 使用 v3：
 
 - Grok 4.7（`grok_cursor_ask`）：通过独立 Cursor Chat、Ask 模式和 500K Long Context，主审当前视图全部记录。
 - Gemini 网页版（`gemini_web`）：复核锁定的 20% 来源组内全部记录。
@@ -77,12 +77,15 @@ D/N/H 视图必须分别使用独立队列和独立会话。Grok 必须在独立
 
 ## 关键文档
 
-- `../DLM_Generative_Memory_Research_Plan_v3.3.md`
-- `../CURSOR_TASK_DLM_Generative_Memory_v3.3.md`
-- `../CURSOR_GROK_REVIEWER_MIGRATION_CODE_TASK_v1.md`
+- `../HANDOFF.md`
+- `../DLM_Generative_Memory_Research_Plan_v3.2.md`
+- `../CURSOR_TASK_DLM_Generative_Memory_v3.2.md`
 - `document/AI_REVIEW_PROTOCOL_GEMINI_GROK_CHATGPT_v2.md`
 - `document/AI_REVIEW_PROTOCOL_GROK_GEMINI_CHATGPT_v3.md`
 - `document/G0_REVIEW_PROTOCOL_CHANGE_v3_NOTE.md`
+- `document/G0_AI_REVIEW_DEEPSEEK_TO_GROK_SECONDARY_v2_PLAN_NOTE_bak.md`
+- `document/CURSOR_G0_AI_REVIEW_DEEPSEEK_TO_GROK_SECONDARY_v2_TASK_NOTE_bak.md`
+- `document/CURSOR_GROK_REVIEWER_MIGRATION_CODE_TASK_v1_bak.md`
 - `review_prompts/gemini_primary.md`
 - `review_prompts/grok_secondary.md`
 - `review_prompts/grok_primary.md`
