@@ -536,7 +536,7 @@ def _load_jsonl(path: Path) -> list[dict]:
 
 
 def _keep_submitted_at(row: dict):
-    """Keep the original submitted_at value. Format and placeholder text are ignored."""
+    """Return the reviewer-emitted JSON value unchanged; do not parse or validate timestamp semantics."""
     if "submitted_at" not in row:
         raise ValueError("submitted_at is missing")
     return row["submitted_at"]

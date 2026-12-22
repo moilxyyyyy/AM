@@ -286,7 +286,7 @@ D/N/H 的共同可装入条件为第 4 节真实输入的三种最坏模式都�
 | Gemini 20% 独立双评 | `gemini_web` | `secondary` | `gemini_secondary.md` | `15e2da05898b0396aec2c64eae8b9cc3e022ad4a4cb97f417283da2f5d0ffe82` |
 | ChatGPT 仲裁 | manifest 中预先锁定的 reviewer ID | `adjudicator` | `chatgpt_adjudication.md` | `cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992` |
 
-`prompt_sha256` 与 `queue_sha256` 必须从对应 manifest 原样读取。`submitted_at` 按模型回传原样保留，允许占位文字或 `null`；不得补造时间，也不作为本轮导入阻断条件。SHA 只校验内容完整性，不认证网页端模型身份。
+`prompt_sha256` 与 `queue_sha256` 必须从对应 manifest 原样读取。`submitted_at` 是 AI reviewer 的原始输出字段，按模型实际回传的 JSON 值原样保留；允许 ISO-8601、模型生成的占位文字、空字符串、`null` 或其他合法 JSON 值。导入器不验证时间格式/真实性，不转换、不补填、不标准化；不得因该值拒绝导入。此规则优先于旧 Prompt 中要求操作者补填真实 UTC 的文字，并适用于 Grok、Gemini、ChatGPT 及纠错回合。统一规则见 `gmem_research/review_prompts/submitted_at_raw_policy.md`（SHA256：`12e852be1d5fddd782683434b13ef0e09faa736540006ab9cb8f83b6670f617e`）。SHA 只校验内容完整性，不认证网页端模型身份。
 
 support_paths 外层为 OR，内层为 AND。每条路径必须独立足够，至少一条完整路径才可 YES。对旧项引用检查索引范围，对原文确认区间和角色。决策如下。
 

@@ -203,7 +203,7 @@ inner-dev-N v3 outbox 关键 SHA：
 - 官方 span：去掉 role prefix 后，按 Python Unicode code point，0-based，end-exclusive。Gemini 曾把 `user: ` 这 6 个字符算进 offset。
 - 不要只因为 span 统一 `-6` 就接受修订。必须回到 `visible_text` 看引用是否真的覆盖证据。
 - 纠错返回如果改动了原本合法的引用，先停，标 `MANUAL_REVIEW_REQUIRED`，不要直接合并。
-- 不要发明 `submitted_at`。当前导入器会保留原值；占位符和 `null` 先保持原样，等操作者按真实时间处理。
+- `submitted_at` 是 AI reviewer 实际生成的原始回传字段。按模型原始 JSON 值保留；允许时间字符串、占位文字、空字符串、`null` 或其他合法 JSON 值。导入器不校验时间格式/真实性、不转换、不补填；操作者不得事后改写，也不得因该值阻断导入。此规则覆盖旧 Prompt 中要求操作者补填真实 UTC 的文字；所有审核与纠错会话须同时遵守 `gmem_research/review_prompts/submitted_at_raw_policy.md`（SHA256：`12e852be1d5fddd782683434b13ef0e09faa736540006ab9cb8f83b6670f617e`）。
 - 不要使用旧 v2 纠错模块直接修 v3 inner-dev-N。
 - 不要把用户示例里被展平的 `support_paths` 当成真实格式。真实结构是外层 OR、内层 AND，原子才是对象 span。
 - Cursor 不得签署审核，不得把 AI 结果写成人工审核或人类认证。

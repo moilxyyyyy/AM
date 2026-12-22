@@ -339,7 +339,8 @@ def _write_reviewer_submissions(inbox, manifest, outbox, gemini_time, grok_time)
 @pytest.mark.parametrize(
     "gemini_time,grok_time",
     [
-        ("", "由操作者按真实提交时间填写的 ISO-8601 UTC"),
+        ("", "模型生成的占位文字：时间不可用"),
+        (None, None),
         ("2026-12-21T00:00:00Z", "2026-12-21T00:00:00Z"),
     ],
 )

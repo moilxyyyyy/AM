@@ -120,16 +120,16 @@ Inbox：
 Grok、Gemini：
 
 ```json
-{"row_key":"原值","decision":"YES|NO|UNCLEAR|CONFLICT","reason":"允许的 reason code","support_paths":[],"scope":"personal|project|unknown","dependency":"linked|independent_same_subject|unrelated|unknown","reviewer":"grok_cursor_ask 或 gemini_web","reviewer_role":"primary 或 secondary","model_version":"实际界面模型标签","prompt_sha256":"manifest 对应值","queue_sha256":"manifest 对应值","round":1,"submitted_at":"ISO-8601 UTC"}
+{"row_key":"原值","decision":"YES|NO|UNCLEAR|CONFLICT","reason":"允许的 reason code","support_paths":[],"scope":"personal|project|unknown","dependency":"linked|independent_same_subject|unrelated|unknown","reviewer":"grok_cursor_ask 或 gemini_web","reviewer_role":"primary 或 secondary","model_version":"实际界面模型标签","prompt_sha256":"manifest 对应值","queue_sha256":"manifest 对应值","round":1,"submitted_at":null}
 ```
 
 ChatGPT：
 
 ```json
-{"row_key":"原值","decision":"YES|NO|UNCLEAR|CONFLICT","reason":"允许的 reason code","support_paths":[],"scope":"personal|project|unknown","dependency":"linked|independent_same_subject|unrelated|unknown","reviewer":"chatgpt_web","reviewer_role":"adjudicator","model_version":"实际界面模型标签","prompt_sha256":"manifest 对应值","queue_sha256":"manifest 对应值","packet_sha256":"chatgpt_packet_sha256","round":2,"submitted_at":"ISO-8601 UTC","adjudication_note":"逐条说明证据复核、A/B 检查和最终裁决依据"}
+{"row_key":"原值","decision":"YES|NO|UNCLEAR|CONFLICT","reason":"允许的 reason code","support_paths":[],"scope":"personal|project|unknown","dependency":"linked|independent_same_subject|unrelated|unknown","reviewer":"chatgpt_web","reviewer_role":"adjudicator","model_version":"实际界面模型标签","prompt_sha256":"manifest 对应值","queue_sha256":"manifest 对应值","packet_sha256":"chatgpt_packet_sha256","round":2,"submitted_at":null,"adjudication_note":"逐条说明证据复核、A/B 检查和最终裁决依据"}
 ```
 
-Grok 的 `reviewer` 必须精确为 `grok_cursor_ask`，`reviewer_role=primary`，`round=1`，`model_version` 必须与实际 UI 标签一致（本轮预期 `Grok 4.7`）。Gemini 的 `reviewer` 必须精确为 `gemini_web`，`reviewer_role=secondary`，`round=1`。所有 SHA 从 manifest/packet metadata 原样复制。`submitted_at` 由操作者按真实提交时间补齐。占位符必须拒绝。不要使用 signature 字段。
+Grok 的 `reviewer` 必须精确为 `grok_cursor_ask`，`reviewer_role=primary`，`round=1`，`model_version` 必须与实际 UI 标签一致（本轮预期 `Grok 4.7`）。Gemini 的 `reviewer` 必须精确为 `gemini_web`，`reviewer_role=secondary`，`round=1`。所有 SHA 从 manifest/packet metadata 原样复制。`submitted_at` 是 AI reviewer 实际生成的原始回传字段：其值按原始 JSON 保留，允许 ISO-8601 时间、模型生成的占位文字、空字符串、`null` 或其他合法 JSON 值。导入器不验证时间格式或真实性，不做转换、补填、标准化；不得因该字段的值拒绝审核结果。操作者不得补造或改写。此规则优先于旧 Prompt 中任何要求操作者填写真实 UTC 或拒绝占位符的文字。所有 reviewer 和 correction 会话均遵守 `gmem_research/review_prompts/submitted_at_raw_policy.md`（SHA256：`12e852be1d5fddd782683434b13ef0e09faa736540006ab9cb8f83b6670f617e`）。不要使用 signature 字段。
 
 输出达到单条消息长度上限时，必须按原 manifest 顺序分段。Grok 每段最多 10 行，Gemini 每段最多 20 行，ChatGPT 每段最多 10 行。操作者将各段 JSONL 原样顺序拼接；不得重排、去重、补造或省略。导入器按最终完整 `row_key` 集合验收。
 
