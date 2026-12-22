@@ -18,7 +18,7 @@ from pathlib import Path
 
 from gmem.config import package_root
 from gmem.experiment.review import (
-    REVIEW_PROTOCOL,
+    REVIEW_PROTOCOL_V2,
     _index_submission,
     sha_bytes,
     sha_file,
@@ -146,7 +146,7 @@ def inspect_grok_only_correction_package(
         "returns_present": bool(correction_return and Path(correction_return).is_file()),
     }
     checks = [
-        (manifest.get("review_protocol") == REVIEW_PROTOCOL, "old or unknown review protocol cannot be corrected"),
+        (manifest.get("review_protocol") == REVIEW_PROTOCOL_V2, "old or unknown review protocol cannot be corrected"),
         (package.get("reviewer") == GROK_REVIEWER, "Grok correction package reviewer mismatch"),
         (int(package.get("n_rows") or 0) == len(locked), "Grok correction package row count mismatch"),
         (sha_file(original_grok) == package.get("original_complete_submission_sha256"), "original Grok submission SHA mismatch"),
@@ -356,7 +356,7 @@ def merge_grok_only_correction_batch(
     )
     if not inspection["ok"]:
         raise ValueError("Grok-only correction package inspection failed: " + "; ".join(inspection["reasons"]))
-    if manifest.get("review_protocol") != REVIEW_PROTOCOL:
+    if manifest.get("review_protocol") != REVIEW_PROTOCOL_V2:
         raise ValueError("old or unknown review protocol cannot be corrected")
 
     gemini_queue_by_key = {row["row_key"]: row for _line, row in _load_jsonl_lines(gemini_queue)}
@@ -421,7 +421,7 @@ def merge_grok_only_correction_batch(
     submitted_at_values = [row.get("submitted_at") for row in merged_rows]
     merged_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     audit = {
-        "review_protocol": REVIEW_PROTOCOL,
+        "review_protocol": REVIEW_PROTOCOL_V2,
         "mechanism_version": MECHANISM_VERSION,
         "batch_id": manifest.get("batch_id"),
         "reviewer": GROK_REVIEWER,
@@ -487,7 +487,7 @@ def merge_grok_only_correction_batch(
     write_json(output_dir / AUDIT_FILENAME, audit)
     merge_manifest = {
         "mechanism_version": MECHANISM_VERSION,
-        "review_protocol": REVIEW_PROTOCOL,
+        "review_protocol": REVIEW_PROTOCOL_V2,
         "batch_id": manifest.get("batch_id"),
         "inputs": {
             "original_gemini": str(Path(original_gemini).resolve()),
@@ -565,7 +565,7 @@ def verify_grok_only_correction_audit(
         raise ValueError("merge_manifest.json is missing")
     audit = json.loads(audit_path.read_text(encoding="utf-8"))
     recorded_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if audit.get("review_protocol") != REVIEW_PROTOCOL:
+    if audit.get("review_protocol") != REVIEW_PROTOCOL_V2:
         raise ValueError("Grok correction audit protocol mismatch")
     if audit.get("mechanism_version") != MECHANISM_VERSION:
         raise ValueError("Grok correction audit mechanism mismatch")

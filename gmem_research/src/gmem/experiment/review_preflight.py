@@ -11,7 +11,9 @@ import zipfile
 from pathlib import Path
 
 from gmem.experiment.review import (
-    REVIEW_PROTOCOL,
+    REVIEW_PROTOCOL_V2,
+    bundle_for_manifest,
+    is_supported_protocol,
     prompt_dir,
     prompt_hashes,
     sha_file,
@@ -182,9 +184,9 @@ def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: di
     except json.JSONDecodeError:
         result["reasons"].append("manifest_unreadable")
         return result
-    if manifest.get("review_protocol") != REVIEW_PROTOCOL or manifest.get("batch_id") != batch_id:
+    if not is_supported_protocol(manifest.get("review_protocol")) or manifest.get("batch_id") != batch_id:
         result["reasons"].append("manifest_identity")
-    current_prompts = prompt_hashes(config)
+    current_prompts = prompt_hashes(config, manifest.get("review_protocol") if is_supported_protocol(manifest.get("review_protocol")) else None)
     if manifest.get("prompt_sha256") != current_prompts:
         result["reasons"].append("prompt_sha")
     packet = inbox / "chatgpt_packet.jsonl"
@@ -213,9 +215,12 @@ def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: di
     gemini_stats = _queue_stats(outbox / "gemini_queue.jsonl")
     grok_stats = _queue_stats(outbox / "grok_queue.jsonl")
     expected_keys = list(manifest.get("ordered_row_keys") or [])
-    if queue_stats["n_rows"] != manifest.get("n_rows") or gemini_stats["n_rows"] != manifest.get("n_rows"):
+    bundle = bundle_for_manifest(manifest) if is_supported_protocol(manifest.get("review_protocol")) else None
+    primary_stats = grok_stats if bundle and bundle["primary"] == "grok_cursor_ask" else gemini_stats
+    secondary_stats = gemini_stats if bundle and bundle["secondary"] == "gemini_web" else grok_stats
+    if queue_stats["n_rows"] != manifest.get("n_rows") or primary_stats["n_rows"] != manifest.get("n_rows"):
         result["reasons"].append("row_count")
-    if queue_stats["row_keys"] != expected_keys or gemini_stats["row_keys"] != expected_keys:
+    if queue_stats["row_keys"] != expected_keys or primary_stats["row_keys"] != expected_keys:
         result["reasons"].append("row_key_order_or_coverage")
     if len(set(queue_stats["row_keys"])) != len(queue_stats["row_keys"]):
         result["reasons"].append("duplicate_row_key")
@@ -239,15 +244,27 @@ def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: di
     if row_groups_path.is_file():
         row_groups = json.loads(row_groups_path.read_text(encoding="utf-8")).get("row_groups") or {}
     locked = set(manifest.get("double_review_groups") or [])
-    expected_grok = [key for key in expected_keys if row_groups.get(key) in locked]
-    if grok_stats["row_keys"] != expected_grok:
-        result["reasons"].append("grok_subset")
-    if grok_stats["n_rows"] != manifest.get("n_double_review_rows"):
-        result["reasons"].append("grok_row_count")
+    expected_double = [key for key in expected_keys if row_groups.get(key) in locked]
+    if secondary_stats["row_keys"] != expected_double:
+        result["reasons"].append("secondary_subset")
+    if secondary_stats["n_rows"] != manifest.get("n_double_review_rows"):
+        result["reasons"].append("secondary_row_count")
 
     prompt_root = prompt_dir(config)
+    zip_expect = {
+        "gemini.zip": (
+            "gemini_queue.jsonl",
+            "manifest.json",
+            "gemini_primary.md" if manifest.get("review_protocol") == REVIEW_PROTOCOL_V2 else "gemini_secondary.md",
+        ),
+        "grok.zip": (
+            "grok_queue.jsonl",
+            "manifest.json",
+            "grok_secondary.md" if manifest.get("review_protocol") == REVIEW_PROTOCOL_V2 else "grok_primary.md",
+        ),
+    }
     zip_reports = {}
-    for zip_name, members in ZIP_EXPECT.items():
+    for zip_name, members in zip_expect.items():
         inspected = _inspect_zip(outbox / zip_name, members)
         payloads = inspected.pop("payloads", {})
         zip_reports[zip_name] = {key: value for key, value in inspected.items() if key != "path"}
@@ -277,7 +294,7 @@ def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: di
             "queue": _public_queue_stats(gemini_stats),
             "zip": zip_reports.get("gemini.zip"),
             "manifest_bytes": manifest_path.stat().st_size,
-            "prompt_bytes": (prompt_root / "gemini_primary.md").stat().st_size,
+            "prompt_bytes": (prompt_root / ("gemini_primary.md" if manifest.get("review_protocol") == REVIEW_PROTOCOL_V2 else "gemini_secondary.md")).stat().st_size,
             "token_status": "UNAVAILABLE",
         },
         "grok_cursor_ask": {
@@ -288,7 +305,7 @@ def preflight_batch(config: dict, private: Path, batch_id: str, views_bundle: di
             "queue": _public_queue_stats(grok_stats),
             "zip": zip_reports.get("grok.zip"),
             "manifest_bytes": manifest_path.stat().st_size,
-            "prompt_bytes": (prompt_root / "grok_secondary.md").stat().st_size,
+            "prompt_bytes": (prompt_root / ("grok_secondary.md" if manifest.get("review_protocol") == REVIEW_PROTOCOL_V2 else "grok_primary.md")).stat().st_size,
             "token_status": "UNAVAILABLE",
         },
         "chatgpt_web": {
@@ -325,7 +342,10 @@ def preflight_review_batches(config: dict, run_dir: Path, private: Path) -> dict
     return {
         "status": status,
         "run": Path(run_dir).name,
-        "review_protocol": REVIEW_PROTOCOL,
+        "review_protocol": {
+            "imported_v2": "gmem-ai-gemini-grok-chatgpt-v2",
+            "remaining_v3": "gmem-ai-grok-gemini-chatgpt-v3",
+        },
         "private_root": str(private),
         "token_status": "UNAVAILABLE",
         "token_measurement_kind": "MODEL_TOKEN_ESTIMATE",

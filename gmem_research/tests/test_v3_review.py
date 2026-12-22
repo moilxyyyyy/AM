@@ -226,9 +226,9 @@ def test_view_isolation_and_shared_double_lock(tmp_path):
     for view in ("D", "N", "H"):
         batch = private / view_batch_id("fit-pilot-60", view)
         with zipfile.ZipFile(batch / "gemini.zip") as archive:
-            assert sorted(archive.namelist()) == ["gemini_primary.md", "gemini_queue.jsonl", "manifest.json"]
+            assert sorted(archive.namelist()) == ["gemini_queue.jsonl", "gemini_secondary.md", "manifest.json"]
         with zipfile.ZipFile(batch / "grok.zip") as archive:
-            assert sorted(archive.namelist()) == ["grok_queue.jsonl", "grok_secondary.md", "manifest.json"]
+            assert sorted(archive.namelist()) == ["grok_primary.md", "grok_queue.jsonl", "manifest.json"]
         assert not (batch / "chatgpt.zip").exists()
         assert not (tmp_path / "private_reviews" / "reaudit" / "inbox" / view_batch_id("fit-pilot-60", view) / "chatgpt_packet.jsonl").exists()
     assert receipts["N"]["n_double_review_groups"] == 2
@@ -630,3 +630,44 @@ def test_gemini_grok_kappa_and_clustered_agreement(tmp_path):
     assert imported["gemini_grok_kappa_name"] == "Gemini-Grok model-to-model agreement kappa"
     assert imported["gemini_grok_clustered"]["n_groups"] >= 1
     assert "gemini_deepseek_kappa" not in imported
+
+
+def test_v3_grok_primary_and_gemini_secondary(tmp_path):
+    rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(5)]
+    _project_private(tmp_path)
+    config = _config(tmp_path)
+    run_dir = tmp_path / "run"
+    receipt = export_view_batch(config, "reaudit", run_dir, "inner-dev", "N", rows, "dev", [f"g{i}" for i in range(5)])
+    outbox = tmp_path / "private_reviews" / "reaudit" / "outbox" / "inner-dev-N"
+    manifest = json.loads((outbox / "manifest.json").read_text(encoding="utf-8"))
+    grok = [json.loads(line) for line in (outbox / "grok_queue.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    gemini = [json.loads(line) for line in (outbox / "gemini_queue.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    assert receipt["review_protocol"] == "gmem-ai-grok-gemini-chatgpt-v3"
+    assert manifest["reviewer_roles"]["grok_cursor_ask"] == "primary"
+    assert manifest["reviewer_roles"]["gemini_web"] == "secondary"
+    assert [row["row_key"] for row in grok] == manifest["ordered_row_keys"]
+    assert len(gemini) == manifest["n_double_review_rows"]
+    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "inner-dev-N"
+    grok_rows = []
+    for key in manifest["ordered_row_keys"]:
+        row = _decision(key, "grok_cursor_ask")
+        row["reviewer_role"] = "primary"
+        grok_rows.append(_fill_hashes(row, manifest))
+    gemini_rows = []
+    for item in gemini:
+        row = _decision(item["row_key"], "gemini_web")
+        row["reviewer_role"] = "secondary"
+        gemini_rows.append(_fill_hashes(row, manifest))
+    _write_jsonl(inbox / "grok.jsonl", grok_rows)
+    _write_jsonl(inbox / "gemini.jsonl", gemini_rows)
+    pending = import_batch(config, "reaudit", run_dir, "inner-dev-N")
+    assert pending["status"] == "PENDING"
+    packet = [json.loads(line) for line in (inbox / "chatgpt_packet.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    chatgpt_rows = [_fill_hashes(_decision(item["row_key"], "chatgpt_web"), manifest, pending["chatgpt_packet_sha256"]) for item in packet]
+    _write_jsonl(inbox / "chatgpt.jsonl", chatgpt_rows)
+    imported = import_batch(config, "reaudit", run_dir, "inner-dev-N")
+    assert imported["status"] == "IMPORTED"
+    assert imported["gemini_grok_kappa_name"] == "Grok-Gemini model-to-model agreement kappa"
+    ledger = json.loads((tmp_path / "private_reviews" / "reaudit" / "imported" / "inner-dev-N.json").read_text(encoding="utf-8"))
+    non_double = [key for key in manifest["ordered_row_keys"] if key not in {row["row_key"] for row in gemini}]
+    assert all(ledger["accepted"][key] == "YES" for key in non_double)

@@ -20,7 +20,7 @@
   "gemini_grok_agree": 0,
   "gemini_grok_disagree": 0,
   "gemini_grok_kappa": null,
-  "gemini_grok_kappa_name": "Gemini-Grok model-to-model agreement kappa",
+  "gemini_grok_kappa_name": "Grok-Gemini model-to-model agreement kappa",
   "human_signed": false,
   "kind": "evidence",
   "logical_batch_id": "inner-dev",
@@ -31,17 +31,17 @@
   "n_source_groups": 69,
   "prompt_sha256": {
     "chatgpt_web": "cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992",
-    "gemini_web": "e395902412038e2722385acb9bbb4bb9d90cae16ad8d77c10a9f46c0f043e253",
-    "grok_cursor_ask": "bc63077108f79767e605d222432de7f9e36fff4f09235b7dad5f52551c7501ab"
+    "gemini_web": "15e2da05898b0396aec2c64eae8b9cc3e022ad4a4cb97f417283da2f5d0ffe82",
+    "grok_cursor_ask": "98954393ded65f37b39603965623bc3b50680486aee811fbedd1a9bfbf90c62b"
   },
-  "receipt_sha256": "e98918e228ea9c1543cf0913afd67ba3ca5cc0a424c180ba66586e3e62e68a8c",
+  "receipt_sha256": "4e82929f0cd95f2acb2c655eabacbc6eeea8126607623a486f20950dc35643b9",
   "required_reviewer_counts": {
     "chatgpt_web": 55,
-    "gemini_web": 321,
-    "grok_cursor_ask": 55
+    "gemini_web": 55,
+    "grok_cursor_ask": 321
   },
-  "review_mode": "ai_gemini_grok_cursor_chatgpt_ensemble",
-  "review_protocol": "gmem-ai-gemini-grok-chatgpt-v2",
+  "review_mode": "ai_grok_cursor_gemini_chatgpt_ensemble",
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
   "reviewer_counts": {
     "chatgpt_web": 0,
     "gemini_web": 0,
@@ -49,8 +49,8 @@
   },
   "reviewer_queue_sha256": {
     "chatgpt_web": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
-    "gemini_web": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
-    "grok_cursor_ask": "da90830e88de04b8f51e1d59a206b768a2c7630b8bbb4fcc73c6695afd23ce1d"
+    "gemini_web": "da90830e88de04b8f51e1d59a206b768a2c7630b8bbb4fcc73c6695afd23ce1d",
+    "grok_cursor_ask": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76"
   },
   "row_count": 321,
   "signed_by_agent": false,

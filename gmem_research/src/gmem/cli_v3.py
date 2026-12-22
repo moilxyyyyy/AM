@@ -262,6 +262,19 @@ def review(config: dict, run_dir: Path, kind: str, split: str, action: str) -> i
         for view in VIEWS:
             view_rows = [row for row in rows if row["view"] == view]
             batch_id = view_batch_id(logical_id, view)
+            receipt_path = run_dir / "review_receipts" / f"{batch_id}.json"
+            if receipt_path.is_file():
+                existing = json.loads(receipt_path.read_text(encoding="utf-8"))
+                if existing.get("status") == "IMPORTED":
+                    receipts[batch_id] = existing
+                    exported[batch_id] = {
+                        "row_count": existing.get("row_count"),
+                        "n_source_groups": existing.get("n_source_groups"),
+                        "n_double_review_groups": existing.get("n_double_review_groups"),
+                        "n_double_review_rows": existing.get("n_double_review_rows"),
+                        "skipped": "imported",
+                    }
+                    continue
             receipts[batch_id] = export_view_batch(
                 config,
                 run_dir.name,

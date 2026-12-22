@@ -63,10 +63,10 @@ bash runs/pilot42/resume.sh
 
 ## 当前阶段与 G0 审核制度
 
-当前主线为 v3.3 G0/G1 复审。G0 evidence S 使用以下 AI 模型联合审核制度：
+当前主线为 v3.3 G0/G1 复审。已导入的 inner-dev-H / inner-dev-D 保持 v2：Gemini 全量主审，Grok 4.7 做 20% 双评，ChatGPT 仲裁。尚未导入的 inner-dev-N 与 fit-pilot-60-D/N/H 使用 v3：
 
-- Gemini 网页版（`gemini_web`）：当前视图全部记录的主审。
-- Grok 4.7（`grok_cursor_ask`）：通过独立 Cursor Chat、Ask 模式和 500K Long Context，复核锁定的 20% 来源组内全部记录。
+- Grok 4.7（`grok_cursor_ask`）：通过独立 Cursor Chat、Ask 模式和 500K Long Context，主审当前视图全部记录。
+- Gemini 网页版（`gemini_web`）：复核锁定的 20% 来源组内全部记录。
 - ChatGPT 网页版（`chatgpt_web`）：对同一双评子集逐行复核并最终仲裁。
 
 D/N/H 视图必须分别使用独立队列和独立会话。Grok 必须在独立 Cursor Chat 中运行，不得使用主 Cursor 工程对话，也不得读取项目工作区中的其他文件。所有审核结果均为 AI 模型判断，不是人工审核或人类认证。
@@ -81,8 +81,12 @@ D/N/H 视图必须分别使用独立队列和独立会话。Grok 必须在独立
 - `../CURSOR_TASK_DLM_Generative_Memory_v3.3.md`
 - `../CURSOR_GROK_REVIEWER_MIGRATION_CODE_TASK_v1.md`
 - `document/AI_REVIEW_PROTOCOL_GEMINI_GROK_CHATGPT_v2.md`
+- `document/AI_REVIEW_PROTOCOL_GROK_GEMINI_CHATGPT_v3.md`
+- `document/G0_REVIEW_PROTOCOL_CHANGE_v3_NOTE.md`
 - `review_prompts/gemini_primary.md`
 - `review_prompts/grok_secondary.md`
+- `review_prompts/grok_primary.md`
+- `review_prompts/gemini_secondary.md`
 - `review_prompts/chatgpt_adjudication.md`
 
 旧 DeepSeek 协议与 Prompt 仅作为历史文件保留，不用于新 run。

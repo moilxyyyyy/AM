@@ -11,10 +11,12 @@ import math
 from pathlib import Path
 
 from gmem.experiment.review import (
-    REVIEW_PROTOCOL,
+    REVIEW_PROTOCOL_V2,
     VIEWS,
+    bundle_for_manifest,
     double_subset,
     group_order,
+    is_supported_protocol,
     row_key,
     sha_file,
 )
@@ -142,7 +144,7 @@ def validate_batch_metadata(
 
     if batch_id and manifest.get("batch_id") != batch_id:
         report["reasons"].append("manifest_batch_id")
-    if manifest.get("review_protocol") != REVIEW_PROTOCOL:
+    if not is_supported_protocol(manifest.get("review_protocol")):
         report["reasons"].append("old_protocol")
     expected = list(manifest.get("ordered_row_keys") or [])
     if not expected or len(expected) != len(set(expected)):
@@ -155,10 +157,19 @@ def validate_batch_metadata(
 
     queue_keys = [row.get("row_key") for row in queue_rows]
     gemini_keys = [row.get("row_key") for row in gemini_rows]
-    if queue_keys != expected or gemini_keys != expected:
+    grok_keys = [row.get("row_key") for row in grok_rows]
+    if queue_keys != expected:
         report["reasons"].append("queue_row_key_order")
-    if queue_rows != gemini_rows:
-        report["reasons"].append("gemini_queue_mismatch")
+    if manifest.get("review_protocol") == REVIEW_PROTOCOL_V2:
+        if gemini_keys != expected:
+            report["reasons"].append("queue_row_key_order")
+        if queue_rows != gemini_rows:
+            report["reasons"].append("gemini_queue_mismatch")
+    else:
+        if grok_keys != expected:
+            report["reasons"].append("queue_row_key_order")
+        if queue_rows != grok_rows:
+            report["reasons"].append("grok_queue_mismatch")
     queue_by_key = {row.get("row_key"): row for row in queue_rows}
 
     row_groups = groups_payload.get("row_groups") if isinstance(groups_payload, dict) else None
@@ -310,28 +321,44 @@ def validate_batch_metadata(
         report["lock_recompute"] = "UNVERIFIABLE"
         report["limitations"].append("logical_lock_membership_unverifiable")
 
-    expected_grok = [row for row in queue_rows if row_groups.get(row.get("row_key")) in set(locked)]
-    grok_order_ok = [row.get("row_key") for row in grok_rows] == [row.get("row_key") for row in expected_grok]
-    grok_objects_ok = grok_rows == expected_grok
-    grok_sha_ok = sha_file(grok_path) == (manifest.get("reviewer_queue_sha256") or {}).get("grok_cursor_ask")
+    expected_double = [row for row in queue_rows if row_groups.get(row.get("row_key")) in set(locked)]
+    bundle = bundle_for_manifest(manifest) if is_supported_protocol(manifest.get("review_protocol")) else None
+    if bundle and bundle["secondary"] == "gemini_web":
+        secondary_rows = gemini_rows
+        secondary_path = gemini_path
+        secondary_sha_key = "gemini_web"
+        prefix = "gemini"
+    else:
+        secondary_rows = grok_rows
+        secondary_path = grok_path
+        secondary_sha_key = "grok_cursor_ask"
+        prefix = "grok"
+    secondary_order_ok = [row.get("row_key") for row in secondary_rows] == [row.get("row_key") for row in expected_double]
+    secondary_objects_ok = secondary_rows == expected_double
+    secondary_sha_ok = sha_file(secondary_path) == (manifest.get("reviewer_queue_sha256") or {}).get(secondary_sha_key)
     report["grok_subset"] = {
-        "n_rows": len(grok_rows),
-        "expected_rows": len(expected_grok),
-        "order_ok": grok_order_ok,
-        "objects_ok": grok_objects_ok,
-        "sha_ok": grok_sha_ok,
+        "n_rows": len(secondary_rows),
+        "expected_rows": len(expected_double),
+        "order_ok": secondary_order_ok,
+        "objects_ok": secondary_objects_ok,
+        "sha_ok": secondary_sha_ok,
         "n_double_review_groups": len(locked),
     }
     report["n_double_review_groups"] = len(locked)
     report["n_double_review_rows"] = manifest.get("n_double_review_rows")
-    if not grok_sha_ok:
-        report["reasons"].append("grok_queue_sha")
-    if not grok_order_ok:
-        report["reasons"].append("grok_subset_order")
-    if not grok_objects_ok:
-        report["reasons"].append("grok_subset_objects")
-    if len(grok_rows) != manifest.get("n_double_review_rows"):
-        report["reasons"].append("grok_row_count")
+    if not secondary_sha_ok:
+        report["reasons"].append(f"{prefix}_queue_sha")
+    if not secondary_order_ok:
+        report["reasons"].append(f"{prefix}_subset_order")
+    if not secondary_objects_ok:
+        report["reasons"].append(f"{prefix}_subset_objects")
+    if len(secondary_rows) != manifest.get("n_double_review_rows"):
+        report["reasons"].append(f"{prefix}_row_count")
+    if bundle and bundle["primary"] == "grok_cursor_ask":
+        if sha_file(grok_path) != (manifest.get("reviewer_queue_sha256") or {}).get("grok_cursor_ask"):
+            report["reasons"].append("grok_queue_sha")
+    elif sha_file(gemini_path) != (manifest.get("reviewer_queue_sha256") or {}).get("gemini_web"):
+        report["reasons"].append("gemini_queue_sha")
 
     report["row_groups_sha256"] = _file_sha_status(groups_path, manifest.get("row_groups_sha256"))
     report["row_index_sha256"] = _file_sha_status(index_path, manifest.get("row_index_sha256"))

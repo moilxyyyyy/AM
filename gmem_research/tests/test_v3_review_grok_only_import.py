@@ -340,7 +340,11 @@ def test_preflight_grok_only_import_is_read_only(tmp_path):
     assert not (fixture["private"] / "imported" / "batch-N.json").exists()
 
 
-@pytest.mark.skipif(not (PRIVATE / "corrections" / "inner-dev-D" / "grok" / "merged_candidate").is_dir(), reason="inner-dev-D candidate is absent")
+@pytest.mark.skipif(
+    (not (PRIVATE / "corrections" / "inner-dev-D" / "grok" / "merged_candidate").is_dir())
+    or json.loads((RUN_DIR / "review_receipts" / "inner-dev-D.json").read_text(encoding="utf-8")).get("status") == "IMPORTED",
+    reason="inner-dev-D candidate is absent or the batch is already imported",
+)
 def test_real_inner_dev_d_grok_only_preflight_is_read_only():
     config = _config(ROOT, PACKAGE)
     corr = PRIVATE / "corrections" / "inner-dev-D" / "grok"

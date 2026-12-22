@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from gmem.experiment.private_root import PrivateRootError, require_private_root
-from gmem.experiment.review import REVIEW_PROTOCOL, verify_imported_batch
+from gmem.experiment.review import REVIEW_PROTOCOL_V2, REVIEW_PROTOCOL_V3, is_supported_protocol, verify_imported_batch
 from gmem.experiment.review_metadata import (
     load_trusted_views,
     metadata_allows_g0_index,
@@ -196,7 +196,7 @@ def decide_g0(run_dir: Path, config: dict | None = None) -> dict:
             for receipt_path in review_receipts:
                 receipt = _read(receipt_path) or {}
                 batch_id = receipt.get("batch_id") or receipt_path.stem
-                if receipt.get("review_protocol") != REVIEW_PROTOCOL:
+                if not is_supported_protocol(receipt.get("review_protocol")):
                     protocol_ok = False
                     pending_receipt = True
                     continue
@@ -238,7 +238,10 @@ def decide_g0(run_dir: Path, config: dict | None = None) -> dict:
             measured["label_null_status"] = label_null.get("status") or "PENDING"
             measured["validation_semantic_status"] = "PENDING"
             measured["e4_qa_status"] = "PENDING"
-            measured["review_protocol"] = REVIEW_PROTOCOL
+            measured["review_protocol"] = {
+                "imported_v2": REVIEW_PROTOCOL_V2,
+                "remaining_v3": REVIEW_PROTOCOL_V3,
+            }
             if pending_receipt or not accepted or not protocol_ok:
                 reasons.append("S")
             else:

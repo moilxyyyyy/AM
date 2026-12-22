@@ -58,8 +58,13 @@ def _row(uid="u1", group="g1", view="N", action="ADD:0", text=None):
     }
 
 
-def _decision(key, reviewer, decision="YES"):
-    spec = {"gemini_web": ("primary", 1), "grok_cursor_ask": ("secondary", 1), "chatgpt_web": ("adjudicator", 2)}[reviewer]
+def _decision(key, reviewer, decision="YES", manifest=None):
+    roles = (manifest or {}).get("reviewer_roles") or {
+        "gemini_web": "primary",
+        "grok_cursor_ask": "secondary",
+        "chatgpt_web": "adjudicator",
+    }
+    spec = (roles[reviewer], 2 if reviewer == "chatgpt_web" else 1)
     row = {
         "row_key": key,
         "decision": decision,
@@ -155,18 +160,20 @@ def _complete_import(config, run_dir, manifest, outbox, decisions=None):
         for line in (outbox / "queue.jsonl").read_text(encoding="utf-8").splitlines()
         if line
     }
+    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
+    double_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
+    gemini_keys = manifest["ordered_row_keys"] if manifest["reviewer_roles"]["gemini_web"] == "primary" else double_keys
+    grok_keys = manifest["ordered_row_keys"] if manifest["reviewer_roles"]["grok_cursor_ask"] == "primary" else double_keys
     gemini_rows = []
-    for key in manifest["ordered_row_keys"]:
-        row = _decision(key, "gemini_web", decisions.get(key, "YES"))
+    for key in gemini_keys:
+        row = _decision(key, "gemini_web", decisions.get(key, "YES"), manifest)
         if row["decision"] == "YES" and str(queue[key].get("action_id", "")).startswith("KEEP:"):
             row["support_paths"] = [[{"ref": "O:000000"}]]
         gemini_rows.append(_fill_hashes(row, manifest))
     _write_jsonl(inbox / "gemini.jsonl", gemini_rows)
-    row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
-    grok_keys = [key for key in manifest["ordered_row_keys"] if row_groups[key] in set(manifest["double_review_groups"])]
     grok_rows = []
     for key in grok_keys:
-        row = _decision(key, "grok_cursor_ask", decisions.get(key, "YES"))
+        row = _decision(key, "grok_cursor_ask", decisions.get(key, "YES"), manifest)
         if row["decision"] == "YES" and str(queue[key].get("action_id", "")).startswith("KEEP:"):
             row["support_paths"] = [[{"ref": "O:000000"}]]
         grok_rows.append(_fill_hashes(row, manifest))
@@ -176,7 +183,7 @@ def _complete_import(config, run_dir, manifest, outbox, decisions=None):
     packet_sha = pending["chatgpt_packet_sha256"]
     chatgpt_rows = []
     for item in packet:
-        row = _decision(item["row_key"], "chatgpt_web", decisions.get(item["row_key"], "YES"))
+        row = _decision(item["row_key"], "chatgpt_web", decisions.get(item["row_key"], "YES"), manifest)
         if row["decision"] == "YES" and str(queue[item["row_key"]].get("action_id", "")).startswith("KEEP:"):
             row["support_paths"] = [[{"ref": "O:000000"}]]
         chatgpt_rows.append(_fill_hashes(row, manifest, packet_sha))

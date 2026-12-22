@@ -20,7 +20,7 @@ from gmem.experiment.review import (
     DECISIONS,
     DEPENDENCIES,
     REASONS,
-    REVIEW_PROTOCOL,
+    is_supported_protocol,
     REVIEWERS,
     SCOPES,
     _index_submission,
@@ -471,7 +471,7 @@ def merge_chatgpt_round2_batch(
     if not inspection["ok"]:
         raise ValueError("ChatGPT correction package inspection failed: " + "; ".join(inspection["reasons"]))
 
-    if manifest.get("review_protocol") != REVIEW_PROTOCOL:
+    if not is_supported_protocol(manifest.get("review_protocol")):
         raise ValueError("old or unknown review protocol cannot be corrected")
     package = json.loads(Path(package_manifest).read_text(encoding="utf-8"))
     packet_sha = sha_file(packet)
@@ -508,7 +508,7 @@ def merge_chatgpt_round2_batch(
     ]
     merged_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     audit = {
-        "review_protocol": REVIEW_PROTOCOL,
+        "review_protocol": manifest.get("review_protocol"),
         "mechanism_version": MECHANISM_VERSION,
         "batch_id": manifest.get("batch_id"),
         "reviewer": CHATGPT_REVIEWER,
@@ -560,7 +560,7 @@ def merge_chatgpt_round2_batch(
     write_json(output_dir / AUDIT_FILENAME, audit)
     merge_manifest = {
         "mechanism_version": MECHANISM_VERSION,
-        "review_protocol": REVIEW_PROTOCOL,
+        "review_protocol": manifest.get("review_protocol"),
         "batch_id": manifest.get("batch_id"),
         "inputs": {
             "original_chatgpt": str(Path(original_chatgpt).resolve()),
@@ -637,7 +637,7 @@ def verify_chatgpt_correction_audit(
         raise ValueError("merge_manifest.json is missing")
     audit = json.loads(audit_path.read_text(encoding="utf-8"))
     recorded_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if audit.get("review_protocol") != REVIEW_PROTOCOL:
+    if not is_supported_protocol(audit.get("review_protocol")):
         raise ValueError("ChatGPT correction audit protocol mismatch")
     if audit.get("correction_applied") is not True:
         raise ValueError("ChatGPT correction audit does not record a revision")

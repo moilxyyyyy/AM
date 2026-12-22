@@ -86,7 +86,12 @@ def test_six_batches_preflight_reports_exact_stats(tmp_path):
         assert batch["integrity"] == "PASS"
         assert batch["status"] == "CAPACITY_UNCERTIFIED"
         assert batch["chatgpt_packet"] == "NOT_GENERATED"
-        assert batch["reviewers"]["gemini_web"]["rows"] == 5
+        if batch_id in {"inner-dev-H", "inner-dev-D"}:
+            assert batch["reviewers"]["gemini_web"]["rows"] == 5
+            assert batch["reviewers"]["grok_cursor_ask"]["rows"] == batch["n_double_review_rows"]
+        else:
+            assert batch["reviewers"]["grok_cursor_ask"]["rows"] == 5
+            assert batch["reviewers"]["gemini_web"]["rows"] == batch["n_double_review_rows"]
         assert batch["reviewers"]["chatgpt_web"]["status"] == "NOT_GENERATED"
         dumped = json.dumps(batch)
         assert "I like tea" not in dumped
@@ -156,7 +161,7 @@ def test_duplicate_visible_text_and_chinese_unicode_counts(tmp_path):
     assert queue["unique_visible_text"] == 4
     assert queue["duplicate_visible_text_rows"] == 1
     assert "我喜欢茶" not in json.dumps(report)
-    raw = (private / "outbox" / "fit-pilot-60-N" / "gemini_queue.jsonl").read_text(encoding="utf-8")
+    raw = (private / "outbox" / "fit-pilot-60-N" / "grok_queue.jsonl").read_text(encoding="utf-8")
     assert queue["chars"] == len(raw)
     assert queue["utf8_bytes"] == len(raw.encode("utf-8"))
     assert queue["utf8_bytes"] > queue["chars"]

@@ -1,4 +1,7 @@
-"""G0 evidence S review: Gemini primary, Grok 20% double review, ChatGPT adjudication.
+"""G0 evidence S review.
+
+v2: Gemini primary, Grok 20% double review, ChatGPT adjudication.
+v3: Grok primary, Gemini 20% double review, ChatGPT adjudication.
 
 Raw queues, packets, and submissions stay in the project private_reviews root.
 This workflow is AI model review, not human review or a human signature.
@@ -18,9 +21,16 @@ from gmem.manifests import atomic_write, write_json
 from gmem.state.schema_v3 import plan_and_new
 from gmem.state.wire import dumps, dumps_sorted
 
-REVIEW_PROTOCOL = "gmem-ai-gemini-grok-chatgpt-v2"
-REVIEW_MODE = "ai_gemini_grok_cursor_chatgpt_ensemble"
+REVIEW_PROTOCOL_V2 = "gmem-ai-gemini-grok-chatgpt-v2"
+REVIEW_MODE_V2 = "ai_gemini_grok_cursor_chatgpt_ensemble"
+REVIEW_PROTOCOL_V3 = "gmem-ai-grok-gemini-chatgpt-v3"
+REVIEW_MODE_V3 = "ai_grok_cursor_gemini_chatgpt_ensemble"
+REVIEW_PROTOCOL = REVIEW_PROTOCOL_V2
+REVIEW_MODE = REVIEW_MODE_V2
 OLD_REVIEW_PROTOCOL = "gmem-ai-web-ensemble-v1"
+SUPPORTED_REVIEW_PROTOCOLS = {REVIEW_PROTOCOL_V2, REVIEW_PROTOCOL_V3}
+V2_LOCKED_BATCHES = frozenset({"inner-dev-H", "inner-dev-D"})
+V3_BATCHES = frozenset({"inner-dev-N", "fit-pilot-60-D", "fit-pilot-60-N", "fit-pilot-60-H"})
 GROK_MODEL_VERSION = "Grok 4.7"
 GROK_EXECUTION = {
     "platform": "Cursor",
@@ -46,16 +56,83 @@ REASONS = {
 }
 SCOPES = {"personal", "project", "unknown"}
 DEPENDENCIES = {"linked", "independent_same_subject", "unrelated", "unknown"}
-REVIEWERS = {
+REVIEWERS_V2 = {
     "gemini_web": {"role": "primary", "round": 1, "prompt": "gemini_primary.md", "queue": "gemini_queue.jsonl"},
     "grok_cursor_ask": {"role": "secondary", "round": 1, "prompt": "grok_secondary.md", "queue": "grok_queue.jsonl"},
     "chatgpt_web": {"role": "adjudicator", "round": 2, "prompt": "chatgpt_adjudication.md", "queue": "queue.jsonl"},
 }
-PROMPT_FILES = {
+REVIEWERS_V3 = {
+    "grok_cursor_ask": {"role": "primary", "round": 1, "prompt": "grok_primary.md", "queue": "grok_queue.jsonl"},
+    "gemini_web": {"role": "secondary", "round": 1, "prompt": "gemini_secondary.md", "queue": "gemini_queue.jsonl"},
+    "chatgpt_web": {"role": "adjudicator", "round": 2, "prompt": "chatgpt_adjudication.md", "queue": "queue.jsonl"},
+}
+REVIEWERS = REVIEWERS_V2
+PROMPT_FILES_V2 = {
     "gemini_web": "gemini_primary.md",
     "grok_cursor_ask": "grok_secondary.md",
     "chatgpt_web": "chatgpt_adjudication.md",
 }
+PROMPT_FILES_V3 = {
+    "gemini_web": "gemini_secondary.md",
+    "grok_cursor_ask": "grok_primary.md",
+    "chatgpt_web": "chatgpt_adjudication.md",
+}
+PROMPT_FILES = PROMPT_FILES_V2
+
+
+def is_supported_protocol(value) -> bool:
+    return value in SUPPORTED_REVIEW_PROTOCOLS
+
+
+def protocol_for_batch(batch_id: str) -> str:
+    if batch_id in V3_BATCHES:
+        return REVIEW_PROTOCOL_V3
+    return REVIEW_PROTOCOL_V2
+
+
+def protocol_bundle(protocol: str) -> dict:
+    if protocol == REVIEW_PROTOCOL_V2:
+        return {
+            "protocol": REVIEW_PROTOCOL_V2,
+            "mode": REVIEW_MODE_V2,
+            "reviewers": REVIEWERS_V2,
+            "prompt_files": PROMPT_FILES_V2,
+            "primary": "gemini_web",
+            "secondary": "grok_cursor_ask",
+            "kappa_name": "Gemini-Grok model-to-model agreement kappa",
+        }
+    if protocol == REVIEW_PROTOCOL_V3:
+        return {
+            "protocol": REVIEW_PROTOCOL_V3,
+            "mode": REVIEW_MODE_V3,
+            "reviewers": REVIEWERS_V3,
+            "prompt_files": PROMPT_FILES_V3,
+            "primary": "grok_cursor_ask",
+            "secondary": "gemini_web",
+            "kappa_name": "Grok-Gemini model-to-model agreement kappa",
+        }
+    raise ValueError("old or unknown review protocol cannot be imported")
+
+
+def bundle_for_manifest(manifest: dict) -> dict:
+    return protocol_bundle(manifest.get("review_protocol"))
+
+
+def submission_filename(reviewer: str) -> str:
+    return {
+        "gemini_web": "gemini.jsonl",
+        "grok_cursor_ask": "grok.jsonl",
+        "chatgpt_web": "chatgpt.jsonl",
+    }[reviewer]
+
+
+def round1_expected_keys(manifest: dict, reviewer: str, ordered: list[str], double_keys: list[str]) -> set[str]:
+    bundle = bundle_for_manifest(manifest)
+    if reviewer == bundle["primary"]:
+        return set(ordered)
+    if reviewer == bundle["secondary"]:
+        return set(double_keys)
+    raise ValueError(f"{reviewer} is not a round-1 reviewer for this protocol")
 CANDIDATE_KEYS = ("decision", "reason", "support_paths", "scope", "dependency")
 PACKET_FORBIDDEN = {
     "reviewer",
@@ -160,10 +237,11 @@ def prompt_dir(config: dict | None = None) -> Path:
     return Path(__file__).resolve().parents[3] / "review_prompts"
 
 
-def prompt_hashes(config: dict | None = None) -> dict[str, str]:
+def prompt_hashes(config: dict | None = None, protocol: str | None = None) -> dict[str, str]:
     root = prompt_dir(config)
     hashes = {}
-    for reviewer, name in PROMPT_FILES.items():
+    files = protocol_bundle(protocol or REVIEW_PROTOCOL)["prompt_files"]
+    for reviewer, name in files.items():
         path = root / name
         if not path.is_file():
             raise FileNotFoundError(f"review prompt missing: {path}")
@@ -225,6 +303,13 @@ def export_view_batch(
         raise ValueError("view batch contains mixed views")
     private = _roots(config, run_name)
     batch_id = view_batch_id(logical_batch_id, view)
+    protocol = protocol_for_batch(batch_id)
+    bundle = protocol_bundle(protocol)
+    receipt_path = Path(run_dir) / "review_receipts" / f"{batch_id}.json"
+    if batch_id in V2_LOCKED_BATCHES and receipt_path.is_file():
+        existing = json.loads(receipt_path.read_text(encoding="utf-8"))
+        if existing.get("status") == "IMPORTED":
+            raise ValueError(f"imported v2 batch cannot be re-exported: {batch_id}")
     outbox = private / "outbox" / batch_id
     inbox = private / "inbox" / batch_id
     outbox.mkdir(parents=True, exist_ok=True)
@@ -233,7 +318,7 @@ def export_view_batch(
     expected_lock = double_subset(logical_groups)
     if locked != expected_lock:
         raise ValueError("double_review_groups must match the logical-batch lock")
-    hashes = prompt_hashes(config)
+    hashes = prompt_hashes(config, protocol)
     queue_rows = []
     ordered = []
     row_groups = {}
@@ -251,16 +336,24 @@ def export_view_batch(
             "task": row["task"],
             "action_id": row["action_id"],
         }
-    grok_rows = [row for row in queue_rows if row_groups[row["row_key"]] in set(locked)]
+    double_rows = [row for row in queue_rows if row_groups[row["row_key"]] in set(locked)]
     queue_sha = _write_jsonl(outbox / "queue.jsonl", queue_rows)
-    gemini_sha = _write_jsonl(outbox / "gemini_queue.jsonl", queue_rows)
-    grok_sha = _write_jsonl(outbox / "grok_queue.jsonl", grok_rows)
-    if gemini_sha != queue_sha:
-        raise RuntimeError("gemini queue must match the full view queue")
+    if protocol == REVIEW_PROTOCOL_V2:
+        gemini_sha = _write_jsonl(outbox / "gemini_queue.jsonl", queue_rows)
+        grok_sha = _write_jsonl(outbox / "grok_queue.jsonl", double_rows)
+        if gemini_sha != queue_sha:
+            raise RuntimeError("gemini queue must match the full view queue")
+        n_double_rows = len(double_rows)
+    else:
+        grok_sha = _write_jsonl(outbox / "grok_queue.jsonl", queue_rows)
+        gemini_sha = _write_jsonl(outbox / "gemini_queue.jsonl", double_rows)
+        if grok_sha != queue_sha:
+            raise RuntimeError("grok queue must match the full view queue")
+        n_double_rows = len(double_rows)
     view_groups = sorted({row["group_key"] for row in rows})
     manifest = {
-        "review_protocol": REVIEW_PROTOCOL,
-        "review_mode": REVIEW_MODE,
+        "review_protocol": protocol,
+        "review_mode": bundle["mode"],
         "logical_batch_id": logical_batch_id,
         "batch_id": batch_id,
         "kind": "evidence",
@@ -274,7 +367,7 @@ def export_view_batch(
         "n_source_groups": len(view_groups),
         "double_review_groups": locked,
         "n_double_review_groups": len(locked),
-        "n_double_review_rows": len(grok_rows),
+        "n_double_review_rows": n_double_rows,
         "prompt_sha256": hashes,
         "reviewer_queue_sha256": {
             "gemini_web": gemini_sha,
@@ -282,7 +375,7 @@ def export_view_batch(
             "chatgpt_web": queue_sha,
         },
         "content_sha256": queue_sha,
-        "reviewer_roles": {name: spec["role"] for name, spec in REVIEWERS.items()},
+        "reviewer_roles": {name: spec["role"] for name, spec in bundle["reviewers"].items()},
         "reviewer_execution": {"grok_cursor_ask": dict(GROK_EXECUTION)},
         "signed_by_agent": False,
         "human_signed": False,
@@ -292,15 +385,29 @@ def export_view_batch(
     manifest["row_groups_sha256"] = sha_file(outbox / "row_groups.json")
     manifest["row_index_sha256"] = sha_file(outbox / "row_index.json")
     write_json(outbox / "manifest.json", manifest)
-    atomic_write(
-        outbox / "README.txt",
-        "G0 evidence S uses AI model review: Gemini primary on every row, "
-        "Grok 4.7 independent review on the locked 20% source groups, and "
-        "ChatGPT adjudication of that same subset. This export is not human "
-        "review, a human signature, or a human certification. Return gemini.jsonl "
-        "and grok.jsonl first. The ChatGPT packet is generated only after "
-        "those two submissions validate.\n",
-    )
+    if protocol == REVIEW_PROTOCOL_V2:
+        readme = (
+            "G0 evidence S uses AI model review: Gemini primary on every row, "
+            "Grok 4.7 independent review on the locked 20% source groups, and "
+            "ChatGPT adjudication of that same subset. This export is not human "
+            "review, a human signature, or a human certification. Return gemini.jsonl "
+            "and grok.jsonl first. The ChatGPT packet is generated only after "
+            "those two submissions validate.\n"
+        )
+        gemini_prompt = "gemini_primary.md"
+        grok_prompt = "grok_secondary.md"
+    else:
+        readme = (
+            "G0 evidence S uses AI model review: Grok 4.7 primary on every row, "
+            "Gemini independent review on the locked 20% source groups, and "
+            "ChatGPT adjudication of that same subset. This export is not human "
+            "review, a human signature, or a human certification. Return grok.jsonl "
+            "and gemini.jsonl first. The ChatGPT packet is generated only after "
+            "those two submissions validate.\n"
+        )
+        gemini_prompt = "gemini_secondary.md"
+        grok_prompt = "grok_primary.md"
+    atomic_write(outbox / "README.txt", readme)
     prompt_root = prompt_dir(config)
     manifest_bytes = (outbox / "manifest.json").read_bytes()
     _write_zip(
@@ -308,7 +415,7 @@ def export_view_batch(
         {
             "gemini_queue.jsonl": (outbox / "gemini_queue.jsonl").read_bytes(),
             "manifest.json": manifest_bytes,
-            "gemini_primary.md": (prompt_root / "gemini_primary.md").read_bytes(),
+            gemini_prompt: (prompt_root / gemini_prompt).read_bytes(),
         },
     )
     _write_zip(
@@ -316,7 +423,7 @@ def export_view_batch(
         {
             "grok_queue.jsonl": (outbox / "grok_queue.jsonl").read_bytes(),
             "manifest.json": manifest_bytes,
-            "grok_secondary.md": (prompt_root / "grok_secondary.md").read_bytes(),
+            grok_prompt: (prompt_root / grok_prompt).read_bytes(),
         },
     )
     packet = inbox / "chatgpt_packet.jsonl"
@@ -362,10 +469,13 @@ def public_receipt(
     extra: dict | None = None,
 ) -> dict:
     counts = counts or _empty_counts()
+    bundle = bundle_for_manifest(manifest)
+    n_rows = int(manifest.get("n_rows") or 0)
+    n_double = int(manifest.get("n_double_review_rows") or 0)
     required = {
-        "gemini_web": int(manifest.get("n_rows") or 0),
-        "grok_cursor_ask": int(manifest.get("n_double_review_rows") or 0),
-        "chatgpt_web": int(manifest.get("n_double_review_rows") or 0),
+        bundle["primary"]: n_rows,
+        bundle["secondary"]: n_double,
+        "chatgpt_web": n_double,
     }
     receipt = {
         "batch_id": manifest.get("batch_id"),
@@ -373,8 +483,8 @@ def public_receipt(
         "kind": manifest.get("kind", "evidence"),
         "split": manifest.get("split", "dev"),
         "view": manifest.get("view"),
-        "review_protocol": REVIEW_PROTOCOL,
-        "review_mode": REVIEW_MODE,
+        "review_protocol": bundle["protocol"],
+        "review_mode": bundle["mode"],
         "row_count": manifest.get("n_rows", 0),
         "n_action_rows": manifest.get("n_action_rows", manifest.get("n_rows", 0)),
         "n_source_groups": manifest.get("n_source_groups", manifest.get("n_groups", 0)),
@@ -397,7 +507,7 @@ def public_receipt(
         "gemini_grok_agree": 0,
         "gemini_grok_disagree": 0,
         "gemini_grok_kappa": None,
-        "gemini_grok_kappa_name": "Gemini-Grok model-to-model agreement kappa",
+        "gemini_grok_kappa_name": bundle["kappa_name"],
         "chatgpt_coverage": 0,
         "chatgpt_changed": 0,
         "double_review_complete": 0,
@@ -514,7 +624,7 @@ def _validate_decision_row(
     queue_by_key: dict[str, dict],
     packet_sha: str | None = None,
 ) -> None:
-    spec = REVIEWERS[reviewer]
+    spec = bundle_for_manifest(manifest)["reviewers"][reviewer]
     key = row.get("row_key")
     if key not in expected:
         raise ValueError("unknown or extra row_key")
@@ -643,12 +753,15 @@ def _clustered_agreement(pairs_by_group: dict[str, list[tuple[str, str]]]) -> di
     }
 
 
-def _current_prompt_hashes(config: dict) -> dict[str, str]:
-    return prompt_hashes(config)
+def _current_prompt_hashes(config: dict, protocol: str | None = None) -> dict[str, str]:
+    return prompt_hashes(config, protocol)
 
 
 def _verify_export_hashes(config: dict, outbox: Path, manifest: dict) -> None:
-    current = _current_prompt_hashes(config)
+    protocol = manifest.get("review_protocol")
+    if not is_supported_protocol(protocol):
+        raise ValueError("old or unknown review protocol cannot be imported")
+    current = _current_prompt_hashes(config, protocol)
     if current != manifest.get("prompt_sha256"):
         raise ValueError("prompt files changed after export")
     queue = outbox / "queue.jsonl"
@@ -669,12 +782,12 @@ def _jsonl_text(rows: list[dict]) -> str:
     return "".join(dumps(row) + "\n" for row in rows)
 
 
-def _packet_meta_payload(batch_id: str, packet_sha: str, n_rows: int) -> dict:
+def _packet_meta_payload(batch_id: str, packet_sha: str, n_rows: int, protocol: str | None = None) -> dict:
     return {
         "batch_id": batch_id,
         "chatgpt_packet_sha256": packet_sha,
         "n_rows": n_rows,
-        "review_protocol": REVIEW_PROTOCOL,
+        "review_protocol": protocol or protocol_for_batch(batch_id),
     }
 
 
@@ -723,7 +836,10 @@ def _ensure_chatgpt_packet(
         actual_bytes = packet_path.read_bytes()
         if actual_bytes != expected_bytes or sha_bytes(actual_bytes) != expected_sha:
             raise ValueError("existing ChatGPT packet does not match the rebuilt packet")
-        expected_meta = _packet_meta_text(_packet_meta_payload(batch_id, expected_sha, len(packet_rows)))
+        manifest = json.loads((outbox / "manifest.json").read_text(encoding="utf-8"))
+        expected_meta = _packet_meta_text(
+            _packet_meta_payload(batch_id, expected_sha, len(packet_rows), manifest.get("review_protocol"))
+        )
         if meta_path.read_text(encoding="utf-8") != expected_meta:
             raise ValueError("existing ChatGPT packet meta does not match the rebuilt packet meta")
         expected_members = _chatgpt_zip_members(config, outbox, expected_bytes)
@@ -735,7 +851,8 @@ def _ensure_chatgpt_packet(
                     raise ValueError(f"existing chatgpt.zip member {name} does not match expected content")
         return expected_sha
     packet_sha = _write_jsonl(packet_path, packet_rows)
-    write_json(meta_path, _packet_meta_payload(batch_id, packet_sha, len(packet_rows)))
+    manifest = json.loads((outbox / "manifest.json").read_text(encoding="utf-8"))
+    write_json(meta_path, _packet_meta_payload(batch_id, packet_sha, len(packet_rows), manifest.get("review_protocol")))
     _write_chatgpt_zip(config, outbox, inbox)
     return packet_sha
 
@@ -774,7 +891,7 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
     if not manifest_path.is_file():
         raise PrivateRootError("outbox manifest is absent")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("review_protocol") != REVIEW_PROTOCOL:
+    if not is_supported_protocol(manifest.get("review_protocol")):
         raise ValueError("old or unknown review protocol cannot be imported")
     _verify_export_hashes(config, outbox, manifest)
     from gmem.experiment.review_metadata import load_trusted_views, validate_batch_metadata
@@ -815,11 +932,16 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
     )
     gemini = {}
     grok = {}
+    gemini_expected = round1_expected_keys(manifest, "gemini_web", expected, double_keys)
+    grok_expected = round1_expected_keys(manifest, "grok_cursor_ask", expected, double_keys)
     if gemini_path.is_file():
-        gemini = _index_submission(_load_jsonl(gemini_path), expected_set, "gemini_web", manifest, queue_by_key)
+        gemini = _index_submission(_load_jsonl(gemini_path), gemini_expected, "gemini_web", manifest, queue_by_key)
     if grok_path.is_file():
-        grok = _index_submission(_load_jsonl(grok_path), set(double_keys), "grok_cursor_ask", manifest, queue_by_key)
-    if not gemini_path.is_file() or (double_keys and not grok_path.is_file()):
+        grok = _index_submission(_load_jsonl(grok_path), grok_expected, "grok_cursor_ask", manifest, queue_by_key)
+    bundle = bundle_for_manifest(manifest)
+    primary_path = inbox / submission_filename(bundle["primary"])
+    secondary_path = inbox / submission_filename(bundle["secondary"])
+    if not primary_path.is_file() or (double_keys and not secondary_path.is_file()):
         write_receipt(run_dir, pending_receipt)
         _write_pending_ledger(private, batch_id, manifest)
         return pending_receipt
@@ -896,16 +1018,17 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
     pairs = []
     pairs_by_group: dict[str, list[tuple[str, str]]] = {}
     changed = 0
+    primary_rows = gemini if bundle["primary"] == "gemini_web" else grok
     for key in expected:
-        gemini_row = gemini[key]
         if key in double_keys:
+            gemini_row = gemini[key]
             grok_row = grok[key]
             chatgpt_row = chatgpt[key]
             accepted[key] = chatgpt_row["decision"]
             pairs.append((gemini_row["decision"], grok_row["decision"]))
             group = row_groups[key]
             pairs_by_group.setdefault(group, []).append((gemini_row["decision"], grok_row["decision"]))
-            if chatgpt_row["decision"] != gemini_row["decision"]:
+            if chatgpt_row["decision"] != primary_rows[key]["decision"]:
                 changed += 1
             row_audit[key] = {
                 "gemini": gemini_row["decision"],
@@ -915,10 +1038,10 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
                 "double_review": True,
             }
         else:
-            accepted[key] = gemini_row["decision"]
+            accepted[key] = primary_rows[key]["decision"]
             row_audit[key] = {
-                "gemini": gemini_row["decision"],
-                "final": gemini_row["decision"],
+                "gemini" if bundle["primary"] == "gemini_web" else "grok": primary_rows[key]["decision"],
+                "final": primary_rows[key]["decision"],
                 "double_review": False,
             }
         counts[accepted[key]] += 1
@@ -958,8 +1081,8 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
         "batch_id": batch_id,
         "logical_batch_id": manifest.get("logical_batch_id"),
         "view": manifest.get("view"),
-        "review_protocol": REVIEW_PROTOCOL,
-        "review_mode": REVIEW_MODE,
+        "review_protocol": bundle["protocol"],
+        "review_mode": bundle["mode"],
         "status": status,
         "accepted": accepted,
         "row_audit": row_audit,
@@ -975,7 +1098,7 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
         "gemini_grok_agree": agree,
         "gemini_grok_disagree": disagree,
         "gemini_grok_kappa": extra["gemini_grok_kappa"],
-        "gemini_grok_kappa_name": "Gemini-Grok model-to-model agreement kappa",
+        "gemini_grok_kappa_name": bundle["kappa_name"],
         "chatgpt_coverage": extra["chatgpt_coverage"],
         "chatgpt_changed": changed,
         "n_action_rows": manifest.get("n_action_rows"),
@@ -998,8 +1121,8 @@ def import_batch(config: dict, run_name: str, run_dir: Path, batch_id: str) -> d
 def _write_pending_ledger(private: Path, batch_id: str, manifest: dict, extra: dict | None = None) -> None:
     payload = {
         "batch_id": batch_id,
-        "review_protocol": REVIEW_PROTOCOL,
-        "review_mode": REVIEW_MODE,
+        "review_protocol": manifest.get("review_protocol"),
+        "review_mode": manifest.get("review_mode"),
         "status": "PENDING",
         "accepted": {},
         "signed_by_agent": False,
@@ -1063,10 +1186,8 @@ def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: 
     except ValueError as exc:
         result["reason"] = str(exc)
         return result
-    if receipt.get("review_protocol") != REVIEW_PROTOCOL or manifest.get("review_protocol") != REVIEW_PROTOCOL:
-        result["reason"] = "old_protocol"
-        return result
-    if ledger.get("review_protocol") != REVIEW_PROTOCOL:
+    protocols = {receipt.get("review_protocol"), manifest.get("review_protocol"), ledger.get("review_protocol")}
+    if len(protocols) != 1 or not is_supported_protocol(next(iter(protocols))):
         result["reason"] = "old_protocol"
         return result
     if receipt.get("status") != "IMPORTED" or ledger.get("status") != "IMPORTED":
@@ -1229,7 +1350,7 @@ def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: 
         if meta.get("chatgpt_packet_sha256") != actual_packet:
             result["reason"] = "packet_meta_hash"
             return result
-        if meta.get("review_protocol") != REVIEW_PROTOCOL or meta.get("batch_id") != batch_id:
+        if meta.get("review_protocol") != manifest.get("review_protocol") or meta.get("batch_id") != batch_id:
             result["reason"] = "packet_meta_mismatch"
             return result
         try:
@@ -1241,14 +1362,14 @@ def verify_imported_batch(config: dict, private: Path, run_dir: Path, batch_id: 
             double_keys = [key for key in expected_keys if row_groups.get(key) in double_groups]
             gemini = _index_submission(
                 _load_jsonl(inbox / "gemini.jsonl"),
-                set(expected_keys),
+                round1_expected_keys(manifest, "gemini_web", expected_keys, double_keys),
                 "gemini_web",
                 manifest,
                 queue_by_key,
             )
             grok = _index_submission(
                 _load_jsonl(inbox / "grok.jsonl"),
-                set(double_keys),
+                round1_expected_keys(manifest, "grok_cursor_ask", expected_keys, double_keys),
                 "grok_cursor_ask",
                 manifest,
                 queue_by_key,
@@ -1340,8 +1461,20 @@ def preflight_chatgpt_round2_import(
     row_groups = json.loads((outbox / "row_groups.json").read_text(encoding="utf-8"))["row_groups"]
     double_groups = set(manifest.get("double_review_groups") or [])
     double_keys = [key for key in expected if row_groups.get(key) in double_groups]
-    gemini = _index_submission(_load_jsonl(inbox / "gemini.jsonl"), set(expected), "gemini_web", manifest, queue_by_key)
-    grok = _index_submission(_load_jsonl(inbox / "grok.jsonl"), set(double_keys), "grok_cursor_ask", manifest, queue_by_key)
+    gemini = _index_submission(
+        _load_jsonl(inbox / "gemini.jsonl"),
+        round1_expected_keys(manifest, "gemini_web", expected, double_keys),
+        "gemini_web",
+        manifest,
+        queue_by_key,
+    )
+    grok = _index_submission(
+        _load_jsonl(inbox / "grok.jsonl"),
+        round1_expected_keys(manifest, "grok_cursor_ask", expected, double_keys),
+        "grok_cursor_ask",
+        manifest,
+        queue_by_key,
+    )
     packet_rows = build_chatgpt_packet(queue_rows, gemini, grok, double_keys)
     _assert_packet_anonymous(packet_rows)
     packet_path = inbox / "chatgpt_packet.jsonl"
@@ -1412,8 +1545,8 @@ def preflight_grok_only_import(
     inbox = private / "inbox" / batch_id
     outbox = private / "outbox" / batch_id
     manifest = json.loads((outbox / "manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("review_protocol") != REVIEW_PROTOCOL:
-        raise ValueError("old or unknown review protocol cannot be imported")
+    if manifest.get("review_protocol") != REVIEW_PROTOCOL_V2:
+        raise ValueError("Grok-only correction is only defined for imported v2 batches")
     _verify_export_hashes(config, outbox, manifest)
     gemini_queue = outbox / "gemini_queue.jsonl"
     grok_queue = outbox / "grok_queue.jsonl"

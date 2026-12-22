@@ -16,8 +16,8 @@ from gmem.experiment.review import (
     DECISIONS,
     DEPENDENCIES,
     REASONS,
-    REVIEW_PROTOCOL,
-    REVIEWERS,
+    REVIEW_PROTOCOL_V2,
+    REVIEWERS_V2,
     SCOPES,
     _keep_submitted_at,
     _load_jsonl,
@@ -74,7 +74,7 @@ def validate_correction_row(
     manifest: dict,
     queue_by_key: dict[str, dict],
 ) -> None:
-    spec = REVIEWERS[reviewer]
+    spec = REVIEWERS_V2[reviewer]
     _require_complete_fields(row)
     key = row.get("row_key")
     if key not in allowed_keys:
@@ -186,7 +186,7 @@ def merge_correction_batch(
         raise ValueError("correction merge output directory must be separate from original files")
 
     manifest = json.loads(Path(batch_manifest).read_text(encoding="utf-8"))
-    if manifest.get("review_protocol") != REVIEW_PROTOCOL:
+    if manifest.get("review_protocol") != REVIEW_PROTOCOL_V2:
         raise ValueError("old or unknown review protocol cannot be corrected")
     gemini_pkg = json.loads(Path(gemini_package_manifest).read_text(encoding="utf-8"))
     grok_pkg = json.loads(Path(grok_package_manifest).read_text(encoding="utf-8"))
@@ -244,7 +244,7 @@ def merge_correction_batch(
         "grok.jsonl": _write_jsonl(output_dir / "grok.jsonl", grok_merged),
     }
     audit = {
-        "review_protocol": REVIEW_PROTOCOL,
+        "review_protocol": REVIEW_PROTOCOL_V2,
         "batch_id": manifest.get("batch_id"),
         "correction_applied": True,
         "round_retained": 1,
@@ -294,7 +294,7 @@ def verify_correction_audit(
     if not audit_path.is_file():
         raise ValueError("correction_audit.json is missing")
     audit = json.loads(audit_path.read_text(encoding="utf-8"))
-    if audit.get("review_protocol") != REVIEW_PROTOCOL:
+    if audit.get("review_protocol") != REVIEW_PROTOCOL_V2:
         raise ValueError("correction audit protocol mismatch")
     if audit.get("correction_applied") is not True:
         raise ValueError("correction audit does not record a revision")
