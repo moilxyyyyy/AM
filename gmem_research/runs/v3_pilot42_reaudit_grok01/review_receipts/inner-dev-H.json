@@ -1,13 +1,64 @@
 {
-  "CONFLICT": 0,
-  "NO": 0,
-  "UNCLEAR": 0,
-  "YES": 0,
-  "arbitration_pending": 39,
+  "CONFLICT": 27,
+  "NO": 25,
+  "UNCLEAR": 15,
+  "YES": 199,
+  "arbitration_pending": 0,
   "batch_id": "inner-dev-H",
-  "chatgpt_changed": 0,
-  "chatgpt_coverage": 0,
+  "chatgpt_changed": 9,
+  "chatgpt_correction_applied": true,
+  "chatgpt_correction_package_sha256": "fa33dcf5e4ff659ab009e3a69788fd277e45b81488f5f7e5897beceaf17170e6",
+  "chatgpt_correction_prompt_sha256": "ccf6d153ae911853cc1339f2afba005a1ae2ccc6fb2c7f8bdd0ff94a48de8d72",
+  "chatgpt_correction_return_sha256": "98b8cb6365ff116987d1ed6803937bd49686a58c48c370adc339b83a0f324db4",
+  "chatgpt_coverage": 39,
+  "chatgpt_merge_audit_sha256": "b78885d722eff20629c7a08f2693594086f6dd5e31c4b45aaec9f76c3f4bbde2",
+  "chatgpt_merge_manifest_sha256": "61a9c55ba56d7e064762f9bd54f5bd628460bec6d8c7f99d219ddf59629c0ccb",
+  "chatgpt_merged_submission_sha256": "7a260ccf9363745c60ffd29ff7a80b6e6fee05723b6e3d6b0e9f176a480fde0c",
+  "chatgpt_original_submission_sha256": "e6046b98d35539e0bc2ee07f47b431b4670557ac9301e35f88f137ee39528d4a",
   "chatgpt_packet_sha256": "94447f9a9c16bdab491a5f308f5f08f6bd3c9ac189875969601e6d77e02bc102",
+  "chatgpt_retained_row_keys": [
+    "0ee52b71a6cbbcab6b792f4ab6704909f46ebef35100a2a295a3e6b29db26929",
+    "14351cfd5a25005c37678cd32fc39f46513ebb4a796e8bd8c27f98828aed16d6",
+    "34deeed7aa773d078b6a615e729d2a6be8e46577d6d732309bdbc97f6760c3a9",
+    "07b2897a1be24ae077763539a31c04c8c596a2bd8a5255d8062832102bb56a76",
+    "c7eaf3af524066f88a06a5568bd02a90c42ff03cb198bdbf28f82045cff9bf44",
+    "5d43c0d80ab847b15fb907be264e2e82ec184592e3fb2a95e026a442308018ac",
+    "355ec2a1ab47b9a88bc7a849f8bdb129382491520e901aef407623030500ec2e",
+    "951c005dbf7dab491008b864219a852de5f9646f8fa0360cc507029d0b09e88f",
+    "081dee24d3318c6d2f7dfc7362bb5ae68e97d72285716d6d4246290f848a67e1",
+    "7d5b7249831a42e3fc12ac68fbd6855ed3ff8472eac54234eef23a5bc6435d4a",
+    "177a27beef0c175557886fe6b286272d7dc691628781ef4e90f4b9311ac80fcb",
+    "cb9bc21d538cbadd3dcc636d27868fdf8047870e0b1060e97eeeef185f46be50",
+    "fa75281eda01a5c472c5c827e7b3593551c1774bdd18e81ec4c57508a40bafe3",
+    "89470c1d344a88556e058c6f7a7f9e0629afd00225d08baeb3c71e8d229257f7",
+    "5392941c8c731a4c64e8870354a74bd3dc1a9f6d80438929ee72e400ca65b7d6",
+    "e25a6171d11f69b8d3363f63b61c507dcf99bd5441c684821151e7764a0df40c",
+    "d5663d3a87aad5da92ed6a2c070e0a8f865a5a11a9b5e18a9cc9f92c00ebce3f",
+    "b283e1f10869164787c973051c1190704335bb696f68e8126d84469e5110d5c9",
+    "c669df15c3dcf896885c5f33c3c05a24e9a65cc19ed4649914653af0ff1852cb",
+    "bdae5285fe77456c446bb9dbd40b05f5a5cd09b0c43b95c5b29f4b1ea627350f",
+    "bd53a9977996acc0ce340955f7c5700d34b9e28abff080c9c710fbc811dffa27",
+    "11906d586e189f6769c1fcaea2754994f1697913bde4fdbe99e146fa8c2d9f07",
+    "41974d50310b2caf0a1c9906bd405eb2b04facee4ecfb738fb61610a86c11029",
+    "ec49b1b6f5641c3724262b2b935f6c82feeac0b1ab835ea307557cf976c7c0c7"
+  ],
+  "chatgpt_revised_row_keys": [
+    "329d75659063d6950a463048aacc60e79987e3d317c3389f917173e7e4b7774b",
+    "201e9c20a90da0a6499bae12a7e0860f8b7e19c880535ba090e51429c750646b",
+    "505febc6bd1a47f155e290d1f16b06756ffdef40a8b4d49fbfaa708e175967b8",
+    "c8a8a572ba50adbd070151c2c15e95367204c9b372e67e204cad85be5d3a857d",
+    "7f5b61d77aa172a7489a3500015c6a85ac29945d351f62cc4fb19a9548094d33",
+    "b60fb8cbc781ba14ee947e20044d7f05df021d69aaf4bda773cccf3f2d42baa8",
+    "0c48556d2e3df6ca2130bdee4b0e848c1187693f8341dc85010abd3fbc970a88",
+    "d899c56ca321ae1a43f7e4f703b2a64235721d41f0e334ffcedd8edf56106812",
+    "3565bbc6249d979dc4ec1e65445c2ebecc7dda6883dc16512835b5a993d1c4dd",
+    "45edf9eb533cf3be46f606e510488d4b6a49ee0d64f799f6838da635132cc1c7",
+    "cce58addb306957e0df07786bbb7f842eb0ee2c24bf9d2a2f281c963c9c08cbb",
+    "3fb5e45eb213bb6e6e4082d163c218a740ca2b1689b8755759deceac5b198d64",
+    "b679d222abdce7b2f46f0b7a401db1b0032145216fc665970c7308f28642eeb0",
+    "786da6a19051763fb7a7c4fa3ffae36ed230a9d828b745b1b2a68f9799920306",
+    "66703c0dfd3bf83cc4f5c1093551612f0d862107d09c8a979214c4f4015e813c"
+  ],
   "content_sha256": "1be5e9a454ac7bba89472f15a55717ca4799537452096c086bd95e56661a1fdc",
   "correction_applied": true,
   "correction_audit": {
@@ -354,17 +405,21 @@
     "gemini_correction.jsonl": "b364dbd5b139bbdd8e0cfbad6c154ed31b6637e527deff014fbd0fd1e4d2aa0a",
     "grok_correction.jsonl": "94228af5c2a541b2a58c9ee903cb1a0bad3de044797b6c4cebc940b3aed3e0f1"
   },
-  "decision_count": 0,
-  "double_review_complete": 0,
+  "decision_count": 266,
+  "double_review_complete": 39,
   "final_decision_counts": {
-    "CONFLICT": 0,
-    "NO": 0,
-    "UNCLEAR": 0,
-    "YES": 0
+    "CONFLICT": 27,
+    "NO": 25,
+    "UNCLEAR": 15,
+    "YES": 199
   },
-  "gemini_grok_agree": 0,
-  "gemini_grok_disagree": 0,
-  "gemini_grok_kappa": null,
+  "gemini_grok_agree": 25,
+  "gemini_grok_clustered": {
+    "mean_group_agreement": 0.6066666666666667,
+    "n_groups": 10
+  },
+  "gemini_grok_disagree": 14,
+  "gemini_grok_kappa": 0.35460992907801436,
   "gemini_grok_kappa_name": "Gemini-Grok model-to-model agreement kappa",
   "human_signed": false,
   "kind": "evidence",
@@ -374,6 +429,9 @@
     "grok.jsonl": "a559defe6ff7328d7b34ab0594fdf3eee5b2723d185ae5f26a9eb92ec258224a"
   },
   "model_versions": {
+    "chatgpt_web": [
+      "GPT-6"
+    ],
     "gemini_web": [
       "Gemini"
     ],
@@ -394,7 +452,7 @@
     "gemini_web": "e395902412038e2722385acb9bbb4bb9d90cae16ad8d77c10a9f46c0f043e253",
     "grok_cursor_ask": "bc63077108f79767e605d222432de7f9e36fff4f09235b7dad5f52551c7501ab"
   },
-  "receipt_sha256": "38ae2163cdb30818ba649bb296c8728ade735f4244e05c2fb98403a163314b6d",
+  "receipt_sha256": "2e4a7a997a6213f21386fc2aab0d26ddd90cedf075ca9e49665c1220d84f84b2",
   "required_reviewer_counts": {
     "chatgpt_web": 39,
     "gemini_web": 266,
@@ -403,7 +461,7 @@
   "review_mode": "ai_gemini_grok_cursor_chatgpt_ensemble",
   "review_protocol": "gmem-ai-gemini-grok-chatgpt-v2",
   "reviewer_counts": {
-    "chatgpt_web": 0,
+    "chatgpt_web": 39,
     "gemini_web": 266,
     "grok_cursor_ask": 39
   },
@@ -430,8 +488,9 @@
   "row_count": 266,
   "signed_by_agent": false,
   "split": "dev",
-  "status": "PENDING",
+  "status": "IMPORTED",
   "submission_sha256": {
+    "chatgpt.jsonl": "7a260ccf9363745c60ffd29ff7a80b6e6fee05723b6e3d6b0e9f176a480fde0c",
     "gemini.jsonl": "f12fe73835deab24884057ba0dc060ec4f508e9ef474a33b288b59a205260635",
     "grok.jsonl": "a559defe6ff7328d7b34ab0594fdf3eee5b2723d185ae5f26a9eb92ec258224a"
   },
