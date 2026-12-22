@@ -1,0 +1,83 @@
+{
+  "accepted_return": {
+    "decision": "YES",
+    "dependency": "linked",
+    "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_line28_correction_returned.jsonl",
+    "reason": "contextual",
+    "scope": "personal",
+    "sha256": "bb134a9ed53cae46374cb7033648c0df0c31b6219975ef9fd8a7dc2a31c5431d",
+    "support_paths": [
+      [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 0,
+          "end": 76,
+          "ref": "N:000004"
+        },
+        {
+          "begin": 0,
+          "end": 93,
+          "ref": "N:000014"
+        },
+        {
+          "begin": 0,
+          "end": 50,
+          "ref": "N:000016"
+        }
+      ]
+    ]
+  },
+  "action_id": "KEEP:2",
+  "batch_id": "fit-pilot-60-N",
+  "chatgpt_line28_return_modified": false,
+  "chatgpt_original_return_modified": false,
+  "confirmed_at_utc": "2026-12-22T19:30:57Z",
+  "effective_for_later_merge": true,
+  "human_signed": false,
+  "later_merge_source": "Save_temporarily/fit-pilot-60-N_v3_chatgpt_line28_correction_returned.jsonl",
+  "note": "用户已正式接受 packet 第 28 行独立定点纠错结果。本文件只记录人工语义裁决，不修改任何 ChatGPT 原始 JSONL 或纠错返回字段。后续合并时，第 28 行以本次已接受的独立纠错回传为有效结果。",
+  "packet_line": 28,
+  "packet_sha256": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+  "prior_valid_judgment": {
+    "decision": "YES",
+    "dependency": "linked",
+    "reason": "contextual",
+    "scope": "personal",
+    "source": "Save_temporarily/fit-pilot-60-N_v3_chatgpt_returned.jsonl line 28",
+    "support_paths": [
+      [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 0,
+          "end": 76,
+          "ref": "N:000004"
+        },
+        {
+          "begin": 0,
+          "end": 93,
+          "ref": "N:000014"
+        },
+        {
+          "begin": 0,
+          "end": 50,
+          "ref": "N:000016"
+        }
+      ]
+    ]
+  },
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "row_key": "679beed5d88651ab565171fa9167790a3cab16535cc3d557c4de74754436fb51",
+  "signed_by_agent": false,
+  "user_confirmation": {
+    "accepted_decision": "YES",
+    "accepted_dependency": "linked",
+    "accepted_reason": "contextual",
+    "accepted_scope": "personal",
+    "statement": "我接受 fit-pilot-60-N 第 28 行本次 ChatGPT 独立纠错结果。"
+  },
+  "user_confirmed": true
+}

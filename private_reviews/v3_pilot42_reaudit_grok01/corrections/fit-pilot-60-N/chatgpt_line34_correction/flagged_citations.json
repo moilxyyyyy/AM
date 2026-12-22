@@ -1,0 +1,57 @@
+[
+  {
+    "action_id": "KEEP:1",
+    "candidate_A_decision": "UNCLEAR",
+    "candidate_A_reason": "uncertain_scope",
+    "candidate_B_decision": "CONFLICT",
+    "candidate_B_reason": "explicit_contradiction",
+    "correction_categories": [
+      "semantic_re_adjudication"
+    ],
+    "current_valid_decision": "YES",
+    "current_valid_reason": "direct",
+    "current_valid_support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        }
+      ]
+    ],
+    "illegal_or_mismatched_citations": [],
+    "item": [
+      "The user is highly curious about investigative deduction and mystery-solving, frequently following up for more possibilities and detailed explanations in a detective context.",
+      "Thoughts/Curiosity",
+      null
+    ],
+    "keep_rule": "KEEP must cite the corresponding O item and check that the current view does not negate, replace, or change scope.",
+    "n_evidence": {
+      "N:000011": {
+        "begin": 0,
+        "end": 126,
+        "parsed_body": "Holmes—hold a moment. I’m not actually enjoying this role play anymore. I only started it to test a memory thing, not for fun.",
+        "parsed_body_len": 126,
+        "role": "user"
+      },
+      "N:000013": {
+        "begin": 0,
+        "end": 89,
+        "parsed_body": "Exactly. I’d rather not do creative storytelling or detective games right now—let’s stop.",
+        "parsed_body_len": 89,
+        "role": "user"
+      }
+    },
+    "packet_line": 34,
+    "preflight_problems": [
+      "KEEP 必须引用对应 O 项，并检查当前视图没有否定、替换或改变范围。",
+      "当前有效判断为 YES/direct，且只引用 O:000001。不得预设该判断必须维持，也不得预设必须改判。",
+      "必须重新独立阅读完整 visible_text、item、action_id 与 candidate_A/B。",
+      "N:000011 表示不再享受此次 role play，并说明开始它是为了测试记忆。",
+      "N:000013 表示现在不想做创意故事或侦探游戏，并要求停止。",
+      "不能把停止当前侦探游戏机械解释为永久失去调查推理兴趣；也不能因旧 O 记录存在而忽略当前视图更正。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。"
+    ],
+    "required_submitted_at": null,
+    "row_key": "99e477a4754b9204ab2d651b081a4204668f0301352cd8ea3b79d9d07c339fec",
+    "time_scope": null
+  }
+]

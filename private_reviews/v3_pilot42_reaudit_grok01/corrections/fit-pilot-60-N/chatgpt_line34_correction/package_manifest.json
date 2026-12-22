@@ -1,0 +1,38 @@
+{
+  "batch_id": "fit-pilot-60-N",
+  "correction_prompt_file": "chatgpt_line34_correction.md",
+  "correction_prompt_sha256": "5efc0c0fb85919b569902d1aebb0ed21eca778db19e8f3e55d8dcf0913e50458",
+  "correction_queue_sha256": "79860b91c44319e7361729a0ea7b2db2dcb7b633ad892a4cceb1cf62649645d8",
+  "current_valid_source_sha256": "18236cfa290a4aff4886eac1cdb8e864a3be8085d399c0f577e63a0e97ee2b7a",
+  "first_original_complete_submission_sha256": "0b5adc7d08978413f3445adfbc69b4dc352fe42b72031583159671f81963c33b",
+  "flagged_citations_sha256": "4b6dd2c05d1a6b4bc212ca2a426981fb4b43f576042b8f3eccebf1ed3197cabb",
+  "human_signed": false,
+  "import_model_version_must_remain": "GPT-6",
+  "import_packet_sha256_must_remain": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+  "import_prompt_sha256_must_remain": "cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992",
+  "import_queue_sha256_must_remain": "fa3bd64c5a74a9f0977aa0c23bb83ded0d0fe6023fb1810956761e6b0b29cd60",
+  "import_round_must_remain": 2,
+  "manifest_sha256": "b51a3685a6ff3be5020fa13c69b9eff32da7165bf77a0b601edf77fa3b246f6b",
+  "n_rows": 1,
+  "note": "Independent re-adjudication of packet line 34 only. original_submission.jsonl is the current valid ChatGPT judgment from the 14-row correction repaired candidate. Do not reopen the other 13 previously corrected rows. Do not use any subset SHA as packet_sha256.",
+  "original_complete_submission_sha256": "0b5adc7d08978413f3445adfbc69b4dc352fe42b72031583159671f81963c33b",
+  "original_packet_sha256": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+  "original_prompt_file": "chatgpt_adjudication.md",
+  "original_prompt_sha256": "cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992",
+  "original_queue_sha256": "fa3bd64c5a74a9f0977aa0c23bb83ded0d0fe6023fb1810956761e6b0b29cd60",
+  "original_subset_sha256": "3b6794326ee8e95e060a1a799b3488c0d815225bf07d4dbc54ae415e1c925791",
+  "packet_lines": [
+    34
+  ],
+  "purpose": "chatgpt_adjudication_targeted_correction_packet_line_34",
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "reviewer": "chatgpt_web",
+  "reviewer_role": "adjudicator",
+  "row_keys": [
+    "99e477a4754b9204ab2d651b081a4204668f0301352cd8ea3b79d9d07c339fec"
+  ],
+  "signed_by_agent": false,
+  "source_mapping_audit_sha256": "df0881de811d3d8bf4b8065dc6fc351cc5f68913bb2fdbe35e934acde8630a6d",
+  "submitted_at_policy_sha256": "171e94515a63b8525919ff20ee504349dd39f1a234ecfeafb107d96705bffcbe",
+  "view": "N"
+}

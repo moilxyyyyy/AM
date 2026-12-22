@@ -1,0 +1,63 @@
+{
+  "action_id": "KEEP:1",
+  "batch_id": "fit-pilot-60-N",
+  "current_valid_judgment": {
+    "decision": "YES",
+    "dependency": "linked",
+    "line": 8,
+    "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_correction_repaired_candidate.jsonl",
+    "reason": "direct",
+    "scope": "personal",
+    "sha256": "18236cfa290a4aff4886eac1cdb8e864a3be8085d399c0f577e63a0e97ee2b7a",
+    "submitted_at": null,
+    "support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        }
+      ]
+    ],
+    "used_as_this_package_original_submission": true
+  },
+  "first_correction_return": {
+    "byte_equal_to_repaired_candidate": true,
+    "line": 8,
+    "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_correction_returned.jsonl",
+    "sha256": "5d430fb25da56d0592197c3c31c6f74538ce3b3db4e7a407e72311734e0f7ea5"
+  },
+  "first_original_return": {
+    "decision": "YES",
+    "line": 44,
+    "note_equals_current_valid": false,
+    "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_returned.jsonl",
+    "reason": "direct",
+    "sha256": "0b5adc7d08978413f3445adfbc69b4dc352fe42b72031583159671f81963c33b",
+    "submitted_at": null,
+    "support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        }
+      ]
+    ]
+  },
+  "human_signed": false,
+  "note": "This independent package re-adjudicates only packet line 34. Current valid ChatGPT judgment comes from the 14-row correction repaired candidate. First original return line 44 is historical mapping only.",
+  "packet": {
+    "candidate_A": {
+      "decision": "UNCLEAR",
+      "reason": "uncertain_scope"
+    },
+    "candidate_B": {
+      "decision": "CONFLICT",
+      "reason": "explicit_contradiction"
+    },
+    "line": 34,
+    "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/packets/fit-pilot-60-N/chatgpt_packet.jsonl",
+    "sha256": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+    "visible_hash": "7601137fbb7801ded79af3faf0c471da9f2445c733dd9f2ecfcf8c945db8632e"
+  },
+  "packet_line": 34,
+  "row_key": "99e477a4754b9204ab2d651b081a4204668f0301352cd8ea3b79d9d07c339fec",
+  "signed_by_agent": false
+}

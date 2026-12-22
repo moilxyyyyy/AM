@@ -1,0 +1,57 @@
+{
+  "action_id": "KEEP:2",
+  "batch_id": "fit-pilot-60-N",
+  "current_valid_judgment": {
+    "decision": "YES",
+    "dependency": "linked",
+    "line": 28,
+    "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_returned.jsonl",
+    "reason": "contextual",
+    "scope": "personal",
+    "sha256": "0b5adc7d08978413f3445adfbc69b4dc352fe42b72031583159671f81963c33b",
+    "submitted_at": null,
+    "support_paths": [
+      [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 0,
+          "end": 76,
+          "ref": "N:000004"
+        },
+        {
+          "begin": 0,
+          "end": 93,
+          "ref": "N:000014"
+        },
+        {
+          "begin": 0,
+          "end": 50,
+          "ref": "N:000016"
+        }
+      ]
+    ],
+    "used_as_this_package_original_submission": true
+  },
+  "human_signed": false,
+  "not_in_prior_14_row_correction": true,
+  "note": "This independent package re-adjudicates only packet line 28. Current valid ChatGPT judgment comes from the original 60-row return line 28. Packet line 34 is excluded.",
+  "packet": {
+    "candidate_A": {
+      "decision": "CONFLICT",
+      "reason": "explicit_contradiction"
+    },
+    "candidate_B": {
+      "decision": "UNCLEAR",
+      "reason": "uncertain_scope"
+    },
+    "line": 28,
+    "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/packets/fit-pilot-60-N/chatgpt_packet.jsonl",
+    "sha256": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+    "visible_hash": "8c076d8a6138e7f53c327726453a0aefbd3f5c4f4097e24a2de826741dc398a0"
+  },
+  "packet_line": 28,
+  "row_key": "679beed5d88651ab565171fa9167790a3cab16535cc3d557c4de74754436fb51",
+  "signed_by_agent": false
+}

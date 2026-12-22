@@ -1,0 +1,82 @@
+[
+  {
+    "action_id": "KEEP:2",
+    "candidate_A_decision": "CONFLICT",
+    "candidate_A_reason": "explicit_contradiction",
+    "candidate_B_decision": "UNCLEAR",
+    "candidate_B_reason": "uncertain_scope",
+    "correction_categories": [
+      "semantic_re_adjudication"
+    ],
+    "current_valid_decision": "YES",
+    "current_valid_reason": "contextual",
+    "current_valid_support_paths": [
+      [
+        {
+          "ref": "O:000002"
+        },
+        {
+          "begin": 0,
+          "end": 76,
+          "ref": "N:000004"
+        },
+        {
+          "begin": 0,
+          "end": 93,
+          "ref": "N:000014"
+        },
+        {
+          "begin": 0,
+          "end": 50,
+          "ref": "N:000016"
+        }
+      ]
+    ],
+    "illegal_or_mismatched_citations": [],
+    "item": [
+      "Requires formal 'aap' instead of informal 'tum' in Hindi translations",
+      "Interaction_Preferences",
+      "long_term"
+    ],
+    "keep_rule": "KEEP must cite the corresponding O item and check that the current view does not negate, replace, or change scope.",
+    "n_evidence": {
+      "N:000004": {
+        "begin": 0,
+        "end": 76,
+        "parsed_body": "Hindi, and please use “aap.” Also, keep it like a YouTube cooking voiceover.",
+        "parsed_body_len": 76,
+        "role": "user"
+      },
+      "N:000014": {
+        "begin": 0,
+        "end": 93,
+        "parsed_body": "अरे ये वाला स्क्रिप्ट थोड़ा कैज़ुअल रखना है—इसमें 'तुम/तुम्हारे' ही ठीक लगेगा, 'आप' मत डालना।",
+        "parsed_body_len": 93,
+        "role": "user"
+      },
+      "N:000016": {
+        "begin": 0,
+        "end": 50,
+        "parsed_body": "हाँ, बिल्कुल—'आप' वाला फॉर्मल टच इसमें अजीब लगेगा।",
+        "parsed_body_len": 50,
+        "role": "user"
+      }
+    },
+    "packet_line": 28,
+    "preflight_problems": [
+      "KEEP 必须引用对应 O 项，并检查当前视图没有否定、替换或改变范围。",
+      "当前有效判断为 YES/contextual。不得预设该判断必须维持，也不得预设必须改为 CONFLICT 或 UNCLEAR。",
+      "必须重新独立阅读完整 visible_text、item、action_id 与 candidate_A/B。",
+      "O:000002 记录长期偏好：印地语翻译使用正式称呼 aap，不用 tum。",
+      "N:000004 中用户再次要求使用 aap。",
+      "N:000014 将 tum 限定为当前脚本的称呼，并要求不要用 aap。",
+      "N:000016 确认正式 aap 放在这个脚本里会显得奇怪。",
+      "请判断 tum 是否只是局部写作设定，以及是否足以证明长期 aap 偏好已经改变。",
+      "不能把当前脚本的局部称呼选择机械解释为长期偏好永久改变；也不能因旧 O 项和 N:000004 存在而忽略当前脚本限定。",
+      "禁止在未重新阅读原文的情况下把越界 end 一律减 6 或减 11，或直接改成正文长度。"
+    ],
+    "required_submitted_at": null,
+    "row_key": "679beed5d88651ab565171fa9167790a3cab16535cc3d557c4de74754436fb51",
+    "time_scope": "long_term"
+  }
+]
