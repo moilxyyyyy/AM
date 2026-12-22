@@ -1,0 +1,42 @@
+{
+  "batch_id": "inner-dev-D",
+  "code_hash": "819a5bbdb96328af00e0b3fbe8a45430ece5783afd8fc077d4b91433f8c66002",
+  "imported": false,
+  "inbox_written": false,
+  "input_sha256": {
+    "batch_manifest": "e572e618ca5c4f93e06332d7afe8cb4d9fa3d6659f800aacd2943bde778fce22",
+    "correction_prompt": "8f2670c648d8d7e8a09f7cb27136282da5dd13f21631ae0e7a3663fa3682fcde",
+    "correction_queue": "b75ea9e223ee62bf742a87774c0c9a59a9e792ba3d0c574405ee22aa9af13c6a",
+    "correction_return": "7bc1f4fd2513400019fc9233bb2fcc3d67c15479c00916b1d10be8bbb81da179",
+    "formal_prompt": "cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992",
+    "original_chatgpt": "6d9b895436fc17b7dc019f675bf2550d4a08030318eb77511a54041ec69771f2",
+    "original_subset": "f2ca57462ee3c8ff53b7da86662029bfab774b85fbd7d481a4e9373230cc73ac",
+    "package_manifest": "47a1d7199a556e251fcc6e4adbeb5b4c43d66eaadd34a6042b81d834dbd85dd0",
+    "package_zip": "75814d2ef382c4ece70f6e875f7edb6dab6d9074008db3769b761a19a621e750",
+    "packet": "bc9ba3b5fe4372b5bfa4adcba221b351d9877375ceed2070abd251e873a69fa1",
+    "packet_meta": "62b9d0b4cd5e0ca2a634dcb5e7316ff2672463b1300a7bada7c1c98b76bf6bde"
+  },
+  "inputs": {
+    "batch_manifest": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/outbox/inner-dev-D/manifest.json",
+    "correction_prompt": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-D/chatgpt/chatgpt_correction.md",
+    "correction_queue": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-D/chatgpt/correction_queue.jsonl",
+    "correction_return": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-D/chatgpt/returned/chatgpt_correction.jsonl",
+    "formal_prompt": "/data/lxy/agent_memory/gmem_research/review_prompts/chatgpt_adjudication.md",
+    "original_chatgpt": "/data/lxy/agent_memory/chatgpt_inner-dev-D_returned.jsonl",
+    "original_subset": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-D/chatgpt/original_submission.jsonl",
+    "package_manifest": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-D/chatgpt/package_manifest.json",
+    "package_zip": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-D/chatgpt/chatgpt_correction.zip",
+    "packet": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/chatgpt_packet.jsonl",
+    "packet_meta": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/chatgpt_packet_meta.json"
+  },
+  "mechanism_version": "chatgpt-round2-correction-merge-v1",
+  "merged_at": "2026-12-22T06:40:03Z",
+  "output_sha256": {
+    "chatgpt_inner-dev-D_round2_candidate.jsonl": "945ae76cb0d676a0be0ecbaced43c679750e804cacb3e0501d21a10cc16d118d",
+    "merge_audit.json": "42636e92c24e6c74887e6097c51a29a59629b888b9122bfea164f1c4e5ce8dce"
+  },
+  "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.39",
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "review_protocol": "gmem-ai-gemini-grok-chatgpt-v2",
+  "round_retained": 2
+}
