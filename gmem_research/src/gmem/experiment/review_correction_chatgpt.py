@@ -1,0 +1,667 @@
+"""Independent ChatGPT round=2 citation-correction merge and audit chain.
+
+Gemini/Grok round=1 merge stays in review_correction.py. This module does not
+import ChatGPT results, write inbox files, or change receipts, ledgers, or G0.
+Original 39-row ChatGPT submissions and 15-row correction returns stay unchanged.
+Merged candidate files are written only to a separate output directory.
+"""
+
+from __future__ import annotations
+
+import json
+import platform
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from gmem.config import package_root
+from gmem.experiment.review import (
+    DECISIONS,
+    DEPENDENCIES,
+    REASONS,
+    REVIEW_PROTOCOL,
+    REVIEWERS,
+    SCOPES,
+    _index_submission,
+    _keep_submitted_at,
+    _validate_support_paths,
+    sha_file,
+)
+from gmem.manifests import atomic_write, code_hash, write_json
+
+CHATGPT_REVIEWER = "chatgpt_web"
+CHATGPT_ROLE = "adjudicator"
+CHATGPT_MODEL_VERSION = "GPT-6"
+CHATGPT_ROUND = 2
+MECHANISM_VERSION = "chatgpt-round2-correction-merge-v1"
+CANDIDATE_FILENAME = "chatgpt_inner-dev-H_round2_candidate.jsonl"
+AUDIT_FILENAME = "merge_audit.json"
+MANIFEST_FILENAME = "merge_manifest.json"
+CHANGE_FIELDS = ("decision", "reason", "scope", "dependency", "support_paths")
+
+CHATGPT_REQUIRED_FIELDS = (
+    "row_key",
+    "decision",
+    "reason",
+    "support_paths",
+    "scope",
+    "dependency",
+    "reviewer",
+    "reviewer_role",
+    "model_version",
+    "prompt_sha256",
+    "queue_sha256",
+    "packet_sha256",
+    "round",
+    "submitted_at",
+    "adjudication_note",
+)
+
+
+def _index_unique(rows: list[dict], label: str) -> dict[str, dict]:
+    indexed: dict[str, dict] = {}
+    for row in rows:
+        key = row.get("row_key")
+        if not isinstance(key, str) or not key:
+            raise ValueError(f"{label} row is missing row_key")
+        if key in indexed:
+            raise ValueError(f"{label} has duplicate row_key")
+        indexed[key] = row
+    return indexed
+
+
+def _load_jsonl_lines(path: Path) -> list[tuple[str, dict]]:
+    path = Path(path)
+    text = path.read_text(encoding="utf-8")
+    loaded: list[tuple[str, dict]] = []
+    for line_no, line in enumerate(text.splitlines(), 1):
+        if not line.strip():
+            raise ValueError(f"{path} has a blank line at {line_no}")
+        loaded.append((line, json.loads(line)))
+    return loaded
+
+
+def _write_jsonl_lines(path: Path, lines: list[str]) -> str:
+    atomic_write(path, "\n".join(lines) + "\n")
+    return sha_file(path)
+
+
+def _assert_not_same_file(src: Path, dst: Path) -> None:
+    if Path(src).resolve() == Path(dst).resolve():
+        raise ValueError("ChatGPT correction merge must not overwrite original review files")
+
+
+def _formal_prompt_sha(manifest: dict) -> str:
+    prompt_sha = (manifest.get("prompt_sha256") or {}).get(CHATGPT_REVIEWER)
+    if not isinstance(prompt_sha, str) or not prompt_sha:
+        raise ValueError("manifest is missing chatgpt_web prompt SHA")
+    return prompt_sha
+
+
+def _queue_sha(manifest: dict) -> str:
+    queue_sha = (manifest.get("reviewer_queue_sha256") or {}).get(CHATGPT_REVIEWER)
+    if not isinstance(queue_sha, str) or not queue_sha:
+        raise ValueError("manifest is missing chatgpt_web queue SHA")
+    return queue_sha
+
+
+def _require_exact_fields(row: dict) -> None:
+    keys = list(row.keys())
+    missing = [field for field in CHATGPT_REQUIRED_FIELDS if field not in row]
+    extra = [field for field in keys if field not in CHATGPT_REQUIRED_FIELDS]
+    if missing:
+        raise ValueError("ChatGPT correction row is missing fields: " + ",".join(missing))
+    if extra:
+        raise ValueError("ChatGPT correction row has extra fields: " + ",".join(extra))
+    if len(keys) != len(CHATGPT_REQUIRED_FIELDS):
+        raise ValueError("ChatGPT correction row must contain exactly 15 fields")
+
+
+def validate_chatgpt_correction_row(
+    row: dict,
+    allowed_keys: set[str],
+    manifest: dict,
+    packet_by_key: dict[str, dict],
+    packet_sha: str,
+    original_row: dict | None = None,
+    correction_prompt_sha: str | None = None,
+) -> None:
+    spec = REVIEWERS[CHATGPT_REVIEWER]
+    _require_exact_fields(row)
+    key = row.get("row_key")
+    if key not in allowed_keys:
+        raise ValueError("correction row_key is not in the locked correction set")
+    if row.get("decision") not in DECISIONS:
+        raise ValueError("decision is not an allowed label")
+    if row.get("reason") not in REASONS[row["decision"]]:
+        raise ValueError("reason is not allowed for this decision")
+    if row.get("reviewer") != CHATGPT_REVIEWER:
+        raise ValueError("reviewer ID does not match the required model role")
+    if row.get("reviewer_role") != spec["role"] or row.get("reviewer_role") != CHATGPT_ROLE:
+        raise ValueError("reviewer_role does not match the required model role")
+    if row.get("round") != spec["round"] or row.get("round") != CHATGPT_ROUND:
+        raise ValueError("round does not match the required model role")
+    if row.get("model_version") != CHATGPT_MODEL_VERSION:
+        raise ValueError("model_version must be exactly GPT-6")
+    if row.get("scope") not in SCOPES:
+        raise ValueError("scope is not an allowed label")
+    if row.get("dependency") not in DEPENDENCIES:
+        raise ValueError("dependency is not an allowed label")
+    formal_prompt = _formal_prompt_sha(manifest)
+    if correction_prompt_sha and row.get("prompt_sha256") == correction_prompt_sha:
+        raise ValueError("correction prompt SHA must not replace the formal prompt SHA")
+    if row.get("prompt_sha256") != formal_prompt:
+        raise ValueError("prompt SHA mismatch")
+    if row.get("queue_sha256") != _queue_sha(manifest):
+        raise ValueError("queue SHA mismatch")
+    if not packet_sha or row.get("packet_sha256") != packet_sha:
+        raise ValueError("packet SHA mismatch")
+    note = row.get("adjudication_note")
+    if not isinstance(note, str) or not note.strip():
+        raise ValueError("ChatGPT adjudication_note is required")
+    if key not in packet_by_key:
+        raise ValueError("correction row_key is not in the ChatGPT packet")
+    _keep_submitted_at(row)
+    if original_row is not None and row.get("submitted_at") != original_row.get("submitted_at"):
+        raise ValueError("correction row must keep the original submitted_at value")
+    _validate_support_paths(row, packet_by_key[key])
+
+
+def validate_chatgpt_correction_batch(
+    correction_rows: list[dict],
+    allowed_keys: list[str],
+    manifest: dict,
+    packet_by_key: dict[str, dict],
+    packet_sha: str,
+    original_by_key: dict[str, dict],
+    correction_prompt_sha: str | None = None,
+) -> dict[str, dict]:
+    allowed = list(allowed_keys)
+    if len(allowed) != len(set(allowed)):
+        raise ValueError("locked correction set has duplicate row_key")
+    indexed = _index_unique(correction_rows, "ChatGPT correction submission")
+    if set(indexed) != set(allowed):
+        missing = sorted(set(allowed) - set(indexed))
+        extra = sorted(set(indexed) - set(allowed))
+        raise ValueError(f"correction coverage mismatch missing={missing} extra={extra}")
+    if [row["row_key"] for row in correction_rows] != allowed:
+        raise ValueError("correction rows are not in the locked correction order")
+    for key in allowed:
+        if key not in original_by_key:
+            raise ValueError("correction row_key is not in the original ChatGPT submission")
+        validate_chatgpt_correction_row(
+            indexed[key],
+            set(allowed),
+            manifest,
+            packet_by_key,
+            packet_sha,
+            original_row=original_by_key[key],
+            correction_prompt_sha=correction_prompt_sha,
+        )
+    return indexed
+
+
+def merge_chatgpt_round2_rows(
+    original_rows: list[dict],
+    correction_rows: list[dict],
+    allowed_keys: list[str],
+    manifest: dict,
+    packet_by_key: dict[str, dict],
+    packet_sha: str,
+    correction_prompt_sha: str | None = None,
+    original_lines: list[str] | None = None,
+    correction_lines: list[str] | None = None,
+) -> tuple[list[dict], list[str]]:
+    original = _index_unique(original_rows, "original ChatGPT submission")
+    corrections = validate_chatgpt_correction_batch(
+        correction_rows,
+        allowed_keys,
+        manifest,
+        packet_by_key,
+        packet_sha,
+        original,
+        correction_prompt_sha=correction_prompt_sha,
+    )
+    if original_lines is not None and len(original_lines) != len(original_rows):
+        raise ValueError("original ChatGPT line count does not match parsed rows")
+    if correction_lines is not None and len(correction_lines) != len(correction_rows):
+        raise ValueError("correction line count does not match parsed rows")
+    correction_line_by_key = {}
+    if correction_lines is not None:
+        correction_line_by_key = {
+            row["row_key"]: line for line, row in zip(correction_lines, correction_rows)
+        }
+    merged_rows: list[dict] = []
+    merged_lines: list[str] = []
+    allowed = set(allowed_keys)
+    for index, row in enumerate(original_rows):
+        key = row["row_key"]
+        if key in corrections:
+            revised = corrections[key]
+            merged_rows.append(revised)
+            if correction_lines is not None:
+                merged_lines.append(correction_line_by_key[key])
+            else:
+                merged_lines.append(json.dumps(revised, ensure_ascii=False, separators=(",", ":")))
+        else:
+            merged_rows.append(row)
+            if original_lines is not None:
+                merged_lines.append(original_lines[index])
+            else:
+                merged_lines.append(json.dumps(row, ensure_ascii=False, separators=(",", ":")))
+    if [row["row_key"] for row in merged_rows] != [row["row_key"] for row in original_rows]:
+        raise ValueError("merged submission changed original row order")
+    if len(merged_rows) != len(original_rows):
+        raise ValueError("merged submission changed original row count")
+    for index, (original_row, merged_row, merged_line) in enumerate(zip(original_rows, merged_rows, merged_lines)):
+        key = original_row["row_key"]
+        if key not in allowed:
+            if merged_row != original_row:
+                raise ValueError("unrevised row differs from the original submission")
+            if original_lines is not None and merged_line != original_lines[index]:
+                raise ValueError("unrevised row is not byte-identical to the original submission")
+        elif merged_row != corrections[key]:
+            raise ValueError("revised row does not match the ChatGPT correction return")
+    return merged_rows, merged_lines
+
+
+def inspect_chatgpt_correction_packages(
+    *,
+    original_chatgpt: Path,
+    correction_return: Path | None,
+    package_manifest: Path,
+    correction_prompt: Path,
+    package_zip: Path,
+    batch_manifest: Path,
+    packet: Path,
+    packet_meta: Path,
+    formal_prompt: Path,
+    correction_queue: Path,
+    original_subset: Path,
+    expected_n_rows: int = 15,
+) -> dict:
+    """Read-only check that the ChatGPT correction package still matches locked inputs."""
+    manifest = json.loads(Path(batch_manifest).read_text(encoding="utf-8"))
+    package = json.loads(Path(package_manifest).read_text(encoding="utf-8"))
+    packet_meta_payload = json.loads(Path(packet_meta).read_text(encoding="utf-8"))
+    report = {
+        "ok": True,
+        "reasons": [],
+        "n_rows": package.get("n_rows"),
+        "row_keys": list(package.get("row_keys") or []),
+        "original_submission_sha256": sha_file(original_chatgpt),
+        "correction_prompt_sha256": sha_file(correction_prompt),
+        "correction_package_sha256": sha_file(package_zip),
+        "original_prompt_sha256": sha_file(formal_prompt),
+        "original_queue_sha256": _queue_sha(manifest),
+        "packet_sha256": sha_file(packet),
+        "returns_present": bool(correction_return and Path(correction_return).is_file()),
+    }
+    checks = [
+        (package.get("reviewer") == CHATGPT_REVIEWER, "ChatGPT correction package reviewer mismatch"),
+        (package.get("reviewer_role") == CHATGPT_ROLE, "ChatGPT correction package reviewer_role mismatch"),
+        (int(package.get("n_rows") or 0) == len(package.get("row_keys") or []), "ChatGPT correction package row count mismatch"),
+        (
+            package.get("n_rows") == expected_n_rows and len(package.get("row_keys") or []) == expected_n_rows,
+            f"ChatGPT correction package must lock exactly {expected_n_rows} rows",
+        ),
+        (sha_file(original_chatgpt) == package.get("original_complete_submission_sha256"), "original ChatGPT submission SHA mismatch"),
+        (sha_file(correction_prompt) == package.get("correction_prompt_sha256"), "ChatGPT correction prompt SHA mismatch"),
+        (sha_file(formal_prompt) == package.get("original_prompt_sha256") == _formal_prompt_sha(manifest), "formal ChatGPT prompt SHA mismatch"),
+        (sha_file(packet) == package.get("original_packet_sha256") == packet_meta_payload.get("chatgpt_packet_sha256"), "ChatGPT packet SHA mismatch"),
+        (sha_file(batch_manifest) == package.get("manifest_sha256"), "batch manifest SHA mismatch"),
+        (sha_file(correction_queue) == package.get("correction_queue_sha256"), "correction queue SHA mismatch"),
+        (sha_file(original_subset) == package.get("original_subset_sha256"), "original ChatGPT subset SHA mismatch"),
+        (package.get("import_round_must_remain") == CHATGPT_ROUND, "ChatGPT correction package must retain round=2"),
+        (package.get("import_model_version_must_remain") == CHATGPT_MODEL_VERSION, "ChatGPT correction package must retain GPT-6"),
+        (
+            package.get("import_prompt_sha256_must_remain") == _formal_prompt_sha(manifest),
+            "ChatGPT package formal prompt SHA mismatch",
+        ),
+        (
+            package.get("import_queue_sha256_must_remain") == _queue_sha(manifest),
+            "ChatGPT package queue SHA mismatch",
+        ),
+        (
+            package.get("import_packet_sha256_must_remain") == sha_file(packet),
+            "ChatGPT package packet SHA mismatch",
+        ),
+        (
+            package.get("correction_prompt_sha256") != package.get("original_prompt_sha256"),
+            "correction prompt SHA must stay distinct from the formal prompt SHA",
+        ),
+    ]
+    original_rows = [row for _line, row in _load_jsonl_lines(original_chatgpt)]
+    original_keys = [row["row_key"] for row in original_rows]
+    packet_rows = [row for _line, row in _load_jsonl_lines(packet)]
+    packet_keys = [row["row_key"] for row in packet_rows]
+    locked = list(package.get("row_keys") or [])
+    checks.extend(
+        [
+            (len(original_keys) == len(set(original_keys)), "original ChatGPT submission has duplicate row_key"),
+            (original_keys == packet_keys, "original ChatGPT submission order does not match the packet"),
+            (all(key in set(original_keys) for key in locked), "locked correction row_key is missing from the original submission"),
+            ([key for key in original_keys if key in set(locked)] == locked, "locked correction row_key order mismatch"),
+        ]
+    )
+    if report["returns_present"]:
+        correction_rows = [row for _line, row in _load_jsonl_lines(correction_return)]
+        checks.append(
+            ([row["row_key"] for row in correction_rows] == locked, "correction return row_key order mismatch")
+        )
+        report["correction_return_sha256"] = sha_file(correction_return)
+    for ok, reason in checks:
+        if not ok:
+            report["ok"] = False
+            report["reasons"].append(reason)
+    return report
+
+
+def _record_mapping(original_row: dict, revised_row: dict) -> dict:
+    changes = {}
+    for field in CHANGE_FIELDS:
+        if original_row.get(field) != revised_row.get(field):
+            changes[field] = {"original": original_row.get(field), "revised": revised_row.get(field)}
+    return {
+        "row_key": original_row["row_key"],
+        "original_decision": original_row.get("decision"),
+        "revised_decision": revised_row.get("decision"),
+        "original_reason": original_row.get("reason"),
+        "revised_reason": revised_row.get("reason"),
+        "original_scope": original_row.get("scope"),
+        "revised_scope": revised_row.get("scope"),
+        "original_dependency": original_row.get("dependency"),
+        "revised_dependency": revised_row.get("dependency"),
+        "changed_fields": changes,
+        "submitted_at": revised_row.get("submitted_at"),
+        "round": revised_row.get("round"),
+    }
+
+
+def merge_chatgpt_round2_batch(
+    *,
+    original_chatgpt: Path,
+    correction_return: Path,
+    package_manifest: Path,
+    correction_prompt: Path,
+    package_zip: Path,
+    batch_manifest: Path,
+    packet: Path,
+    packet_meta: Path,
+    formal_prompt: Path,
+    correction_queue: Path,
+    original_subset: Path,
+    output_dir: Path,
+    expected_n_rows: int = 15,
+) -> dict:
+    originals = [
+        original_chatgpt,
+        correction_return,
+        package_manifest,
+        correction_prompt,
+        package_zip,
+        batch_manifest,
+        packet,
+        packet_meta,
+        formal_prompt,
+        correction_queue,
+        original_subset,
+    ]
+    output_dir = Path(output_dir)
+    candidate_path = output_dir / CANDIDATE_FILENAME
+    for src in originals:
+        _assert_not_same_file(src, candidate_path)
+        _assert_not_same_file(src, output_dir / AUDIT_FILENAME)
+        _assert_not_same_file(src, output_dir / MANIFEST_FILENAME)
+    if output_dir.resolve() in {Path(path).resolve().parent for path in originals}:
+        raise ValueError("ChatGPT correction merge output directory must be separate from original files")
+    if "inbox" in output_dir.resolve().parts:
+        raise ValueError("ChatGPT correction merge must not write into the formal inbox")
+
+    inspection = inspect_chatgpt_correction_packages(
+        original_chatgpt=original_chatgpt,
+        correction_return=correction_return,
+        package_manifest=package_manifest,
+        correction_prompt=correction_prompt,
+        package_zip=package_zip,
+        batch_manifest=batch_manifest,
+        packet=packet,
+        packet_meta=packet_meta,
+        formal_prompt=formal_prompt,
+        correction_queue=correction_queue,
+        original_subset=original_subset,
+        expected_n_rows=expected_n_rows,
+    )
+    if not inspection["ok"]:
+        raise ValueError("ChatGPT correction package inspection failed: " + "; ".join(inspection["reasons"]))
+
+    manifest = json.loads(Path(batch_manifest).read_text(encoding="utf-8"))
+    if manifest.get("review_protocol") != REVIEW_PROTOCOL:
+        raise ValueError("old or unknown review protocol cannot be corrected")
+    package = json.loads(Path(package_manifest).read_text(encoding="utf-8"))
+    packet_sha = sha_file(packet)
+    original_loaded = _load_jsonl_lines(original_chatgpt)
+    correction_loaded = _load_jsonl_lines(correction_return)
+    packet_by_key = {row["row_key"]: row for _line, row in _load_jsonl_lines(packet)}
+    original_rows = [row for _line, row in original_loaded]
+    original_lines = [line for line, _row in original_loaded]
+    correction_rows = [row for _line, row in correction_loaded]
+    correction_lines = [line for line, _row in correction_loaded]
+    allowed_keys = list(package["row_keys"])
+    merged_rows, merged_lines = merge_chatgpt_round2_rows(
+        original_rows,
+        correction_rows,
+        allowed_keys,
+        manifest,
+        packet_by_key,
+        packet_sha,
+        correction_prompt_sha=sha_file(correction_prompt),
+        original_lines=original_lines,
+        correction_lines=correction_lines,
+    )
+    expected_keys = set(packet_by_key)
+    _index_submission(merged_rows, expected_keys, CHATGPT_REVIEWER, manifest, packet_by_key, packet_sha)
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    merged_sha = _write_jsonl_lines(candidate_path, merged_lines)
+    original_by_key = {row["row_key"]: row for row in original_rows}
+    revised_keys = list(allowed_keys)
+    retained_keys = [row["row_key"] for row in original_rows if row["row_key"] not in set(revised_keys)]
+    replaced = [
+        _record_mapping(original_by_key[key], next(row for row in merged_rows if row["row_key"] == key))
+        for key in revised_keys
+    ]
+    merged_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    audit = {
+        "review_protocol": REVIEW_PROTOCOL,
+        "mechanism_version": MECHANISM_VERSION,
+        "batch_id": manifest.get("batch_id"),
+        "reviewer": CHATGPT_REVIEWER,
+        "correction_applied": True,
+        "round_retained": 2,
+        "round_retained_note": "Audit round is ChatGPT round=2. Unrevised original rows keep their original round metadata.",
+        "submitted_at_policy": "preserve_original_values",
+        "formal_prompt_sha256": sha_file(formal_prompt),
+        "correction_prompt_sha256": sha_file(correction_prompt),
+        "original_queue_sha256": _queue_sha(manifest),
+        "packet_sha256": packet_sha,
+        "original_submission_sha256": sha_file(original_chatgpt),
+        "correction_return_sha256": sha_file(correction_return),
+        "correction_package_sha256": sha_file(package_zip),
+        "correction_queue_sha256": sha_file(correction_queue),
+        "original_subset_sha256": sha_file(original_subset),
+        "merged_candidate_sha256": merged_sha,
+        "n_original_rows": len(original_rows),
+        "n_correction_rows": len(correction_rows),
+        "n_replaced_rows": len(revised_keys),
+        "n_retained_rows": len(retained_keys),
+        "n_merged_rows": len(merged_rows),
+        "revised_row_keys": revised_keys,
+        "retained_row_keys": retained_keys,
+        "replaced_row_mapping": replaced,
+        "merged_at": merged_at,
+        "validation": {
+            "ok": True,
+            "candidate_rows_revalidated": len(merged_rows),
+            "duplicate_row_key": 0,
+            "missing_row_key": 0,
+            "order_changed": 0,
+        },
+        "source_paths": {
+            "original_chatgpt": str(Path(original_chatgpt).resolve()),
+            "correction_return": str(Path(correction_return).resolve()),
+            "packet": str(Path(packet).resolve()),
+            "batch_manifest": str(Path(batch_manifest).resolve()),
+            "formal_prompt": str(Path(formal_prompt).resolve()),
+            "correction_prompt": str(Path(correction_prompt).resolve()),
+            "package_zip": str(Path(package_zip).resolve()),
+        },
+        "signed_by_agent": False,
+        "human_signed": False,
+        "inbox_written": False,
+        "imported": False,
+        "note": "Candidate file is a revised ChatGPT submission for later authorized import. It is not an unrevised original model output.",
+    }
+    write_json(output_dir / AUDIT_FILENAME, audit)
+    merge_manifest = {
+        "mechanism_version": MECHANISM_VERSION,
+        "review_protocol": REVIEW_PROTOCOL,
+        "batch_id": manifest.get("batch_id"),
+        "inputs": {
+            "original_chatgpt": str(Path(original_chatgpt).resolve()),
+            "correction_return": str(Path(correction_return).resolve()),
+            "package_manifest": str(Path(package_manifest).resolve()),
+            "correction_prompt": str(Path(correction_prompt).resolve()),
+            "package_zip": str(Path(package_zip).resolve()),
+            "batch_manifest": str(Path(batch_manifest).resolve()),
+            "packet": str(Path(packet).resolve()),
+            "packet_meta": str(Path(packet_meta).resolve()),
+            "formal_prompt": str(Path(formal_prompt).resolve()),
+            "correction_queue": str(Path(correction_queue).resolve()),
+            "original_subset": str(Path(original_subset).resolve()),
+        },
+        "input_sha256": {
+            "original_chatgpt": sha_file(original_chatgpt),
+            "correction_return": sha_file(correction_return),
+            "package_manifest": sha_file(package_manifest),
+            "correction_prompt": sha_file(correction_prompt),
+            "package_zip": sha_file(package_zip),
+            "batch_manifest": sha_file(batch_manifest),
+            "packet": sha_file(packet),
+            "packet_meta": sha_file(packet_meta),
+            "formal_prompt": sha_file(formal_prompt),
+            "correction_queue": sha_file(correction_queue),
+            "original_subset": sha_file(original_subset),
+        },
+        "output_sha256": {
+            CANDIDATE_FILENAME: merged_sha,
+            AUDIT_FILENAME: sha_file(output_dir / AUDIT_FILENAME),
+        },
+        "code_hash": code_hash(package_root()),
+        "python": sys.version,
+        "platform": platform.platform(),
+        "merged_at": merged_at,
+        "round_retained": 2,
+        "inbox_written": False,
+        "imported": False,
+    }
+    write_json(output_dir / MANIFEST_FILENAME, merge_manifest)
+    verify_chatgpt_correction_audit(
+        output_dir,
+        manifest,
+        packet_by_key,
+        packet_sha,
+        original_chatgpt=original_chatgpt,
+        correction_return=correction_return,
+        correction_prompt_sha=sha_file(correction_prompt),
+    )
+    return audit
+
+
+def verify_chatgpt_correction_audit(
+    root: Path,
+    manifest: dict,
+    packet_by_key: dict[str, dict],
+    packet_sha: str,
+    *,
+    original_chatgpt: Path,
+    correction_return: Path,
+    correction_prompt_sha: str | None = None,
+) -> dict:
+    root = Path(root)
+    audit_path = root / AUDIT_FILENAME
+    candidate_path = root / CANDIDATE_FILENAME
+    manifest_path = root / MANIFEST_FILENAME
+    if not audit_path.is_file():
+        raise ValueError("merge_audit.json is missing")
+    if not candidate_path.is_file():
+        raise ValueError("ChatGPT candidate file is missing")
+    if not manifest_path.is_file():
+        raise ValueError("merge_manifest.json is missing")
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    recorded_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if audit.get("review_protocol") != REVIEW_PROTOCOL:
+        raise ValueError("ChatGPT correction audit protocol mismatch")
+    if audit.get("correction_applied") is not True:
+        raise ValueError("ChatGPT correction audit does not record a revision")
+    if audit.get("round_retained") != 2:
+        raise ValueError("ChatGPT correction audit must retain round=2")
+    if sha_file(original_chatgpt) != audit.get("original_submission_sha256"):
+        raise ValueError("original ChatGPT submission SHA mismatch")
+    if sha_file(correction_return) != audit.get("correction_return_sha256"):
+        raise ValueError("ChatGPT correction return SHA mismatch")
+    if sha_file(candidate_path) != audit.get("merged_candidate_sha256"):
+        raise ValueError("merged ChatGPT candidate SHA mismatch")
+    if recorded_manifest.get("output_sha256", {}).get(CANDIDATE_FILENAME) != audit.get("merged_candidate_sha256"):
+        raise ValueError("merge manifest candidate SHA mismatch")
+    if audit.get("formal_prompt_sha256") != _formal_prompt_sha(manifest):
+        raise ValueError("ChatGPT correction audit formal prompt SHA mismatch")
+    if correction_prompt_sha and audit.get("correction_prompt_sha256") != correction_prompt_sha:
+        raise ValueError("ChatGPT correction audit correction prompt SHA mismatch")
+    if audit.get("correction_prompt_sha256") == audit.get("formal_prompt_sha256"):
+        raise ValueError("correction prompt SHA must not be recorded as the formal prompt SHA")
+    if audit.get("packet_sha256") != packet_sha:
+        raise ValueError("ChatGPT correction audit packet SHA mismatch")
+    if audit.get("original_queue_sha256") != _queue_sha(manifest):
+        raise ValueError("ChatGPT correction audit queue SHA mismatch")
+
+    original_loaded = _load_jsonl_lines(original_chatgpt)
+    correction_loaded = _load_jsonl_lines(correction_return)
+    candidate_loaded = _load_jsonl_lines(candidate_path)
+    original_rows = [row for _line, row in original_loaded]
+    original_lines = [line for line, _row in original_loaded]
+    correction_rows = [row for _line, row in correction_loaded]
+    correction_lines = [line for line, _row in correction_loaded]
+    candidate_rows = [row for _line, row in candidate_loaded]
+    candidate_lines = [line for line, _row in candidate_loaded]
+    merged_rows, merged_lines = merge_chatgpt_round2_rows(
+        original_rows,
+        correction_rows,
+        list(audit["revised_row_keys"]),
+        manifest,
+        packet_by_key,
+        packet_sha,
+        correction_prompt_sha=correction_prompt_sha,
+        original_lines=original_lines,
+        correction_lines=correction_lines,
+    )
+    if candidate_rows != merged_rows or candidate_lines != merged_lines:
+        raise ValueError("merged ChatGPT candidate does not match original plus correction")
+    if [row["row_key"] for row in candidate_rows] != [row["row_key"] for row in original_rows]:
+        raise ValueError("merged submission changed original row order")
+    retained = set(audit.get("retained_row_keys") or [])
+    original_line_by_key = {row["row_key"]: line for line, row in original_loaded}
+    correction_line_by_key = {row["row_key"]: line for line, row in correction_loaded}
+    for line, row in candidate_loaded:
+        key = row["row_key"]
+        if key in retained and line != original_line_by_key[key]:
+            raise ValueError("unrevised row is not byte-identical to the original submission")
+        if key in set(audit["revised_row_keys"]) and line != correction_line_by_key[key]:
+            raise ValueError("revised row is not byte-identical to the ChatGPT correction return")
+    expected_keys = {row["row_key"] for row in original_rows}
+    _index_submission(candidate_rows, expected_keys, CHATGPT_REVIEWER, manifest, packet_by_key, packet_sha)
+    if audit.get("merged_candidate_sha256") == audit.get("original_submission_sha256"):
+        raise ValueError("merged candidate must not be recorded as the unrevised original")
+    if audit.get("n_merged_rows") != len(candidate_rows):
+        raise ValueError("ChatGPT correction audit merged row count mismatch")
+    return audit
