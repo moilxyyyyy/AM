@@ -1,0 +1,1562 @@
+{
+  "accepted": {
+    "00564af0510ed65c666fc094583e89e4496d6a1d4d5210a05740226a97b3259a": "YES",
+    "01cb4dba8eeaf5c304df447fef915aa135b7bf2a3130da0fc62782fe968c7fe4": "YES",
+    "045e1bb7a78a06cd66fe2b22f5530113e9de3e6f52c502df4a56b3c6be870072": "YES",
+    "06a363ced5c6f3381dec26d16a229f517b36ed6a0b12df211ddc39adab0e6824": "YES",
+    "073fbf52d63f7689400c764b80fa9192f3d19fbc8a2f4df37fb2c8904eea4c80": "YES",
+    "07dad25e861ddbc26624a668cc6383391b641784c2a423787c7675e34d5e7ec9": "YES",
+    "0837bcb05e886ec4076f702459f48d3f857694dae358f0412053a0d0984040fa": "CONFLICT",
+    "086a9cf320023d9ff1a42ddf6ada2a3965c103e028d6b8df7eb9aaf1a811feb5": "UNCLEAR",
+    "0da5fb185291a92c6320580c4952078cdefad32c11f1193faaa8578666ee352f": "YES",
+    "0f50f8da10efba0377b7429c160a7a963d7ae2ec52413364bedaa84352d3ecba": "YES",
+    "10a0a17c58267d660fc8d6a29b7bb860d802e19d896d16a07b50fab0396b3ac7": "YES",
+    "11adcd40cdf8c5c4b8031edf672dd1769066fb0fac91fcc0a1d59206324a3d36": "YES",
+    "11bfcaea9b46457a7496ee1aa9c53f0299d54bde518bebde803680958ac30892": "YES",
+    "12b43aa291bee7a78c8cf249a782a843d4ea5a4f474000552bf73bfe7f9097d4": "YES",
+    "1607106a57d5f07209c9eccdc0c35ba96e8e3c296014dce260256b1a4568b58b": "YES",
+    "16ae10e6cc76b7bed3c08c7ae389a636ecc65ad38fbe58d2832b3d9836df5d60": "CONFLICT",
+    "18763599ba6ffba07c334f35041dd774fc07e93fed7a46e6eef61a2fa6920817": "CONFLICT",
+    "18bd5d8dc74bd84a2ccafd2a9d4fe92f7105df41a268d636a99f372e3d239016": "YES",
+    "19543043074925d4b1caadd4a7fd878161cb6a8f05511408e532f8226d003ad8": "UNCLEAR",
+    "199c879b4ed0bcee6f1eb06f9bc7c8ff89239f0d2a023ea5ff20bddf84b5bfec": "YES",
+    "1a3a2600519bae3d654a8a0874c93727b833d48714ca84ac1f14c264f33278f7": "UNCLEAR",
+    "1b28674dcaf2b8d38f8552dacfd179f4164353d74cdc752badeed423b4b9ea0b": "YES",
+    "1cf579e9eb8b68714cde40a4037129c6ee2182c7615c38d57344b399ca897c96": "YES",
+    "1ebdb956f812a8f1cde628222ce3de3da23642bb00361fa326a3b5d802045f3e": "YES",
+    "1fba2eaa904bf8f1014cdd90be9d3e9b80227e57e900fa20ad2377f7065e99d7": "YES",
+    "21da258f4ba23fefc6a78ecde7999afc6f462b68942ba08dc122b30e7458f6c6": "UNCLEAR",
+    "22cb8a30df09e1240749114a93039a53fd9473e4c4fd9d36fb44ea300d4c4a05": "YES",
+    "238bde123a8deedad8969a9c51d70ae538a037591faa0265256e4adf7e675781": "UNCLEAR",
+    "2402d3e28e312ad68d831f2620336f9076c3382244b6e4246dd259c661265542": "UNCLEAR",
+    "240cb2d89932a6a4139ec0f7f07a9978c2127652309428789e5d3c345e5ee5f2": "YES",
+    "266d21f65aab4151e492a7092681c612fe61af56f458f9b7568fad3d3329d930": "NO",
+    "275c9058538cbfedde98133a9bc3cd84a686807ea69af34f649b99f2dba137d8": "YES",
+    "278b5edcfbdcb86694dca12f471404a1dce7bbb2d976fc1ae5e06ff1d820674f": "YES",
+    "280861b303d1626aa7164655cb5ee407bdf576880fd7ebc11860a756baa52323": "CONFLICT",
+    "284b22d19428ea9464c3d96a7711593f1d1314c5204f4fe7f1c3bde261b9c1ca": "YES",
+    "2a6436b641e82298f0b38a9a8ebee27d92e59c6ea2214d94694280f0331970fd": "UNCLEAR",
+    "2ca07fbedcfb33b5d7f8c331f094b437658270cfe62dbaece5c5893e8a8fe027": "YES",
+    "2cbdccc169b19c84d14cbea8290b7da6e071075f0c445e1f188e407b06888985": "UNCLEAR",
+    "2d6ad8e3dc10857e5073a2ee213ccafed8a710c19fb7297aff7e9e58f6618b01": "YES",
+    "2e8a0b8a46bc82501e3434a69d9be97333a5a3a087568972ca165f8c01328f38": "YES",
+    "2e90e1a4b156e54a384a98971f4a05e4fa3352d5e1e6171720e9bc4735de6f50": "YES",
+    "3189bfd48697f81a7178aebf4e26e9460fb566cf902dd5346e8416f691ece265": "YES",
+    "31e04919a68a6c89e397519efa9903dd04de3658291af1650b0bc9e08b6d0d9c": "YES",
+    "3207adb4bfe058a98446918678f249499b4bb8df53bd444c3ebb35069daf5e50": "YES",
+    "33585132399f4c86ddb3adb908cccb7f1acfba90f605ad4198621c14d84baed8": "YES",
+    "34bee6452ab4d4270abf24b67446beca114e79ba7ca6c5aa5d51efd0541acff6": "YES",
+    "358458bf9da97a895a1d10ff93e90f4d0b96cf6f9c53d2497b5a52a8dc5d6318": "YES",
+    "39f82e91136c271a566ad71a57a50cac0e64d1d4be666bd5bcead905c3793356": "YES",
+    "3bbcd99eefcc93513af1fa1c437581bbba0d6ad0e4934251ce8d3e2ad8ac16a0": "YES",
+    "3c03129a71ba0742cd5500bb2b168c9747b2dc5ff6e7b4d10fe4bba1aeea5267": "CONFLICT",
+    "3cd4a2426f75c0cc428277ae3ec3e6c0512f4b64e3859752a8c9886fe1636186": "YES",
+    "3d5aa14efb44c54d809d88fcd650abc7f726323226efb04ab82ff50363334cd5": "YES",
+    "3d6dab0762ca1be30f49236362e22e93bd5ba7c4799ed2316a3408fcf4e9be01": "YES",
+    "3dc163a2d531a7655cc87448f2f73caeea06fcc2c4e8fa2958173775308ff2b1": "NO",
+    "4032f8eaaff8982c3db2d51df6843ad3baa8cad8ae1483a7fe267e3b8f497fd5": "YES",
+    "40600df4dcb97272d5755fddf5dc17912c4100a6c2ba91fac4825ee14aab1d3f": "YES",
+    "43954657830baa94e9f82937867d42f8921faf7b761cfd3812166ea8c9e9adb4": "YES",
+    "43aaa4cb3161a4118575743ce89d6d82e837779566f380d4b4ddd4e9011436cd": "YES",
+    "441e7da03afac1b709d733038ecd7c66fa3b591f79bba08819495db6240fc3d5": "CONFLICT",
+    "442fcb3fa2aa81122a59851c101bfe570538a393b21c05a52bf0bf5b91bf0131": "YES",
+    "44f80c9a6392d4d316e182403315815777027156b4ab1d029dda13e5508fae36": "YES",
+    "45cf2e68f30fe6e9cb29ec320aa552b5e4affcd620f9eb62cf8264c5121129a0": "UNCLEAR",
+    "46bb749322cc5ed113f842d81bfdae88d0355fdb1b66fee745af1d66a6cc99bf": "YES",
+    "483fee16dd24f030bf471c061041b3adc098f4c7169c829cd7ea577e4e744e0c": "YES",
+    "48c82e9574a39450c47527b910cb0deeaf720488a2b3a1b1e4426b1229f18a45": "CONFLICT",
+    "49f38aafcc7eb0ae16ceb77d84fbd49458d82dd34d1131ee9aadd32476b68811": "YES",
+    "4a256a0d0270dff303ebfaa3576db8c8cf0a434b89f37115e5ede83a84dfb645": "YES",
+    "4a2ec723629734aa1a580ee2be79e3b68bec9b1af504ba311f9717e530487a6d": "YES",
+    "4add5c5bdadc4d2d599a617b08e4fec406c4ef38ad6a4b31abcea34c388cc0a3": "YES",
+    "4dd2f3b42bc74248f495734ef228f62e882eb27db0da37bda7616cfd478ddacb": "YES",
+    "4fd19c59143d282c5b891a1f6fc08f4eb0241c1a595b1e2f96519425ace36ab5": "YES",
+    "51537cd3d31e5a66133a3fb05be32bb16433611150f910e9a4f3785452f27d5a": "YES",
+    "517be404ca0b61224dc3cc0de27365daed3cc0da84b3da60919bb66dcd5be618": "YES",
+    "525fdb062cd29e0a1a2c071593a07bf792a43a3db4c035f7e8ed9fc27f79875e": "YES",
+    "538b12c2736455c1fc331773c198cff588448e91d39d21053f42b18a20bf0ab8": "YES",
+    "5533c206c4ea56ca1182f471bf1a8c9eb0baa68e62ae6e283936447ef65277ec": "YES",
+    "565ace00abebf3213387911b25d523dc702155f91003434900f92387045042c7": "YES",
+    "5684c9ed5bade3669f6cd90b643fdf55bb61418ce0b40d6fb1f397478dbd70da": "YES",
+    "59924ea2c25e3b3c02fc84029046f853a7a40d5dd29c07748074858434a86d8e": "YES",
+    "59d4be50af9c22be6e70aa5da5554b592d1a6649ba9f9af0302b9c91009d5147": "UNCLEAR",
+    "5a82d7e848fd3d203ade3605bbeb0705b6fcd9330054a3180157dcd0d2a990a3": "YES",
+    "5c2ac6cd9d08bd95dd8739002f392d869f3d2682f36bd62f54daacb29a383b72": "YES",
+    "5dc6b0e20bb446d0020118346fed445c409c81e4acc9fb6529a10a7ec5387eb5": "CONFLICT",
+    "5f678d3c521340abc6b77add29feabbe907626b620d48bec08b6c56e47108277": "CONFLICT",
+    "5f87cbc6ce56e0f0642e49f60d5e3999a3cd96c27fff803baf6902a8d9b225ad": "YES",
+    "62f4cc3e1160e62414d0bf12d8e4e27c6bc1d820314b5844c4f59320c4afa683": "YES",
+    "632c7ffa406f5ed751c5a85de7da732427e795876a12bcb68a0bcf6fe1c9c7e4": "YES",
+    "6528f656b1c22eb03707c3d4ca097cd9809ed9dc4973d050dcda67c8c7854b91": "UNCLEAR",
+    "66430eaf987b37135835ee4bbdf9772b28d0c095ac7176d2b5ec8f80a24d8279": "YES",
+    "666d23f09b9cfb3da24d53df0dbeda052da90ac1bc808c965e64277870577b28": "YES",
+    "674bc96cdb0423159a2b2177f6d637beaae492352fae0c7f40dffc201e7fbbd3": "YES",
+    "6b085795f12404919ca4bb4febc714ea378112bf10ef40e67637e7a0c6400440": "CONFLICT",
+    "6ba97da7f2d7b4fb83282ef121dd0a45a06dbd5cd5541b67604202300492776d": "CONFLICT",
+    "6c00336cd58cbe9f990207f25b0ec5f6fb43d5359de5407a2387f308abcab43f": "YES",
+    "6f4e2c8b64ce890f57b3c54574be5384fb6a45cddd6670258e9c55a98769548f": "YES",
+    "7048b76595fc73c6b102140751decb36c615f9dd1d5ad9cafaffbffaac3235e3": "CONFLICT",
+    "71cd23934d4377d8e3e68ff7413c959af97f8b0e67842a829a6d596c12043fa8": "YES",
+    "7686c9d30f3998114d28123655e71b00b0e0c76da10242d7a17d88219ae2b0ce": "YES",
+    "78aa8f0186ed95e23ddc495bcad7a08373cc1cd1b28659f9294b178b3e59dada": "YES",
+    "79a99d9d50fc879570eeb785a5872b2e23670a6f5e6e1127b4257a06a4c57404": "CONFLICT",
+    "7d24b13c67b3b0a8e1866a9b60c5b096d0588361d2fb4b9933ce1b84f390371e": "YES",
+    "7f7201abf129a01d4c3972164d3e3cec30cf3fbfddbeb71b2afce8ef2a4db80e": "UNCLEAR",
+    "8100e6a47d0e7ab1d7c4e573f5b62e85735936e4b167f2905d5cd5ee4e34e7bf": "CONFLICT",
+    "814d30e0263dca6911250f1acdd2dd45377db400b25523d702e0e8a02def676b": "YES",
+    "81a442238a24c50de645396ef46647d5117e311156f174c915c253f257956500": "YES",
+    "830696a476d42899fd6ce46362b55d8bd1a6996dc2e76748c68961f0d24e8384": "UNCLEAR",
+    "834ada3bedceff1a6580abb4d8dad455237ef62fd3d171d59edb7f07fc246567": "YES",
+    "838820190f053e4bd609457d192f83882a2313a0ce25df5b761e44674bee9ff8": "YES",
+    "8494d7b921e82c4afe03894d9e91f923b8614026500a86d9981952e5270f4b50": "YES",
+    "8714de5b46efb661166861eb090fd0e59b629f0ad1d7b2eb1dbdc165aaf1d35b": "YES",
+    "885679c923c2e6fb5f38bbab4951e147b3f4e0a2d49107db5629b90502bb019d": "YES",
+    "887edf81e6d238bd9d936ecc9debd1ca1321077edb0d7484f26e5ffc682562f6": "YES",
+    "88b6f92839e5617595fb6e33bf418785142bc2a94a2177651cc657a4996df3bf": "YES",
+    "88f16eff62b185a5516a4274e565dd23598a8069ad37e9dfccb9dd69a84b64ce": "YES",
+    "88fffb7daa9dc9cc42b1eceda4ffee1342af5dddc1d8bc8c9eddac62040d01b6": "YES",
+    "89a623e2ca0c23e90909b30be2a08390ae4962b1d7d70f8dd605ea8eb53f6321": "NO",
+    "8b9bb937d52e8b62af1b41b4cb4430fb1f4cdc92ecda218538292d456f6072f5": "YES",
+    "8bd8ef35b870eb37e2eb8a7c918d17c8f2b8c4ed6912aece3a64f6ad385dbdad": "UNCLEAR",
+    "8c0bd8541af21d2c5e219c818a4eea4ce103db09c38b9b7964928816eae23699": "YES",
+    "8c4333a4401ddd4dae80a124799c1d540beb09057c8ee4db2d3328a20aae625f": "CONFLICT",
+    "8c69e732e7f6c0b70d9d887b17aebe8d73b771d45ec2a98e5782b83f855aeccc": "YES",
+    "8ef57db568cb7ca5565c9f191030b416317a89cd42afcfbbf56a09bd7397b8f0": "YES",
+    "8eff718f1b09d8e10e814015f78cc0e12e6d5003ddccea7a71004c392423e69a": "YES",
+    "8f7cae61474a990802ae7350bebf0fad2d6dc6bab9f78dae0d47a8aff01c8547": "YES",
+    "8fcc9ff45e5684b9c11fa497e2403da46bd4dcba94670d6ed28c2e326a3eb083": "YES",
+    "90587d0e0598abd65e1ffdbf8f3afd83f905e99e3a3268968012619d68bd9ba3": "NO",
+    "92d796c455bbafab2e781e86193d8512b476df041289ecb6ca9c4bff84a3f7ad": "UNCLEAR",
+    "94e195e4e2d5779fbd6499c879a71f1bd4fb8fd54d6c738949eb32490f033044": "YES",
+    "957f2eac6a6b605def1693ff035681a2071f9d58c1877624310cf0d56d9e45c9": "YES",
+    "96467dbe6551c9ded5fa7d5f72041f9cf1a020c0e7e526b5fa5ec65ce85fa62a": "NO",
+    "96a8cfd588bea0f2dd5bdcb731dce9584dbf79a911b083dd50bfd519f044634a": "YES",
+    "991e94be2b0934725426b44784049c7e723dc41b1845638b44d3d19f7747b6b6": "YES",
+    "9b5fe42ce6bb0806e8b3e707befb5919965cafe459960b61d0a12dc38260027b": "YES",
+    "9babb13a975d93ecf4adbd1b1b308f74f85aad2923078327cb36e7d44bcb6c3f": "CONFLICT",
+    "9be74ffa89098fae4d1ed325cfbd37586ffc3607a6f64229e8d943998548a8fd": "NO",
+    "9f5516b8aa8ad5df29e319a99ab153214f2f238906f100b552e7b2e7530d9c4a": "UNCLEAR",
+    "9fe09190d2b92da5a4b1d5b7db43f432bdeac3bf2f0d57d2ec73b6091f8b8a0f": "YES",
+    "a0d6a2b6e22611cb01e8dbc83c5c823f57b237ed5996266c40795399d2c00c2f": "NO",
+    "a28a556d3f5c3d19dc97d2b66ab5f3ec6d7c7624e4d975ee8b4b9fec6280811a": "YES",
+    "a3408eb564348a03cf22354ff06951a8c2694a305a1f4cc29759b4024b64bf1c": "YES",
+    "a34532b6689d968768180fc389f580d4d7a7e3efc8aaba0b620baf83d654b1f6": "CONFLICT",
+    "a350199e283b477f75ae09dba7332e936545200e81af14bebc8a76afb983ff7b": "YES",
+    "a58106b7b47c70d688e4d9693e29f474d5f5a580e3705f018127fd46f1c5d032": "YES",
+    "a5da3fd0e6626d6e8240d316ace812a45d1f0046da1959466f95f21493854fe9": "YES",
+    "a68261aa21614b8faf8c4f38062469913ce7cc1a6416e62c09da9aeff81349fe": "YES",
+    "a735090ff876873b5d1800b6ba8ff684dc5acd3d006538f0e2cf1a9ed1bc9199": "YES",
+    "a809d88660e6d830fbea61e8d2641f42076eb2d1dddcef636abba07c5898e764": "YES",
+    "a904a4ab9bcc2e4d908456f89286706db492664e1a690c817576485c4a94d5dd": "NO",
+    "a983585a9b6e5dbb421af49b788479ed4da2f2e558a8697d7582a97f91f13329": "YES",
+    "abe8f7483cfec6e86672d94632f38fb8a2117f130dd104e9426a1458344833ab": "YES",
+    "ac02da8942bd7518275cf5a6ea33195bbc9099f7c25b13172bb48b11f9c2f4ab": "YES",
+    "ae2737c8824b29a1fe6d7736be7eef9eaea49cbfc48b53ce598689eb198a5cd4": "YES",
+    "b10cbf2a64f76f32cd6047b7e51fe66321524e5440207785ed705e22cbb6fe43": "CONFLICT",
+    "b15027946e4dea26475656fb0e50cdfcb2d25e7ba5eac1f0421838a7eec6c6d1": "YES",
+    "b1bff68bad7402d8f237de1a4f998cffd7d1db02add321e499a9fc2227a39e5a": "YES",
+    "b2e0d1f71189f9ec3f7ad668d1460e45b218b532761bece9a17331bd735ffc5f": "YES",
+    "b3ba5161c419d56333bb9fa16d58b617aa251cf44ba0fcc83192bad6a3dd298a": "YES",
+    "b527435d69291ea52415eee797d57fd2662ed32e4323fb5c558b3240e650bf19": "YES",
+    "b67ed3dacaa615f3b6e585666a4542954d952b838383a2c7343e49cc1c58e87e": "YES",
+    "b705d321f91e6eb45c6342b844f9cbc37b12fe1279d0733af8a16035fce2f949": "CONFLICT",
+    "b710348e6e89cd9199b32dc0788780e0f9d49cc9be9e700b97fb75f9e2feffe0": "YES",
+    "b73885baadffbd149ccdbe7f5bc76f2320742013be0e4925e1bf87241dfe3053": "YES",
+    "b8397b7a60e513b0c809f758c92caa43baeeb594dcfaf0ae464f3fa935315c05": "YES",
+    "b840defdfc52570120ce93a773b81399348eae98fcee36ffcd5bf72406789e1b": "UNCLEAR",
+    "b8747e042eff1263f16639b81be1ed9aa17a8dfc7fe309186347209a923041d8": "YES",
+    "ba589b9acfc18c5c3341890ff20a90ba61cab764713af5e5a4e4cec17ba9ec3d": "YES",
+    "baec754c0411cbfc9a90982d683211fa7af0651d591f033b62712bd72672ef5d": "YES",
+    "bcd5886f8a869b4062641ef7ac6f72a54859d660484d1bd8e25d49d7bc6002d2": "YES",
+    "bf2c3115e5e3999e5da112c589432c3ba162460d7a2f76e6e9eda530d268f9c5": "YES",
+    "c193cea5c395521b37c7016cf9707be57c9aae4fb8c2716d238ed087eed1999b": "CONFLICT",
+    "c20fa09a73635724e5c9446909731920a0f5c6dbed8990e0917eb1a852e2df27": "YES",
+    "c2237a9b796c0c7036779e11b4859f9c7cc340fa4f44fb20d56588ca174a33f2": "YES",
+    "c250ace13a195320ec9128030ecff2d2c8a0b7433fe050a9a8c6d049204971da": "UNCLEAR",
+    "c42f2df7e6a799489a5c3cc639c6f60fc50d2e4ccf1ee04cbcd8da12afa91c17": "YES",
+    "c4d070448f0ba62eca380fd6852d554aea1ed96c1c4fea1772bc60573ea5f396": "YES",
+    "c53d444e4b8a72ec54475d830e41c405b96049ca0dfd15cfe32722387947f572": "CONFLICT",
+    "c76274636f0e820ad2e5fb0f236da02c50412aa2c90a20b5705c0d21c6af753d": "YES",
+    "c82bfe5398f0be47c1c56cc725877038ccacf6a012160504e868d3c1f29b8c8e": "YES",
+    "c8befcc8e8a2c22ac805a5adb3c8e7feebdae86913727ac93e4accb3f0c4b1ee": "CONFLICT",
+    "c990090ef7bc9d56e987993840b4a6a14d18d5af048e8ce8602f5b995ae13535": "YES",
+    "ca50fa795803be8ab86ef6ce7b822fb08dad8177149613f0362a0cfa42ec1cff": "UNCLEAR",
+    "cc9e0af03af8dd5d2c7e52fd03414a91e55be2b25c2579b66e0ef49923d5bc69": "YES",
+    "cd1e361a9aff24948ec452340b2a418dabdad699e28a6e20f7edd042e119074c": "YES",
+    "cf46b2f30c7373de3f1a63e6097d339deede1e82ad3a556a97a9d139a8d6947b": "UNCLEAR",
+    "cfcbada81578a0c8496550591b9a176522de6ef48c918d030c26c7b3c7767a71": "YES",
+    "d26d6a040d5b95fd329b23eb2c9fab488a12d5f37fb5d736d7a1b52c06de5171": "YES",
+    "d3014c6ce080c0027e1420c8db2f8afffb8a2513df2da799d90173c985a09a34": "YES",
+    "d3dbf42c665041ffa171bec1ab2ea40032f2bd6a53e69ffabad9926eb7ee3881": "YES",
+    "d408b39c16858956b598c859e54d09498eb0c68797876ebf17b86783da6e40ed": "UNCLEAR",
+    "d40cf8103db81d2fc9f02156cdb29ac3921397052fab61fc3799d83941d9d7dc": "CONFLICT",
+    "d50ed988882ccc4a1c07aaed06da9ca0e8115fa3eb18bce7e3a25067e2ab8d37": "YES",
+    "d6326310cb5ed40835d85615c6f0906dcfc9b64a0cfe229cb39ac947f3bb0abb": "YES",
+    "d64c1ae6db8ed5661eb99d0a5ebda39135bcfd57b9aa4b01738842d3b7409592": "YES",
+    "d6588310ac91e76de831762e5894d7b3598bc1863533190f49caa34c1aeacea1": "CONFLICT",
+    "d8680458e26cf610838551832f14968f058203c0647a75ed87010c7b3eaaa34f": "YES",
+    "d9025dc106caf5cb547aec8ba1703f5385ef17d9d0304b6c4eeeda3a895638fe": "YES",
+    "da50eeb07f440910668c4985aeeae8a95a3d3d9872f4672da1cda3679b78f7da": "YES",
+    "dad34a19dfd7053cc467d11f4d66f48af5246240ffec77d064244b0eef97601f": "YES",
+    "daf8ab4c3502f2febbfae0167ccf9c730ab958ca6c86276c43fe519ebe8a0c0c": "YES",
+    "dea80574a6199dc9f43194d3308e8b7526481e40cde9ab7b2a1901cf2243de3a": "UNCLEAR",
+    "e022b2a4937c40b2f07802e42cc2845b4d0056f41a8855ab3c23fa5eb2d3fbf6": "YES",
+    "e1296b7bfdac4dfba43e4611b8256b34c835f40a41dc358efbec5e3075985378": "YES",
+    "e2de223da145c3083452a50f5d46e3b127813bcaf56baf53994a4d12acea7c2b": "YES",
+    "e385a02ff7a71070c286d2f77fbb9f39e15dd7c1405472ae245e144e10bce96c": "UNCLEAR",
+    "e46c9dbcca629c84720cd51ec8e7b1bfec7e23b117320201dcf2b28017b8dd3e": "YES",
+    "e4c7e5ee4a8f344299e65fce99068c7a05c60246aed4239893bff2ff68c560bb": "YES",
+    "e51a5dd054695c4bf6db34d32f787ba55a5e45d34862d0adf114f0fa5338bc17": "YES",
+    "e593552f6dfa29a0aced8fea6ff7aa6dea08c1f2d0825406c414d6bd4b0b93cd": "YES",
+    "e5aca30d9ea68e41d0ce9ad0e2ff63a58568844ecd4e6c0eae75ac4b4e3f9f56": "UNCLEAR",
+    "e5df4f9933bfab3796cf9601abef9aa619aa0f6e38d588e12ee0a1b59904471b": "UNCLEAR",
+    "e6b6442d431ddfa36d33b7b9eb7828bce1afb60fe5c11c83a347321deab06cc6": "YES",
+    "e739ffbc9694dda5889d8350137da02b271ce2318290bc52d770717dd48ae4d0": "CONFLICT",
+    "e7be75ffeb58209b6ab8d059b4c2bd2997e852c11714cd591e4de6e2d2ddde25": "YES",
+    "e8ead5ead9a37f3327c69b28a4a7a73ca5011ec5a76b4789876a974d9d9bb873": "YES",
+    "e90e9bfa6ab9d252ac624664667b4a1161c9745984f850918ee390bb70c5358c": "YES",
+    "e918d47d0aa9137a6c7ab9c14283db3b835c4f04405648d43c6ea5e1ef597caf": "YES",
+    "e98dce6607aff69c7bbfe524c09423d2d9891c957cbb7a9c85e04cf2f0d6d4c4": "YES",
+    "eb494fb87122c4c5d66b3cc7fc3647f52f2c24c323c6a6adbe640c2d77f71772": "YES",
+    "eb93bd4e424859491f5b45983ac3c614077d4bd5c5020c7455793cfbf001781e": "YES",
+    "edfbb6b9ca10f89fed87888308bed0ab55bd091c0dd2eb1bf92850d88a0f7484": "YES",
+    "ef4e4b3cc7d5bfa98e8cb66867564c22e48fbeb1d3f345791c26712afa727c54": "YES",
+    "f033786b7104836228965de028c2f59b1016aff96eca49d787f4b9182eb72b1d": "CONFLICT",
+    "f093f49c34e7e8f118cc1fdaa0f5e8cc1e775d86eac24ce950084ac6bd071891": "CONFLICT",
+    "f2e401d712dd2b00e27dbcd6188086d56ad4fbff5ecd210eb8f77c64d4ffdb48": "YES",
+    "f40e2f7e9c48b9aef131214c84f60e9b47fde45ee0288a522a9cc746875666cb": "UNCLEAR",
+    "f415456f1e4c581ab56efa920a88b146f2108c7fbb7b1fdf4be8cebcf31d61fa": "YES",
+    "f4d7a1940b8e64221e80fa81c0bf3606010779ae236955d34b62e6b765f73d7d": "CONFLICT",
+    "f5d777638be7fc62069545a37754647f668a4f7bbca79f00c8f0983c5b90c93e": "YES",
+    "f6db1599bc96b7efc6c35824fd4fb60a6b3cfbc99679537d3725f5f47235f974": "UNCLEAR",
+    "f750639431cadca52794d5a0d7e74288b14f4837ef0ff251bfcb31af832bcb7d": "YES",
+    "fa2ddaf1a6da25eff836dc1ded88aa4292c70669d2f8228d01895872e633630a": "YES",
+    "fc1450881e53465c23cfc9bd3bb794aaa68d262ddea57d88a531452f7a7c2995": "YES",
+    "fcf5470d9acb7adc2f727718814001b0a0a2b6cf930157f44f2877503caaa79d": "YES",
+    "fe1d395470add1590ab51f05c31bf8231a4a6ff7a449ad5f1ef953008aab6b92": "YES",
+    "ff7b2575f3920f016676694e9608056d303963117a8221a6d4ba3e581ae25ad8": "UNCLEAR",
+    "ffa0bf796b55a8f4f361e44b15c0604fc5df96092a80da9f00bc42641fa0ca7e": "YES"
+  },
+  "batch_id": "fit-pilot-60-H",
+  "chatgpt_changed": 6,
+  "chatgpt_coverage": 40,
+  "chatgpt_packet_sha256": "509b163ab3bc9ccaa1ad3b73c2f8ec67b9edf02467ecefb7eeb2ff1965c22121",
+  "content_sha256": "2ba909333233a8d96ac1423df4e8a819a62b59915b1d34fced5d4736957e7dcf",
+  "final_decision_counts": {
+    "CONFLICT": 28,
+    "NO": 8,
+    "UNCLEAR": 28,
+    "YES": 172
+  },
+  "gemini_grok_agree": 35,
+  "gemini_grok_disagree": 5,
+  "gemini_grok_kappa": 0.738562091503268,
+  "gemini_grok_kappa_name": "Grok-Gemini model-to-model agreement kappa",
+  "human_signed": false,
+  "logical_batch_id": "fit-pilot-60",
+  "model_versions": {
+    "chatgpt_web": [
+      "GPT-6"
+    ],
+    "gemini_web": [
+      "Gemini"
+    ],
+    "grok_cursor_ask": [
+      "Grok 4.7"
+    ]
+  },
+  "n_action_rows": 236,
+  "n_source_groups": 50,
+  "prompt_sha256": {
+    "chatgpt_web": "cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992",
+    "gemini_web": "15e2da05898b0396aec2c64eae8b9cc3e022ad4a4cb97f417283da2f5d0ffe82",
+    "grok_cursor_ask": "98954393ded65f37b39603965623bc3b50680486aee811fbedd1a9bfbf90c62b"
+  },
+  "required_reviewer_counts": {
+    "chatgpt_web": 40,
+    "gemini_web": 40,
+    "grok_cursor_ask": 236
+  },
+  "review_mode": "ai_grok_cursor_gemini_chatgpt_ensemble",
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "reviewer_counts": {
+    "chatgpt_web": 40,
+    "gemini_web": 40,
+    "grok_cursor_ask": 236
+  },
+  "reviewer_queue_sha256": {
+    "chatgpt_web": "2ba909333233a8d96ac1423df4e8a819a62b59915b1d34fced5d4736957e7dcf",
+    "gemini_web": "15ae3ed482361c5db11b24dab397f5790490123abc5acf680ad791e44fdb617f",
+    "grok_cursor_ask": "2ba909333233a8d96ac1423df4e8a819a62b59915b1d34fced5d4736957e7dcf"
+  },
+  "row_audit": {
+    "00564af0510ed65c666fc094583e89e4496d6a1d4d5210a05740226a97b3259a": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "01cb4dba8eeaf5c304df447fef915aa135b7bf2a3130da0fc62782fe968c7fe4": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "045e1bb7a78a06cd66fe2b22f5530113e9de3e6f52c502df4a56b3c6be870072": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "06a363ced5c6f3381dec26d16a229f517b36ed6a0b12df211ddc39adab0e6824": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "073fbf52d63f7689400c764b80fa9192f3d19fbc8a2f4df37fb2c8904eea4c80": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "07dad25e861ddbc26624a668cc6383391b641784c2a423787c7675e34d5e7ec9": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "0837bcb05e886ec4076f702459f48d3f857694dae358f0412053a0d0984040fa": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "086a9cf320023d9ff1a42ddf6ada2a3965c103e028d6b8df7eb9aaf1a811feb5": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "0da5fb185291a92c6320580c4952078cdefad32c11f1193faaa8578666ee352f": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "0f50f8da10efba0377b7429c160a7a963d7ae2ec52413364bedaa84352d3ecba": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "10a0a17c58267d660fc8d6a29b7bb860d802e19d896d16a07b50fab0396b3ac7": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "11adcd40cdf8c5c4b8031edf672dd1769066fb0fac91fcc0a1d59206324a3d36": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "11bfcaea9b46457a7496ee1aa9c53f0299d54bde518bebde803680958ac30892": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "12b43aa291bee7a78c8cf249a782a843d4ea5a4f474000552bf73bfe7f9097d4": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "1607106a57d5f07209c9eccdc0c35ba96e8e3c296014dce260256b1a4568b58b": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "16ae10e6cc76b7bed3c08c7ae389a636ecc65ad38fbe58d2832b3d9836df5d60": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "18763599ba6ffba07c334f35041dd774fc07e93fed7a46e6eef61a2fa6920817": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "18bd5d8dc74bd84a2ccafd2a9d4fe92f7105df41a268d636a99f372e3d239016": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "19543043074925d4b1caadd4a7fd878161cb6a8f05511408e532f8226d003ad8": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "199c879b4ed0bcee6f1eb06f9bc7c8ff89239f0d2a023ea5ff20bddf84b5bfec": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "1a3a2600519bae3d654a8a0874c93727b833d48714ca84ac1f14c264f33278f7": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "1b28674dcaf2b8d38f8552dacfd179f4164353d74cdc752badeed423b4b9ea0b": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "1cf579e9eb8b68714cde40a4037129c6ee2182c7615c38d57344b399ca897c96": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "1ebdb956f812a8f1cde628222ce3de3da23642bb00361fa326a3b5d802045f3e": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "1fba2eaa904bf8f1014cdd90be9d3e9b80227e57e900fa20ad2377f7065e99d7": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "21da258f4ba23fefc6a78ecde7999afc6f462b68942ba08dc122b30e7458f6c6": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "22cb8a30df09e1240749114a93039a53fd9473e4c4fd9d36fb44ea300d4c4a05": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "238bde123a8deedad8969a9c51d70ae538a037591faa0265256e4adf7e675781": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "2402d3e28e312ad68d831f2620336f9076c3382244b6e4246dd259c661265542": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "240cb2d89932a6a4139ec0f7f07a9978c2127652309428789e5d3c345e5ee5f2": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "266d21f65aab4151e492a7092681c612fe61af56f458f9b7568fad3d3329d930": {
+      "chatgpt": "NO",
+      "double_review": true,
+      "final": "NO",
+      "gemini": "NO",
+      "grok": "UNCLEAR"
+    },
+    "275c9058538cbfedde98133a9bc3cd84a686807ea69af34f649b99f2dba137d8": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "278b5edcfbdcb86694dca12f471404a1dce7bbb2d976fc1ae5e06ff1d820674f": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "280861b303d1626aa7164655cb5ee407bdf576880fd7ebc11860a756baa52323": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "284b22d19428ea9464c3d96a7711593f1d1314c5204f4fe7f1c3bde261b9c1ca": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "2a6436b641e82298f0b38a9a8ebee27d92e59c6ea2214d94694280f0331970fd": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "2ca07fbedcfb33b5d7f8c331f094b437658270cfe62dbaece5c5893e8a8fe027": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "2cbdccc169b19c84d14cbea8290b7da6e071075f0c445e1f188e407b06888985": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "2d6ad8e3dc10857e5073a2ee213ccafed8a710c19fb7297aff7e9e58f6618b01": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "2e8a0b8a46bc82501e3434a69d9be97333a5a3a087568972ca165f8c01328f38": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "2e90e1a4b156e54a384a98971f4a05e4fa3352d5e1e6171720e9bc4735de6f50": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "3189bfd48697f81a7178aebf4e26e9460fb566cf902dd5346e8416f691ece265": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "31e04919a68a6c89e397519efa9903dd04de3658291af1650b0bc9e08b6d0d9c": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "3207adb4bfe058a98446918678f249499b4bb8df53bd444c3ebb35069daf5e50": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "33585132399f4c86ddb3adb908cccb7f1acfba90f605ad4198621c14d84baed8": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "34bee6452ab4d4270abf24b67446beca114e79ba7ca6c5aa5d51efd0541acff6": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "358458bf9da97a895a1d10ff93e90f4d0b96cf6f9c53d2497b5a52a8dc5d6318": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "39f82e91136c271a566ad71a57a50cac0e64d1d4be666bd5bcead905c3793356": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "3bbcd99eefcc93513af1fa1c437581bbba0d6ad0e4934251ce8d3e2ad8ac16a0": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "3c03129a71ba0742cd5500bb2b168c9747b2dc5ff6e7b4d10fe4bba1aeea5267": {
+      "chatgpt": "CONFLICT",
+      "double_review": true,
+      "final": "CONFLICT",
+      "gemini": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "3cd4a2426f75c0cc428277ae3ec3e6c0512f4b64e3859752a8c9886fe1636186": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "3d5aa14efb44c54d809d88fcd650abc7f726323226efb04ab82ff50363334cd5": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "3d6dab0762ca1be30f49236362e22e93bd5ba7c4799ed2316a3408fcf4e9be01": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "3dc163a2d531a7655cc87448f2f73caeea06fcc2c4e8fa2958173775308ff2b1": {
+      "double_review": false,
+      "final": "NO",
+      "grok": "NO"
+    },
+    "4032f8eaaff8982c3db2d51df6843ad3baa8cad8ae1483a7fe267e3b8f497fd5": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "40600df4dcb97272d5755fddf5dc17912c4100a6c2ba91fac4825ee14aab1d3f": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "43954657830baa94e9f82937867d42f8921faf7b761cfd3812166ea8c9e9adb4": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "43aaa4cb3161a4118575743ce89d6d82e837779566f380d4b4ddd4e9011436cd": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "441e7da03afac1b709d733038ecd7c66fa3b591f79bba08819495db6240fc3d5": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "442fcb3fa2aa81122a59851c101bfe570538a393b21c05a52bf0bf5b91bf0131": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "44f80c9a6392d4d316e182403315815777027156b4ab1d029dda13e5508fae36": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "45cf2e68f30fe6e9cb29ec320aa552b5e4affcd620f9eb62cf8264c5121129a0": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "46bb749322cc5ed113f842d81bfdae88d0355fdb1b66fee745af1d66a6cc99bf": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "483fee16dd24f030bf471c061041b3adc098f4c7169c829cd7ea577e4e744e0c": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "48c82e9574a39450c47527b910cb0deeaf720488a2b3a1b1e4426b1229f18a45": {
+      "chatgpt": "CONFLICT",
+      "double_review": true,
+      "final": "CONFLICT",
+      "gemini": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "49f38aafcc7eb0ae16ceb77d84fbd49458d82dd34d1131ee9aadd32476b68811": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "4a256a0d0270dff303ebfaa3576db8c8cf0a434b89f37115e5ede83a84dfb645": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "4a2ec723629734aa1a580ee2be79e3b68bec9b1af504ba311f9717e530487a6d": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "4add5c5bdadc4d2d599a617b08e4fec406c4ef38ad6a4b31abcea34c388cc0a3": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "4dd2f3b42bc74248f495734ef228f62e882eb27db0da37bda7616cfd478ddacb": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "4fd19c59143d282c5b891a1f6fc08f4eb0241c1a595b1e2f96519425ace36ab5": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "51537cd3d31e5a66133a3fb05be32bb16433611150f910e9a4f3785452f27d5a": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "517be404ca0b61224dc3cc0de27365daed3cc0da84b3da60919bb66dcd5be618": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "525fdb062cd29e0a1a2c071593a07bf792a43a3db4c035f7e8ed9fc27f79875e": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "538b12c2736455c1fc331773c198cff588448e91d39d21053f42b18a20bf0ab8": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "5533c206c4ea56ca1182f471bf1a8c9eb0baa68e62ae6e283936447ef65277ec": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "565ace00abebf3213387911b25d523dc702155f91003434900f92387045042c7": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "5684c9ed5bade3669f6cd90b643fdf55bb61418ce0b40d6fb1f397478dbd70da": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "59924ea2c25e3b3c02fc84029046f853a7a40d5dd29c07748074858434a86d8e": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "59d4be50af9c22be6e70aa5da5554b592d1a6649ba9f9af0302b9c91009d5147": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "5a82d7e848fd3d203ade3605bbeb0705b6fcd9330054a3180157dcd0d2a990a3": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "5c2ac6cd9d08bd95dd8739002f392d869f3d2682f36bd62f54daacb29a383b72": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "5dc6b0e20bb446d0020118346fed445c409c81e4acc9fb6529a10a7ec5387eb5": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "5f678d3c521340abc6b77add29feabbe907626b620d48bec08b6c56e47108277": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "5f87cbc6ce56e0f0642e49f60d5e3999a3cd96c27fff803baf6902a8d9b225ad": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "62f4cc3e1160e62414d0bf12d8e4e27c6bc1d820314b5844c4f59320c4afa683": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "632c7ffa406f5ed751c5a85de7da732427e795876a12bcb68a0bcf6fe1c9c7e4": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "6528f656b1c22eb03707c3d4ca097cd9809ed9dc4973d050dcda67c8c7854b91": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "66430eaf987b37135835ee4bbdf9772b28d0c095ac7176d2b5ec8f80a24d8279": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "666d23f09b9cfb3da24d53df0dbeda052da90ac1bc808c965e64277870577b28": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "674bc96cdb0423159a2b2177f6d637beaae492352fae0c7f40dffc201e7fbbd3": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "6b085795f12404919ca4bb4febc714ea378112bf10ef40e67637e7a0c6400440": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "6ba97da7f2d7b4fb83282ef121dd0a45a06dbd5cd5541b67604202300492776d": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "6c00336cd58cbe9f990207f25b0ec5f6fb43d5359de5407a2387f308abcab43f": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "6f4e2c8b64ce890f57b3c54574be5384fb6a45cddd6670258e9c55a98769548f": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "7048b76595fc73c6b102140751decb36c615f9dd1d5ad9cafaffbffaac3235e3": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "71cd23934d4377d8e3e68ff7413c959af97f8b0e67842a829a6d596c12043fa8": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "7686c9d30f3998114d28123655e71b00b0e0c76da10242d7a17d88219ae2b0ce": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "78aa8f0186ed95e23ddc495bcad7a08373cc1cd1b28659f9294b178b3e59dada": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "79a99d9d50fc879570eeb785a5872b2e23670a6f5e6e1127b4257a06a4c57404": {
+      "chatgpt": "CONFLICT",
+      "double_review": true,
+      "final": "CONFLICT",
+      "gemini": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "7d24b13c67b3b0a8e1866a9b60c5b096d0588361d2fb4b9933ce1b84f390371e": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "7f7201abf129a01d4c3972164d3e3cec30cf3fbfddbeb71b2afce8ef2a4db80e": {
+      "chatgpt": "UNCLEAR",
+      "double_review": true,
+      "final": "UNCLEAR",
+      "gemini": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "8100e6a47d0e7ab1d7c4e573f5b62e85735936e4b167f2905d5cd5ee4e34e7bf": {
+      "chatgpt": "CONFLICT",
+      "double_review": true,
+      "final": "CONFLICT",
+      "gemini": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "814d30e0263dca6911250f1acdd2dd45377db400b25523d702e0e8a02def676b": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "81a442238a24c50de645396ef46647d5117e311156f174c915c253f257956500": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "830696a476d42899fd6ce46362b55d8bd1a6996dc2e76748c68961f0d24e8384": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "834ada3bedceff1a6580abb4d8dad455237ef62fd3d171d59edb7f07fc246567": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "838820190f053e4bd609457d192f83882a2313a0ce25df5b761e44674bee9ff8": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "8494d7b921e82c4afe03894d9e91f923b8614026500a86d9981952e5270f4b50": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "8714de5b46efb661166861eb090fd0e59b629f0ad1d7b2eb1dbdc165aaf1d35b": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "885679c923c2e6fb5f38bbab4951e147b3f4e0a2d49107db5629b90502bb019d": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "887edf81e6d238bd9d936ecc9debd1ca1321077edb0d7484f26e5ffc682562f6": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "88b6f92839e5617595fb6e33bf418785142bc2a94a2177651cc657a4996df3bf": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "88f16eff62b185a5516a4274e565dd23598a8069ad37e9dfccb9dd69a84b64ce": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "88fffb7daa9dc9cc42b1eceda4ffee1342af5dddc1d8bc8c9eddac62040d01b6": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "89a623e2ca0c23e90909b30be2a08390ae4962b1d7d70f8dd605ea8eb53f6321": {
+      "chatgpt": "NO",
+      "double_review": true,
+      "final": "NO",
+      "gemini": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "8b9bb937d52e8b62af1b41b4cb4430fb1f4cdc92ecda218538292d456f6072f5": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "8bd8ef35b870eb37e2eb8a7c918d17c8f2b8c4ed6912aece3a64f6ad385dbdad": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "8c0bd8541af21d2c5e219c818a4eea4ce103db09c38b9b7964928816eae23699": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "8c4333a4401ddd4dae80a124799c1d540beb09057c8ee4db2d3328a20aae625f": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "8c69e732e7f6c0b70d9d887b17aebe8d73b771d45ec2a98e5782b83f855aeccc": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "8ef57db568cb7ca5565c9f191030b416317a89cd42afcfbbf56a09bd7397b8f0": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "8eff718f1b09d8e10e814015f78cc0e12e6d5003ddccea7a71004c392423e69a": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "UNCLEAR"
+    },
+    "8f7cae61474a990802ae7350bebf0fad2d6dc6bab9f78dae0d47a8aff01c8547": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "8fcc9ff45e5684b9c11fa497e2403da46bd4dcba94670d6ed28c2e326a3eb083": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "90587d0e0598abd65e1ffdbf8f3afd83f905e99e3a3268968012619d68bd9ba3": {
+      "double_review": false,
+      "final": "NO",
+      "grok": "NO"
+    },
+    "92d796c455bbafab2e781e86193d8512b476df041289ecb6ca9c4bff84a3f7ad": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "94e195e4e2d5779fbd6499c879a71f1bd4fb8fd54d6c738949eb32490f033044": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "957f2eac6a6b605def1693ff035681a2071f9d58c1877624310cf0d56d9e45c9": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "96467dbe6551c9ded5fa7d5f72041f9cf1a020c0e7e526b5fa5ec65ce85fa62a": {
+      "double_review": false,
+      "final": "NO",
+      "grok": "NO"
+    },
+    "96a8cfd588bea0f2dd5bdcb731dce9584dbf79a911b083dd50bfd519f044634a": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "991e94be2b0934725426b44784049c7e723dc41b1845638b44d3d19f7747b6b6": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "9b5fe42ce6bb0806e8b3e707befb5919965cafe459960b61d0a12dc38260027b": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "9babb13a975d93ecf4adbd1b1b308f74f85aad2923078327cb36e7d44bcb6c3f": {
+      "chatgpt": "CONFLICT",
+      "double_review": true,
+      "final": "CONFLICT",
+      "gemini": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "9be74ffa89098fae4d1ed325cfbd37586ffc3607a6f64229e8d943998548a8fd": {
+      "chatgpt": "NO",
+      "double_review": true,
+      "final": "NO",
+      "gemini": "UNCLEAR",
+      "grok": "NO"
+    },
+    "9f5516b8aa8ad5df29e319a99ab153214f2f238906f100b552e7b2e7530d9c4a": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "9fe09190d2b92da5a4b1d5b7db43f432bdeac3bf2f0d57d2ec73b6091f8b8a0f": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "a0d6a2b6e22611cb01e8dbc83c5c823f57b237ed5996266c40795399d2c00c2f": {
+      "double_review": false,
+      "final": "NO",
+      "grok": "NO"
+    },
+    "a28a556d3f5c3d19dc97d2b66ab5f3ec6d7c7624e4d975ee8b4b9fec6280811a": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "a3408eb564348a03cf22354ff06951a8c2694a305a1f4cc29759b4024b64bf1c": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "a34532b6689d968768180fc389f580d4d7a7e3efc8aaba0b620baf83d654b1f6": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "a350199e283b477f75ae09dba7332e936545200e81af14bebc8a76afb983ff7b": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "a58106b7b47c70d688e4d9693e29f474d5f5a580e3705f018127fd46f1c5d032": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "a5da3fd0e6626d6e8240d316ace812a45d1f0046da1959466f95f21493854fe9": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "CONFLICT"
+    },
+    "a68261aa21614b8faf8c4f38062469913ce7cc1a6416e62c09da9aeff81349fe": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "a735090ff876873b5d1800b6ba8ff684dc5acd3d006538f0e2cf1a9ed1bc9199": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "a809d88660e6d830fbea61e8d2641f42076eb2d1dddcef636abba07c5898e764": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "a904a4ab9bcc2e4d908456f89286706db492664e1a690c817576485c4a94d5dd": {
+      "double_review": false,
+      "final": "NO",
+      "grok": "NO"
+    },
+    "a983585a9b6e5dbb421af49b788479ed4da2f2e558a8697d7582a97f91f13329": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "abe8f7483cfec6e86672d94632f38fb8a2117f130dd104e9426a1458344833ab": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "ac02da8942bd7518275cf5a6ea33195bbc9099f7c25b13172bb48b11f9c2f4ab": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "ae2737c8824b29a1fe6d7736be7eef9eaea49cbfc48b53ce598689eb198a5cd4": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "b10cbf2a64f76f32cd6047b7e51fe66321524e5440207785ed705e22cbb6fe43": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "b15027946e4dea26475656fb0e50cdfcb2d25e7ba5eac1f0421838a7eec6c6d1": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "b1bff68bad7402d8f237de1a4f998cffd7d1db02add321e499a9fc2227a39e5a": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "b2e0d1f71189f9ec3f7ad668d1460e45b218b532761bece9a17331bd735ffc5f": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "b3ba5161c419d56333bb9fa16d58b617aa251cf44ba0fcc83192bad6a3dd298a": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "b527435d69291ea52415eee797d57fd2662ed32e4323fb5c558b3240e650bf19": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "b67ed3dacaa615f3b6e585666a4542954d952b838383a2c7343e49cc1c58e87e": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "b705d321f91e6eb45c6342b844f9cbc37b12fe1279d0733af8a16035fce2f949": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "b710348e6e89cd9199b32dc0788780e0f9d49cc9be9e700b97fb75f9e2feffe0": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "b73885baadffbd149ccdbe7f5bc76f2320742013be0e4925e1bf87241dfe3053": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "b8397b7a60e513b0c809f758c92caa43baeeb594dcfaf0ae464f3fa935315c05": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "b840defdfc52570120ce93a773b81399348eae98fcee36ffcd5bf72406789e1b": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "b8747e042eff1263f16639b81be1ed9aa17a8dfc7fe309186347209a923041d8": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "ba589b9acfc18c5c3341890ff20a90ba61cab764713af5e5a4e4cec17ba9ec3d": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "baec754c0411cbfc9a90982d683211fa7af0651d591f033b62712bd72672ef5d": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "bcd5886f8a869b4062641ef7ac6f72a54859d660484d1bd8e25d49d7bc6002d2": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "bf2c3115e5e3999e5da112c589432c3ba162460d7a2f76e6e9eda530d268f9c5": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "c193cea5c395521b37c7016cf9707be57c9aae4fb8c2716d238ed087eed1999b": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "c20fa09a73635724e5c9446909731920a0f5c6dbed8990e0917eb1a852e2df27": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "c2237a9b796c0c7036779e11b4859f9c7cc340fa4f44fb20d56588ca174a33f2": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "c250ace13a195320ec9128030ecff2d2c8a0b7433fe050a9a8c6d049204971da": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "c42f2df7e6a799489a5c3cc639c6f60fc50d2e4ccf1ee04cbcd8da12afa91c17": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "c4d070448f0ba62eca380fd6852d554aea1ed96c1c4fea1772bc60573ea5f396": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "c53d444e4b8a72ec54475d830e41c405b96049ca0dfd15cfe32722387947f572": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "c76274636f0e820ad2e5fb0f236da02c50412aa2c90a20b5705c0d21c6af753d": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "c82bfe5398f0be47c1c56cc725877038ccacf6a012160504e868d3c1f29b8c8e": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "c8befcc8e8a2c22ac805a5adb3c8e7feebdae86913727ac93e4accb3f0c4b1ee": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "c990090ef7bc9d56e987993840b4a6a14d18d5af048e8ce8602f5b995ae13535": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "UNCLEAR"
+    },
+    "ca50fa795803be8ab86ef6ce7b822fb08dad8177149613f0362a0cfa42ec1cff": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "cc9e0af03af8dd5d2c7e52fd03414a91e55be2b25c2579b66e0ef49923d5bc69": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "cd1e361a9aff24948ec452340b2a418dabdad699e28a6e20f7edd042e119074c": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "cf46b2f30c7373de3f1a63e6097d339deede1e82ad3a556a97a9d139a8d6947b": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "cfcbada81578a0c8496550591b9a176522de6ef48c918d030c26c7b3c7767a71": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "d26d6a040d5b95fd329b23eb2c9fab488a12d5f37fb5d736d7a1b52c06de5171": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "d3014c6ce080c0027e1420c8db2f8afffb8a2513df2da799d90173c985a09a34": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "d3dbf42c665041ffa171bec1ab2ea40032f2bd6a53e69ffabad9926eb7ee3881": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "d408b39c16858956b598c859e54d09498eb0c68797876ebf17b86783da6e40ed": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "d40cf8103db81d2fc9f02156cdb29ac3921397052fab61fc3799d83941d9d7dc": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "d50ed988882ccc4a1c07aaed06da9ca0e8115fa3eb18bce7e3a25067e2ab8d37": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "d6326310cb5ed40835d85615c6f0906dcfc9b64a0cfe229cb39ac947f3bb0abb": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "d64c1ae6db8ed5661eb99d0a5ebda39135bcfd57b9aa4b01738842d3b7409592": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "d6588310ac91e76de831762e5894d7b3598bc1863533190f49caa34c1aeacea1": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "d8680458e26cf610838551832f14968f058203c0647a75ed87010c7b3eaaa34f": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "d9025dc106caf5cb547aec8ba1703f5385ef17d9d0304b6c4eeeda3a895638fe": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "da50eeb07f440910668c4985aeeae8a95a3d3d9872f4672da1cda3679b78f7da": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "dad34a19dfd7053cc467d11f4d66f48af5246240ffec77d064244b0eef97601f": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "daf8ab4c3502f2febbfae0167ccf9c730ab958ca6c86276c43fe519ebe8a0c0c": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "dea80574a6199dc9f43194d3308e8b7526481e40cde9ab7b2a1901cf2243de3a": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "e022b2a4937c40b2f07802e42cc2845b4d0056f41a8855ab3c23fa5eb2d3fbf6": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "e1296b7bfdac4dfba43e4611b8256b34c835f40a41dc358efbec5e3075985378": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "e2de223da145c3083452a50f5d46e3b127813bcaf56baf53994a4d12acea7c2b": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "e385a02ff7a71070c286d2f77fbb9f39e15dd7c1405472ae245e144e10bce96c": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "e46c9dbcca629c84720cd51ec8e7b1bfec7e23b117320201dcf2b28017b8dd3e": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "e4c7e5ee4a8f344299e65fce99068c7a05c60246aed4239893bff2ff68c560bb": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "e51a5dd054695c4bf6db34d32f787ba55a5e45d34862d0adf114f0fa5338bc17": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "e593552f6dfa29a0aced8fea6ff7aa6dea08c1f2d0825406c414d6bd4b0b93cd": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "e5aca30d9ea68e41d0ce9ad0e2ff63a58568844ecd4e6c0eae75ac4b4e3f9f56": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "e5df4f9933bfab3796cf9601abef9aa619aa0f6e38d588e12ee0a1b59904471b": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "e6b6442d431ddfa36d33b7b9eb7828bce1afb60fe5c11c83a347321deab06cc6": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "e739ffbc9694dda5889d8350137da02b271ce2318290bc52d770717dd48ae4d0": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "e7be75ffeb58209b6ab8d059b4c2bd2997e852c11714cd591e4de6e2d2ddde25": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "e8ead5ead9a37f3327c69b28a4a7a73ca5011ec5a76b4789876a974d9d9bb873": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "e90e9bfa6ab9d252ac624664667b4a1161c9745984f850918ee390bb70c5358c": {
+      "chatgpt": "YES",
+      "double_review": true,
+      "final": "YES",
+      "gemini": "YES",
+      "grok": "YES"
+    },
+    "e918d47d0aa9137a6c7ab9c14283db3b835c4f04405648d43c6ea5e1ef597caf": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "e98dce6607aff69c7bbfe524c09423d2d9891c957cbb7a9c85e04cf2f0d6d4c4": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "eb494fb87122c4c5d66b3cc7fc3647f52f2c24c323c6a6adbe640c2d77f71772": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "eb93bd4e424859491f5b45983ac3c614077d4bd5c5020c7455793cfbf001781e": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "edfbb6b9ca10f89fed87888308bed0ab55bd091c0dd2eb1bf92850d88a0f7484": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "ef4e4b3cc7d5bfa98e8cb66867564c22e48fbeb1d3f345791c26712afa727c54": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "f033786b7104836228965de028c2f59b1016aff96eca49d787f4b9182eb72b1d": {
+      "double_review": false,
+      "final": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "f093f49c34e7e8f118cc1fdaa0f5e8cc1e775d86eac24ce950084ac6bd071891": {
+      "chatgpt": "CONFLICT",
+      "double_review": true,
+      "final": "CONFLICT",
+      "gemini": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "f2e401d712dd2b00e27dbcd6188086d56ad4fbff5ecd210eb8f77c64d4ffdb48": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "f40e2f7e9c48b9aef131214c84f60e9b47fde45ee0288a522a9cc746875666cb": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "f415456f1e4c581ab56efa920a88b146f2108c7fbb7b1fdf4be8cebcf31d61fa": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "f4d7a1940b8e64221e80fa81c0bf3606010779ae236955d34b62e6b765f73d7d": {
+      "chatgpt": "CONFLICT",
+      "double_review": true,
+      "final": "CONFLICT",
+      "gemini": "CONFLICT",
+      "grok": "CONFLICT"
+    },
+    "f5d777638be7fc62069545a37754647f668a4f7bbca79f00c8f0983c5b90c93e": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "f6db1599bc96b7efc6c35824fd4fb60a6b3cfbc99679537d3725f5f47235f974": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "f750639431cadca52794d5a0d7e74288b14f4837ef0ff251bfcb31af832bcb7d": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "fa2ddaf1a6da25eff836dc1ded88aa4292c70669d2f8228d01895872e633630a": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "fc1450881e53465c23cfc9bd3bb794aaa68d262ddea57d88a531452f7a7c2995": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "fcf5470d9acb7adc2f727718814001b0a0a2b6cf930157f44f2877503caaa79d": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "fe1d395470add1590ab51f05c31bf8231a4a6ff7a449ad5f1ef953008aab6b92": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    },
+    "ff7b2575f3920f016676694e9608056d303963117a8221a6d4ba3e581ae25ad8": {
+      "double_review": false,
+      "final": "UNCLEAR",
+      "grok": "UNCLEAR"
+    },
+    "ffa0bf796b55a8f4f361e44b15c0604fc5df96092a80da9f00bc42641fa0ca7e": {
+      "double_review": false,
+      "final": "YES",
+      "grok": "YES"
+    }
+  },
+  "signed_by_agent": false,
+  "status": "IMPORTED",
+  "submission_sha256": {
+    "chatgpt.jsonl": "940f69323684d23eab36185fa6be9763d6fc178d3458d6e5c17e7353ff2da67b",
+    "gemini.jsonl": "8a57588473c64fb855e421c3f8eb6db926f18567d7bcdc234d6ce7100ae5e160",
+    "grok.jsonl": "e33d1b509c046c692ef2082089986b930ea8ce1df02404441b17f634183acb6e"
+  },
+  "view": "H"
+}
