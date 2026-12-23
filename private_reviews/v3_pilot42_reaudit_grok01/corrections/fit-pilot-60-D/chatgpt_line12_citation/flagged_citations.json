@@ -1,0 +1,97 @@
+[
+  {
+    "illegal_or_truncated_citations": [
+      {
+        "issue": [
+          "end_mid_token"
+        ],
+        "parsed_body": "Create a roleplaying game fantasy scenario where I play Sapphire, a 16-year-old girl mage who’s the current champion of magic dueling in the teen division. 6-year-old Lily is challenging me to a match and I accept. In magic dueling we aren’t fighting each other, we cast glamorous spells in turns and receive points based on how beautiful the spell is. A spell can’t be cast more than once in a duel. There are 5 rounds. Tell me my spellcasting stats, which should be higher than Lily’s because I’m 10 years older than her. There’s a Spell Power stat that dictates whether a caster succeeds to cast a spell (if not then no points are granted) and Performance stat that is tied to the showmanship and confidence of a caster and dictate the quality of the performance and alters the default points of a spell—if a spell gives a base score of 90 points, an 80 performance will give 80% of the base 90 points, etc. But secretly at the start of the duel, Lily casts on me a spell that regresses me by 2 years physically and mentally and ages her by 2 years every time I cast a spell, so throughout the duel my stats should slowly decrease while hers increase. Come up with a rapid exponential formula that dictates by how much my stats decrease each turn and by how much Lily’s increase and take into account that the age regression is 2 years per turn.\n\nAfter I first regress introduce a Childish Meter that only applies to me and once the meter is filled, my performance stats receive additional reduction. Childishness exponentially increases every turn so find a formula for this as well. The Childish Meter Might fill up more than once throughout the duel.\n\nMake the scenario difficult for me to win. On a difficulty scale of 1 to 10, make it a 10 (hardest mode).\n\nI will tell you what spells I cast and you decide how successful I am (if at all) based on the stats and difficulty.\nOnly I decide what spells Sapphire casts. You decide spells for Lily. Do not shy away from failing my spells if you deem my stats insufficient for the spell of choice, feel free to be harsh in your judgement against me. Keep track of points earned. Failure to properly cast spells or bad spells will deduct points. Give two lists of 10 spells, one for me, and one for Lily (remember spells can only be cast once throughout the duel) and what stats are required to cast them. High demanding spells should award more points than spells that require weak stats. To account for the potential stat reductions and increases, the stat requirement margins in both lists can have a wide range (for me, from 20 to 100, for Lily from 10 to 50. Points awarded should be consistent in regard to stats required). Lily can opt to “steal” spells from my original list that I haven’t used yet if her stats are high enough to cast them. If Lily successfully steals a spell from my list, she gets additional bonus points.",
+        "parsed_body_len": 2884,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points on parsed dialogue body; do not cut inside a word",
+        "submitted_span": {
+          "begin": 1200,
+          "end": 1500,
+          "ref": "D:000000"
+        }
+      },
+      {
+        "issue": [
+          "start_mid_token",
+          "end_mid_token"
+        ],
+        "parsed_body": "Create a roleplaying game fantasy scenario where I play Sapphire, a 16-year-old girl mage who’s the current champion of magic dueling in the teen division. 6-year-old Lily is challenging me to a match and I accept. In magic dueling we aren’t fighting each other, we cast glamorous spells in turns and receive points based on how beautiful the spell is. A spell can’t be cast more than once in a duel. There are 5 rounds. Tell me my spellcasting stats, which should be higher than Lily’s because I’m 10 years older than her. There’s a Spell Power stat that dictates whether a caster succeeds to cast a spell (if not then no points are granted) and Performance stat that is tied to the showmanship and confidence of a caster and dictate the quality of the performance and alters the default points of a spell—if a spell gives a base score of 90 points, an 80 performance will give 80% of the base 90 points, etc. But secretly at the start of the duel, Lily casts on me a spell that regresses me by 2 years physically and mentally and ages her by 2 years every time I cast a spell, so throughout the duel my stats should slowly decrease while hers increase. Come up with a rapid exponential formula that dictates by how much my stats decrease each turn and by how much Lily’s increase and take into account that the age regression is 2 years per turn.\n\nAfter I first regress introduce a Childish Meter that only applies to me and once the meter is filled, my performance stats receive additional reduction. Childishness exponentially increases every turn so find a formula for this as well. The Childish Meter Might fill up more than once throughout the duel.\n\nMake the scenario difficult for me to win. On a difficulty scale of 1 to 10, make it a 10 (hardest mode).\n\nI will tell you what spells I cast and you decide how successful I am (if at all) based on the stats and difficulty.\nOnly I decide what spells Sapphire casts. You decide spells for Lily. Do not shy away from failing my spells if you deem my stats insufficient for the spell of choice, feel free to be harsh in your judgement against me. Keep track of points earned. Failure to properly cast spells or bad spells will deduct points. Give two lists of 10 spells, one for me, and one for Lily (remember spells can only be cast once throughout the duel) and what stats are required to cast them. High demanding spells should award more points than spells that require weak stats. To account for the potential stat reductions and increases, the stat requirement margins in both lists can have a wide range (for me, from 20 to 100, for Lily from 10 to 50. Points awarded should be consistent in regard to stats required). Lily can opt to “steal” spells from my original list that I haven’t used yet if her stats are high enough to cast them. If Lily successfully steals a spell from my list, she gets additional bonus points.",
+        "parsed_body_len": 2884,
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points on parsed dialogue body; do not cut inside a word",
+        "submitted_span": {
+          "begin": 1500,
+          "end": 2200,
+          "ref": "D:000000"
+        }
+      }
+    ],
+    "original_decision": "YES",
+    "original_dependency": "independent_same_subject",
+    "original_reason": "contextual",
+    "original_scope": "personal",
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 420,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 420,
+          "end": 1200,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 1200,
+          "end": 1500,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 1500,
+          "end": 2200,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 0,
+          "end": 14,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 0,
+          "end": 14,
+          "ref": "D:000004"
+        },
+        {
+          "begin": 0,
+          "end": 15,
+          "ref": "D:000006"
+        },
+        {
+          "begin": 0,
+          "end": 15,
+          "ref": "D:000008"
+        },
+        {
+          "begin": 0,
+          "end": 14,
+          "ref": "D:000010"
+        }
+      ]
+    ],
+    "packet_line": 12,
+    "row_key": "180ce77dd900f51b5eaa316eb7502d4f3898c387511680925e1aad11335c1d3d",
+    "visible_hash": "311ed9e08d592a8c85ae7faaca308a707a3d34e9f7f159347fe4b4886e6f5228"
+  }
+]

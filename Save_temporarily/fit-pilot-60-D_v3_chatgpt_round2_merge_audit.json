@@ -1,0 +1,164 @@
+{
+  "base_candidate_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-D_v3_chatgpt_compliant_candidate.jsonl",
+  "base_candidate_sha256": "250130865073773220205abf3c59d40f28919f694ebd0470db9cd1bfb383b834",
+  "batch_id": "fit-pilot-60-D",
+  "diffs": [
+    {
+      "adjudication_note_after": "已按去掉 user: 前缀后的 D:000000 正文逐字符重新定位，采用 0-based、end-exclusive Unicode code point。原区间 [1200,1500) 的末端截断单词 reduction，原区间 [1500,2200) 的起点同样落在 reduction 内，末端截断单词 Give。现分别修正为 [1200,1503) 和 [1503,2201)，确保单词完整且区间连续衔接。保留原已合法的 D:000000 [0,420)、[420,1200) 及 D:000002、D:000004、D:000006、D:000008、D:000010 的完整用户选择引用。引用仍支持用户创建复杂魔法决斗角色扮演场景并持续参与的原有判断。本次仅纠正引用边界，不重新仲裁，decision、reason、scope、dependency 均保持锁定原值。submitted_at 严格保留 original_submission.jsonl 中的原始 JSON 值 null。未推断 candidate_A 或 candidate_B 的模型身份。",
+      "adjudication_note_before": "独立复核D:000000及D:000002至D:000010：用户设计五轮魔法决斗，详述回合、施法计分、Spell Power/Performance、年龄回退与指数变化、Childish Meter、难度和失败扣分机制，并在后续五轮自行选择法术参与。A/B均判YES/contextual；两者D:000000的0-155区间真实但只覆盖开场，未涵盖复杂机制；A列出较多真实施法回合，B只列首轮，均未完整呈现参与过程。现重新定位机制说明及全部五次用户选择；“享受”由持续设计和参与行为推得，故取contextual。",
+      "changed_fields": [
+        "support_paths",
+        "adjudication_note"
+      ],
+      "line": 12,
+      "row_key": "180ce77dd900f51b5eaa316eb7502d4f3898c387511680925e1aad11335c1d3d",
+      "support_paths_after": [
+        [
+          {
+            "begin": 0,
+            "end": 420,
+            "ref": "D:000000"
+          },
+          {
+            "begin": 420,
+            "end": 1200,
+            "ref": "D:000000"
+          },
+          {
+            "begin": 1200,
+            "end": 1503,
+            "ref": "D:000000"
+          },
+          {
+            "begin": 1503,
+            "end": 2201,
+            "ref": "D:000000"
+          },
+          {
+            "begin": 0,
+            "end": 14,
+            "ref": "D:000002"
+          },
+          {
+            "begin": 0,
+            "end": 14,
+            "ref": "D:000004"
+          },
+          {
+            "begin": 0,
+            "end": 15,
+            "ref": "D:000006"
+          },
+          {
+            "begin": 0,
+            "end": 15,
+            "ref": "D:000008"
+          },
+          {
+            "begin": 0,
+            "end": 14,
+            "ref": "D:000010"
+          }
+        ]
+      ],
+      "support_paths_before": [
+        [
+          {
+            "begin": 0,
+            "end": 420,
+            "ref": "D:000000"
+          },
+          {
+            "begin": 420,
+            "end": 1200,
+            "ref": "D:000000"
+          },
+          {
+            "begin": 1200,
+            "end": 1500,
+            "ref": "D:000000"
+          },
+          {
+            "begin": 1500,
+            "end": 2200,
+            "ref": "D:000000"
+          },
+          {
+            "begin": 0,
+            "end": 14,
+            "ref": "D:000002"
+          },
+          {
+            "begin": 0,
+            "end": 14,
+            "ref": "D:000004"
+          },
+          {
+            "begin": 0,
+            "end": 15,
+            "ref": "D:000006"
+          },
+          {
+            "begin": 0,
+            "end": 15,
+            "ref": "D:000008"
+          },
+          {
+            "begin": 0,
+            "end": 14,
+            "ref": "D:000010"
+          }
+        ]
+      ]
+    }
+  ],
+  "final_candidate_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-D_v3_chatgpt_round2_final_candidate.jsonl",
+  "final_candidate_sha256": "266178613d2f5edb50c287070773008163f3fcfd828a9ca1677443ad17185c4a",
+  "g0_status": "HOLD",
+  "historical_files_untouched": true,
+  "human_signed": false,
+  "imported": false,
+  "inbox_written": false,
+  "line12_correction_return_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-D_v3_chatgpt_line12_correction_returned.jsonl",
+  "line12_correction_return_sha256": "c00210a165c837c2c24819dfaf2ea6c7fa0a48ed95492edc3453ae2a99eedfdc",
+  "line12_decision_reason_scope_dependency": {
+    "decision": "YES",
+    "dependency": "independent_same_subject",
+    "reason": "contextual",
+    "scope": "personal"
+  },
+  "line12_locked_fields_preserved": true,
+  "n_revised_rows": 1,
+  "n_rows": 23,
+  "official_validator": "PASS",
+  "official_validator_rows": "23/23",
+  "remaining_mid_token_issues": [],
+  "revised_lines": [
+    12
+  ],
+  "signed_by_agent": false,
+  "unchanged_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ]
+}

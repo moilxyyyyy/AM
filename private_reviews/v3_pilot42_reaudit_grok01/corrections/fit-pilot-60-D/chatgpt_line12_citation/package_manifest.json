@@ -1,0 +1,24 @@
+{
+  "batch_id": "fit-pilot-60-D",
+  "compliant_candidate_sha256": "250130865073773220205abf3c59d40f28919f694ebd0470db9cd1bfb383b834",
+  "correction_prompt_file": "chatgpt_line12_citation.md",
+  "correction_prompt_sha256": "7986e568fc0783b0c250d37603bcd5b29c77dc9f886909430b5abb9176ab4fe9",
+  "correction_queue_sha256": "f23c30313e7b7db5eb7a117f9e5b6fa78a52e703df2ee08bc6b911b18a4e120c",
+  "flagged_citations_sha256": "74f84b99156f8944b5faa0de2088b769b8cce2184df98a90753781bbbe1a8845",
+  "human_signed": false,
+  "import_packet_sha256_must_remain": "50592797476a5af7cb9a9af9ab2cdbacaea75af7634edf93e3ce2c6c7ea966cd",
+  "import_prompt_sha256_must_remain": "cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992",
+  "import_queue_sha256_must_remain": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+  "n_rows": 1,
+  "note": "Blind citation-boundary package for packet line 12 only. Line 19 correction-return paths were not adopted because original line 19 citations were valid. No suggested replacement spans are included.",
+  "original_complete_submission_sha256": "b917a7bbf482aaa09d902d4a40fd66196b7a488a8aa6da3b3027d3b294457cbf",
+  "packet_line": 12,
+  "purpose": "chatgpt_citation_boundary_correction",
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "row_keys": [
+    "180ce77dd900f51b5eaa316eb7502d4f3898c387511680925e1aad11335c1d3d"
+  ],
+  "signed_by_agent": false,
+  "submitted_at_policy_sha256": "171e94515a63b8525919ff20ee504349dd39f1a234ecfeafb107d96705bffcbe",
+  "view": "D"
+}
