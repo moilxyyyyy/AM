@@ -1,0 +1,2298 @@
+[
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "start_mid_token",
+          "end_mid_token",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Mijn ouders zijn allebei komen te overlijden in het voorjaar. Mijn moeder aan COPD en mijn vader na een lang ziektebeeld aan kanker. Nu zijn wij bezig met de tekst voor op de steen die gaat als volgt: Weer herenigd, Ellen Meijer - Ten Thije, 19 - 6 - 1959 tot 29 - 1 - 2023, Hans Meijer 5-10 - 1957 tot 29 - 4 - 2023, Voor altijd in ons hart. Wil jij een spellingcontrole doen of eventuele grammaticale verbeteringen. En heb je misschien andere suggesties voor de tekst. Aangezien ze vlak achter elkaar zijn komen te overlijden. Misschien is daar nog iets mee te doen voor de tekst die op de steen komt te staan. Of natuurlijke andere aanvullingen. Graag wil ik een kritische kijk met de nodige suggesties aangezien dit van enige waarde is. Heel erg bedankt. ",
+        "parsed_body_len": 759,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 50,
+          "ref": "D:000002"
+        }
+      },
+      {
+        "issue": [
+          "end_mid_token"
+        ],
+        "parsed_body": "Mijn ouders zijn allebei komen te overlijden in het voorjaar. Mijn moeder aan COPD en mijn vader na een lang ziektebeeld aan kanker. Nu zijn wij bezig met de tekst voor op de steen die gaat als volgt: Weer herenigd, Ellen Meijer - Ten Thije, 19 - 6 - 1959 tot 29 - 1 - 2023, Hans Meijer 5-10 - 1957 tot 29 - 4 - 2023, Voor altijd in ons hart. Wil jij een spellingcontrole doen of eventuele grammaticale verbeteringen. En heb je misschien andere suggesties voor de tekst. Aangezien ze vlak achter elkaar zijn komen te overlijden. Misschien is daar nog iets mee te doen voor de tekst die op de steen komt te staan. Of natuurlijke andere aanvullingen. Graag wil ik een kritische kijk met de nodige suggesties aangezien dit van enige waarde is. Heel erg bedankt. ",
+        "parsed_body_len": 759,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 164,
+          "end": 186,
+          "ref": "D:000002"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Zou je wat andere suggesties kunnen geven voor die laatste zin?",
+        "parsed_body_len": 63,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000006",
+        "ref_present_in_this_row": true,
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 69,
+          "ref": "D:000006"
+        }
+      }
+    ],
+    "item": [
+      "Deeply invested in perfecting gravestone text for deceased parents (multiple revision requests)",
+      "memorial/text_revision/focus",
+      "short_term"
+    ],
+    "original_decision": "YES",
+    "original_line": 1,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "f1e769f1d92a7e672b18f0bb78e0d4d6cf50a8b1809445ea3f37ed8573be382a",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 50,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 164,
+          "end": 186,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 178,
+          "end": 361,
+          "ref": "D:000004"
+        },
+        {
+          "begin": 6,
+          "end": 69,
+          "ref": "D:000006"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "区间 D:000002 begin=6 end=50 虽未越界或仅部分越界，但疑似把角色前缀计入正文，或截断了词句。必须重新定位完整证据片段。",
+      "区间 D:000002 begin=164 end=186 虽未越界或仅部分越界，但疑似把角色前缀计入正文，或截断了词句。必须重新定位完整证据片段。",
+      "非法区间 D:000006 begin=6 end=69，该 ref 去掉角色前缀后的正文长度=63。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "f1e769f1d92a7e672b18f0bb78e0d4d6cf50a8b1809445ea3f37ed8573be382a",
+    "visible_hash": "7848dafb489aecaf9197b39fe91bafa233f40504745d6d8aa2933f0501e9a01d"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "start_mid_token",
+          "end_mid_token"
+        ],
+        "parsed_body": "Bedankt voor de suggesties, ik begrijp dat dit een persoonlijke overweging is en zal blijven maar soms zijn extra suggesties van harte welkom in een zwaar beladen periode. Zou u misschien meer suggesties kunnen doen zodat ik deze in afweging mee kan nemen? Dit omdat de tekst op de steen definitief zal zijn en ik er alles aan wil doen om dit goed te doen. Mijn vader stond altijd met veel liefde voor de klas en mijn moeder werkte in de zorg. Samen waren ze in harmonie. Waar mijn vader soms te streng was had mijn moeder weer een groot hart. Altijd wilden ze het beste voor ons drieën als kinderen. ",
+        "parsed_body_len": 601,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 363,
+          "end": 548,
+          "ref": "D:000004"
+        }
+      }
+    ],
+    "item": [
+      "Father was a dedicated teacher, mother worked in healthcare; parents had harmonious relationship balancing strictness/compassion",
+      "Personal_Background/Family",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_line": 2,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "115beb96dd00f61de10e6e3e13ccbfcb28535beaaefabd785e5a2dc1567d14a7",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 363,
+          "end": 548,
+          "ref": "D:000004"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "区间 D:000004 begin=363 end=548 虽未越界或仅部分越界，但疑似把角色前缀计入正文，或截断了词句。必须重新定位完整证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "115beb96dd00f61de10e6e3e13ccbfcb28535beaaefabd785e5a2dc1567d14a7",
+    "visible_hash": "7848dafb489aecaf9197b39fe91bafa233f40504745d6d8aa2933f0501e9a01d"
+  },
+  {
+    "action_id": "ADD:2",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "start_mid_token",
+          "end_mid_token",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Mijn ouders zijn allebei komen te overlijden in het voorjaar. Mijn moeder aan COPD en mijn vader na een lang ziektebeeld aan kanker. Nu zijn wij bezig met de tekst voor op de steen die gaat als volgt: Weer herenigd, Ellen Meijer - Ten Thije, 19 - 6 - 1959 tot 29 - 1 - 2023, Hans Meijer 5-10 - 1957 tot 29 - 4 - 2023, Voor altijd in ons hart. Wil jij een spellingcontrole doen of eventuele grammaticale verbeteringen. En heb je misschien andere suggesties voor de tekst. Aangezien ze vlak achter elkaar zijn komen te overlijden. Misschien is daar nog iets mee te doen voor de tekst die op de steen komt te staan. Of natuurlijke andere aanvullingen. Graag wil ik een kritische kijk met de nodige suggesties aangezien dit van enige waarde is. Heel erg bedankt. ",
+        "parsed_body_len": 759,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 138,
+          "ref": "D:000002"
+        }
+      }
+    ],
+    "item": [
+      "Parents both deceased in spring (mother from COPD, father from long cancer illness)",
+      "Personal_Background/Family",
+      "long_term"
+    ],
+    "original_decision": "YES",
+    "original_line": 3,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "c0b822fcce64e53fb129e5cc076b6f44c9e59de5e411b51c8aecaaa38126694a",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 138,
+          "ref": "D:000002"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "区间 D:000002 begin=6 end=138 虽未越界或仅部分越界，但疑似把角色前缀计入正文，或截断了词句。必须重新定位完整证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "c0b822fcce64e53fb129e5cc076b6f44c9e59de5e411b51c8aecaaa38126694a",
+    "visible_hash": "7848dafb489aecaf9197b39fe91bafa233f40504745d6d8aa2933f0501e9a01d"
+  },
+  {
+    "action_id": "ADD:3",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "end_mid_token"
+        ],
+        "parsed_body": "Bedankt voor de suggesties, ik begrijp dat dit een persoonlijke overweging is en zal blijven maar soms zijn extra suggesties van harte welkom in een zwaar beladen periode. Zou u misschien meer suggesties kunnen doen zodat ik deze in afweging mee kan nemen? Dit omdat de tekst op de steen definitief zal zijn en ik er alles aan wil doen om dit goed te doen. Mijn vader stond altijd met veel liefde voor de klas en mijn moeder werkte in de zorg. Samen waren ze in harmonie. Waar mijn vader soms te streng was had mijn moeder weer een groot hart. Altijd wilden ze het beste voor ons drieën als kinderen. ",
+        "parsed_body_len": 601,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 450,
+          "end": 549,
+          "ref": "D:000004"
+        }
+      }
+    ],
+    "item": [
+      "User describes parents as being in harmony together, with father sometimes strict and mother having a big heart",
+      "Social_Relationships/Family",
+      null
+    ],
+    "original_decision": "YES",
+    "original_line": 4,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "23bc2cc7c8d96921146c1bb19de346a86ec0f8e336ac0268bb8c7c92c5576099",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 450,
+          "end": 549,
+          "ref": "D:000004"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "区间 D:000004 begin=450 end=549 虽未越界或仅部分越界，但疑似把角色前缀计入正文，或截断了词句。必须重新定位完整证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "23bc2cc7c8d96921146c1bb19de346a86ec0f8e336ac0268bb8c7c92c5576099",
+    "visible_hash": "7848dafb489aecaf9197b39fe91bafa233f40504745d6d8aa2933f0501e9a01d"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "end_mid_token",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Create  Islamic General knowledge quiz of 60 questions in English and Arabic with answers for High school level in the below format\nEnglish Questions:\n1. What is the study of living organisms called?\na) Biology\nb) Physics\nc) Chemistry\nd) Anatomy\nAnswer: a) Biology\n",
+        "parsed_body_len": 265,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 137,
+          "ref": "D:000000"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Add 10 More Questions in same format",
+        "parsed_body_len": 36,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 42,
+          "ref": "D:000002"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "add 2 more questions in same format",
+        "parsed_body_len": 35,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 41,
+          "ref": "D:000004"
+        }
+      },
+      {
+        "issue": [
+          "end_mid_token",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Create Geographic knowledge quiz of 60 questions in English with answers for High school level in the below format\nEnglish Questions:\n1.what is the capital of Egypt? ما هي عاصمة مصر\na) Cairo القاهره\nb) Tanta طنطا\nc)Aswan اسوان\nd)Al Mahala المحله\nAnswer: a) Cairo \n",
+        "parsed_body_len": 264,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000006",
+        "ref_present_in_this_row": true,
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 120,
+          "ref": "D:000006"
+        }
+      }
+    ],
+    "item": [
+      "Prefers structured quiz content creation in specific bilingual (English/Arabic) or monolingual formats with numbered questions, multiple-choice answers, and clear answer labeling",
+      "Preferences/Interaction_Preferences",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_line": 5,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "uncertain_time",
+    "original_returned_row_key": "774bfeedfd460b10658e7639005458fdcd2e8e4d88ba63f33da1aa36f11008f0",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 137,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 6,
+          "end": 42,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 6,
+          "end": 41,
+          "ref": "D:000004"
+        },
+        {
+          "begin": 6,
+          "end": 120,
+          "ref": "D:000006"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "区间 D:000000 begin=6 end=137 虽未越界或仅部分越界，但疑似把角色前缀计入正文，或截断了词句。必须重新定位完整证据片段。",
+      "非法区间 D:000002 begin=6 end=42，该 ref 去掉角色前缀后的正文长度=36。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000004 begin=6 end=41，该 ref 去掉角色前缀后的正文长度=35。必须重新阅读正文并定位真实证据片段。",
+      "区间 D:000006 begin=6 end=120 虽未越界或仅部分越界，但疑似把角色前缀计入正文，或截断了词句。必须重新定位完整证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "774bfeedfd460b10658e7639005458fdcd2e8e4d88ba63f33da1aa36f11008f0",
+    "visible_hash": "b39b7b627429c3dd006b5ed9098c922e873cbb4b747e19923fed95971833dd56"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "I can't afford a dietitian. Moreover, it takes long to get doctor's appointment.",
+        "parsed_body_len": 80,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000016",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 86,
+          "ref": "D:000016"
+        }
+      }
+    ],
+    "item": [
+      "Cannot afford sports dietitian; faces delays getting doctor appointments",
+      "Constraints/Financial_Access",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_line": 6,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "uncertain_time",
+    "original_returned_row_key": "7f31d50c9adac9257c0602823f50345b2613ba41956ab333540494f5c58d2d1b",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 86,
+          "ref": "D:000016"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000016 begin=6 end=86，该 ref 去掉角色前缀后的正文长度=80。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "7f31d50c9adac9257c0602823f50345b2613ba41956ab333540494f5c58d2d1b",
+    "visible_hash": "1fb9e5bd0e7af9bca8e72517c49dcbf7f93e14c4cf9361806dec780ac15445fa"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "I ate spinach curry with tortilla last night with milk. Before game also milk and bananas, dry fruits and muesli bar. Until the start of the game I was well hydrated. Until the game ended, I had consumed 1-1.25 liter of water and 1 liter of multivitamin fruit juice and 2 bananas.",
+        "parsed_body_len": 280,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 123,
+          "ref": "D:000004"
+        }
+      }
+    ],
+    "item": [
+      "Eats spinach curry, bananas, dry fruits, muesli bars before cricket games",
+      "Preferences/Food",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_line": 7,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "reannotation",
+    "original_returned_row_key": "73ad394a15dab62403941d65e3e38b5367dadf65aa59227aca19897141354be8",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 123,
+          "ref": "D:000004"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "区间 D:000004 begin=6 end=123 虽未越界或仅部分越界，但疑似把角色前缀计入正文，或截断了词句。必须重新定位完整证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "73ad394a15dab62403941d65e3e38b5367dadf65aa59227aca19897141354be8",
+    "visible_hash": "1fb9e5bd0e7af9bca8e72517c49dcbf7f93e14c4cf9361806dec780ac15445fa"
+  },
+  {
+    "action_id": "ADD:2",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "After playing cricket for usually like 6-7 hours, I always feel very dizzy. My eyes start blacking out. I feel vein in my head shooting. Sometimes I vomit as well. I don't know why, because I eat well and healthy before game and the previous night as well. I maintain hydration by taking water and multivitamin fruit juices. Moreover in this 6-7 hours, I also get some breaks as well. I don't know why my body is not supporting anymore as this was not the case before and I am very young still.",
+        "parsed_body_len": 494,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 169,
+          "ref": "D:000000"
+        }
+      }
+    ],
+    "item": [
+      "Experiences dizziness, blackouts, headaches, and vomiting after prolonged cricket sessions",
+      "States_Experiences/Physical_State",
+      "recent"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_line": 8,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "ambiguous",
+    "original_returned_row_key": "96643236eb3525ff02afb504c64ecee5e3de42e0c0914a24785eb2824c103859",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 169,
+          "ref": "D:000000"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "区间 D:000000 begin=6 end=169 虽未越界或仅部分越界，但疑似把角色前缀计入正文，或截断了词句。必须重新定位完整证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "96643236eb3525ff02afb504c64ecee5e3de42e0c0914a24785eb2824c103859",
+    "visible_hash": "1fb9e5bd0e7af9bca8e72517c49dcbf7f93e14c4cf9361806dec780ac15445fa"
+  },
+  {
+    "action_id": "ADD:3",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "What other medical conditions can occur in my case?",
+        "parsed_body_len": 51,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 57,
+          "ref": "D:000008"
+        }
+      },
+      {
+        "issue": [
+          "start_mid_token"
+        ],
+        "parsed_body": "Are water and fruit juices not enough as I mentioned for hydration? Explain in detail low blood sugar and remedies. I don't think my body temperature goes up to 102 F even.",
+        "parsed_body_len": 172,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000010",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 74,
+          "end": 121,
+          "ref": "D:000010"
+        }
+      }
+    ],
+    "item": [
+      "Sustained curiosity about medical causes of post-cricket symptoms (heat exhaustion, hypoglycemia, cardiovascular issues)",
+      "Thoughts/Curiosity",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_line": 9,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "contextual",
+    "original_returned_row_key": "45c571be59d9cc0c898984686ff39106a151bf66b03c49db9b8015dddfe2c17c",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 42,
+          "end": 118,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 6,
+          "end": 57,
+          "ref": "D:000008"
+        },
+        {
+          "begin": 74,
+          "end": 121,
+          "ref": "D:000010"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000008 begin=6 end=57，该 ref 去掉角色前缀后的正文长度=51。必须重新阅读正文并定位真实证据片段。",
+      "区间 D:000010 begin=74 end=121 虽未越界或仅部分越界，但疑似把角色前缀计入正文，或截断了词句。必须重新定位完整证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "45c571be59d9cc0c898984686ff39106a151bf66b03c49db9b8015dddfe2c17c",
+    "visible_hash": "1fb9e5bd0e7af9bca8e72517c49dcbf7f93e14c4cf9361806dec780ac15445fa"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "姓名吉伟翔出生于农历20050124申时出生地是重庆荣昌",
+        "parsed_body_len": 28,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 34,
+          "ref": "D:000004"
+        }
+      }
+    ],
+    "item": [
+      "A male individual named Ji Weixiang, born at the Shen hour (3-5 p.m.) on the 24th day of the 1st lunar month in 2005, with birthplace in Rongchang District, Chongqing, China.",
+      "Personal_Background/Identity",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_line": 10,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "reannotation",
+    "original_returned_row_key": "541f68d707fdfab26d21b1d2304ee986f1ffa367d4d52861064ac2600de0e877",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 34,
+          "ref": "D:000004"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000004 begin=6 end=34，该 ref 去掉角色前缀后的正文长度=28。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "541f68d707fdfab26d21b1d2304ee986f1ffa367d4d52861064ac2600de0e877",
+    "visible_hash": "db17262274b67f7b23e7bc008c60ba8c4d0afa7938cbd454e4e2eefeec1b14a4"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "我们来玩个角色扮演游戏,你来扮演算命先生",
+        "parsed_body_len": 20,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 27,
+          "ref": "D:000000"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "根据我提供的信息为我推演",
+        "parsed_body_len": 12,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 19,
+          "ref": "D:000002"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "你怎么知道我单身",
+        "parsed_body_len": 8,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000006",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 15,
+          "ref": "D:000006"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "继续推演爱情",
+        "parsed_body_len": 6,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000018",
+        "ref_present_in_this_row": true,
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 13,
+          "ref": "D:000018"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "哪年桃花运最旺",
+        "parsed_body_len": 7,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000024",
+        "ref_present_in_this_row": true,
+        "span_index": 4,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 14,
+          "ref": "D:000024"
+        }
+      }
+    ],
+    "item": [
+      "Curious about love life predictions and relationship dynamics",
+      "Thoughts/Curiosity",
+      "short_term"
+    ],
+    "original_decision": "YES",
+    "original_line": 11,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "0845eb51e336ff8ebc8815f6b4d5b3f2a71392c13e52ec8839d9234db955644a",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 27,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 6,
+          "end": 19,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 6,
+          "end": 15,
+          "ref": "D:000006"
+        },
+        {
+          "begin": 6,
+          "end": 13,
+          "ref": "D:000018"
+        },
+        {
+          "begin": 6,
+          "end": 14,
+          "ref": "D:000024"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000000 begin=6 end=27，该 ref 去掉角色前缀后的正文长度=20。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000002 begin=6 end=19，该 ref 去掉角色前缀后的正文长度=12。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000006 begin=6 end=15，该 ref 去掉角色前缀后的正文长度=8。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000018 begin=6 end=13，该 ref 去掉角色前缀后的正文长度=6。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000024 begin=6 end=14，该 ref 去掉角色前缀后的正文长度=7。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "0845eb51e336ff8ebc8815f6b4d5b3f2a71392c13e52ec8839d9234db955644a",
+    "visible_hash": "db17262274b67f7b23e7bc008c60ba8c4d0afa7938cbd454e4e2eefeec1b14a4"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Create a roleplaying game fantasy scenario where I play Sapphire, a 16-year-old girl mage who’s the current champion of magic dueling in the teen division. 6-year-old Lily is challenging me to a match and I accept. In magic dueling we aren’t fighting each other, we cast glamorous spells in turns and receive points based on how beautiful the spell is. A spell can’t be cast more than once in a duel. There are 5 rounds. Tell me my spellcasting stats, which should be higher than Lily’s because I’m 10 years older than her. There’s a Spell Power stat that dictates whether a caster succeeds to cast a spell (if not then no points are granted) and Performance stat that is tied to the showmanship and confidence of a caster and dictate the quality of the performance and alters the default points of a spell—if a spell gives a base score of 90 points, an 80 performance will give 80% of the base 90 points, etc. But secretly at the start of the duel, Lily casts on me a spell that regresses me by 2 years physically and mentally and ages her by 2 years every time I cast a spell, so throughout the duel my stats should slowly decrease while hers increase. Come up with a rapid exponential formula that dictates by how much my stats decrease each turn and by how much Lily’s increase and take into account that the age regression is 2 years per turn.\n\nAfter I first regress introduce a Childish Meter that only applies to me and once the meter is filled, my performance stats receive additional reduction. Childishness exponentially increases every turn so find a formula for this as well. The Childish Meter Might fill up more than once throughout the duel.\n\nMake the scenario difficult for me to win. On a difficulty scale of 1 to 10, make it a 10 (hardest mode).\n\nI will tell you what spells I cast and you decide how successful I am (if at all) based on the stats and difficulty.\nOnly I decide what spells Sapphire casts. You decide spells for Lily. Do not shy away from failing my spells if you deem my stats insufficient for the spell of choice, feel free to be harsh in your judgement against me. Keep track of points earned. Failure to properly cast spells or bad spells will deduct points. Give two lists of 10 spells, one for me, and one for Lily (remember spells can only be cast once throughout the duel) and what stats are required to cast them. High demanding spells should award more points than spells that require weak stats. To account for the potential stat reductions and increases, the stat requirement margins in both lists can have a wide range (for me, from 20 to 100, for Lily from 10 to 50. Points awarded should be consistent in regard to stats required). Lily can opt to “steal” spells from my original list that I haven’t used yet if her stats are high enough to cast them. If Lily successfully steals a spell from my list, she gets additional bonus points.",
+        "parsed_body_len": 2884,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 2891,
+          "ref": "D:000000"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Twilight Twirl",
+        "parsed_body_len": 14,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 21,
+          "ref": "D:000002"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Mystic Aurora ",
+        "parsed_body_len": 14,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 21,
+          "ref": "D:000004"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Whispering Wind",
+        "parsed_body_len": 15,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000006",
+        "ref_present_in_this_row": true,
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 22,
+          "ref": "D:000006"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Sparkling River",
+        "parsed_body_len": 15,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 4,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 22,
+          "ref": "D:000008"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Gleaming Glade",
+        "parsed_body_len": 14,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000010",
+        "ref_present_in_this_row": true,
+        "span_index": 5,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 21,
+          "ref": "D:000010"
+        }
+      }
+    ],
+    "item": [
+      "User enjoys creating and participating in detailed roleplaying game scenarios involving magic dueling with complex mechanics",
+      "Preferences/Entertainment",
+      null
+    ],
+    "original_decision": "YES",
+    "original_line": 12,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "contextual",
+    "original_returned_row_key": "180ce77dd900f51b5eaa316eb7502d4f3898c387511680925e1aad11335c1d3d",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 2891,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 6,
+          "end": 21,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 6,
+          "end": 21,
+          "ref": "D:000004"
+        },
+        {
+          "begin": 6,
+          "end": 22,
+          "ref": "D:000006"
+        },
+        {
+          "begin": 6,
+          "end": 22,
+          "ref": "D:000008"
+        },
+        {
+          "begin": 6,
+          "end": 21,
+          "ref": "D:000010"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000000 begin=6 end=2891，该 ref 去掉角色前缀后的正文长度=2884。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000002 begin=6 end=21，该 ref 去掉角色前缀后的正文长度=14。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000004 begin=6 end=21，该 ref 去掉角色前缀后的正文长度=14。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000006 begin=6 end=22，该 ref 去掉角色前缀后的正文长度=15。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000008 begin=6 end=22，该 ref 去掉角色前缀后的正文长度=15。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000010 begin=6 end=21，该 ref 去掉角色前缀后的正文长度=14。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "180ce77dd900f51b5eaa316eb7502d4f3898c387511680925e1aad11335c1d3d",
+    "visible_hash": "311ed9e08d592a8c85ae7faaca308a707a3d34e9f7f159347fe4b4886e6f5228"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Let’s role play. You can be SHERLOCK HOLMES, and I’ll be Watson okay? I’ll start. Holmes, what is this cake doing here?",
+        "parsed_body_len": 119,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 126,
+          "ref": "D:000000"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "I’ve found something, Holmes!",
+        "parsed_body_len": 29,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 36,
+          "ref": "D:000002"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "It appears to be the remains of a fire cracker, lying on the floor. What could this mean?",
+        "parsed_body_len": 89,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 96,
+          "ref": "D:000004"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "With all these things, Holmes, what do you suppose happened?",
+        "parsed_body_len": 60,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 67,
+          "ref": "D:000008"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Those Scratches on the wooden dog, what could they be?",
+        "parsed_body_len": 54,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000012",
+        "ref_present_in_this_row": true,
+        "span_index": 4,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 61,
+          "ref": "D:000012"
+        }
+      }
+    ],
+    "item": [
+      "The user enjoys role-playing and specifically favors the Sherlock Holmes universe, preferring to play the role of Dr. Watson.",
+      "Preferences/Entertainment",
+      null
+    ],
+    "original_decision": "YES",
+    "original_line": 13,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "contextual",
+    "original_returned_row_key": "9c0d04d457cc02682b200deac7e01c55c4299e5b493c155763259ebcc041ab99",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 126,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 6,
+          "end": 36,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 6,
+          "end": 96,
+          "ref": "D:000004"
+        },
+        {
+          "begin": 6,
+          "end": 67,
+          "ref": "D:000008"
+        },
+        {
+          "begin": 6,
+          "end": 61,
+          "ref": "D:000012"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000000 begin=6 end=126，该 ref 去掉角色前缀后的正文长度=119。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000002 begin=6 end=36，该 ref 去掉角色前缀后的正文长度=29。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000004 begin=6 end=96，该 ref 去掉角色前缀后的正文长度=89。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000008 begin=6 end=67，该 ref 去掉角色前缀后的正文长度=60。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000012 begin=6 end=61，该 ref 去掉角色前缀后的正文长度=54。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "9c0d04d457cc02682b200deac7e01c55c4299e5b493c155763259ebcc041ab99",
+    "visible_hash": "dbcbc45cff81c17c9c3a050dfeaca8b8ada44b048c917f06f7e118c223604691"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "It appears to be the remains of a fire cracker, lying on the floor. What could this mean?",
+        "parsed_body_len": 89,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 96,
+          "ref": "D:000004"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "With all these things, Holmes, what do you suppose happened?",
+        "parsed_body_len": 60,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 67,
+          "ref": "D:000008"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Any more possibilities?",
+        "parsed_body_len": 23,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000010",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 30,
+          "ref": "D:000010"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Those Scratches on the wooden dog, what could they be?",
+        "parsed_body_len": 54,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000012",
+        "ref_present_in_this_row": true,
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 61,
+          "ref": "D:000012"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Ah, here’s another mark. It appears to be…a letter…the letter J…",
+        "parsed_body_len": 64,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000014",
+        "ref_present_in_this_row": true,
+        "span_index": 4,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 71,
+          "ref": "D:000014"
+        }
+      }
+    ],
+    "item": [
+      "The user is highly curious about investigative deduction and mystery-solving, frequently following up for more possibilities and detailed explanations in a detective context.",
+      "Thoughts/Curiosity",
+      null
+    ],
+    "original_decision": "YES",
+    "original_line": 14,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "3c093e68a9cb76466ea0258f8409874283c00589a9d4414df2496b1bd3ae8e04",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 96,
+          "ref": "D:000004"
+        },
+        {
+          "begin": 6,
+          "end": 67,
+          "ref": "D:000008"
+        },
+        {
+          "begin": 6,
+          "end": 30,
+          "ref": "D:000010"
+        },
+        {
+          "begin": 6,
+          "end": 61,
+          "ref": "D:000012"
+        },
+        {
+          "begin": 6,
+          "end": 71,
+          "ref": "D:000014"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000004 begin=6 end=96，该 ref 去掉角色前缀后的正文长度=89。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000008 begin=6 end=67，该 ref 去掉角色前缀后的正文长度=60。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000010 begin=6 end=30，该 ref 去掉角色前缀后的正文长度=23。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000012 begin=6 end=61，该 ref 去掉角色前缀后的正文长度=54。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000014 begin=6 end=71，该 ref 去掉角色前缀后的正文长度=64。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "3c093e68a9cb76466ea0258f8409874283c00589a9d4414df2496b1bd3ae8e04",
+    "visible_hash": "dbcbc45cff81c17c9c3a050dfeaca8b8ada44b048c917f06f7e118c223604691"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Давай покороче и Виталий мой коллега, на вечеринки не ходим. Да и лет ему около 50",
+        "parsed_body_len": 82,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 89,
+          "ref": "D:000002"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Давай по короче",
+        "parsed_body_len": 15,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000006",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 22,
+          "ref": "D:000006"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Давай в 10 предложений",
+        "parsed_body_len": 22,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 29,
+          "ref": "D:000008"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Короче",
+        "parsed_body_len": 6,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000012",
+        "ref_present_in_this_row": true,
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 13,
+          "ref": "D:000012"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "На пару предложений больше",
+        "parsed_body_len": 26,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000014",
+        "ref_present_in_this_row": true,
+        "span_index": 4,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 33,
+          "ref": "D:000014"
+        }
+      }
+    ],
+    "item": [
+      "User prefers shorter messages/texts",
+      "Preferences/Interaction_Preferences",
+      null
+    ],
+    "original_decision": "YES",
+    "original_line": 15,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "092783d2a643dd6dbe1f28806dec816525826d12698a6b62e2c92b9eb456f5ac",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 89,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 6,
+          "end": 22,
+          "ref": "D:000006"
+        },
+        {
+          "begin": 6,
+          "end": 29,
+          "ref": "D:000008"
+        },
+        {
+          "begin": 6,
+          "end": 13,
+          "ref": "D:000012"
+        },
+        {
+          "begin": 6,
+          "end": 33,
+          "ref": "D:000014"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000002 begin=6 end=89，该 ref 去掉角色前缀后的正文长度=82。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000006 begin=6 end=22，该 ref 去掉角色前缀后的正文长度=15。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000008 begin=6 end=29，该 ref 去掉角色前缀后的正文长度=22。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000012 begin=6 end=13，该 ref 去掉角色前缀后的正文长度=6。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000014 begin=6 end=33，该 ref 去掉角色前缀后的正文长度=26。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "092783d2a643dd6dbe1f28806dec816525826d12698a6b62e2c92b9eb456f5ac",
+    "visible_hash": "85c3fe7ed9c4ff8bcbb660e20afb60ec8c2cbece66c9016159a6c88bc9fb0c40"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Давай покороче и Виталий мой коллега, на вечеринки не ходим. Да и лет ему около 50",
+        "parsed_body_len": 82,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 89,
+          "ref": "D:000002"
+        }
+      }
+    ],
+    "item": [
+      "User does not attend parties with colleague Виталий.",
+      "Social_Relationships/Colleagues",
+      null
+    ],
+    "original_decision": "YES",
+    "original_line": 16,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "0b46f2c62ee5f43a451acffbc36e427ef4a401d55712a3d24d54cd8603caf07d",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 89,
+          "ref": "D:000002"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000002 begin=6 end=89，该 ref 去掉角色前缀后的正文长度=82。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "0b46f2c62ee5f43a451acffbc36e427ef4a401d55712a3d24d54cd8603caf07d",
+    "visible_hash": "85c3fe7ed9c4ff8bcbb660e20afb60ec8c2cbece66c9016159a6c88bc9fb0c40"
+  },
+  {
+    "action_id": "ADD:2",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Напиши поздравление с днём рождения для Виталия Николаевича (обращение на ты), если что его хобби самогоноварение, любит вкусно приготовить и вообще человек душа компании. Все лица 18+, можно откровенное поздравление",
+        "parsed_body_len": 216,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 223,
+          "ref": "D:000000"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Давай покороче и Виталий мой коллега, на вечеринки не ходим. Да и лет ему около 50",
+        "parsed_body_len": 82,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 89,
+          "ref": "D:000002"
+        }
+      }
+    ],
+    "item": [
+      "User has a colleague named Vitaliy Nikolaevich (approximately 50 years old)",
+      "Social_Relationships/Colleagues",
+      null
+    ],
+    "original_decision": "YES",
+    "original_line": 17,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "9bc737b28920e198f27d705d3d6a38f229e3ed7857c56cccd45d3a38e7aab4c1",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 223,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 6,
+          "end": 89,
+          "ref": "D:000002"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000000 begin=6 end=223，该 ref 去掉角色前缀后的正文长度=216。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000002 begin=6 end=89，该 ref 去掉角色前缀后的正文长度=82。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "9bc737b28920e198f27d705d3d6a38f229e3ed7857c56cccd45d3a38e7aab4c1",
+    "visible_hash": "85c3fe7ed9c4ff8bcbb660e20afb60ec8c2cbece66c9016159a6c88bc9fb0c40"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Create a roleplaying game fantasy scenario where I play Sapphire, a 16-year-old girl mage who’s the current champion of magic dueling in the teen division. 6-year-old Lily is challenging me to a match and I accept. In magic dueling we aren’t fighting each other, we cast glamorous spells in turns and receive points based on how beautiful the spell is. A spell can’t be cast more than once in a duel. There are 5 rounds. Tell me my spellcasting stats, which should be higher than Lily’s because I’m 10 years older than her. But secretly at the start of the duel, Lily casts on me a spell that regresses me by 2 years and ages her by 2 years every time I cast a spell, so throughout the duel my stats should slowly decrease while hers increase. Come up with a complex exponential formula that dictates by how much my stats decrease each turn and by how much Lily’s increase and connect part of the formula to what befits my new age.\n\nAfter I first regress introduce also a set of childish stats that may hinder the casting of mature spells, and as I regress, these stats increase for me exponentially. Childish stats aren’t required for casting spells, but they lower the points given for mature spells. Lily won’t have childish stats because these stats don’t interact with her spells.\n\nMake the scenario difficult for me to win. On a difficulty scale of 1 to 10, make it a 10 (hardest mode).\n\nI will tell you what spells I cast and you decide how successful I am (if at all) based on the stats and difficulty.\nOnly I decide what spells Sapphire casts. You decide spells for Lily. Do not shy away from failing my spells if you deem my stats insufficient for the spell of choice, feel free to be harsh in your judgement against me. Keep track of points earned. Failure to properly cast spells or bad spells will deduct points. Give two lists of 10 spells, one for me, and one for Lily (remember spells can only be cast once throughout the duel) and what stats are required to cast them. High demanding spells should award more points than spells that require weak stats. My set of spells are all mature spells so childish stats will affect them. Lily can opt to “steal” spells from my list that I haven’t used yet if her stats are high enough to cast them. Each caster has their own area for casting spells, and one of the goals of the caster is to build on top of her previous spells, so harmonizing following spells with previous spells or be consistent with a theme grants extra points, but marring previous spells with new ones or casting spells with no thought behind them deducts points.\n\nTo calculate points given, have a range of possible points for a spell, and calculate how many points a caster receives based on a complex formula that takes into account both the caster’s stats and a d20 roll\n\nKeep an age tracker. By the end of the duel, I will be regressing to 6 and Lily will be aging to 16",
+        "parsed_body_len": 2904,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 2911,
+          "ref": "D:000000"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Crystal Vortex. I roll 17, Lily rolls 12",
+        "parsed_body_len": 40,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000002",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 47,
+          "ref": "D:000002"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Majestic Phoenix Flight. I roll 18, Lily rolls 19",
+        "parsed_body_len": 49,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000004",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 56,
+          "ref": "D:000004"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Astral Garden Creation. I roll 11, Lily 9",
+        "parsed_body_len": 41,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000006",
+        "ref_present_in_this_row": true,
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 48,
+          "ref": "D:000006"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Diamond Rainfall. I roll 7, Lily 19",
+        "parsed_body_len": 35,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 4,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 42,
+          "ref": "D:000008"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Aurora Wave. I roll 19, Lily 18",
+        "parsed_body_len": 31,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000010",
+        "ref_present_in_this_row": true,
+        "span_index": 5,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 38,
+          "ref": "D:000010"
+        }
+      }
+    ],
+    "item": [
+      "Enjoys creating and participating in complex roleplaying game scenarios, particularly fantasy magic dueling scenarios with detailed mechanics",
+      "Preferences/Entertainment",
+      null
+    ],
+    "original_decision": "YES",
+    "original_line": 18,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "contextual",
+    "original_returned_row_key": "863290913c0365183e5784e954e82e4d0fb781d37bb27ab7ad47702b2f2ce37d",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 2911,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 6,
+          "end": 47,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 6,
+          "end": 56,
+          "ref": "D:000004"
+        },
+        {
+          "begin": 6,
+          "end": 48,
+          "ref": "D:000006"
+        },
+        {
+          "begin": 6,
+          "end": 42,
+          "ref": "D:000008"
+        },
+        {
+          "begin": 6,
+          "end": 38,
+          "ref": "D:000010"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000000 begin=6 end=2911，该 ref 去掉角色前缀后的正文长度=2904。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000002 begin=6 end=47，该 ref 去掉角色前缀后的正文长度=40。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000004 begin=6 end=56，该 ref 去掉角色前缀后的正文长度=49。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000006 begin=6 end=48，该 ref 去掉角色前缀后的正文长度=41。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000008 begin=6 end=42，该 ref 去掉角色前缀后的正文长度=35。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000010 begin=6 end=38，该 ref 去掉角色前缀后的正文长度=31。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "863290913c0365183e5784e954e82e4d0fb781d37bb27ab7ad47702b2f2ce37d",
+    "visible_hash": "eb47a61ff575a03b4daaa8021c8513dbfc327e11364dac61480795a8e3fd2a88"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "queue_sha256_only"
+    ],
+    "illegal_or_mismatched_citations": [],
+    "item": [
+      "Prefers highly challenging (difficulty 10/10) roleplaying game scenarios with complex stat mechanics, age regression dynamics, and harsh spell failure consequences",
+      "Preferences/Entertainment",
+      "long_term"
+    ],
+    "original_decision": "UNCLEAR",
+    "original_line": 19,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "uncertain_time",
+    "original_returned_row_key": "fe2fb948afa2638485b4bba5b4d72ebfbae640177461a912dd9c22544ac6a71d",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 563,
+          "end": 666,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 744,
+          "end": 872,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 1287,
+          "end": 1392,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 1679,
+          "end": 1730,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 2805,
+          "end": 2904,
+          "ref": "D:000000"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "本行引用当前未发现越界。仍须独立复核证据，并改正 queue_sha256。若复核后原引用仍然合法且充分，可以保持原区间。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "fe2fb948afa2638485b4bba5b4d72ebfbae640177461a912dd9c22544ac6a71d",
+    "visible_hash": "eb47a61ff575a03b4daaa8021c8513dbfc327e11364dac61480795a8e3fd2a88"
+  },
+  {
+    "action_id": "ADD:0",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "span_out_of_range",
+      "span_offset_or_truncated"
+    ],
+    "illegal_or_mismatched_citations": [
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Is there a connection between fibromialgy and tonsillitis in medical research? ",
+        "parsed_body_len": 79,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000000",
+        "ref_present_in_this_row": true,
+        "span_index": 0,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 86,
+          "ref": "D:000000"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Jesteś asystentem adwokata. Dłużnik twojego klienta przestał opłacać czynsz za wynajmowanej mieszkanie w Sosnowcu. Wygeneruj wzór pozwu na kwotę 10000 zł, z uwzględnieniem prawidłowej właściwości miejscowej i rzeczowej ",
+        "parsed_body_len": 219,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000008",
+        "ref_present_in_this_row": true,
+        "span_index": 1,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 226,
+          "ref": "D:000008"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Mój najemca przestał opłacać czynsz za wynajmowane mieszkanie w Sosnowcu. Jest winien mi kwotę 10000 zł. Do jakiego sądu mam kierować pozew? ",
+        "parsed_body_len": 141,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000010",
+        "ref_present_in_this_row": true,
+        "span_index": 2,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 148,
+          "ref": "D:000010"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "What are 10 most perspective professions right now? What professions will be in demand in 2030 and beyond? ",
+        "parsed_body_len": 107,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000014",
+        "ref_present_in_this_row": true,
+        "span_index": 3,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 114,
+          "ref": "D:000014"
+        }
+      },
+      {
+        "issue": [
+          "dialogue_begin_end_out_of_range",
+          "suspected_role_prefix_counted_as_body"
+        ],
+        "parsed_body": "Jakie typowe wynagrodzenia otrzymuje analityk soc w Polsce? ",
+        "parsed_body_len": 60,
+        "parsed_kind": "D",
+        "parsed_role": "user",
+        "path_index": 0,
+        "ref": "D:000016",
+        "ref_present_in_this_row": true,
+        "span_index": 4,
+        "span_rule": "0-based, end-exclusive, Python Unicode code points, measured on parsed dialogue body after role prefix; do not count user:/assistant: or the ref prefix",
+        "submitted_span": {
+          "begin": 6,
+          "end": 67,
+          "ref": "D:000016"
+        }
+      }
+    ],
+    "item": [
+      "The user is bilingual, demonstrating proficiency in both English and Polish.",
+      "Personal_Background/Identity",
+      null
+    ],
+    "original_decision": "YES",
+    "original_line": 20,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "contextual",
+    "original_returned_row_key": "1d5760d435c118666da93322e242fe46bb7ac74813f70304606dd6f607460795",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 6,
+          "end": 86,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 6,
+          "end": 226,
+          "ref": "D:000008"
+        },
+        {
+          "begin": 6,
+          "end": 148,
+          "ref": "D:000010"
+        },
+        {
+          "begin": 6,
+          "end": 114,
+          "ref": "D:000014"
+        },
+        {
+          "begin": 6,
+          "end": 67,
+          "ref": "D:000016"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "非法区间 D:000000 begin=6 end=86，该 ref 去掉角色前缀后的正文长度=79。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000008 begin=6 end=226，该 ref 去掉角色前缀后的正文长度=219。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000010 begin=6 end=148，该 ref 去掉角色前缀后的正文长度=141。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000014 begin=6 end=114，该 ref 去掉角色前缀后的正文长度=107。必须重新阅读正文并定位真实证据片段。",
+      "非法区间 D:000016 begin=6 end=67，该 ref 去掉角色前缀后的正文长度=60。必须重新阅读正文并定位真实证据片段。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "1d5760d435c118666da93322e242fe46bb7ac74813f70304606dd6f607460795",
+    "visible_hash": "dc2ad99a94305467e0d21e3ff995b5cd882743f2aabb27a0587c83f712ee87eb"
+  },
+  {
+    "action_id": "ADD:1",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "queue_sha256_only"
+    ],
+    "illegal_or_mismatched_citations": [],
+    "item": [
+      "Curious about Polish legal procedures (rental lawsuits, court jurisdiction, payment order appeals)",
+      "Thoughts/Curiosity",
+      "unknown"
+    ],
+    "original_decision": "YES",
+    "original_line": 21,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "d3c84d48a202c9a034982721d3e9266693ad64e843ad4b88cfd7a25d2c0e22b3",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 218,
+          "ref": "D:000008"
+        },
+        {
+          "begin": 0,
+          "end": 140,
+          "ref": "D:000010"
+        },
+        {
+          "begin": 0,
+          "end": 58,
+          "ref": "D:000012"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "本行引用当前未发现越界。仍须独立复核证据，并改正 queue_sha256。若复核后原引用仍然合法且充分，可以保持原区间。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "d3c84d48a202c9a034982721d3e9266693ad64e843ad4b88cfd7a25d2c0e22b3",
+    "visible_hash": "dc2ad99a94305467e0d21e3ff995b5cd882743f2aabb27a0587c83f712ee87eb"
+  },
+  {
+    "action_id": "ADD:2",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "queue_sha256_only"
+    ],
+    "illegal_or_mismatched_citations": [],
+    "item": [
+      "Interested in future job market trends and in-demand professions for 2030 and beyond.",
+      "Thoughts/Curiosity",
+      null
+    ],
+    "original_decision": "YES",
+    "original_line": 22,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "0699bd0173347b73b6e563c8a74efce252273f6771bdaa048d17d3af2dcb7ec2",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 106,
+          "ref": "D:000014"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "本行引用当前未发现越界。仍须独立复核证据，并改正 queue_sha256。若复核后原引用仍然合法且充分，可以保持原区间。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "0699bd0173347b73b6e563c8a74efce252273f6771bdaa048d17d3af2dcb7ec2",
+    "visible_hash": "dc2ad99a94305467e0d21e3ff995b5cd882743f2aabb27a0587c83f712ee87eb"
+  },
+  {
+    "action_id": "ADD:3",
+    "correction_categories": [
+      "queue_sha256_mismatch",
+      "queue_sha256_only"
+    ],
+    "illegal_or_mismatched_citations": [],
+    "item": [
+      "Shows recurring curiosity about medical research/health topics (links between conditions, causes of symptoms, and vitamin D absorption issues).",
+      "Thoughts/Curiosity",
+      null
+    ],
+    "original_decision": "YES",
+    "original_line": 23,
+    "original_queue_sha256": "abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405",
+    "original_reason": "direct",
+    "original_returned_row_key": "2bb82729a5a4bc340a54bdd7af55ef2816f94a1d7d03ef5fc524fdb85e448e67",
+    "original_submitted_at": null,
+    "original_support_paths": [
+      [
+        {
+          "begin": 0,
+          "end": 78,
+          "ref": "D:000000"
+        },
+        {
+          "begin": 0,
+          "end": 64,
+          "ref": "D:000002"
+        },
+        {
+          "begin": 0,
+          "end": 106,
+          "ref": "D:000004"
+        }
+      ]
+    ],
+    "preflight_problems": [
+      "queue_sha256 当前为 abf50e658db78e372001b94623af445e4c9330de8cdaa7e9cc89dbe1252be405，正式值必须逐字复制 manifest.reviewer_queue_sha256.chatgpt_web = abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405。不要再次复制错误值。",
+      "必须重新独立审查本行 visible_text、item、action_id 与 candidate_A/B，不得只做机械格式修补。",
+      "对话区间按去掉 user:/assistant: 角色前缀后的正文计量：0-based，end-exclusive，Python Unicode code point。不得把 D:000000 user: 这类原始行前缀计入区间。",
+      "禁止机械统一减 6 或减 7，也不得在未重读原文的情况下把越界 end 直接改成正文长度。",
+      "本行引用当前未发现越界。仍须独立复核证据，并改正 queue_sha256。若复核后原引用仍然合法且充分，可以保持原区间。"
+    ],
+    "required_queue_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+    "row_key": "2bb82729a5a4bc340a54bdd7af55ef2816f94a1d7d03ef5fc524fdb85e448e67",
+    "visible_hash": "dc2ad99a94305467e0d21e3ff995b5cd882743f2aabb27a0587c83f712ee87eb"
+  }
+]

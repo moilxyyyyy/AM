@@ -1,0 +1,53 @@
+{
+  "batch_id": "fit-pilot-60-D",
+  "chatgpt_packet": {
+    "n_agree": 21,
+    "n_disagree": 2,
+    "n_rows": 23,
+    "packet_path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/packets/fit-pilot-60-D/chatgpt_packet.jsonl",
+    "packet_sha256": "50592797476a5af7cb9a9af9ab2cdbacaea75af7634edf93e3ce2c6c7ea966cd",
+    "zip_path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/packets/fit-pilot-60-D/chatgpt.zip",
+    "zip_sha256": "ea997d4ee4da552766bf713264f9fa1606501ad22dd6b2bee3b5fd1399b23a83"
+  },
+  "gemini": {
+    "candidate_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-D_v3_gemini_secondary_final_candidate.jsonl",
+    "candidate_sha256": "4267e5408354e0af6f7797faeac97385e0d8530a7220899cbcc61ff2f3756dec",
+    "n_rows": 23,
+    "official_validator": "PASS",
+    "official_validator_rows": "23/23",
+    "original_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-D_v3_gemini_secondary.jsonl",
+    "original_sha256": "4267e5408354e0af6f7797faeac97385e0d8530a7220899cbcc61ff2f3756dec",
+    "unchanged_from_original": true
+  },
+  "grok": {
+    "candidate_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-D_v3_grok_primary_final_candidate.jsonl",
+    "candidate_sha256": "c4696ab1cfced046a6a00de5dc1afe60442f41ff63d32f3b920997d4eafef454",
+    "correction_return_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-D_v3_grok_primary_correction_returned.jsonl",
+    "correction_return_sha256": "c4696ab1cfced046a6a00de5dc1afe60442f41ff63d32f3b920997d4eafef454",
+    "n_decision_or_reason_changes": 0,
+    "n_revised_rows": 139,
+    "n_rows": 139,
+    "n_unchanged_rows": 0,
+    "official_validator": "PASS",
+    "official_validator_rows": "139/139",
+    "original_path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-D_v3_grok_primary.jsonl",
+    "original_sha256": "bf80dd112ebf60c26d9222ba8437bed666782a40fb19925166491315d5342013"
+  },
+  "human_signed": false,
+  "protection": {
+    "chatgpt_packet_generated": true,
+    "correction_returns_untouched": true,
+    "g0_sha256": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f",
+    "g0_status": "HOLD",
+    "import_executed": false,
+    "inbox_empty": true,
+    "inbox_written": false,
+    "originals_untouched": true,
+    "outbox_chatgpt_zip_written": false,
+    "receipt_sha256": "bee77614f87393b9388350226690a4a2fa287576df2f4a1e538874e806a22526",
+    "receipt_status": "PENDING"
+  },
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "signed_by_agent": false,
+  "status": "PASS — FIT_PILOT_60_D_V3_ROUND1_CANDIDATES_AND_CHATGPT_PACKET_READY"
+}
