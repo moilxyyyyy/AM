@@ -1,0 +1,84 @@
+{
+  "batch_id": "fit-pilot-60-H",
+  "artifact_type": "chatgpt_blind_final_40_candidate",
+  "generated_at_utc": "2026-12-23T03:28:26Z",
+  "repository": "moilxyyyyy/AM",
+  "branch": "ai-review-ensemble-v1",
+  "head": "3f26440a2bde7bc733b3f55e9b915306109d0546",
+  "merge_rule": {
+    "order": "formal chatgpt packet row_key order",
+    "match_key": "row_key",
+    "correction_queue_rows": "revised blind 25-row candidate",
+    "remaining_rows": "original ChatGPT 40-row return",
+    "n_revised": 25,
+    "n_original_unflagged": 15
+  },
+  "source_sha256": {
+    "Save_temporarily/fit-pilot-60-H_v3_chatgpt_returned.jsonl": "228843a6f02fdcd529a659ff15bf239153f36b03bea2d340ca7753d86208b54e",
+    "Save_temporarily/fit-pilot-60-H_v3_chatgpt_correction_blind_returned.jsonl": "4f6e4e985e7de7597eefc57f82a0abf379d5d1103d670fd22fe0d7442c6b4e25",
+    "Save_temporarily/fit-pilot-60-H_v3_chatgpt_correction_blind_note_revised_candidate.jsonl": "f662eef2037bfab07d44ac16a8b2a6b05e71ed1ab8301f7d53ea1e499ba5e7db",
+    "Save_temporarily/fit-pilot-60-H_v3_chatgpt_correction_blind_note_revised_audit.json": "3da36626662aa9cc348b0e530d645eb69995715a7009ffa75c212f5a4f039019",
+    "Save_temporarily/fit-pilot-60-H_v3_chatgpt_citation_repaired_candidate.jsonl": "d7e0375841566e2ee1fc1e643a9155b45a86f1d0d98bb9ea36c021ac20c59187",
+    "private_reviews/v3_pilot42_reaudit_grok01/packets/fit-pilot-60-H/chatgpt_packet.jsonl": "509b163ab3bc9ccaa1ad3b73c2f8ec67b9edf02467ecefb7eeb2ff1965c22121",
+    "private_reviews/v3_pilot42_reaudit_grok01/corrections/fit-pilot-60-H/chatgpt_correction_blind/correction_queue.jsonl": "4340029e6333b7decc9dfd1facceac3a65feb46618e594da62fd7857c8cf4060"
+  },
+  "output_sha256": {
+    "Save_temporarily/fit-pilot-60-H_v3_chatgpt_blind_final_40_candidate.jsonl": "940f69323684d23eab36185fa6be9763d6fc178d3458d6e5c17e7353ff2da67b",
+    "Save_temporarily/fit-pilot-60-H_v3_chatgpt_blind_final_40_audit.md": "5b55f1402756db7ce025c5b0eb25bc443e2825e092e1a81c5e57894f05981b20",
+    "Save_temporarily/fit-pilot-60-H_v3_chatgpt_blind_final_40_diff_vs_cursor.md": "800604e63a0ac96c5ec218a143c5fc39f0842ae1ad26e364905c66137630e835"
+  },
+  "acceptance_25": "PASS",
+  "official_index_submission": "PASS",
+  "official_validator_writes_state": false,
+  "illegal_spans": [],
+  "midword_spans": [],
+  "decision_counts": {
+    "YES": 29,
+    "CONFLICT": 7,
+    "NO": 3,
+    "UNCLEAR": 1
+  },
+  "diff_vs_cursor": {
+    "n_diff_rows": 9,
+    "field_counts": {
+      "support_paths": 2,
+      "adjudication_note": 7
+    },
+    "diff_packet_lines": [
+      6,
+      10,
+      24,
+      31,
+      32,
+      33,
+      34,
+      39,
+      40
+    ],
+    "decision_reason_scope_dependency_diff_rows": [],
+    "support_paths_diff_rows": [
+      6,
+      10
+    ],
+    "adjudication_note_diff_rows": [
+      24,
+      31,
+      32,
+      33,
+      34,
+      39,
+      40
+    ]
+  },
+  "protection": {
+    "fit_pilot_60_H": "PENDING",
+    "receipt": "PENDING",
+    "G0": "HOLD",
+    "inbox_empty": true,
+    "imported": false,
+    "committed": false,
+    "pushed": false,
+    "sources_unchanged": true,
+    "state_unchanged_after_validation": true
+  }
+}
