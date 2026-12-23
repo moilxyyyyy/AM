@@ -1,0 +1,26 @@
+{
+  "batch_id": "fit-pilot-60-D",
+  "human_signed": false,
+  "manifest_sha256": "327ffe3e0b6f2f837932855df81b749cf00c44ef4bbdf8a490466f5805232eef",
+  "members": [
+    "gemini_queue.jsonl",
+    "gemini_secondary.md",
+    "manifest.json",
+    "package_manifest.json",
+    "submitted_at_raw_policy.md"
+  ],
+  "model_expected": "Gemini",
+  "n_rows": 23,
+  "prompt_file": "gemini_secondary.md",
+  "prompt_sha256": "15e2da05898b0396aec2c64eae8b9cc3e022ad4a4cb97f417283da2f5d0ffe82",
+  "purpose": "gemini_secondary_round1",
+  "queue_file": "gemini_queue.jsonl",
+  "queue_sha256": "c8300f7472b81b65b9010932ecbb9445d17f19e30943d71065a572b9aa606d00",
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "reviewer": "gemini_web",
+  "reviewer_role": "secondary",
+  "round": 1,
+  "signed_by_agent": false,
+  "submitted_at_policy_sha256": "171e94515a63b8525919ff20ee504349dd39f1a234ecfeafb107d96705bffcbe",
+  "view": "D"
+}
