@@ -1,0 +1,132 @@
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+  "formal_g1": false,
+  "models": {
+    "ar": {
+      "alignment": {
+        "identity_or_shift_max_abs": 0.0,
+        "kind": "causal_shift",
+        "manual_max_abs": 0.0,
+        "ok": true,
+        "oracle": "manual_aligned_independent_of_training_loss",
+        "token_count": 256
+      },
+      "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+      "canvas": {
+        "ok": true,
+        "skipped": "AR does not use MASK slots"
+      },
+      "formal_g1": false,
+      "group_hash": "8ebce22d378d1679f3f93485067f18cab11011e712de73cc40d3018eec44fd89",
+      "length": {
+        "filled_with_eos_or_pad_as_length": false,
+        "ok": true,
+        "prompt_tokens": 2247,
+        "reproducible": true,
+        "train_tokens": 2307
+      },
+      "ok": true,
+      "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+      "real_step": {
+        "checkpointing": {
+          "enabled": true,
+          "reason": null,
+          "requested": true,
+          "use_reentrant": false
+        },
+        "first_backward_lora_B_nonzero": true,
+        "grads_finite": true,
+        "grads_nonzero": true,
+        "loss": 2.3946890830993652,
+        "loss_after_step": 2.249222993850708,
+        "loss_finite": true,
+        "n_loss_positions": 38,
+        "ok": true,
+        "sdpa": {
+          "applied": true,
+          "implementation": "sdpa",
+          "reason": null,
+          "requested": true
+        },
+        "synthetic_mean_logits_sq": false,
+        "used_real_h_target": true
+      },
+      "reload": {
+        "reload_max_abs": 0.0,
+        "reload_ok": true,
+        "reload_token_mismatch": 0,
+        "tolerance": 0.0001
+      },
+      "role": "ar",
+      "status": "PASS"
+    },
+    "illada": {
+      "alignment": {
+        "identity_or_shift_max_abs": 0.0,
+        "kind": "same_position",
+        "manual_max_abs": 0.0,
+        "ok": true,
+        "oracle": "manual_aligned_independent_of_training_loss",
+        "token_count": 256
+      },
+      "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+      "canvas": {
+        "filled_with_eos_or_pad_as_length": false,
+        "future_hole_masked": true,
+        "n_holes": 2,
+        "noncontiguous_gap": 5,
+        "ok": true,
+        "right_context_max_abs": 5.859375,
+        "right_context_sensitive": true,
+        "token_count": 2483,
+        "visible_right_index": 2382
+      },
+      "formal_g1": false,
+      "group_hash": "8ebce22d378d1679f3f93485067f18cab11011e712de73cc40d3018eec44fd89",
+      "length": {
+        "filled_with_eos_or_pad_as_length": false,
+        "ok": true,
+        "prompt_tokens": 2269,
+        "reproducible": true,
+        "train_tokens": 2483
+      },
+      "ok": true,
+      "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+      "real_step": {
+        "checkpointing": {
+          "enabled": true,
+          "reason": null,
+          "requested": true,
+          "use_reentrant": false
+        },
+        "first_backward_lora_B_nonzero": true,
+        "grads_finite": true,
+        "grads_nonzero": true,
+        "loss": 1.367295742034912,
+        "loss_after_step": 1.0295602083206177,
+        "loss_finite": true,
+        "n_loss_positions": 27,
+        "ok": true,
+        "sdpa": {
+          "applied": true,
+          "implementation": "sdpa",
+          "reason": null,
+          "requested": true
+        },
+        "synthetic_mean_logits_sq": false,
+        "used_real_h_target": true
+      },
+      "reload": {
+        "reload_max_abs": 0.0,
+        "reload_ok": true,
+        "reload_token_mismatch": 0,
+        "tolerance": 0.0001
+      },
+      "role": "illada",
+      "status": "PASS"
+    }
+  },
+  "note": "EXP1 PASS is not formal G1 PASS",
+  "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+  "status": "PASS"
+}

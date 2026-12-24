@@ -1,0 +1,20 @@
+{
+  "S_assumed": "YES_EXPLORATORY_ONLY",
+  "S_cert": "NOT_REVIEWED",
+  "adapter_dir": "/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/train/ar_v3/adapter",
+  "arm": "ar_v3",
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+  "formal": false,
+  "gpu_seconds": 5043.424087512889,
+  "n_rows": 926,
+  "peak_allocated_mb": 29976.27294921875,
+  "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+  "reload": {
+    "reload_max_abs": 0.0,
+    "reload_ok": true,
+    "reload_token_mismatch": 0
+  },
+  "status": "PASS",
+  "updates": 174,
+  "wall_seconds": 5769.544457689975
+}

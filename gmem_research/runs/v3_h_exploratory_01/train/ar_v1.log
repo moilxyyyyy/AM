@@ -1,0 +1,35 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 95.64it/s]
+[?25l⠋ Initializing SwanLab...[2K⠙ Initializing SwanLab...[2K⠹ Initializing SwanLab...[2K⠸ Initializing SwanLab...[2K⠼ Initializing SwanLab...[2K⠴ Initializing SwanLab...[2K⠦ Initializing SwanLab...[2K⠧ Initializing SwanLab...[2K⠇ Initializing SwanLab...[2K⠏ Initializing SwanLab...[2K⠋ Initializing SwanLab...[2K⠙ Initializing SwanLab...[2K⠹ Initializing SwanLab...[2K⠹ Initializing SwanLab...
+[?25h[1A[2K[1mswanlab[0m[1m:[0m Tracking run with swanlab version 0.10.7
+[1mswanlab[0m[1m:[0m 💾 Run data saved at 
+[1m/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/swanlab/run-202612[0m
+[1m23_070553-h4d0qner[0m
+[1mswanlab[0m[1m:[0m 📁 View project at ]8;id=2520285;https://swanlab.cn/@moilxyyyyy/AM\[4mhttps://swanlab.cn/@moilxyyyyy/AM[0m]8;;\
+[1mswanlab[0m[1m:[0m 🚀 View run h-explore-ar_v1-seed42 at 
+]8;id=2520289;https://swanlab.cn/@moilxyyyyy/AM/runs/h4d0qner\[4mhttps://swanlab.cn/@moilxyyyyy/AM/runs/h4d0qner[0m]8;;\
+{"swanlab_url": "https://swanlab.cn/@moilxyyyyy/AM/runs/h4d0qner", "arm": "ar_v1", "banner": "EXPLORATORY_ONLY \u2014 H_ONLY \u2014 S_ASSUMED \u2014 NOT_FOR_FORMAL_CLAIMS"}
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 123.27it/s]
+[1mswanlab[0m[1m:[0m 📁 View project at ]8;id=2520292;https://swanlab.cn/@moilxyyyyy/AM\[4mhttps://swanlab.cn/@moilxyyyyy/AM[0m]8;;\
+[1mswanlab[0m[1m:[0m 🚀 View run h-explore-ar_v1-seed42 at ]8;id=2520295;https://swanlab.cn/@moilxyyyyy/AM/runs/h4d0qner\[4mhttps://swanlab.cn/@moilxyyyyy/AM/runs/h4d0qner[0m]8;;\
+[1mswanlab[0m[1m:[0m Upload complete: 13276 records
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+  "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+  "arm": "ar_v1",
+  "status": "PASS",
+  "n_rows": 926,
+  "updates": 174,
+  "gpu_seconds": 5674.458905726206,
+  "wall_seconds": 6380.857882719953,
+  "peak_allocated_mb": 29976.27294921875,
+  "reload": {
+    "reload_max_abs": 0.0,
+    "reload_token_mismatch": 0,
+    "reload_ok": true
+  },
+  "adapter_dir": "/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/train/ar_v1/adapter",
+  "formal": false,
+  "S_assumed": "YES_EXPLORATORY_ONLY",
+  "S_cert": "NOT_REVIEWED"
+}

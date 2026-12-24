@@ -1,0 +1,8 @@
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+  "formal_g0_untouched": true,
+  "formal_g1_untouched": true,
+  "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+  "run": "v3_h_exploratory_01",
+  "status": "PASS"
+}

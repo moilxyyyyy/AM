@@ -1,0 +1,33 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 107.32it/s]
+[?25l⠋ Initializing SwanLab...[2K⠙ Initializing SwanLab...[2K⠹ Initializing SwanLab...[2K⠸ Initializing SwanLab...[2K⠼ Initializing SwanLab...[2K⠴ Initializing SwanLab...[2K⠦ Initializing SwanLab...[2K⠧ Initializing SwanLab...[2K⠇ Initializing SwanLab...[2K⠏ Initializing SwanLab...[2K⠋ Initializing SwanLab...[2K⠙ Initializing SwanLab...[2K⠹ Initializing SwanLab...[2K⠸ Initializing SwanLab...[2K⠼ Initializing SwanLab...[2K⠼ Initializing SwanLab...
+[?25h[1A[2K[1mswanlab[0m[1m:[0m Tracking run with swanlab version 0.10.7
+[1mswanlab[0m[1m:[0m 💾 Run data saved at 
+[1m/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/swanlab/run-20261223_085615-asvmi5ds[0m
+[1mswanlab[0m[1m:[0m 📁 View project at ]8;id=4289337;https://swanlab.cn/@moilxyyyyy/AM\[4mhttps://swanlab.cn/@moilxyyyyy/AM[0m]8;;\
+[1mswanlab[0m[1m:[0m 🚀 View run h-explore-illada_v3-seed42 at ]8;id=4289341;https://swanlab.cn/@moilxyyyyy/AM/runs/asvmi5ds\[4mhttps://swanlab.cn/@moilxyyyyy/AM/runs/asvmi5ds[0m]8;;\
+{"swanlab_url": "https://swanlab.cn/@moilxyyyyy/AM/runs/asvmi5ds", "arm": "illada_v3", "banner": "EXPLORATORY_ONLY \u2014 H_ONLY \u2014 S_ASSUMED \u2014 NOT_FOR_FORMAL_CLAIMS"}
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 106.28it/s]
+[1mswanlab[0m[1m:[0m 📁 View project at ]8;id=4289344;https://swanlab.cn/@moilxyyyyy/AM\[4mhttps://swanlab.cn/@moilxyyyyy/AM[0m]8;;\
+[1mswanlab[0m[1m:[0m 🚀 View run h-explore-illada_v3-seed42 at ]8;id=4289347;https://swanlab.cn/@moilxyyyyy/AM/runs/asvmi5ds\[4mhttps://swanlab.cn/@moilxyyyyy/AM/runs/asvmi5ds[0m]8;;\
+[1mswanlab[0m[1m:[0m Upload complete: 12158 records
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+  "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+  "arm": "illada_v3",
+  "status": "PASS",
+  "n_rows": 926,
+  "updates": 174,
+  "gpu_seconds": 5063.320209308178,
+  "wall_seconds": 5811.45918045193,
+  "peak_allocated_mb": 29762.20458984375,
+  "reload": {
+    "reload_max_abs": 0.0,
+    "reload_token_mismatch": 0,
+    "reload_ok": true
+  },
+  "adapter_dir": "/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/train/illada_v3/adapter",
+  "formal": false,
+  "S_assumed": "YES_EXPLORATORY_ONLY",
+  "S_cert": "NOT_REVIEWED"
+}

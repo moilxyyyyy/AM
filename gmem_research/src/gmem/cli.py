@@ -293,6 +293,10 @@ def main(argv: list[str] | None = None) -> int:
                 _write_stage(run_dir, args.cmd, Status.PENDING, "dry-run structure check", dry_run=True)
                 return ExitCode.OK
             return dispatch(args, config, run_dir)
+        if config.get("protocol") == "gmem-3.0-h-explore-s-assumed-v1":
+            from gmem.cli_h_explore import dispatch as dispatch_explore
+
+            return dispatch_explore(args, config, run_dir)
         dry_run = bool(getattr(args, "dry_run", False))
         command = args.cmd
         if command in RUN_COMMANDS and dry_run:

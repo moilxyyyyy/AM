@@ -1,0 +1,10 @@
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+  "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+  "head": "cde6f6c43b5add626faaa051492d65bb369a4e7a",
+  "branch": "ai-review-ensemble-v1",
+  "formal_g0_sha256": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f",
+  "formal_g0_status": "HOLD",
+  "formal_base_config_sha256": "e055f9afb14e0fecc90bbf54253d1bf7fa002521fea6249c0fabe0197bef984b",
+  "note": "Baseline recorded before EXP0. Formal G0/G1 files are not modified by this track."
+}

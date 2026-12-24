@@ -1,0 +1,131 @@
+start 2026-12-23T06:36:42+00:00
+ARM ar_v1 start 2026-12-23T06:36:42+00:00
+ARM illada_v1 start 2026-12-23T06:55:27+00:00
+ARM ar_v1 resume 2026-12-23T06:57:52+00:00
+ARM ar_v1 swanlab-restart 2026-12-23T07:05:38+00:00
+ARM illada_v1 swanlab-restart 2026-12-23T07:05:38+00:00
+ARM ar_v1 exit 0 2026-12-23T08:52:15+00:00
+ARM illada_v1 exit 0 2026-12-23T08:55:58+00:00
+ARM ar_v3 exit 0 2026-12-23T10:28:40+00:00
+ARM illada_v3 exit 0 2026-12-23T10:33:08+00:00
+{
+  "title": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+  "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+  "status": "PASS",
+  "formal_g0": "UNCHANGED",
+  "formal_g1": "UNCHANGED",
+  "formal_e2f_started": false,
+  "validation_started": false,
+  "S_cert": "NOT_REVIEWED",
+  "S_assumed": "YES_EXPLORATORY_ONLY",
+  "exp0": {
+    "status": "PASS",
+    "fit_t2_groups": 385,
+    "I_AR": 309,
+    "I_iLLaDA": 309,
+    "I_common": 309,
+    "F_by_arm": {
+      "ar_v1": 384,
+      "ar_v3": 384,
+      "illada_v1": 384,
+      "illada_v3": 384
+    },
+    "H_common": 309,
+    "H_common_ratio": 0.8025974025974026,
+    "exclusions": {
+      "illegal_plan": 1,
+      "overflow_ar": 76,
+      "overflow_illada": 76
+    },
+    "S_cert_NOT_REVIEWED": 385,
+    "S_assumed_YES_EXPLORATORY_ONLY": 385
+  },
+  "exp1": {
+    "status": "PASS",
+    "formal_g1": false
+  },
+  "freeze": {
+    "status": "FROZEN",
+    "H_common": 309,
+    "row_counts": {
+      "value_label_time_scope": {
+        "modes": {
+          "FILL": 308,
+          "FULL": 309,
+          "PLAN": 309
+        },
+        "n_groups": 309,
+        "n_rows": 926,
+        "weight_sum_by_group_ok": true
+      },
+      "value_only": {
+        "modes": {
+          "FILL": 308,
+          "FULL": 309,
+          "PLAN": 309
+        },
+        "n_groups": 309,
+        "n_rows": 926,
+        "weight_sum_by_group_ok": true
+      }
+    },
+    "schema_mode_sets_equal": true
+  },
+  "arms": {
+    "ar_v1": {
+      "status": "PASS",
+      "n_rows": 926,
+      "updates": 174,
+      "gpu_seconds": 5674.458905726206,
+      "peak_allocated_mb": 29976.27294921875,
+      "reload": {
+        "reload_max_abs": 0.0,
+        "reload_ok": true,
+        "reload_token_mismatch": 0
+      }
+    },
+    "illada_v1": {
+      "status": "PASS",
+      "n_rows": 926,
+      "updates": 174,
+      "gpu_seconds": 5865.886734501342,
+      "peak_allocated_mb": 29762.20458984375,
+      "reload": {
+        "reload_max_abs": 0.0,
+        "reload_ok": true,
+        "reload_token_mismatch": 0
+      }
+    },
+    "ar_v3": {
+      "status": "PASS",
+      "n_rows": 926,
+      "updates": 174,
+      "gpu_seconds": 5043.424087512889,
+      "peak_allocated_mb": 29976.27294921875,
+      "reload": {
+        "reload_max_abs": 0.0,
+        "reload_ok": true,
+        "reload_token_mismatch": 0
+      }
+    },
+    "illada_v3": {
+      "status": "PASS",
+      "n_rows": 926,
+      "updates": 174,
+      "gpu_seconds": 5063.320209308178,
+      "peak_allocated_mb": 29762.20458984375,
+      "reload": {
+        "reload_max_abs": 0.0,
+        "reload_ok": true,
+        "reload_token_mismatch": 0
+      }
+    }
+  },
+  "missing_arms": [],
+  "failed_arms": [],
+  "paired_complete": true,
+  "allowed_conclusion": "在 fit split 的完整 T2-H、I=1、F=1 子集上，完成了一次 S 未经审核的探索性训练；训练损失与工程指标仅用于判断训练链路和初步可训练性。",
+  "forbidden_phrases_present": []
+}
+done 2026-12-23T10:33:27+00:00
