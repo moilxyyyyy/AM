@@ -27,6 +27,15 @@ from gmem.experiment.h_explore_eval import (
     preflight_exp2,
     write_eval_lock,
 )
+from gmem.experiment.h_explore_eval_artifacts import (
+    cost_rows,
+    extra_population_counts,
+    full_metric_rows,
+    plan_metric_rows,
+    score_rule_baselines,
+    summarize_plans,
+    summarize_writes,
+)
 from gmem.experiment.h_explore_eval_generate import (
     apply_plan,
     generate_ar,
@@ -655,11 +664,23 @@ def _score_and_report(eval_dir, priv_dir, sources, gold, manifest, selected):
         flags = population_flags(man[row["uid"]])
         scored.append({**{k: row.get(k) for k in ("uid", "group_key", "schema", "method", "valid", "error_code", "seconds", "forwards", "skip")}, **metrics, **flags, "changed": old != g})
 
+    scored.extend(score_rule_baselines(sources, gold, manifest, raw))
+    plan_rows = plan_metric_rows(sources, gold, manifest, raw)
+    full_rows = full_metric_rows(sources, gold, manifest, raw)
+    write_summary = summarize_writes(scored)
+    plan_summary = summarize_plans(plan_rows)
+    costs = cost_rows(scored)
     _write_csv(eval_dir / "write_metrics.csv", scored)
+    _write_csv(eval_dir / "full_metrics.csv", full_rows)
+    _write_csv(eval_dir / "plan_metrics.csv", plan_rows)
+    _write_csv(eval_dir / "write_summary.csv", write_summary)
+    _write_csv(eval_dir / "plan_summary.csv", plan_summary)
+    _write_csv(eval_dir / "cost_frontier.csv", costs)
     _write_population(eval_dir / "population_counts.csv", manifest)
     pairwise = _pairwise(scored)
     _write_csv(eval_dir / "pairwise.csv", pairwise)
     write_json(eval_dir / "semantic_review_status.json", {"semantic_status": "PENDING", "reason": "semantic review schema/importer is not implemented", "banner": EVAL_BANNER})
+    write_json(eval_dir / "append_status.json", {"method": "APPEND", "status": "BLOCKED", "reason": "no registered faithful H dialogue extractor; APPEND not invented from gold", "banner": EVAL_BANNER})
     # public predictions without raw text
     with (eval_dir / "predictions.jsonl").open("w", encoding="utf-8") as handle:
         for row in raw:
@@ -668,9 +689,26 @@ def _score_and_report(eval_dir, priv_dir, sources, gold, manifest, selected):
         for row in scored:
             if row.get("error_code") or row.get("skip"):
                 handle.write(json.dumps({"uid": row["uid"], "method": row["method"], "schema": row["schema"], "error_code": row.get("error_code"), "skip": row.get("skip"), "banner": EVAL_BANNER}, ensure_ascii=False) + "\n")
-    report = _report_text(manifest, scored, pairwise, selected)
+    report = _report_text(manifest, scored, pairwise, selected, write_summary, plan_summary, costs)
     (eval_dir / "exploratory_evaluation_report.md").write_text(report, encoding="utf-8")
-    summary = {"status": "COMPLETE", "banner": EVAL_BANNER, "eval_protocol": EVAL_PROTOCOL, "S": selected, "n_scored": len(scored), "semantic_status": "PENDING", "formal": False}
+    summary = {
+        "status": "COMPLETE",
+        "banner": EVAL_BANNER,
+        "eval_protocol": EVAL_PROTOCOL,
+        "S": selected,
+        "n_scored": len(scored),
+        "semantic_status": "PENDING",
+        "append_status": "BLOCKED",
+        "formal": False,
+        "artifacts": [
+            "full_metrics.csv",
+            "plan_metrics.csv",
+            "write_metrics.csv",
+            "pairwise.csv",
+            "cost_frontier.csv",
+            "exploratory_evaluation_report.md",
+        ],
+    }
     write_json(eval_dir / "summary.json", summary)
     return summary
 
@@ -685,7 +723,11 @@ def _write_csv(path: Path, rows: list[dict]) -> None:
         writer = csv.DictWriter(handle, fieldnames=keys)
         writer.writeheader()
         for row in rows:
-            writer.writerow({k: row.get(k) for k in keys})
+            cooked = {}
+            for key in keys:
+                value = row.get(key)
+                cooked[key] = json.dumps(value, ensure_ascii=False) if isinstance(value, (dict, list)) else value
+            writer.writerow(cooked)
 
 
 def _write_population(path: Path, manifest: list[dict]) -> None:
@@ -693,6 +735,7 @@ def _write_population(path: Path, manifest: list[dict]) -> None:
     for name in ("ALL-H", "INTACT-H", "REVIEWED-YES-v2", "PRIMARY-EXP-H", "REVIEWED-YES-FIT-H", "UNREVIEWED/UNVERIFIED"):
         groups = {row["group_key"] for row in manifest if population_flags(row).get(name)}
         counts.append({"population": name, "n_groups": len(groups), "n_rows": sum(1 for row in manifest if population_flags(row).get(name)), "banner": EVAL_BANNER})
+    counts.extend(extra_population_counts(manifest))
     _write_csv(path, counts)
 
 
@@ -700,8 +743,8 @@ def _pairwise(scored: list[dict]) -> list[dict]:
     # Descriptive paired differences on PRIMARY-EXP-H. Inferential tests only if >=30 groups.
     out = []
     specs = [
-        ("H1-H", "ODJ", "ODS", "new_f1", lambda r: r.get("schema") == "value_label_time_scope" and r.get("PRIMARY-EXP-H")),
-        ("H1-AR-H", "ODJ", "OA", "new_f1", lambda r: r.get("schema") == "value_label_time_scope" and r.get("PRIMARY-EXP-H")),
+        ("H1-H", "ODJ", "ODS", "new_f1", lambda r: r.get("schema") == "value_label_time_scope" and r.get("PRIMARY-EXP-H") and (r.get("n_add") or 0) >= 2),
+        ("H1-AR-H", "ODJ", "OA", "new_f1", lambda r: r.get("schema") == "value_label_time_scope" and r.get("PRIMARY-EXP-H") and (r.get("n_add") or 0) >= 2),
         ("H2-H", "AD", "AA", "delta_f1", lambda r: r.get("schema") == "value_label_time_scope" and r.get("PRIMARY-EXP-H") and r.get("changed")),
         ("FULL-H", "DF", "AF", "delta_f1", lambda r: r.get("schema") == "value_label_time_scope" and r.get("PRIMARY-EXP-H") and r.get("changed")),
     ]
@@ -739,7 +782,32 @@ def _pairwise(scored: list[dict]) -> list[dict]:
     return out
 
 
-def _report_text(manifest, scored, pairwise, selected) -> str:
+def score_exp2_sealed(config: dict, run_dir: Path) -> dict:
+    private = require_private_root(config, run_dir.name, create=False)
+    eval_dir = run_dir / "evaluation"
+    priv_dir = private / "evaluation"
+    seal_path = eval_dir / "locks" / "nonprivileged_seal.json"
+    raw_path = priv_dir / "predictions_raw.jsonl"
+    if not seal_path.is_file() or not raw_path.is_file():
+        raise RuntimeError("non-privileged seal or predictions missing")
+    seal = json.loads(seal_path.read_text(encoding="utf-8"))
+    if seal.get("sha256") != sha_bytes(raw_path):
+        raise RuntimeError("non-privileged seal hash mismatch")
+    sources, gold = load_inner_dev_t2(config)
+    manifest = json.loads((priv_dir / "evaluation_manifest_private.json").read_text(encoding="utf-8"))["rows"]
+    selected = json.loads((eval_dir / "locks" / "decode_steps.json").read_text(encoding="utf-8"))
+    return _score_and_report(eval_dir, priv_dir, sources, gold, manifest, selected)
+
+
+def _fmt(value) -> str:
+    if value is None:
+        return "NA"
+    if isinstance(value, float):
+        return f"{value:.4f}"
+    return str(value)
+
+
+def _report_text(manifest, scored, pairwise, selected, write_summary, plan_summary, costs) -> str:
     lines = [
         f"# {EVAL_BANNER}",
         "",
@@ -748,13 +816,60 @@ def _report_text(manifest, scored, pairwise, selected) -> str:
         f"- 评估协议：`{EVAL_PROTOCOL}`",
         f"- 锁定 DLM 步数：`{selected.get('S')}`",
         f"- 语义审核：`PENDING`",
+        f"- APPEND：`BLOCKED`（无注册的忠实 H 对话抽取器，不从 gold 编造）",
         f"- ALL-H 来源组：{len({r['group_key'] for r in manifest})}",
+        f"- INTACT-H 来源组：{len({r['group_key'] for r in manifest if population_flags(r)['INTACT-H']})}",
         f"- PRIMARY-EXP-H 来源组：{len({r['group_key'] for r in manifest if population_flags(r)['PRIMARY-EXP-H']})}",
+        f"- REVIEWED-YES-FIT-H 来源组：{len({r['group_key'] for r in manifest if population_flags(r)['REVIEWED-YES-FIT-H']})}",
+        "- PRIMARY-EXP-H 独立来源组少于 30，只报告描述性结果，不作推断性显著结论。",
+        "- 历史 inner-dev-H v2 ledger 只保留原 provenance，不升级为 v3 `S_cert`。",
         "",
         "## 预注册对比（描述性）",
         "",
     ]
     for row in pairwise:
-        lines.append(f"- {row['contrast']}: n_groups={row['n_groups']}, mean_diff={row['mean_diff']}, inference={row['inference']}")
-    lines += ["", "不得据此声称 DLM 优于 AR，或 H 视图已经通过正式证据审核。", ""]
+        lines.append(
+            f"- {row['contrast']}: {row['left']}−{row['right']} / {row['metric']}; "
+            f"n_groups={row['n_groups']}, n_rows={row['n_rows']}, mean_diff={_fmt(row['mean_diff'])}, inference={row['inference']}"
+        )
+    lines += ["", "## PRIMARY-EXP-H 写更新（V3 主分析，V1 消融）", ""]
+    for schema in ("value_label_time_scope", "value_only"):
+        lines.append(f"### {schema}")
+        lines.append("")
+        for row in write_summary:
+            if row["schema"] == schema and row["population"] == "PRIMARY-EXP-H" and row["method"] in {"AF", "DF", "AA", "AD", "DA", "DD", "OA", "ODJ", "ODS", "EMPTY", "COPY", "DROP"}:
+                lines.append(
+                    f"- {row['method']}: n={row['n_rows']}, valid={_fmt(row['valid_rate'])}, "
+                    f"delta_f1={_fmt(row['delta_f1'])}, new_f1={_fmt(row['new_f1'])}, changed_em={_fmt(row['changed_em'])}"
+                )
+        lines.append("")
+    lines += ["## PLAN 指标（PRIMARY-EXP-H）", ""]
+    for schema in ("value_label_time_scope", "value_only"):
+        lines.append(f"### {schema}")
+        lines.append("")
+        for row in plan_summary:
+            if row["schema"] == schema and row["population"] == "PRIMARY-EXP-H":
+                lines.append(
+                    f"- {row['method']}: n={row['n_rows']}, valid={_fmt(row['valid_rate'])}, "
+                    f"n_acc={_fmt(row['n_acc'])}, drop_em={_fmt(row['drop_em'])}, plan_em={_fmt(row['plan_em'])}"
+                )
+        lines.append("")
+    lines += ["## 成本（按方法分别报告，不跨输入数直接比较吞吐）", ""]
+    for row in costs:
+        if row["method"] in {"AF", "DF", "P-A", "P-D", "AA", "AD", "DA", "DD", "OA", "ODJ", "ODS"}:
+            lines.append(
+                f"- {row['schema']} {row['method']}: runnable={row['n_runnable']}, valid={row['n_valid']}, "
+                f"gpu_seconds_sum={_fmt(row['gpu_seconds_sum'])}, p50={_fmt(row['seconds_p50'])}, p95={_fmt(row['seconds_p95'])}, "
+                f"peak_mem={row['peak_allocated_mb']}"
+            )
+    lines += [
+        "",
+        "## 限制",
+        "",
+        "- 单 seed，开发集，探索性训练使用 `S_assumed`，不是正式 `S_cert`。",
+        "- 语义 New-F1 / Unsupported / Contradiction 未完成。",
+        "- 双 GPU 评估只改变墙钟调度；峰值显存未逐调用记录。",
+        "- 不得据此声称 DLM 优于 AR，或 H 视图已经通过正式证据审核。",
+        "",
+    ]
     return "\n".join(lines)

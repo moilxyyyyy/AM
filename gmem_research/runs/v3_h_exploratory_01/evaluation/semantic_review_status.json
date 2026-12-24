@@ -1,0 +1,5 @@
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — INNER_DEV_H — TRAINING_DISJOINT — DEVELOPMENT_SET_NOT_FINAL_TEST — SINGLE_SEED — NOT_FOR_FORMAL_CLAIMS",
+  "reason": "semantic review schema/importer is not implemented",
+  "semantic_status": "PENDING"
+}

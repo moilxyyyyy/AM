@@ -1,0 +1,6 @@
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — INNER_DEV_H — TRAINING_DISJOINT — DEVELOPMENT_SET_NOT_FINAL_TEST — SINGLE_SEED — NOT_FOR_FORMAL_CLAIMS",
+  "n": 1311,
+  "path": "/data/lxy/agent_memory/private_reviews/v3_h_exploratory_01/evaluation/predictions_raw.jsonl",
+  "sha256": "b940907db93225decda314923e21ff4e162ca3708702acc46f5f4ed0fa8afa0d"
+}
