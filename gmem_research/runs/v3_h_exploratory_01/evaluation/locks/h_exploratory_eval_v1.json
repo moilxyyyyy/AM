@@ -1,0 +1,96 @@
+{
+  "adapter_sha256": {
+    "ar_v1": "70a9c6995a867d9d95bb7135e228ee051b4fecf99e5002d0043786bd3fb7ea77",
+    "ar_v3": "1f764119e12aa8b812e854d8874fba22b579a63581122e104cc9b63701fceb17",
+    "illada_v1": "da0a24b04bddad10f587307ad906510521405da3549b7c41c62b8b9e3fb517f4",
+    "illada_v3": "ebb1d86dce061ff357c168d08f8e7a487831b8fd84415e3d770683c3c267607a"
+  },
+  "append_reason": "no registered faithful H dialogue extractor; APPEND not invented from gold",
+  "append_status": "BLOCKED",
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — INNER_DEV_H — TRAINING_DISJOINT — DEVELOPMENT_SET_NOT_FINAL_TEST — SINGLE_SEED — NOT_FOR_FORMAL_CLAIMS",
+  "bootstrap_seed": 2701,
+  "context_cap": 8192,
+  "decode_steps_candidates": [
+    16,
+    32,
+    64
+  ],
+  "eval_protocol": "gmem-3.0-h-explore-eval-v1",
+  "evaluation_manifest_sha256": "c1c38833c142093821816a338b1d2f49ebcd2a9474f7295ed0431e4c41625fe3",
+  "formal": false,
+  "methods": [
+    "AF",
+    "DF",
+    "AA",
+    "AD",
+    "DA",
+    "DD",
+    "OA",
+    "ODJ",
+    "ODS",
+    "EMPTY",
+    "COPY",
+    "DROP",
+    "COUNT2"
+  ],
+  "output_dir": "/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/evaluation",
+  "permutation_seed": 2702,
+  "preflight": {
+    "arms": {
+      "ar_v1": {
+        "adapter_sha256": "70a9c6995a867d9d95bb7135e228ee051b4fecf99e5002d0043786bd3fb7ea77",
+        "revised_checkpoint_sha256": "411468f70399dfce4220555e31035927d6a709355fe0848f384e4bd3c460babc"
+      },
+      "ar_v3": {
+        "adapter_sha256": "1f764119e12aa8b812e854d8874fba22b579a63581122e104cc9b63701fceb17",
+        "revised_checkpoint_sha256": "d50cac156970a642b4ede542fff915da48dd1e141f65fba39a0a3590adff0990"
+      },
+      "illada_v1": {
+        "adapter_sha256": "da0a24b04bddad10f587307ad906510521405da3549b7c41c62b8b9e3fb517f4",
+        "revised_checkpoint_sha256": "dfca5b897f08fd3a4c30967e141499733e2df9a953de74a9f6a4b729985d18a8"
+      },
+      "illada_v3": {
+        "adapter_sha256": "ebb1d86dce061ff357c168d08f8e7a487831b8fd84415e3d770683c3c267607a",
+        "revised_checkpoint_sha256": "b0e149080bf41ecffee9ea6dafac4a7920a5cf55562c56742814be3228abb123"
+      }
+    },
+    "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — INNER_DEV_H — TRAINING_DISJOINT — DEVELOPMENT_SET_NOT_FINAL_TEST — SINGLE_SEED — NOT_FOR_FORMAL_CLAIMS",
+    "eval_protocol": "gmem-3.0-h-explore-eval-v1",
+    "isolation": {
+      "fit_t2": 385,
+      "inner_t2": 69,
+      "overlap": {
+        "fit_inner": [],
+        "fit_val": [],
+        "inner_val": []
+      },
+      "validation_t2": 454
+    },
+    "ledger_sha256": "5c715007c9667f8ee8091bcdb1053e70edc13c07142f4a6a66753c9c1e919e2e",
+    "prompt_hashes": {
+      "common.txt": "8da2be973cd18f85b586bf4ed6012729871c58a7482c8dc60434d2243e29a771",
+      "fill.txt": "7fa9b768dc70f18d8eadbbb98434730575a24c82f51c5d8c8ec9bab82a11849f",
+      "full.txt": "d21ae5252ff433cad6074153b10c9e31523d0f6324c956bff2519f20cdcc655d",
+      "plan.txt": "47f9e886e48d7d9db3940b9184c4b23f80d14ed0a1142b534a4341cf37c7460b"
+    },
+    "receipt_sha256": "33b96d66f6fe8ad74b71fcb8a323f11aa4e34e68174931b6a9d0a9ceedf7cfc7",
+    "revision_audit_sha256": "eda7f13652f313f53c7c2d9661175ed52e3c341604a8f4824c30af6713805d50",
+    "status": "PASS",
+    "validation_gold_opened": false
+  },
+  "prompt_hashes": {
+    "common.txt": "8da2be973cd18f85b586bf4ed6012729871c58a7482c8dc60434d2243e29a771",
+    "fill.txt": "7fa9b768dc70f18d8eadbbb98434730575a24c82f51c5d8c8ec9bab82a11849f",
+    "full.txt": "d21ae5252ff433cad6074153b10c9e31523d0f6324c956bff2519f20cdcc655d",
+    "plan.txt": "47f9e886e48d7d9db3940b9184c4b23f80d14ed0a1142b534a4341cf37c7460b"
+  },
+  "revised_checkpoint_sha256": {
+    "ar_v1": "411468f70399dfce4220555e31035927d6a709355fe0848f384e4bd3c460babc",
+    "ar_v3": "d50cac156970a642b4ede542fff915da48dd1e141f65fba39a0a3590adff0990",
+    "illada_v1": "dfca5b897f08fd3a4c30967e141499733e2df9a953de74a9f6a4b729985d18a8",
+    "illada_v3": "b0e149080bf41ecffee9ea6dafac4a7920a5cf55562c56742814be3228abb123"
+  },
+  "seed": 42,
+  "status": "LOCKED",
+  "train_protocol": "gmem-3.0-h-explore-s-assumed-v1"
+}

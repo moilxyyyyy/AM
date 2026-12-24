@@ -1,0 +1,16 @@
+{
+  "S": 64,
+  "gpu_seconds": {
+    "16": 138.55470664903987,
+    "32": 276.263079274795,
+    "64": 553.0092301772675
+  },
+  "n_changed_primary_rows_counted_per_candidate": 18,
+  "population": "PRIMARY-EXP-H",
+  "rule": "max delta_f1; ties within 0.01 take lower GPU seconds then lower S",
+  "scores": {
+    "16": 0.0,
+    "32": 0.0,
+    "64": 0.046296296296296294
+  }
+}

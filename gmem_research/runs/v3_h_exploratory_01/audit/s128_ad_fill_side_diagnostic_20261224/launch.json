@@ -1,0 +1,23 @@
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — SIDE_DIAGNOSTIC — S128_NOT_IN_EXP2_LOCK — NOT_FOR_FORMAL_CLAIMS",
+  "started_utc": "2026-12-24T06:49:29.697350+00:00",
+  "user_authorized": true,
+  "device": "cuda:0",
+  "arm": "illada_v3",
+  "method": "AD_S128",
+  "decode_steps": 128,
+  "plan_source": "cached V3 P-A from EXP2",
+  "changes_exp2_lock": false,
+  "locked_exp2_S": 64,
+  "tmux": "h_explore_s128_diag",
+  "script": "gmem_research/scripts/h_explore_s128_ad_diag.py",
+  "hashes": {
+    "script": "da47c7de68bf9c2c84e29f5c501264115733679f283e6062f47f507957320761",
+    "eval_lock": "a7efd853e79403361585601e0cea8c4b231d0ca8434cc1dfc448c69854e0e9ec",
+    "decode_steps": "5b7db44f7dea2057961f6e49bc006563a0c9bd7a26b168d170df620106677246",
+    "pa_v3_predictions_ar": "2ee6bfe00b28709345955f0daf8d1c3181d2b82e09fd76ea1d52dbf0bf4bc3ab",
+    "adapter_illada_v3": "ebb1d86dce061ff357c168d08f8e7a487831b8fd84415e3d770683c3c267607a",
+    "readme": "a59271811109d9991671eb7594de9e45a4ad0cf925485719a5bc553ccd1fa76c"
+  },
+  "formal": false
+}

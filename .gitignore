@@ -6,6 +6,7 @@
 
 # 单文件权重超过 Gitee 100MB 限制，且不属于这次要交的代码和数据。
 **/*.safetensors
+**/*.pt
 **/checkpoint-*/
 
 .cache/

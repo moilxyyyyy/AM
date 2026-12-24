@@ -1,0 +1,8 @@
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — INNER_DEV_H — TRAINING_DISJOINT — DEVELOPMENT_SET_NOT_FINAL_TEST — SINGLE_SEED — NOT_FOR_FORMAL_CLAIMS",
+  "formal": false,
+  "gpu0": "ar",
+  "gpu1": "illada",
+  "reason": "user authorized both GPUs to reduce EXP2 wall-clock time",
+  "timing_note": "per-call seconds stay per process; wall-clock is parallel across the two GPUs"
+}

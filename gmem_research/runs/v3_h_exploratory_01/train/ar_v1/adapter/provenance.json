@@ -1,0 +1,14 @@
+{
+  "S_assumed": "YES_EXPLORATORY_ONLY",
+  "S_cert": "NOT_REVIEWED",
+  "arm": "ar_v1",
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+  "formal": false,
+  "note": "Provenance sidecar only. Adapter weight files were not modified.",
+  "original_adapter_sha256": "70a9c6995a867d9d95bb7135e228ee051b4fecf99e5002d0043786bd3fb7ea77",
+  "original_checkpoint_sha256": "1d0984c0e405fff7cde7a5bffad40d65ca1845944a3842a445b38658cbbb5ad3",
+  "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+  "revised_checkpoint_sha256": "411468f70399dfce4220555e31035927d6a709355fe0848f384e4bd3c460babc",
+  "revision": "sft_metadata_revision_20261224",
+  "track_status": "EXPLORATORY_ONLY"
+}

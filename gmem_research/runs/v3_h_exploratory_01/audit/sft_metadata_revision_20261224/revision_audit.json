@@ -1,0 +1,218 @@
+{
+  "arms": {
+    "ar_v1": {
+      "adapter_vs_checkpoint_mismatches": [],
+      "checkpoint_payload_mismatches": [],
+      "metadata_banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+      "metrics_sha256_after": "ed1776c4be9ba419ed92688db8be4828a7a911e8d8d211858863f888eb58e514",
+      "metrics_unchanged": true,
+      "original_adapter_sha256_after": "70a9c6995a867d9d95bb7135e228ee051b4fecf99e5002d0043786bd3fb7ea77",
+      "original_adapter_sha256_before": "70a9c6995a867d9d95bb7135e228ee051b4fecf99e5002d0043786bd3fb7ea77",
+      "original_checkpoint_sha256_after": "1d0984c0e405fff7cde7a5bffad40d65ca1845944a3842a445b38658cbbb5ad3",
+      "original_checkpoint_sha256_before": "1d0984c0e405fff7cde7a5bffad40d65ca1845944a3842a445b38658cbbb5ad3",
+      "original_files_unchanged": true,
+      "original_keys": [
+        "adapter",
+        "cuda_rng",
+        "cursor",
+        "epoch",
+        "global_step",
+        "optimizer",
+        "py_rng",
+        "torch_rng"
+      ],
+      "revised_checkpoint_sha256": "411468f70399dfce4220555e31035927d6a709355fe0848f384e4bd3c460babc",
+      "revised_keys": [
+        "adapter",
+        "cuda_rng",
+        "cursor",
+        "epoch",
+        "global_step",
+        "metadata",
+        "optimizer",
+        "py_rng",
+        "torch_rng"
+      ]
+    },
+    "ar_v3": {
+      "adapter_vs_checkpoint_mismatches": [],
+      "checkpoint_payload_mismatches": [],
+      "metadata_banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+      "metrics_sha256_after": "5dbe9ebaaf9b5210512367f05d7d253659255c545ea85c66ac59c1f47efc8397",
+      "metrics_unchanged": true,
+      "original_adapter_sha256_after": "1f764119e12aa8b812e854d8874fba22b579a63581122e104cc9b63701fceb17",
+      "original_adapter_sha256_before": "1f764119e12aa8b812e854d8874fba22b579a63581122e104cc9b63701fceb17",
+      "original_checkpoint_sha256_after": "7787d830816c6412810d081e763b92bc70fc60d43a72a8f5551ef3fd00550917",
+      "original_checkpoint_sha256_before": "7787d830816c6412810d081e763b92bc70fc60d43a72a8f5551ef3fd00550917",
+      "original_files_unchanged": true,
+      "original_keys": [
+        "adapter",
+        "cuda_rng",
+        "cursor",
+        "epoch",
+        "global_step",
+        "optimizer",
+        "py_rng",
+        "torch_rng"
+      ],
+      "revised_checkpoint_sha256": "d50cac156970a642b4ede542fff915da48dd1e141f65fba39a0a3590adff0990",
+      "revised_keys": [
+        "adapter",
+        "cuda_rng",
+        "cursor",
+        "epoch",
+        "global_step",
+        "metadata",
+        "optimizer",
+        "py_rng",
+        "torch_rng"
+      ]
+    },
+    "illada_v1": {
+      "adapter_vs_checkpoint_mismatches": [],
+      "checkpoint_payload_mismatches": [],
+      "metadata_banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+      "metrics_sha256_after": "d533f0db3415cbe00e85ab1f356e3a0edbf9074e1694e82132a18c8cb491c2a8",
+      "metrics_unchanged": true,
+      "original_adapter_sha256_after": "da0a24b04bddad10f587307ad906510521405da3549b7c41c62b8b9e3fb517f4",
+      "original_adapter_sha256_before": "da0a24b04bddad10f587307ad906510521405da3549b7c41c62b8b9e3fb517f4",
+      "original_checkpoint_sha256_after": "cd27834a1828a0209b7f119c39c25da0c9fc06e657df821cb296dc84f9fb0825",
+      "original_checkpoint_sha256_before": "cd27834a1828a0209b7f119c39c25da0c9fc06e657df821cb296dc84f9fb0825",
+      "original_files_unchanged": true,
+      "original_keys": [
+        "adapter",
+        "cuda_rng",
+        "cursor",
+        "epoch",
+        "global_step",
+        "optimizer",
+        "py_rng",
+        "torch_rng"
+      ],
+      "revised_checkpoint_sha256": "dfca5b897f08fd3a4c30967e141499733e2df9a953de74a9f6a4b729985d18a8",
+      "revised_keys": [
+        "adapter",
+        "cuda_rng",
+        "cursor",
+        "epoch",
+        "global_step",
+        "metadata",
+        "optimizer",
+        "py_rng",
+        "torch_rng"
+      ]
+    },
+    "illada_v3": {
+      "adapter_vs_checkpoint_mismatches": [],
+      "checkpoint_payload_mismatches": [],
+      "metadata_banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+      "metrics_sha256_after": "bf6c5aef9e2f116015610aeb3ac627251cf0ec7ec05687554e138687dcb9ffef",
+      "metrics_unchanged": true,
+      "original_adapter_sha256_after": "ebb1d86dce061ff357c168d08f8e7a487831b8fd84415e3d770683c3c267607a",
+      "original_adapter_sha256_before": "ebb1d86dce061ff357c168d08f8e7a487831b8fd84415e3d770683c3c267607a",
+      "original_checkpoint_sha256_after": "e538d83740a63c6b8f1e96dc94d33d867abb32e7bb5bfc083ba6fb24f0b1ae77",
+      "original_checkpoint_sha256_before": "e538d83740a63c6b8f1e96dc94d33d867abb32e7bb5bfc083ba6fb24f0b1ae77",
+      "original_files_unchanged": true,
+      "original_keys": [
+        "adapter",
+        "cuda_rng",
+        "cursor",
+        "epoch",
+        "global_step",
+        "optimizer",
+        "py_rng",
+        "torch_rng"
+      ],
+      "revised_checkpoint_sha256": "b0e149080bf41ecffee9ea6dafac4a7920a5cf55562c56742814be3228abb123",
+      "revised_keys": [
+        "adapter",
+        "cuda_rng",
+        "cursor",
+        "epoch",
+        "global_step",
+        "metadata",
+        "optimizer",
+        "py_rng",
+        "torch_rng"
+      ]
+    }
+  },
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+  "original_hashes_before": {
+    "ar_v1": {
+      "adapter_config_sha256": "558cd1a8cd247d1e36f01fc934025dc6fd70e182b79e3d7e289e1baffc0c32a6",
+      "adapter_sha256": "70a9c6995a867d9d95bb7135e228ee051b4fecf99e5002d0043786bd3fb7ea77",
+      "checkpoint_sha256": "1d0984c0e405fff7cde7a5bffad40d65ca1845944a3842a445b38658cbbb5ad3",
+      "metrics_sha256": "ed1776c4be9ba419ed92688db8be4828a7a911e8d8d211858863f888eb58e514",
+      "status_sha256": "0bbaa98958adeb0aa92e8238f7b062ca204722790ea7fd228b6b5e5e4121ffd4"
+    },
+    "ar_v3": {
+      "adapter_config_sha256": "699f4b6dd4384dde3fb24847d22b4ba4d7fe3a80b1abedaf3b4659c397c223a2",
+      "adapter_sha256": "1f764119e12aa8b812e854d8874fba22b579a63581122e104cc9b63701fceb17",
+      "checkpoint_sha256": "7787d830816c6412810d081e763b92bc70fc60d43a72a8f5551ef3fd00550917",
+      "metrics_sha256": "5dbe9ebaaf9b5210512367f05d7d253659255c545ea85c66ac59c1f47efc8397",
+      "status_sha256": "85d37259d240eba68497fd5df92c08dc616af02ca7e7798d0b9ad0bdd79ffabc"
+    },
+    "illada_v1": {
+      "adapter_config_sha256": "5f2e43fc5fcb6f8e722043e90bd5a8dedb92f3b27138d7e1c46b61b1a12c22b8",
+      "adapter_sha256": "da0a24b04bddad10f587307ad906510521405da3549b7c41c62b8b9e3fb517f4",
+      "checkpoint_sha256": "cd27834a1828a0209b7f119c39c25da0c9fc06e657df821cb296dc84f9fb0825",
+      "metrics_sha256": "d533f0db3415cbe00e85ab1f356e3a0edbf9074e1694e82132a18c8cb491c2a8",
+      "status_sha256": "7fc6528dbee0fddc4a8efe32d39990694ef2735e558e1e6b52a0c4f6cf4ed58f"
+    },
+    "illada_v3": {
+      "adapter_config_sha256": "e091d8d1c29dd0af92e43095b1da3da3d7102933d28a0f88d0d18c914d41718f",
+      "adapter_sha256": "ebb1d86dce061ff357c168d08f8e7a487831b8fd84415e3d770683c3c267607a",
+      "checkpoint_sha256": "e538d83740a63c6b8f1e96dc94d33d867abb32e7bb5bfc083ba6fb24f0b1ae77",
+      "metrics_sha256": "bf6c5aef9e2f116015610aeb3ac627251cf0ec7ec05687554e138687dcb9ffef",
+      "status_sha256": "e06b7a30a2811183e643c94f10c9afa894e7d4cb6849be2f7f5f5d6355194182"
+    }
+  },
+  "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+  "reload": {
+    "ar_v1": {
+      "banner_in_revised_checkpoint": true,
+      "original_reload_max_abs": 0.0,
+      "original_reload_token_mismatch": 0,
+      "probe_len": 64,
+      "reload_ok": true,
+      "revised_checkpoint_max_abs": 0.0,
+      "revised_checkpoint_token_mismatch": 0,
+      "revised_missing_keys": [],
+      "revised_missing_n": 0
+    },
+    "ar_v3": {
+      "banner_in_revised_checkpoint": true,
+      "original_reload_max_abs": 0.0,
+      "original_reload_token_mismatch": 0,
+      "probe_len": 64,
+      "reload_ok": true,
+      "revised_checkpoint_max_abs": 0.0,
+      "revised_checkpoint_token_mismatch": 0,
+      "revised_missing_keys": [],
+      "revised_missing_n": 0
+    },
+    "illada_v1": {
+      "banner_in_revised_checkpoint": true,
+      "original_reload_max_abs": 0.0,
+      "original_reload_token_mismatch": 0,
+      "probe_len": 64,
+      "reload_ok": true,
+      "revised_checkpoint_max_abs": 0.0,
+      "revised_checkpoint_token_mismatch": 0,
+      "revised_missing_keys": [],
+      "revised_missing_n": 0
+    },
+    "illada_v3": {
+      "banner_in_revised_checkpoint": true,
+      "original_reload_max_abs": 0.0,
+      "original_reload_token_mismatch": 0,
+      "probe_len": 64,
+      "reload_ok": true,
+      "revised_checkpoint_max_abs": 0.0,
+      "revised_checkpoint_token_mismatch": 0,
+      "revised_missing_keys": [],
+      "revised_missing_n": 0
+    }
+  }
+}

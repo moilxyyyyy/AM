@@ -80,6 +80,18 @@ def dispatch(args, config: dict, run_dir: Path) -> int:
             return ExitCode.MISSING
         return ExitCode.FAULT
 
+    if args.cmd == "evaluate" and getattr(args, "stage", None) == "EXP2":
+        from gmem.experiment.h_explore_eval_run import run_exp2
+
+        try:
+            payload = run_exp2(config, run_dir)
+        except Exception as exc:
+            write_json(run_dir / "evaluation" / "summary.json", {"status": "BLOCKED", "reason": str(exc), "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — INNER_DEV_H — TRAINING_DISJOINT — DEVELOPMENT_SET_NOT_FINAL_TEST — SINGLE_SEED — NOT_FOR_FORMAL_CLAIMS"})
+            print(json.dumps({"status": "BLOCKED", "reason": str(exc)}, indent=2))
+            return ExitCode.FAULT
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return ExitCode.OK if payload.get("status") == "COMPLETE" else ExitCode.MISSING
+
     if args.cmd == "report":
         from gmem.report.h_explore import write_report
 

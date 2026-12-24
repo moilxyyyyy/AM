@@ -1,0 +1,15 @@
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — SIDE_DIAGNOSTIC — S128_NOT_IN_EXP2_LOCK — NOT_FOR_FORMAL_CLAIMS",
+  "changes_exp2_lock": false,
+  "decode_steps": 128,
+  "device": "cuda:0",
+  "formal": false,
+  "intact_valid_rate": 0.07017543859649122,
+  "n": 69,
+  "n_intact": 57,
+  "n_skip": 12,
+  "n_valid_intact": 4,
+  "note": "Side diagnostic only. Does not change locked EXP2 S=64.",
+  "predictions_sha256": "dee93a37b27fcb1c60251261a75868605422dd8b83478d6207ba75b35eef9a60",
+  "status": "COMPLETE"
+}
