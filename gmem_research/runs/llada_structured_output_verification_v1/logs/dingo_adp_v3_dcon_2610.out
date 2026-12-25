@@ -1,0 +1,4 @@
+host=user01-AS-4124GS-TNR job=2610 mode=diffusion_constrained adapter=/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/train/illada_v3/adapter
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-df1aa268-d13b-365f-4f38-ee492d3c079b)
+Time taken to build DFA stores: 0.424200599193573 seconds
+1.0

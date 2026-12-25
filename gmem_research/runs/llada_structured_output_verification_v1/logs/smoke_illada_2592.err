@@ -1,0 +1,30 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.24s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.23s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.24s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.03s/it]
+  0%|          | 0/2 [00:00<?, ?it/s]  0%|          | 0/2 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/vendor/DINGO/src/main.py", line 283, in <module>
+    main()
+  File "/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/vendor/DINGO/src/main.py", line 279, in main
+    process_dataset_interactive(args)
+  File "/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/vendor/DINGO/src/main.py", line 203, in process_dataset_interactive
+    result = evaluator.evaluate_answer(llm(batch, store))
+                                       ^^^^^^^^^^^^^^^^^
+  File "/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/vendor/DINGO/src/models/base_model.py", line 102, in __call__
+    prompt = self.tokenizer.apply_chat_template(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/env/illada/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 1652, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/env/illada/lib/python3.11/site-packages/transformers/utils/chat_template_utils.py", line 498, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/miniconda3/envs/train_clean/lib/python3.11/site-packages/jinja2/environment.py", line 1304, in render
+    self.environment.handle_exception()
+  File "/data/lxy/miniconda3/envs/train_clean/lib/python3.11/site-packages/jinja2/environment.py", line 939, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 1, in top-level template code
+  File "/data/lxy/miniconda3/envs/train_clean/lib/python3.11/site-packages/jinja2/sandbox.py", line 394, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/env/illada/lib/python3.11/site-packages/transformers/utils/chat_template_utils.py", line 423, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: System role not supported

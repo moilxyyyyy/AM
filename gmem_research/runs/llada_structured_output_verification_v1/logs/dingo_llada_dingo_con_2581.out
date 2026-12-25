@@ -1,0 +1,4 @@
+host=user01-AS-4124GS-TNR job=2581 mode=diffusion_constrained
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-df1aa268-d13b-365f-4f38-ee492d3c079b)
+Time taken to build DFA stores: 5.792147898674012 seconds
+0.98

@@ -1,0 +1,5 @@
+[2026-12-24T20:21:32+08:00] dataset downloads
+path=/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/data/json-mode-eval
+path=/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/data/json-mode-eval-rgx
+path=/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/data/json-mode-eval-extended
+[2026-12-24T20:24:23+08:00] datasets done

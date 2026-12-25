@@ -1,0 +1,2 @@
+host=user01-AS-4124GS-TNR job=2601 constrained=True model=/data/lxy/agent_memory/models/iLLaDA-8B-Instruct
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-df1aa268-d13b-365f-4f38-ee492d3c079b)

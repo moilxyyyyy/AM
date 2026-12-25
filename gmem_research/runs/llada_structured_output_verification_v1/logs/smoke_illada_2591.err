@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/vendor/DINGO/src/main.py", line 11, in <module>
+    from evaluators import get_evaluator
+  File "/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/vendor/DINGO/src/evaluators/__init__.py", line 1, in <module>
+    from .gsm_evaluator import GSMSymbolicEvaluator
+  File "/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/vendor/DINGO/src/evaluators/gsm_evaluator.py", line 4, in <module>
+    from z3 import And, If, Int, Not, Or, Real, RealVal, Solver, ToInt, ToReal, is_int, sat, unsat
+ModuleNotFoundError: No module named 'z3'

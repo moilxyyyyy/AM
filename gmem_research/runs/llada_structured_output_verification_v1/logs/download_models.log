@@ -1,0 +1,17 @@
+[2026-12-24T19:51:15+08:00] restart downloads via https://hf-mirror.com HF_HUB_DISABLE_XET=1
+Error while downloading from https://hf-mirror.com/GSAI-ML/LLaDA-8B-Instruct/resolve/08b83a6feb34df1a6011b80c3c00c7563e963b07/model-00006-of-00006.safetensors: peer closed connection without sending complete message body (received 395061161 bytes, expected 2113931792)
+Trying to resume download...
+path=/data/lxy/agent_memory/models/LLaDA-8B-Instruct
+[2026-12-24T20:05:45+08:00] LLaDA done
+path=/data/lxy/agent_memory/models/iLLaDA-8B-Instruct
+[2026-12-24T20:20:40+08:00] iLLaDA done
+Error while downloading from https://hf-mirror.com/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/model-00003-of-00004.safetensors: peer closed connection without sending complete message body (received 152560118 bytes, expected 3864726424)
+Trying to resume download...
+path=/data/lxy/agent_memory/models/Qwen2.5-7B-Instruct
+[2026-12-24T20:34:04+08:00] Qwen done
+path=/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/data/json-mode-eval
+[2026-12-24T20:34:06+08:00] json-mode-eval done
+path=/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/data/json-mode-eval-rgx
+[2026-12-24T20:34:07+08:00] json-mode-eval-rgx done
+path=/data/lxy/agent_memory/gmem_research/runs/llada_structured_output_verification_v1/data/json-mode-eval-extended
+[2026-12-24T20:34:08+08:00] json-mode-eval-extended done

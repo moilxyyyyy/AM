@@ -1,0 +1,2 @@
+host=user01-AS-4124GS-TNR job=2611 constrained=False adapter=/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/train/illada_v1/adapter
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-a1196ae7-d92e-e203-a146-2365e96e9bc1)
