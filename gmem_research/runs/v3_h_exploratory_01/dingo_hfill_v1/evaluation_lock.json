@@ -1,0 +1,30 @@
+{
+  "banner": "EXPLORATORY_ONLY \u2014 H_ONLY \u2014 S_ASSUMED \u2014 INNER_DEV_H \u2014 NOT_FOR_FORMAL_CLAIMS",
+  "protocol": "gmem-3.0-h-explore-dingo-fill-v1",
+  "status": "LOCKED",
+  "steps": 64,
+  "slot_width": 96,
+  "max_slots": 6,
+  "require_complete": true,
+  "constrain_start": "first_denoise_step",
+  "reuse_exp2_plans": true,
+  "reuse_exp2_vanilla": true,
+  "adapter_sha256": {
+    "illada_v1": "da0a24b04bddad10f587307ad906510521405da3549b7c41c62b8b9e3fb517f4",
+    "illada_v3": "ebb1d86dce061ff357c168d08f8e7a487831b8fd84415e3d770683c3c267607a"
+  },
+  "exp2_raw_sha256": "b940907db93225decda314923e21ff4e162ca3708702acc46f5f4ed0fa8afa0d",
+  "exp2_privileged_sha256": "d97940a46122b8e8ed7591e0fbf9c241e136e9f077746ace8899c51248f1ddf6",
+  "smoke_status": "PASS",
+  "methods": [
+    "AD",
+    "DD",
+    "ODJ",
+    "ODS"
+  ],
+  "arms": [
+    "illada_v1",
+    "illada_v3"
+  ],
+  "formal": false
+}

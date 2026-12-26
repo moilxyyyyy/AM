@@ -1,0 +1,16 @@
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — INNER_DEV_H — NOT_FOR_FORMAL_CLAIMS",
+  "protocol": "gmem-3.0-h-explore-dingo-fill-v1",
+  "note": "Constraints follow parse_item() structure. DINGO constrains syntax only, not memory content. Gold is never used to build these patterns.",
+  "json_string_nonempty": "\"(?:[^\"\\\\\\x00-\\x1F]|\\\\[\"\\\\/bfnrt]|\\\\u[0-9a-fA-F]{4})+\"",
+  "value_only": "\\[\"(?:[^\"\\\\\\x00-\\x1F]|\\\\[\"\\\\/bfnrt]|\\\\u[0-9a-fA-F]{4})+\"\\]",
+  "value_label_time_scope": "\\[\"(?:[^\"\\\\\\x00-\\x1F]|\\\\[\"\\\\/bfnrt]|\\\\u[0-9a-fA-F]{4})+\",\"(?:[^\"\\\\\\x00-\\x1F]|\\\\[\"\\\\/bfnrt]|\\\\u[0-9a-fA-F]{4})+\",(null|\"(?:[^\"\\\\\\x00-\\x1F]|\\\\[\"\\\\/bfnrt]|\\\\u[0-9a-fA-F]{4})+\")\\]",
+  "forbidden": [
+    "markdown fences",
+    "extra fields",
+    "outer arrays",
+    "empty strings",
+    "explanatory text",
+    "gold-conditioned enums"
+  ]
+}

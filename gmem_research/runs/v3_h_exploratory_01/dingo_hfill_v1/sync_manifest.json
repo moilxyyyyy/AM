@@ -1,0 +1,358 @@
+{
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — INNER_DEV_H — NOT_FOR_FORMAL_CLAIMS",
+  "protocol": "gmem-3.0-h-explore-dingo-fill-v1",
+  "source_repo": "moilxyyyyy/AM",
+  "source_branch": "llada-structured-output-verification-v1",
+  "source_commit": "d885ae7961fb2eea2260a01c4d97044fb8fba965",
+  "synced_tree": "gmem_research/runs/llada_structured_output_verification_v1/vendor/DINGO/",
+  "reference_files": [
+    "scripts/run_dingo_json.sh",
+    "scripts/sbatch_dingo_adapter.sh",
+    "protocol/execution_protocol.md",
+    "protocol/model_sha256.txt"
+  ],
+  "excluded": [
+    "vendor/constrained-diffusion/",
+    "JSON-Mode-Eval",
+    "model weights",
+    "run caches"
+  ],
+  "n_files": 67,
+  "files": [
+    {
+      "path": "vendor/DINGO/.gitignore",
+      "sha256": "3957d85ecf77d1cbd9820277fe741b4781df47613e0009772b6ae20eaeab5c9c",
+      "bytes": 235
+    },
+    {
+      "path": "vendor/DINGO/DINGO.gif",
+      "sha256": "6637eb3bb1900496aceb2d779646af2b7ebd10d8c4b4a908b17835d064f13074",
+      "bytes": 311891
+    },
+    {
+      "path": "vendor/DINGO/DINGODemo.gif",
+      "sha256": "6637eb3bb1900496aceb2d779646af2b7ebd10d8c4b4a908b17835d064f13074",
+      "bytes": 311891
+    },
+    {
+      "path": "vendor/DINGO/LICENSE",
+      "sha256": "a57e078fe905fe527da7f7131dcc9230b8605d3f1ee06f790662aab84a0bb4dc",
+      "bytes": 1071
+    },
+    {
+      "path": "vendor/DINGO/Makefile",
+      "sha256": "e45c8644be09b1fcf43fb1841c3390a6c4827931791d117768de3a2364fc4c6f",
+      "bytes": 1294
+    },
+    {
+      "path": "vendor/DINGO/README.md",
+      "sha256": "a333fb3a62a17817d454ce450d8ddfd9d7b2e491d234b5b743eb49b993650950",
+      "bytes": 2815
+    },
+    {
+      "path": "vendor/DINGO/pyproject.toml",
+      "sha256": "1f4580115b2f2dd32e83f5184382234c4d7562ac1d6b35ae8b2c5ee48e554c1e",
+      "bytes": 165
+    },
+    {
+      "path": "vendor/DINGO/requirements-base.txt",
+      "sha256": "edb9041668310e4b766b808016cb6e5914fa309af9b333986c478b956b17ab72",
+      "bytes": 124
+    },
+    {
+      "path": "vendor/DINGO/requirements-dev.txt",
+      "sha256": "c4e653d86a627cd10964c11d56f8a6e0894a6142802bc6ba946c4c79c0b13dea",
+      "bytes": 32
+    },
+    {
+      "path": "vendor/DINGO/requirements-llada.txt",
+      "sha256": "0b2e957064ba6a3e96c8df7efd7a54bf09b39fdcd57db1ecace768b484fd48af",
+      "bytes": 46
+    },
+    {
+      "path": "vendor/DINGO/requirements.txt",
+      "sha256": "256cf7f58346aaa2ec04c0aebed2166a6985866dfc62733d638ab2d0bb3e15dd",
+      "bytes": 46
+    },
+    {
+      "path": "vendor/DINGO/src/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "vendor/DINGO/src/analyze_result.py",
+      "sha256": "5f970e6214b036765a29adfae079b3fa6d1ec4c69d699b628e6cf3c977951475",
+      "bytes": 934
+    },
+    {
+      "path": "vendor/DINGO/src/dataset.py",
+      "sha256": "9c79a3ac83294acb52e19b984db4dc421e7d6177623a63e1273a1ab964316657",
+      "bytes": 709
+    },
+    {
+      "path": "vendor/DINGO/src/dfa.py",
+      "sha256": "556a3a4091d382e7e98bb4b428f0ea6c761c9583ea578591a896ccaa33c6d818",
+      "bytes": 17354
+    },
+    {
+      "path": "vendor/DINGO/src/evaluators/__init__.py",
+      "sha256": "62c0262d5ce119f580a769394411cd7d3140324bf8455c350294499109d2e410",
+      "bytes": 350
+    },
+    {
+      "path": "vendor/DINGO/src/evaluators/base_evaluator.py",
+      "sha256": "979e66b229c78ca34d791eeee399b2aee1f50475fb6bb578da33623cd7f9fdf4",
+      "bytes": 248
+    },
+    {
+      "path": "vendor/DINGO/src/evaluators/gsm_evaluator.py",
+      "sha256": "c049ad1d12c189785e98bed5eca960cf27349cdac8ac5c366d22ca00ced02e08",
+      "bytes": 7481
+    },
+    {
+      "path": "vendor/DINGO/src/evaluators/jsonmode_evaluator.py",
+      "sha256": "27f759b4a8234c2cffd57818b76567cc156ead26c5389ed52569c2cbe7f57c23",
+      "bytes": 1984
+    },
+    {
+      "path": "vendor/DINGO/src/get_avgs.py",
+      "sha256": "54a858edf416082a88be14d12ef40a3672f9ec94bd16f24b5d152102db1475e8",
+      "bytes": 574
+    },
+    {
+      "path": "vendor/DINGO/src/grammar_folder/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "vendor/DINGO/src/grammar_folder/build_gsm_regex.py",
+      "sha256": "c979d9a182e30afa32bce332709cc5a8efc39def89aeecd786b2d9517f35b7b1",
+      "bytes": 7814
+    },
+    {
+      "path": "vendor/DINGO/src/grammar_folder/grammar_to_regex.py",
+      "sha256": "cd0b2f4fb8021621572aefb3eac53a2254ff1366437cab397fcd540518e04e1c",
+      "bytes": 12299
+    },
+    {
+      "path": "vendor/DINGO/src/grammar_folder/gsm_symbolic.lark",
+      "sha256": "d4934c64cb1f1817fff4e7d06d5ea09ad4d82390075b07591ca0b7f3d7a92713",
+      "bytes": 510
+    },
+    {
+      "path": "vendor/DINGO/src/grammar_folder/gsm_symbolic_cot.lark",
+      "sha256": "aa420c5eb987559850c68393a12642a638ed6ded72077d4c8f67a8430d04938d",
+      "bytes": 597
+    },
+    {
+      "path": "vendor/DINGO/src/grammar_folder/gsm_symbolic_std.lark",
+      "sha256": "787fea87e3e3839c8bf936851bf025bbc935bd1cf491404c54e77519f10fcaef",
+      "bytes": 544
+    },
+    {
+      "path": "vendor/DINGO/src/main.py",
+      "sha256": "dbec701b54912b42a4b54a109285acd41d05924476023fd8dabc64f62338fe1d",
+      "bytes": 10766
+    },
+    {
+      "path": "vendor/DINGO/src/models/__init__.py",
+      "sha256": "9ee91bab87990ef454bb148aa19c44cda9849816c5c3989670a5020b5f99ef65",
+      "bytes": 87
+    },
+    {
+      "path": "vendor/DINGO/src/models/base_model.py",
+      "sha256": "4f30742ad2c219c4c975a409f43384f91b40f7a7cfd0be6d69c57b7c38b857bb",
+      "bytes": 5119
+    },
+    {
+      "path": "vendor/DINGO/src/models/constrained_decode.py",
+      "sha256": "497a98d76aac72186ce99533a93a6720a1ca4b4959ae7af42eaa2b09a938481c",
+      "bytes": 4724
+    },
+    {
+      "path": "vendor/DINGO/src/models/cuda_viterbi.py",
+      "sha256": "b0ed1453d815792214753093b935af8f4c5fc6402fcf14c9dc30667cb84ad0b4",
+      "bytes": 12891
+    },
+    {
+      "path": "vendor/DINGO/src/models/dream.py",
+      "sha256": "306aace4782c010af362a45c1fa920e683fceeddb7a6a8c4603bba64beac2ef0",
+      "bytes": 19721
+    },
+    {
+      "path": "vendor/DINGO/src/models/gen_utils.py",
+      "sha256": "e9bed114b1a091f4ada5f6440f3ab3521661b413a4d881d55d464050699aa4f6",
+      "bytes": 3755
+    },
+    {
+      "path": "vendor/DINGO/src/models/llada.py",
+      "sha256": "62ed4c98a205bb022c9e10dd5a3100a2e39016dd0cd3f3f9f53088c0de6eeb12",
+      "bytes": 7542
+    },
+    {
+      "path": "vendor/DINGO/src/models/viterbi.py",
+      "sha256": "51f6c0c8f2d1ed69b1daf3d4bc395fc9b2f7fb82bd6072fa24a99f23d1f1e897",
+      "bytes": 10177
+    },
+    {
+      "path": "vendor/DINGO/src/prompt_templates/gsm_symbolic.yaml",
+      "sha256": "b191fd830661e364086ea35bc22998f2b1a1ee41ce830b4e54db59f19e056807",
+      "bytes": 5436
+    },
+    {
+      "path": "vendor/DINGO/src/prompter.py",
+      "sha256": "a0fbe4074ad3eb938b151757ea97a3c13ed6d7b8341e5bdf5827d504897f35b4",
+      "bytes": 2319
+    },
+    {
+      "path": "vendor/DINGO/src/result_utils.py",
+      "sha256": "fde884f91c3fc13da098527496061891cef369dbd8a92c7c27f7345baf2391d0",
+      "bytes": 887
+    },
+    {
+      "path": "vendor/DINGO/src/run_exp.sh",
+      "sha256": "2a57dfe38288d2e71166bd47685ae88d1ad493ef772e9bc8b9bdfc554d526733",
+      "bytes": 6661
+    },
+    {
+      "path": "vendor/DINGO/src/rust_dfa/Cargo.lock",
+      "sha256": "23a0f4773699369365662fce709139c1791ffd781c3b486e49383ad6a9c482c0",
+      "bytes": 8548
+    },
+    {
+      "path": "vendor/DINGO/src/rust_dfa/Cargo.toml",
+      "sha256": "f219975de47149e86958941729f07b16d2af3f3cebfeff24ff093709fd32dd11",
+      "bytes": 232
+    },
+    {
+      "path": "vendor/DINGO/src/rust_dfa/README.md",
+      "sha256": "b7bdf14db808a3d6cd8dc98e99b2c169db62a88cf569ce0723ae6c6a0cba1ac3",
+      "bytes": 87
+    },
+    {
+      "path": "vendor/DINGO/src/rust_dfa/rdfa.py",
+      "sha256": "549b3ba09efdcffc8140aa5d0a4099a00be2d31d0b026b1cec27f622c581a854",
+      "bytes": 705
+    },
+    {
+      "path": "vendor/DINGO/src/rust_dfa/src/lib.rs",
+      "sha256": "0175b7e0ab410568cd9fac48186bf1fee13e7d04b4d0183ed3e05c741b49d0f9",
+      "bytes": 18089
+    },
+    {
+      "path": "vendor/DINGO/src/task_analysis.py",
+      "sha256": "18c623b2e3ef4ceb957c7eb3472865905b9b56a61be1aee4dfc1e830c8f76b29",
+      "bytes": 7730
+    },
+    {
+      "path": "vendor/DINGO/src/tokenization.py",
+      "sha256": "87e9ca7971958662657bebc4eab22458d4a9d653b8a88e05eaf963dd112d979b",
+      "bytes": 4692
+    },
+    {
+      "path": "vendor/DINGO/tests/conftest.py",
+      "sha256": "428bf9ad08794e33a0a0fea6f3f0c12a53d26593b69c7a984be5468633ef8a23",
+      "bytes": 575
+    },
+    {
+      "path": "vendor/DINGO/tests/helpers.py",
+      "sha256": "bbc86ebc92de94b2fb676520028d5585d508048878f6850bb1887cacbc8d9d16",
+      "bytes": 935
+    },
+    {
+      "path": "vendor/DINGO/tests/test_constrained_decode.py",
+      "sha256": "fc2d9306490991c1fc801cdc03a48cacbd76af37c83ffff17a5a04a419376c37",
+      "bytes": 3439
+    },
+    {
+      "path": "vendor/DINGO/tests/test_cuda_viterbi.py",
+      "sha256": "289573b670d137312e13a70816f9d2b4289bd4781538ae04cbbf764ce93c42d8",
+      "bytes": 6631
+    },
+    {
+      "path": "vendor/DINGO/tests/test_decode_runtime.py",
+      "sha256": "6a3e3c75ac44e304c6bb562692e30d443c7bb18f9ac05bc322d1142b1722edb3",
+      "bytes": 4692
+    },
+    {
+      "path": "vendor/DINGO/tests/test_dfa_store.py",
+      "sha256": "da9b2c2201e65e1c76face1cb856348b553dbbdeaa67c0e110052958448185f9",
+      "bytes": 5158
+    },
+    {
+      "path": "vendor/DINGO/tests/test_evaluators.py",
+      "sha256": "e560f1064c44b35fa97141ae93eb205fccd862ab1c59d1364c53e7addaf2d973",
+      "bytes": 1738
+    },
+    {
+      "path": "vendor/DINGO/tests/test_generation_utils.py",
+      "sha256": "6b74c9292c052d872d4a66598a5154605cffdb65e557502d6a79087c904685f5",
+      "bytes": 1332
+    },
+    {
+      "path": "vendor/DINGO/tests/test_grammar_converter.py",
+      "sha256": "4c58de22fba948ba478ab9aac95c89bdf807b2e9582d849e929072abc82584dc",
+      "bytes": 5618
+    },
+    {
+      "path": "vendor/DINGO/tests/test_grammars.py",
+      "sha256": "8f0d93d86e57de4145ae7c3f44f8fa8f1cb929629dfc5238263d68a88833f0cf",
+      "bytes": 1296
+    },
+    {
+      "path": "vendor/DINGO/tests/test_model_loops.py",
+      "sha256": "83f17629e7b99b38e735123fa4c186ea06d9191ce56f3970ae7726d985996860",
+      "bytes": 6616
+    },
+    {
+      "path": "vendor/DINGO/tests/test_regex_dfa.py",
+      "sha256": "2eb9e0a258420dd1568e84736e5f717705b6d47e9bf8c0b1c6051c7211ee306d",
+      "bytes": 1634
+    },
+    {
+      "path": "vendor/DINGO/tests/test_result_analysis.py",
+      "sha256": "d7c9e20d78cce1bc822614e51a230e0d9b72ae0f2daf6002c603a4a92b3a386d",
+      "bytes": 886
+    },
+    {
+      "path": "vendor/DINGO/tests/test_runner.py",
+      "sha256": "dca05e318a4724a2aff1b20a5eb6f74e55f8754d12b8f167d813412fe03e09f3",
+      "bytes": 5057
+    },
+    {
+      "path": "vendor/DINGO/tests/test_runtime_lifecycle.py",
+      "sha256": "79ccb278c94ce03b3a96a87c79c415adafa5889a270fba3c94dcbddd969e99a5",
+      "bytes": 1337
+    },
+    {
+      "path": "vendor/DINGO/tests/test_tokenization.py",
+      "sha256": "d1e6ad483800c41d6321e42056f23918b073e030f7c355bdd9dab696c20d9eb5",
+      "bytes": 3320
+    },
+    {
+      "path": "vendor/DINGO/tests/test_viterbi.py",
+      "sha256": "cac0cde4f8072b80635305e162ef7813aab4f869cf029b9afa84df8a8887f74e",
+      "bytes": 3655
+    },
+    {
+      "path": "reference/execution_protocol.md",
+      "sha256": "1581719b6d62ba61e58dd8b00b16ac813941531d75781b590fbb6bfb673b7907",
+      "bytes": 2675
+    },
+    {
+      "path": "reference/model_sha256.txt",
+      "sha256": "220c8c1a97f55359b56a11c4f11e52baeda3f2110258351f707aef8a2bc4f8e9",
+      "bytes": 6478
+    },
+    {
+      "path": "reference/run_dingo_json.sh",
+      "sha256": "34f0c2daa20c2df58b9599f7d8ad356785157f782d396fd167c1a762537cbbb1",
+      "bytes": 1010
+    },
+    {
+      "path": "reference/sbatch_dingo_adapter.sh",
+      "sha256": "5431ecc5487690b9643db5e9959a9b544f2d41cfd2c0b4f849daba0bfe5e9f3d",
+      "bytes": 1183
+    }
+  ]
+}
