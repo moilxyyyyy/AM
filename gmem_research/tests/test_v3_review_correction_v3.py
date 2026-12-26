@@ -77,14 +77,14 @@ def test_inner_dev_n_final_candidates_if_present():
 
     grok_original = root / "Save_temporarily/inner-dev-N_v3_grok_primary.jsonl"
     gemini_original = root / "Save_temporarily/inner-dev-N_v3_gemini_secondary.jsonl"
-    grok_return = root / "private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/grok_primary/returned/grok_primary_correction.jsonl"
-    gemini_return = root / "private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/gemini_secondary/returned/gemini_secondary_correction.jsonl"
+    grok_return = root / "experiment_artifacts/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/grok_primary/returned/grok_primary_correction.jsonl"
+    gemini_return = root / "experiment_artifacts/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/gemini_secondary/returned/gemini_secondary_correction.jsonl"
     assert sha_file(grok_original) == "4cae25c93d531d9d0534212d6729d9ceba2f47d5d540f8ae3836877897bf77a9"
     assert sha_file(gemini_original) == "87ab1c2690c0f05dea2815f44a81dd9dbf02bd5a88343bca4ecf884667c11495"
     assert sha_file(grok_return) == "5c2dfe1123087814583ec0db17eede2528c67b033f669834f16895f3ababe041"
     assert sha_file(gemini_return) == "38730392efdc4b6cfe5d63f4185659a8f108391c91462c937663933673c3f7de"
 
-    outbox = root / "private_reviews/v3_pilot42_reaudit_grok01/outbox/inner-dev-N"
+    outbox = root / "experiment_artifacts/v3_pilot42_reaudit_grok01/outbox/inner-dev-N"
     manifest = json.loads((outbox / "manifest.json").read_text(encoding="utf-8"))
     queue = {row["row_key"]: row for row in load_jsonl(outbox / "queue.jsonl")}
     grok_norm = load_jsonl(root / "Save_temporarily/inner-dev-N_v3_grok_primary_normalized_candidate.jsonl")
@@ -92,10 +92,10 @@ def test_inner_dev_n_final_candidates_if_present():
     gemini_rows = load_jsonl(gemini_cand)
     gemini_orig = load_jsonl(gemini_original)
     grok_keys = json.loads(
-        (root / "private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/grok_primary/package_manifest.json").read_text()
+        (root / "experiment_artifacts/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/grok_primary/package_manifest.json").read_text()
     )["row_keys"]
     gemini_keys = json.loads(
-        (root / "private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/gemini_secondary/package_manifest.json").read_text()
+        (root / "experiment_artifacts/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/gemini_secondary/package_manifest.json").read_text()
     )["row_keys"]
 
     assert len(grok_rows) == 321

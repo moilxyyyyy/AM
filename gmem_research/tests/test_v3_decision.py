@@ -32,7 +32,7 @@ def test_old_pilot_gate_is_not_reused(tmp_path):
 def test_old_protocol_receipt_cannot_pass_g0(tmp_path):
     run_dir = tmp_path / "v3_pilot42_reaudit_ai01"
     project = tmp_path / "project"
-    private = project / "private_reviews"
+    private = project / "experiment_artifacts"
     private.mkdir(parents=True)
     (private / "v3_pilot42_reaudit_ai01").mkdir()
     os_chmod = __import__("os").chmod

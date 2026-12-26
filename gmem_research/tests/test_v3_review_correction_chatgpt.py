@@ -22,7 +22,7 @@ from gmem.experiment.review_correction_chatgpt import (
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = Path(__file__).resolve().parents[1]
-PRIVATE = ROOT / "private_reviews" / "v3_pilot42_reaudit_grok01"
+PRIVATE = ROOT / "experiment_artifacts" / "v3_pilot42_reaudit_grok01"
 CHATGPT_CORR = PRIVATE / "corrections" / "inner-dev-H" / "chatgpt"
 FORMAL_PROMPT_SHA = "cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992"
 PACKET_SHA = "94447f9a9c16bdab491a5f308f5f08f6bd3c9ac189875969601e6d77e02bc102"

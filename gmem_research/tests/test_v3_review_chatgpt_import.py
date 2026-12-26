@@ -68,7 +68,7 @@ def _write_gemini_grok(inbox: Path, manifest: dict, outbox: Path) -> list[str]:
 def _prepare_packet(tmp_path, n_groups=10):
     rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(n_groups)]
     config, run_dir, _receipt, manifest, outbox = _export_n(tmp_path, rows)
-    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    inbox = tmp_path / "experiment_artifacts" / "reaudit" / "inbox" / "batch-N"
     grok_keys = _write_gemini_grok(inbox, manifest, outbox)
     pending = import_batch(config, "reaudit", run_dir, "batch-N")
     packet = _load(inbox / "chatgpt_packet.jsonl")
@@ -82,7 +82,7 @@ def _prepare_packet(tmp_path, n_groups=10):
         "packet": packet,
         "packet_sha": pending["chatgpt_packet_sha256"],
         "grok_keys": grok_keys,
-        "private": tmp_path / "private_reviews" / "reaudit",
+        "private": tmp_path / "experiment_artifacts" / "reaudit",
     }
 
 
@@ -419,7 +419,7 @@ def test_gemini_grok_correction_audit_unaffected(tmp_path):
     assert imported.get("chatgpt_correction_applied") is not True
     checked = verify_imported_batch(
         fixture["config"],
-        tmp_path / "private_reviews" / "reaudit",
+        tmp_path / "experiment_artifacts" / "reaudit",
         fixture["run_dir"],
         "batch-N",
     )
@@ -459,7 +459,7 @@ def test_single_batch_import_does_not_touch_other_batches(tmp_path):
     rows_b = [_row(uid=f"b{i}", group=f"gb{i}") for i in range(5)]
     export_view_batch(config, "reaudit", run_dir, "batch", "N", rows_a, "dev", [f"ga{i}" for i in range(5)])
     export_view_batch(config, "reaudit", run_dir, "other", "N", rows_b, "dev", [f"gb{i}" for i in range(5)])
-    private = tmp_path / "private_reviews" / "reaudit"
+    private = tmp_path / "experiment_artifacts" / "reaudit"
     inbox_a = private / "inbox" / "batch-N"
     outbox_a = private / "outbox" / "batch-N"
     manifest_a = json.loads((outbox_a / "manifest.json").read_text(encoding="utf-8"))

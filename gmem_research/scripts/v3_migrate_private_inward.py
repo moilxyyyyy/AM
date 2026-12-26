@@ -1,4 +1,4 @@
-"""Copy historical private review data into the project private_reviews root."""
+"""Copy historical private review data into the project experiment_artifacts root."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ import stat
 from pathlib import Path
 
 SOURCE = Path("/data/lxy/private_reviews/v3_pilot42_reaudit")
-DEST = Path("/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit")
-BACKUP = Path("/data/lxy/agent_memory/private_reviews/_migration_backup/v3_pilot42_reaudit_from_external")
+DEST = Path("/data/lxy/agent_memory/experiment_artifacts/v3_pilot42_reaudit")
+BACKUP = Path("/data/lxy/agent_memory/experiment_artifacts/_migration_backup/v3_pilot42_reaudit_from_external")
 MANIFEST = Path("/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_private01/privacy_inward_migration.json")
 
 

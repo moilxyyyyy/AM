@@ -18,7 +18,7 @@ def _config(project: Path) -> dict:
     return {
         "paths": {
             "project_root": str(project),
-            "private_reviews_root": str(project / "private_reviews"),
+            "private_reviews_root": str(project / "experiment_artifacts"),
             "package_root": str(PACKAGE),
         }
     }
@@ -38,7 +38,7 @@ def _row(uid, group, view, text):
 
 
 def _export_six(tmp_path: Path, texts=None):
-    root = tmp_path / "private_reviews"
+    root = tmp_path / "experiment_artifacts"
     root.mkdir(parents=True, exist_ok=True)
     os.chmod(root, 0o700)
     config = _config(tmp_path)
@@ -57,7 +57,7 @@ def _export_six(tmp_path: Path, texts=None):
                 }[view]
                 rows.append(_row(f"{logical}-{view}-{index}", group, view, texts.get((logical, view, index), default)))
             export_view_batch(config, "reaudit", run_dir, logical, view, rows, "dev", groups, locked)
-    private = tmp_path / "private_reviews" / "reaudit"
+    private = tmp_path / "experiment_artifacts" / "reaudit"
     return config, run_dir, private
 
 

@@ -21,7 +21,7 @@ def _config(project: Path) -> dict:
     return {
         "paths": {
             "project_root": str(project),
-            "private_reviews_root": str(project / "private_reviews"),
+            "private_reviews_root": str(project / "experiment_artifacts"),
         }
     }
 
@@ -30,16 +30,16 @@ def test_configured_private_root_is_inside_project():
     config = yaml.safe_load((ROOT / "configs" / "v3" / "base.yaml").read_text(encoding="utf-8"))
     root = Path(config["paths"]["private_reviews_root"]).resolve()
     project = Path(config["paths"]["project_root"]).resolve()
-    assert root == project / "private_reviews"
+    assert root == project / "experiment_artifacts"
     assert root.is_relative_to(project)
 
 
 def test_project_private_root_is_allowed(tmp_path):
     config = _config(tmp_path)
     root = require_private_root(config, "run_a", create=True)
-    assert root == (tmp_path / "private_reviews" / "run_a").resolve()
+    assert root == (tmp_path / "experiment_artifacts" / "run_a").resolve()
     assert stat.S_IMODE(root.stat().st_mode) == 0o700
-    assert stat.S_IMODE((tmp_path / "private_reviews").stat().st_mode) == 0o700
+    assert stat.S_IMODE((tmp_path / "experiment_artifacts").stat().st_mode) == 0o700
 
 
 def test_private_root_outside_project_is_rejected(tmp_path):
@@ -63,7 +63,7 @@ def test_symlink_escape_is_rejected(tmp_path):
     outside = tmp_path / "escape"
     outside.mkdir()
     os.chmod(outside, 0o700)
-    parent = project / "private_reviews"
+    parent = project / "experiment_artifacts"
     parent.mkdir()
     os.chmod(parent, 0o700)
     link = parent / "run_a"
@@ -73,7 +73,7 @@ def test_symlink_escape_is_rejected(tmp_path):
 
 
 def test_permissions_are_repaired_on_create(tmp_path):
-    parent = tmp_path / "private_reviews"
+    parent = tmp_path / "experiment_artifacts"
     parent.mkdir()
     os.chmod(parent, 0o755)
     run = parent / "run_a"
@@ -92,8 +92,8 @@ def test_run_name_is_appended_and_isolated(tmp_path):
     assert second.name == "run_b"
     require_private_root(config, "run_a", create=True)
     require_private_root(config, "run_b", create=True)
-    assert (tmp_path / "private_reviews" / "run_a").is_dir()
-    assert (tmp_path / "private_reviews" / "run_b").is_dir()
+    assert (tmp_path / "experiment_artifacts" / "run_a").is_dir()
+    assert (tmp_path / "experiment_artifacts" / "run_b").is_dir()
 
 
 def test_unsafe_run_name_is_rejected(tmp_path):
@@ -104,7 +104,7 @@ def test_unsafe_run_name_is_rejected(tmp_path):
 
 
 def test_assert_private_root_requires_project_root(tmp_path):
-    root = tmp_path / "private_reviews" / "run_a"
+    root = tmp_path / "experiment_artifacts" / "run_a"
     root.mkdir(parents=True)
     os.chmod(root, 0o700)
     with pytest.raises(PrivateRootError):

@@ -13,7 +13,7 @@ from gmem.experiment.review_correction import (
 from test_v3_review import _decision, _export_n, _fill_hashes, _row, _write_jsonl
 
 ROOT = Path(__file__).resolve().parents[2]
-PRIVATE = ROOT / "private_reviews" / "v3_pilot42_reaudit_grok01"
+PRIVATE = ROOT / "experiment_artifacts" / "v3_pilot42_reaudit_grok01"
 CORRECTIONS = PRIVATE / "corrections" / "inner-dev-H"
 
 
@@ -28,7 +28,7 @@ def _queue_map(path: Path) -> dict[str, dict]:
 def _complete_originals(tmp_path, n_rows=5):
     rows = [_row(uid=f"u{i}", group=f"g{i}") for i in range(n_rows)]
     config, run_dir, _receipt, manifest, outbox = _export_n(tmp_path, rows)
-    inbox = tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    inbox = tmp_path / "experiment_artifacts" / "reaudit" / "inbox" / "batch-N"
     gemini_queue = _load(outbox / "gemini_queue.jsonl")
     grok_queue = _load(outbox / "grok_queue.jsonl")
     gemini_rows = []
@@ -247,7 +247,7 @@ def test_revised_rows_revalidate_spans_fields_and_original_submitted_at(tmp_path
     assert imported["status"] == "IMPORTED"
     verified = verify_imported_batch(
         fixture["config"],
-        tmp_path / "private_reviews" / "reaudit",
+        tmp_path / "experiment_artifacts" / "reaudit",
         fixture["run_dir"],
         "batch-N",
     )
@@ -301,12 +301,12 @@ def test_corrected_import_receipt_records_original_and_correction_shas(tmp_path)
     assert imported["correction_package_sha256"]["grok_correction.zip"] == sha_file(prepared["grok_zip"])
     verified = verify_imported_batch(
         fixture["config"],
-        tmp_path / "private_reviews" / "reaudit",
+        tmp_path / "experiment_artifacts" / "reaudit",
         fixture["run_dir"],
         "batch-N",
     )
     assert verified["ok"] is True
-    ledger = json.loads((tmp_path / "private_reviews" / "reaudit" / "imported" / "batch-N.json").read_text(encoding="utf-8"))
+    ledger = json.loads((tmp_path / "experiment_artifacts" / "reaudit" / "imported" / "batch-N.json").read_text(encoding="utf-8"))
     assert ledger["correction_applied"] is True
     assert ledger["original_submission_sha256"] == imported["original_submission_sha256"]
     assert sha_file(fixture["originals"] / "gemini.jsonl") == audit["original_submission_sha256"]["gemini.jsonl"]

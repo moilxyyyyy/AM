@@ -18,7 +18,7 @@ from test_v3_review_correction import _complete_originals, _merge, _prepare_merg
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = Path(__file__).resolve().parents[1]
-PRIVATE = ROOT / "private_reviews" / "v3_pilot42_reaudit_grok01"
+PRIVATE = ROOT / "experiment_artifacts" / "v3_pilot42_reaudit_grok01"
 RUN_DIR = PACKAGE / "runs" / "v3_pilot42_reaudit_grok01"
 PLACEHOLDER = "由操作者按真实提交时间填写的 ISO-8601 UTC"
 FORMAL_PROMPT = PACKAGE / "review_prompts" / "grok_secondary.md"
@@ -55,8 +55,8 @@ def _grok_only_originals(tmp_path, n_rows=15):
         "grok_rows": grok_rows,
         "gemini_queue": gemini_queue,
         "grok_queue": grok_queue,
-        "inbox": tmp_path / "private_reviews" / "reaudit" / "inbox" / "batch-N",
-        "private": tmp_path / "private_reviews" / "reaudit",
+        "inbox": tmp_path / "experiment_artifacts" / "reaudit" / "inbox" / "batch-N",
+        "private": tmp_path / "experiment_artifacts" / "reaudit",
     }
 
 
@@ -265,7 +265,7 @@ def test_dual_correction_and_plain_import_remain_unchanged(tmp_path):
     assert "grok_only_correction_applied" not in imported
     verified = verify_imported_batch(
         fixture["config"],
-        tmp_path / "private_reviews" / "reaudit",
+        tmp_path / "experiment_artifacts" / "reaudit",
         fixture["run_dir"],
         "batch-N",
     )
@@ -275,7 +275,7 @@ def test_dual_correction_and_plain_import_remain_unchanged(tmp_path):
     plain = tmp_path / "plain"
     rows = [_row(uid=f"p{i}", group=f"p{i}") for i in range(5)]
     config, run_dir, _receipt, manifest, outbox = _export_n(plain, rows)
-    inbox = plain / "private_reviews" / "reaudit" / "inbox" / "batch-N"
+    inbox = plain / "experiment_artifacts" / "reaudit" / "inbox" / "batch-N"
     gemini_queue = _load(outbox / "gemini_queue.jsonl")
     grok_queue = _load(outbox / "grok_queue.jsonl")
     _write_jsonl(inbox / "gemini.jsonl", [_fill_hashes(_decision(item["row_key"], "gemini_web"), manifest) for item in gemini_queue])
@@ -290,7 +290,7 @@ def test_dual_correction_and_plain_import_remain_unchanged(tmp_path):
     assert imported["status"] == "IMPORTED"
     assert "correction_applied" not in imported
     assert "grok_only_correction_applied" not in imported
-    verified = verify_imported_batch(config, plain / "private_reviews" / "reaudit", run_dir, "batch-N")
+    verified = verify_imported_batch(config, plain / "experiment_artifacts" / "reaudit", run_dir, "batch-N")
     assert verified["ok"] is True
 
 

@@ -3,7 +3,7 @@
 v2: Gemini primary, Grok 20% double review, ChatGPT adjudication.
 v3: Grok primary, Gemini 20% double review, ChatGPT adjudication.
 
-Raw queues, packets, and submissions stay in the project private_reviews root.
+Raw queues, packets, and submissions stay in the project experiment_artifacts root.
 This workflow is AI model review, not human review or a human signature.
 """
 

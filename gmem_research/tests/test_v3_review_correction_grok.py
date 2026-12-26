@@ -16,7 +16,7 @@ from test_v3_review import _decision, _export_n, _fill_hashes, _row, _write_json
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = Path(__file__).resolve().parents[1]
-PRIVATE = ROOT / "private_reviews" / "v3_pilot42_reaudit_grok01"
+PRIVATE = ROOT / "experiment_artifacts" / "v3_pilot42_reaudit_grok01"
 INNER_DEV_D = PRIVATE / "corrections" / "inner-dev-D"
 FORMAL_PROMPT = PACKAGE / "review_prompts" / "grok_secondary.md"
 PLACEHOLDER = "由操作者按真实提交时间填写的 ISO-8601 UTC"

@@ -93,14 +93,14 @@ def test_canvas_overflow_is_not_silent():
 def _g1_fixture(tmp_path: Path, **overrides) -> tuple[Path, dict]:
     run_dir = tmp_path / "runx"
     project = tmp_path
-    private = project / "private_reviews" / "runx"
+    private = project / "experiment_artifacts" / "runx"
     private.mkdir(parents=True)
     (private / "e1").mkdir()
     import os
 
-    os.chmod(project / "private_reviews", 0o700)
+    os.chmod(project / "experiment_artifacts", 0o700)
     os.chmod(private, 0o700)
-    config = {"paths": {"project_root": str(project), "private_reviews_root": str(project / "private_reviews")}}
+    config = {"paths": {"project_root": str(project), "private_reviews_root": str(project / "experiment_artifacts")}}
     _write(run_dir / "decisions" / "G0.json", {"status": overrides.get("g0", "HOLD")})
     _write(run_dir / "E1" / "summary.json", {"primary_status": "PASS", "smoke_status": "PASS"})
     _write(run_dir / "E1" / "alignment_ar.json", {"ok": True})

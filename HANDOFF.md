@@ -51,7 +51,7 @@ Gitee：`git@gitee.com:ur-lab/Agent-Memory.git`（remote 名 `origin`）
 ## 2. 正式 G0 / G1 现状
 
 审核 run 仍是 `gmem_research/runs/v3_pilot42_reaudit_grok01`。  
-审核工件目录：`private_reviews/v3_pilot42_reaudit_grok01/`。
+审核工件目录：`experiment_artifacts/v3_pilot42_reaudit_grok01/`。
 
 六批 evidence S 审核都已正式 IMPORTED。这是 AI 联合审核，不是人工审核，Cursor 不得代签。`human_signed=false`。
 
@@ -97,7 +97,7 @@ label-null、validation 语义审核、E4 QA 仍 PENDING。
 
 执行依据：`DLM_Generative_Memory_H_Exploratory_Track_v1.1.md`。  
 Run：`gmem_research/runs/v3_h_exploratory_01`。  
-含原文的预测：`private_reviews/v3_h_exploratory_01/`。  
+含原文的预测：`experiment_artifacts/v3_h_exploratory_01/`。  
 进度快照：`DLM_Generative_Memory_H_Exploratory_Track_Progress_20261224.md`。
 
 | 阶段 | 状态 | 说明 |
@@ -289,11 +289,11 @@ EXP2 已完成：
 - 不要 force push，不要改写 Git 历史，不要 `filter-repo`，不要改仓库可见性。
 - 当前分支推 GitHub 用：  
   `GIT_SSH_COMMAND='ssh -i /root/.ssh/id_ed25519_github_moilxyyyyy -o IdentitiesOnly=yes' git push github HEAD:h-explore-s-assumed-v1`
-- 不要把审核队列重新提交到公开历史之外的新位置。`private_reviews` 已在仓库内跟踪，不要擅自扩大出库范围。
+- 不要把审核队列重新提交到公开历史之外的新位置。`experiment_artifacts/`（原 `private_reviews/`，2026-12-27 改名）已在仓库内跟踪，不要擅自扩大出库范围。
 - 下列本地残留默认不提交，除非用户之后明确要求：  
   `gmem_research/runs/v3_pilot42_reaudit/e0_fetch.log`  
-  `private_reviews/v3_pilot42_reaudit_grok01/_export_backups/`  
-  `private_reviews/v3_pilot42_reaudit_grok01/_import_backups/`  
+  `experiment_artifacts/v3_pilot42_reaudit_grok01/_export_backups/`  
+  `experiment_artifacts/v3_pilot42_reaudit_grok01/_import_backups/`  
   探索轨道 adapter / checkpoint / `EXP1/tmp_adapter_*` / `train/_pre_swanlab_20261223_070538/`
 - 不要把带 `_bak` 的归档文件重新命名成 `DLM_Generative_Memory_Research_Plan_v3.3.md` 或 `CURSOR_TASK_DLM_Generative_Memory_v3.3.md`。
 

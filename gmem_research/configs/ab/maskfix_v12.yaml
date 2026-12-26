@@ -1,0 +1,62 @@
+protocol: gmem-ab-maskfix-ai-v12
+run: ab_maskfix_12
+base_commit: 093778fa565b99d3c44a0d8d14fcee567af55a5e
+historic_run: v3_h_exploratory_01
+source_hashes:
+  dev_t2_input: "552373af949e6799143c35f8ed3720dbe640ef8da1d34a5d8104df3e80b89d5a"
+  dev_t2_reference: "7715db9e88b5e02291c142cb11a22b1f2d41ca72fad5d295b28abb5c2c5238c9"
+  split_lock: "edfd4d15b5316ec0275739dd36cb0ba5770180ecc030b78d784f813279b98c09"
+  privileged_predictions: "d97940a46122b8e8ed7591e0fbf9c241e136e9f077746ace8899c51248f1ddf6"
+formal: false
+seed: 42
+device: cuda:0
+models: {ar: Qwen2.5-7B-Instruct, illada: iLLaDA-8B-Instruct}
+placements: {train: fit, eval: inner_dev}
+input_review: false
+assumption: {S_assumed: YES_EXPLORATORY_ONLY, S_cert: NOT_REVIEWED}
+common_arms: [ar_v3, illada_v3]
+schema: value_label_time_scope
+task: T2
+view: H
+canvas: {context: 8192, max_slots: 6, full: 640, plan: 96, fill: 96}
+noise: {serial_p: 0.25, full_mask_p: 0.25, mask_floor: 0.05, tail_weight: 0.05, tail_cap: 0.20}
+training:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  dtype: bfloat16
+  optimizer: adamw
+  lr: 0.00005
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.01
+  grad_clip: 1.0
+  epochs: 3
+  micro_batch_size: 1
+  grad_accum_single: 16
+  warmup_ratio: 0.05
+  gradient_checkpointing: true
+  scheduler: cosine
+decode: {steps: 64, temperature: 0, cfg_scale: 0, batch_size: 1, retry: 0}
+review:
+  protocol: ab-output-ai-v11
+  primary: grok_cursor_ask
+  secondary: gemini_web
+  arbiter: chatgpt_web
+  transport: file
+  allow_model_api: false
+  human_signed: false
+  max_format_repair: 1
+  double_review_sources: 16
+  challenge_sources: 2
+  chunk_sources: 4
+  max_input_qwen_tokens: 24000
+  max_output_tokens_per_packet: 8192
+  max_sessions_per_phase: 64
+  max_sessions_cal: 6
+budget:
+  gpu_wall_seconds: 14400
+  exit_reserve: 120
+  b0_max: 1200
+  b1_max: 6600

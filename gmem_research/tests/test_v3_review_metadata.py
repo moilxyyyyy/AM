@@ -32,14 +32,14 @@ def _config(project: Path) -> dict:
     return {
         "paths": {
             "project_root": str(project),
-            "private_reviews_root": str(project / "private_reviews"),
+            "private_reviews_root": str(project / "experiment_artifacts"),
             "package_root": str(PACKAGE),
         }
     }
 
 
 def _project_private(tmp_path: Path) -> Path:
-    root = tmp_path / "private_reviews"
+    root = tmp_path / "experiment_artifacts"
     root.mkdir(parents=True, exist_ok=True)
     os.chmod(root, 0o700)
     return root
@@ -102,13 +102,13 @@ def _export_n(tmp_path, rows, groups=None, logical="batch"):
     run_dir = tmp_path / "reaudit"
     logical_groups = groups or sorted({row["group_key"] for row in rows})
     receipt = export_view_batch(config, "reaudit", run_dir, logical, "N", rows, "dev", logical_groups)
-    outbox = tmp_path / "private_reviews" / "reaudit" / "outbox" / f"{logical}-N"
+    outbox = tmp_path / "experiment_artifacts" / "reaudit" / "outbox" / f"{logical}-N"
     manifest = json.loads((outbox / "manifest.json").read_text(encoding="utf-8"))
     return config, run_dir, receipt, manifest, outbox
 
 
 def _write_views(tmp_path, rows, placement="fit"):
-    private = tmp_path / "private_reviews" / "reaudit"
+    private = tmp_path / "experiment_artifacts" / "reaudit"
     views = []
     seen = set()
     for row in rows:
@@ -199,7 +199,7 @@ def test_normal_row_groups_and_row_index_pass(tmp_path):
     report = validate_batch_metadata(
         outbox,
         batch_id=manifest["batch_id"],
-        views_bundle=load_trusted_views(tmp_path / "private_reviews" / "reaudit", run_dir),
+        views_bundle=load_trusted_views(tmp_path / "experiment_artifacts" / "reaudit", run_dir),
         logical_groups=sorted({row["group_key"] for row in rows}),
     )
     assert report["ok"] is True
@@ -300,7 +300,7 @@ def test_row_index_e0_uid_or_group_mismatch_rejected(tmp_path):
     report = validate_batch_metadata(
         outbox,
         batch_id=manifest["batch_id"],
-        views_bundle=load_trusted_views(tmp_path / "private_reviews" / "reaudit", run_dir),
+        views_bundle=load_trusted_views(tmp_path / "experiment_artifacts" / "reaudit", run_dir),
         logical_groups=sorted({row["group_key"] for row in rows}),
     )
     assert report["ok"] is False
@@ -350,7 +350,7 @@ def test_double_review_groups_count_or_members_rejected(tmp_path):
     report = validate_batch_metadata(
         outbox,
         batch_id=manifest["batch_id"],
-        views_bundle=load_trusted_views(tmp_path / "private_reviews" / "reaudit", run_dir),
+        views_bundle=load_trusted_views(tmp_path / "experiment_artifacts" / "reaudit", run_dir),
         logical_groups=groups,
     )
     assert report["ok"] is False
@@ -368,7 +368,7 @@ def test_double_review_groups_count_or_members_rejected(tmp_path):
     report = validate_batch_metadata(
         outbox,
         batch_id=manifest["batch_id"],
-        views_bundle=load_trusted_views(tmp_path / "members" / "private_reviews" / "reaudit", run_dir),
+        views_bundle=load_trusted_views(tmp_path / "members" / "experiment_artifacts" / "reaudit", run_dir),
         logical_groups=groups,
     )
     assert report["ok"] is False
@@ -388,7 +388,7 @@ def test_metadata_failure_blocks_import_and_verify(tmp_path):
     path.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(ValueError, match="metadata integrity failed"):
         import_batch(config, "reaudit", run_dir, manifest["batch_id"])
-    private = tmp_path / "private_reviews" / "reaudit"
+    private = tmp_path / "experiment_artifacts" / "reaudit"
     checked = verify_imported_batch(config, private, run_dir, manifest["batch_id"])
     assert checked["ok"] is False
 
@@ -459,7 +459,7 @@ def test_historical_six_batches_pass_verifiable_checks(tmp_path):
                 rows.append(row)
                 exported_rows.append((row, placement))
             export_view_batch(config, "reaudit", run_dir, logical, view, rows, "dev", groups, locked)
-            outbox = tmp_path / "private_reviews" / "reaudit" / "outbox" / f"{logical}-{view}"
+            outbox = tmp_path / "experiment_artifacts" / "reaudit" / "outbox" / f"{logical}-{view}"
             manifest_path = outbox / "manifest.json"
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             manifest.pop("row_groups_sha256", None)
@@ -487,7 +487,7 @@ def test_historical_six_batches_pass_verifiable_checks(tmp_path):
         )
     # Historical lock reconstruction for these fixtures uses the exported logical groups,
     # not the real 60/69 split. Validate structure plus trusted logical_groups.
-    private = tmp_path / "private_reviews" / "reaudit"
+    private = tmp_path / "experiment_artifacts" / "reaudit"
     views_path = private / "e0" / "views.jsonl"
     _write_jsonl(views_path, views)
     _write_audit(run_dir, views_path)
@@ -529,7 +529,7 @@ def test_preflight_readonly_and_reports_metadata_limitations(tmp_path):
                 }[view]
                 rows.append(_row(uid=f"{logical}-{view}-{index}", group=group, view=view, text=text))
             export_view_batch(config, "reaudit", run_dir, logical, view, rows, "dev", groups, locked)
-    private = tmp_path / "private_reviews" / "reaudit"
+    private = tmp_path / "experiment_artifacts" / "reaudit"
     before = {str(path): _sha(path) for path in sorted(private.rglob("*")) if path.is_file()}
     report = preflight_review_batches(config, run_dir, private)
     after = {str(path): _sha(path) for path in sorted(private.rglob("*")) if path.is_file()}

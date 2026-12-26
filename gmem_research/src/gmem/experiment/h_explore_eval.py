@@ -126,8 +126,8 @@ def verify_isolation(config: dict) -> dict:
 def load_v2_ledger(config: dict) -> dict:
     project = Path(config["paths"]["project_root"])
     receipt = project / "gmem_research" / "runs" / "v3_pilot42_reaudit_grok01" / "review_receipts" / "inner-dev-H.json"
-    ledger = project / "private_reviews" / "v3_pilot42_reaudit_grok01" / "imported" / "inner-dev-H.json"
-    index = project / "private_reviews" / "v3_pilot42_reaudit_grok01" / "outbox" / "inner-dev-H" / "row_index.json"
+    ledger = project / "experiment_artifacts" / "v3_pilot42_reaudit_grok01" / "imported" / "inner-dev-H.json"
+    index = project / "experiment_artifacts" / "v3_pilot42_reaudit_grok01" / "outbox" / "inner-dev-H" / "row_index.json"
     if not receipt.is_file() or not ledger.is_file() or not index.is_file():
         raise ExploreError("inner-dev-H v2 receipt, ledger, or row index is missing")
     receipt_obj = json.loads(receipt.read_text(encoding="utf-8"))

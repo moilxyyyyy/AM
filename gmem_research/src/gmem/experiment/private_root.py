@@ -8,6 +8,9 @@ import stat
 import subprocess
 from pathlib import Path
 
+ARTIFACTS_DIR = "experiment_artifacts"
+LEGACY_DIR = "private_reviews"
+
 _RUN_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 
@@ -44,10 +47,24 @@ def safe_private_run_name(run_name: str) -> str:
     return run_name
 
 
+def map_legacy_path(path: Path, project: Path) -> Path:
+    """Map ``<project>/private_reviews[/...]`` to the renamed tree, on directory boundaries only.
+
+    The old directory is never read back: a legacy value is rewritten before use.
+    """
+    try:
+        rel = Path(path).relative_to(Path(project) / LEGACY_DIR)
+    except ValueError:
+        return Path(path)
+    return Path(project) / ARTIFACTS_DIR / rel
+
+
 def _configured_paths(config: dict) -> tuple[Path, Path]:
     paths = config.get("paths") or {}
     project_raw = paths.get("project_root")
-    private_raw = paths.get("private_reviews_root")
+    new_raw = paths.get("experiment_artifacts_root")
+    legacy_raw = paths.get("private_reviews_root")
+    private_raw = new_raw or legacy_raw
     if not project_raw:
         raise PrivateRootError("paths.project_root is missing")
     if not private_raw:
@@ -58,11 +75,14 @@ def _configured_paths(config: dict) -> tuple[Path, Path]:
         raise PrivateRootError("project_root must be an absolute path")
     if not base.is_absolute():
         raise PrivateRootError("private_reviews_root must be an absolute path")
+    base = map_legacy_path(base, project)
+    if new_raw and legacy_raw and map_legacy_path(Path(legacy_raw), project) != base:
+        raise PrivateRootError("experiment_artifacts_root and private_reviews_root resolve to different roots")
     return project, base
 
 
 def expected_private_parent(project_root: Path) -> Path:
-    return Path(project_root) / "private_reviews"
+    return Path(project_root) / ARTIFACTS_DIR
 
 
 def operational_private_root(config: dict, run_name: str) -> Path:
@@ -71,7 +91,7 @@ def operational_private_root(config: dict, run_name: str) -> Path:
     expected = expected_private_parent(project)
     # Compare unresolved configured paths first so a later resolve cannot hide a wrong root.
     if base != expected and base.resolve() != expected.resolve():
-        raise PrivateRootError("private_reviews_root must be <project_root>/private_reviews")
+        raise PrivateRootError("private_reviews_root must be <project_root>/experiment_artifacts")
     if not _inside(base if not base.exists() else base.resolve(), project.resolve()):
         raise PrivateRootError("private_reviews_root is outside project_root")
     root = expected / run_name
@@ -82,9 +102,9 @@ def operational_private_root(config: dict, run_name: str) -> Path:
     if not _inside(resolved_root, project.resolve()):
         raise PrivateRootError("private root escaped project_root")
     if resolved_root.parent != resolved_parent.resolve() and resolved_root.parent != resolved_parent:
-        # After resolving a symlink, the run directory must still sit under private_reviews.
+        # After resolving a symlink, the run directory must still sit under experiment_artifacts.
         if not _inside(resolved_root, resolved_parent if expected.exists() else expected):
-            raise PrivateRootError("private root escaped private_reviews")
+            raise PrivateRootError("private root escaped the artifacts root")
     return root
 
 
@@ -110,7 +130,7 @@ def assert_private_root(root: Path, *, create: bool = False, project_root: Path 
     if not _inside(resolved, project):
         raise PrivateRootError("private_reviews_root is outside project_root")
     if resolved.parent != resolved_parent:
-        raise PrivateRootError("private root escaped private_reviews")
+        raise PrivateRootError("private root escaped the artifacts root")
     if resolved.name != root.name:
         raise PrivateRootError("private root resolved name mismatch")
     if not resolved.is_dir():
@@ -126,7 +146,7 @@ def assert_private_root(root: Path, *, create: bool = False, project_root: Path 
         _repair_mode(resolved_parent)
         parent_mode = stat.S_IMODE(resolved_parent.stat().st_mode)
     if parent_mode is not None and parent_mode != 0o700:
-        raise PrivateRootError("private_reviews parent permissions must be 0700")
+        raise PrivateRootError("artifacts parent permissions must be 0700")
     if not os.access(resolved, os.R_OK | os.W_OK | os.X_OK):
         raise PrivateRootError("private_reviews_root is not readable and writable")
     return resolved
