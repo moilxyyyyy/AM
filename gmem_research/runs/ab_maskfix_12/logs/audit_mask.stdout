@@ -1,0 +1,22 @@
+{
+ "command": "audit mask",
+ "exit_code": 0,
+ "status": "A1_PASS",
+ "evidence_level": "RUN_CONSISTENT",
+ "invariants": {
+  "exposures": 2778,
+  "fixed_equals_oracle": 2778,
+  "unexpected_diff_positions": 0,
+  "missing_diff_positions": 0,
+  "future_leaks": 0,
+  "active_diff_positions": 0,
+  "rng_diff_exposures": 0,
+  "metadata_mismatch_exposures": 0,
+  "example_modified_exposures": 0
+ },
+ "token_chain": {
+  "steps": 174,
+  "logged_steps": 174,
+  "mismatches": 0
+ }
+}

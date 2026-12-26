@@ -1,0 +1,50 @@
+{
+ "ab": {
+  "passed": 70,
+  "failed": 0,
+  "skipped": 0,
+  "failed_tests": [],
+  "skipped_tests": []
+ },
+ "all": {
+  "passed": 354,
+  "failed": 5,
+  "skipped": 3,
+  "failed_tests": [
+   {
+    "test": "tests.test_v3_review_correction::test_real_inner_dev_h_packages_lock_one_gemini_and_eight_grok_rows",
+    "blocked_by_guard": true
+   },
+   {
+    "test": "tests.test_v3_review_correction_chatgpt::test_real_inner_dev_h_chatgpt_package_locks_fifteen_rows",
+    "blocked_by_guard": true
+   },
+   {
+    "test": "tests.test_v3_review_correction_chatgpt::test_inner_dev_d_style_merge_does_not_touch_inner_dev_h_candidate",
+    "blocked_by_guard": true
+   },
+   {
+    "test": "tests.test_v3_review_correction_grok::test_real_inner_dev_d_grok_package_locks_two_rows",
+    "blocked_by_guard": true
+   },
+   {
+    "test": "tests.test_v3_review_correction_v3::test_inner_dev_n_final_candidates_if_present",
+    "blocked_by_guard": true
+   }
+  ],
+  "skipped_tests": [
+   {
+    "test": "tests.test_v3_gpu::test_qwen_real_forward_is_finite",
+    "reason": "CUDA is required"
+   },
+   {
+    "test": "tests.test_v3_gpu::test_illada_mask_id_and_forward_are_locked",
+    "reason": "CUDA is required"
+   },
+   {
+    "test": "tests.test_v3_review_grok_only_import::test_real_inner_dev_d_grok_only_preflight_is_read_only",
+    "reason": "inner-dev-D candidate is absent or the batch is already imported"
+   }
+  ]
+ }
+}

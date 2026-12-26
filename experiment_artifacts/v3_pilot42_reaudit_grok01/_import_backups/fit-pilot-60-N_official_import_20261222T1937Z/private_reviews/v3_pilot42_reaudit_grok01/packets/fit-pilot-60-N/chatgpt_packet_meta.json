@@ -1,0 +1,6 @@
+{
+  "batch_id": "fit-pilot-60-N",
+  "chatgpt_packet_sha256": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+  "n_rows": 60,
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3"
+}

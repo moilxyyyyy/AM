@@ -1,0 +1,10 @@
+{
+ "cases": 1000,
+ "differs_from_old": 526,
+ "partial": 664,
+ "partial_content_visible": 625,
+ "partial_only_eos_or_tail_visible": 39,
+ "partial_two_or_more_slots_content_visible": 385,
+ "seed": 42,
+ "serial": 222
+}

@@ -1,0 +1,90 @@
+{
+  "accepted_return": {
+    "decision": "UNCLEAR",
+    "dependency": "linked",
+    "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_line34_correction_returned.jsonl",
+    "reason": "uncertain_scope",
+    "scope": "personal",
+    "sha256": "854b8b2da4e57bb3ef8f467c432437c018c9d335bf8caa3334f39a556a642d4c",
+    "support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        },
+        {
+          "begin": 0,
+          "end": 59,
+          "ref": "N:000001"
+        },
+        {
+          "begin": 0,
+          "end": 40,
+          "ref": "N:000003"
+        },
+        {
+          "begin": 0,
+          "end": 79,
+          "ref": "N:000005"
+        },
+        {
+          "begin": 0,
+          "end": 65,
+          "ref": "N:000007"
+        },
+        {
+          "begin": 0,
+          "end": 127,
+          "ref": "N:000010"
+        },
+        {
+          "begin": 0,
+          "end": 126,
+          "ref": "N:000011"
+        },
+        {
+          "begin": 0,
+          "end": 89,
+          "ref": "N:000013"
+        }
+      ]
+    ]
+  },
+  "action_id": "KEEP:1",
+  "batch_id": "fit-pilot-60-N",
+  "chatgpt_correction_return_modified": false,
+  "chatgpt_line34_return_modified": false,
+  "chatgpt_original_return_modified": false,
+  "chatgpt_repaired_candidate_modified": false,
+  "confirmed_at_utc": "2026-12-22T19:25:03Z",
+  "effective_for_later_merge": true,
+  "human_signed": false,
+  "later_merge_source": "Save_temporarily/fit-pilot-60-N_v3_chatgpt_line34_correction_returned.jsonl",
+  "note": "用户已正式接受 packet 第 34 行独立定点纠错结果。本文件只记录人工语义裁决，不修改任何 ChatGPT 原始 JSONL 或纠错返回字段。后续合并时，第 34 行以本次已接受的独立纠错回传为有效结果。",
+  "packet_line": 34,
+  "packet_sha256": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+  "prior_valid_judgment": {
+    "decision": "YES",
+    "dependency": "linked",
+    "reason": "direct",
+    "scope": "personal",
+    "source": "Save_temporarily/fit-pilot-60-N_v3_chatgpt_correction_repaired_candidate.jsonl line 8",
+    "support_paths": [
+      [
+        {
+          "ref": "O:000001"
+        }
+      ]
+    ]
+  },
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "row_key": "99e477a4754b9204ab2d651b081a4204668f0301352cd8ea3b79d9d07c339fec",
+  "signed_by_agent": false,
+  "user_confirmation": {
+    "accepted_decision": "UNCLEAR",
+    "accepted_dependency": "linked",
+    "accepted_reason": "uncertain_scope",
+    "accepted_scope": "personal",
+    "statement": "我正式确认：接受 fit-pilot-60-N ChatGPT packet 第 34 行的独立定点纠错结果。"
+  },
+  "user_confirmed": true
+}

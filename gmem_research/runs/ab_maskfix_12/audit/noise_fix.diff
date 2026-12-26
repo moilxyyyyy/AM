@@ -1,0 +1,17 @@
+--- h_explore_loss.py::apply_dlm_noise
++++ gmem/ab/noise.py::apply_dlm_noise_fixed
+@@ -1,4 +1,4 @@
+-def apply_dlm_noise(example: dict, mask_id: int, rng: random.Random, cfg: dict) -> dict:
++def apply_dlm_noise_fixed(example: dict, mask_id: int, rng: random.Random, cfg: dict) -> dict:
+     ids = list(example["ids"])
+     truth = example["truth"]
+     holes = example["holes"]
+@@ -36,7 +36,7 @@
+         if pos in masked:
+             ids[pos] = mask_id
+             active[pos] = True
+-        elif serial and current is not None and pos in holes[current]:
++        else:
+             ids[pos] = truth[pos]
+     if not any(active):
+         raise RuntimeError("DLM mask produced no active loss position")

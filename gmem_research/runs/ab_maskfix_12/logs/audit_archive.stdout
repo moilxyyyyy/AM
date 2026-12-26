@@ -1,0 +1,63 @@
+{
+ "command": "audit archive",
+ "exit_code": 0,
+ "status": "ARCHIVE_OK",
+ "methods": {
+  "ARCH-AR": {
+   "requests": 57,
+   "parseable": 57,
+   "all_nonblank": 57,
+   "expected": [
+    57,
+    57,
+    57
+   ]
+  },
+  "OLD-J": {
+   "requests": 57,
+   "parseable": 7,
+   "all_nonblank": 7,
+   "expected": [
+    57,
+    7,
+    7
+   ]
+  },
+  "OLD-S": {
+   "requests": 57,
+   "parseable": 0,
+   "all_nonblank": 0,
+   "expected": [
+    57,
+    0,
+    0
+   ]
+  },
+  "DFA-J": {
+   "requests": 57,
+   "parseable": 57,
+   "all_nonblank": 33,
+   "expected": [
+    57,
+    57,
+    33
+   ]
+  },
+  "DFA-S": {
+   "requests": 57,
+   "parseable": 57,
+   "all_nonblank": 39,
+   "expected": [
+    57,
+    57,
+    39
+   ]
+  }
+ },
+ "totals": {
+  "requests": 285,
+  "parseable": 178,
+  "not_executable": 107
+ },
+ "problems": []
+}

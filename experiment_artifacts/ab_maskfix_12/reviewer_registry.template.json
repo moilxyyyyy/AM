@@ -1,0 +1,23 @@
+{
+ "roles": {
+  "arbiter": {
+   "model_label": null,
+   "platform": null,
+   "sampling": null,
+   "version": null
+  },
+  "primary": {
+   "model_label": null,
+   "platform": null,
+   "sampling": null,
+   "version": null
+  },
+  "secondary": {
+   "model_label": null,
+   "platform": null,
+   "sampling": null,
+   "version": null
+  }
+ },
+ "status": "BLANK_TEMPLATE_NOT_A_LOCK"
+}

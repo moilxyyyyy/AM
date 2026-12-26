@@ -1,0 +1,4 @@
+command: python scripts/ab_guarded_pytest.py -q tests
+started: 2026-12-26T16:32:41Z
+head: 17b77ecd37e2cf0b66f90b396561ed6dd0d256c8
+exit_code: 1

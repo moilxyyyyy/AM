@@ -1,0 +1,7 @@
+{
+ "command": "verify",
+ "exit_code": 0,
+ "status": "VERIFY_OK",
+ "failed": [],
+ "n_checks": 18
+}

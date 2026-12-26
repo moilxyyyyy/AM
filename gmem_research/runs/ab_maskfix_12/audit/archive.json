@@ -1,0 +1,105 @@
+{
+ "dingo": {
+  "base_blob": "1e2037fedb9df65b20d94e2b38f3e8943140fb78",
+  "base_path": "private_reviews/v3_h_exploratory_01/dingo_hfill_v1/predictions_illada_v3.jsonl",
+  "blob": "1e2037fedb9df65b20d94e2b38f3e8943140fb78",
+  "bytes": 781537,
+  "lines": 276,
+  "origin": "worktree",
+  "path": "experiment_artifacts/v3_h_exploratory_01/dingo_hfill_v1/predictions_illada_v3.jsonl",
+  "sha256": "c2da84e578b308b5eabe066b02880716be96ce330c5f9ef8ab348f45261fd682"
+ },
+ "methods": {
+  "ARCH-AR": {
+   "all_nonblank": 57,
+   "expected": [
+    57,
+    57,
+    57
+   ],
+   "parseable": 57,
+   "requests": 57
+  },
+  "DFA-J": {
+   "all_nonblank": 33,
+   "expected": [
+    57,
+    57,
+    33
+   ],
+   "parseable": 57,
+   "requests": 57
+  },
+  "DFA-S": {
+   "all_nonblank": 39,
+   "expected": [
+    57,
+    57,
+    39
+   ],
+   "parseable": 57,
+   "requests": 57
+  },
+  "OLD-J": {
+   "all_nonblank": 7,
+   "expected": [
+    57,
+    7,
+    7
+   ],
+   "parseable": 7,
+   "requests": 57
+  },
+  "OLD-S": {
+   "all_nonblank": 0,
+   "expected": [
+    57,
+    0,
+    0
+   ],
+   "parseable": 0,
+   "requests": 57
+  }
+ },
+ "note": "archive reconciliation only; this is not the A2 output review",
+ "privileged_predictions": {
+  "base_blob": "309d25d2d216879f0ebbaca937e7470e8562283b",
+  "base_path": "private_reviews/v3_h_exploratory_01/evaluation/privileged_predictions.jsonl",
+  "blob": "309d25d2d216879f0ebbaca937e7470e8562283b",
+  "bytes": 243641,
+  "lines": 414,
+  "origin": "worktree",
+  "path": "experiment_artifacts/v3_h_exploratory_01/evaluation/privileged_predictions.jsonl",
+  "sha256": "d97940a46122b8e8ed7591e0fbf9c241e136e9f077746ace8899c51248f1ddf6"
+ },
+ "problems": [],
+ "shards": {
+  "privileged_ar.jsonl": {
+   "base_blob": "7dae0082b012bf8d264bb4bbb3b348be420d5919",
+   "base_path": "private_reviews/v3_h_exploratory_01/evaluation/privileged_ar.jsonl",
+   "blob": "7dae0082b012bf8d264bb4bbb3b348be420d5919",
+   "bytes": 97880,
+   "lines": 138,
+   "origin": "worktree",
+   "path": "experiment_artifacts/v3_h_exploratory_01/evaluation/privileged_ar.jsonl",
+   "sha256": "4b19dda76fbbccb644532f2875df758ae403e948db0773da278eb1c4f95aea66"
+  },
+  "privileged_illada.jsonl": {
+   "base_blob": "ae1bc5c5a1d2f3a73739ec2c94042e7bc2114212",
+   "base_path": "private_reviews/v3_h_exploratory_01/evaluation/privileged_illada.jsonl",
+   "blob": "ae1bc5c5a1d2f3a73739ec2c94042e7bc2114212",
+   "bytes": 145761,
+   "lines": 276,
+   "origin": "worktree",
+   "path": "experiment_artifacts/v3_h_exploratory_01/evaluation/privileged_illada.jsonl",
+   "sha256": "ab297b27d159a489e07e7194ef6d45e8bcd14aadf0e02cde5a07b84bcd7cbe66"
+  }
+ },
+ "shards_concat_equal": true,
+ "status": "ARCHIVE_OK",
+ "totals": {
+  "not_executable": 107,
+  "parseable": 178,
+  "requests": 285
+ }
+}

@@ -1,0 +1,11 @@
+# command: python tests/ab/red_old_mask.py (original apply_dlm_noise, before any fix)
+# head: bfdf67e286ea12c9fbb38597698e9cd6cd023af3
+# h_explore_loss.py blob: c5d0556a4ea00da43e50219e6ca915ad96b7a3fe
+Traceback (most recent call last):
+  File "/data/lxy/agent_memory/gmem_research/tests/ab/red_old_mask.py", line 23, in <module>
+    assert out["ids"] == EXPECTED_FIXED_IDS, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: original apply_dlm_noise: unmasked participating positions are not restored to truth
+expected [80, 5, 11, 2, 2, 2, 81, 20, 5, 2, 2, 2]
+observed [80, 5, 5, 5, 5, 5, 81, 5, 5, 5, 5, 5]
+exit_code=1

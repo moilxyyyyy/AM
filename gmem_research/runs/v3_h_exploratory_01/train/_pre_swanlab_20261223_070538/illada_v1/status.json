@@ -1,0 +1,10 @@
+{
+  "arm": "illada_v1",
+  "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+  "epochs": 3,
+  "formal": false,
+  "n_rows": 926,
+  "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+  "seed": 42,
+  "status": "RUNNING"
+}

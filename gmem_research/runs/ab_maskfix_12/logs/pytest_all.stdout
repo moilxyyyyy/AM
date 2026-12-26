@@ -1,0 +1,24 @@
+........................................................................ [ 19%]
+........................................................................ [ 39%]
+..............................ss........................................ [ 59%]
+............................................................F........... [ 79%]
+......F...F.........F............F...........s.......................... [ 99%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+E   PermissionError: GUARD historical artifact open blocked: /data/lxy/agent_memory/experiment_artifacts/v3_pilot42_reaudit_grok01/outbox/inner-dev-H/manifest.json
+/data/lxy/agent_memory/gmem_research/scripts/ab_guarded_pytest.py:27: PermissionError: GUARD historical artifact open blocked: /data/lxy/agent_memory/experiment_artifacts/v3_pilot42_reaudit_grok01/outbox/inner-dev-H/manifest.json
+E   PermissionError: GUARD historical artifact open blocked: /data/lxy/agent_memory/experiment_artifacts/v3_pilot42_reaudit_grok01/outbox/inner-dev-H/manifest.json
+/data/lxy/agent_memory/gmem_research/scripts/ab_guarded_pytest.py:27: PermissionError: GUARD historical artifact open blocked: /data/lxy/agent_memory/experiment_artifacts/v3_pilot42_reaudit_grok01/outbox/inner-dev-H/manifest.json
+E   PermissionError: GUARD historical artifact open blocked: /data/lxy/agent_memory/experiment_artifacts/v3_pilot42_reaudit_grok01/corrections/inner-dev-H/chatgpt/merged_candidate/chatgpt_inner-dev-H_round2_candidate.jsonl
+/data/lxy/agent_memory/gmem_research/scripts/ab_guarded_pytest.py:27: PermissionError: GUARD historical artifact open blocked: /data/lxy/agent_memory/experiment_artifacts/v3_pilot42_reaudit_grok01/corrections/inner-dev-H/chatgpt/merged_candidate/chatgpt_inner-dev-H_round2_candidate.jsonl
+E   PermissionError: GUARD historical artifact open blocked: /data/lxy/agent_memory/experiment_artifacts/v3_pilot42_reaudit_grok01/outbox/inner-dev-D/manifest.json
+/data/lxy/agent_memory/gmem_research/scripts/ab_guarded_pytest.py:27: PermissionError: GUARD historical artifact open blocked: /data/lxy/agent_memory/experiment_artifacts/v3_pilot42_reaudit_grok01/outbox/inner-dev-D/manifest.json
+E   PermissionError: GUARD historical artifact open blocked: /data/lxy/agent_memory/experiment_artifacts/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/grok_primary/returned/grok_primary_correction.jsonl
+/data/lxy/agent_memory/gmem_research/scripts/ab_guarded_pytest.py:27: PermissionError: GUARD historical artifact open blocked: /data/lxy/agent_memory/experiment_artifacts/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/grok_primary/returned/grok_primary_correction.jsonl
+=========================== short test summary info ============================
+FAILED tests/test_v3_review_correction.py::test_real_inner_dev_h_packages_lock_one_gemini_and_eight_grok_rows
+FAILED tests/test_v3_review_correction_chatgpt.py::test_real_inner_dev_h_chatgpt_package_locks_fifteen_rows
+FAILED tests/test_v3_review_correction_chatgpt.py::test_inner_dev_d_style_merge_does_not_touch_inner_dev_h_candidate
+FAILED tests/test_v3_review_correction_grok.py::test_real_inner_dev_d_grok_package_locks_two_rows
+FAILED tests/test_v3_review_correction_v3.py::test_inner_dev_n_final_candidates_if_present
+5 failed, 354 passed, 3 skipped in 142.66s (0:02:22)

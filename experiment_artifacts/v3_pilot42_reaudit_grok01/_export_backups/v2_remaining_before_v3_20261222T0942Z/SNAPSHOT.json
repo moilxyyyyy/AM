@@ -1,0 +1,140 @@
+{
+  "created_at": "2026-12-22T09:42:03.362066+00:00",
+  "head_note": "pre-v3 remaining-batch re-export snapshot",
+  "prompts": {
+    "gemini_primary.md": "e395902412038e2722385acb9bbb4bb9d90cae16ad8d77c10a9f46c0f043e253",
+    "grok_secondary.md": "bc63077108f79767e605d222432de7f9e36fff4f09235b7dad5f52551c7501ab",
+    "chatgpt_adjudication.md": "cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992",
+    "grok_primary.md": "98954393ded65f37b39603965623bc3b50680486aee811fbedd1a9bfbf90c62b",
+    "gemini_secondary.md": "15e2da05898b0396aec2c64eae8b9cc3e022ad4a4cb97f417283da2f5d0ffe82"
+  },
+  "locked": {
+    "inner-dev-H": {
+      "receipt_sha256": "33b96d66f6fe8ad74b71fcb8a323f11aa4e34e68174931b6a9d0a9ceedf7cfc7",
+      "manifest_sha256": "210ca275f57b15061f8bb380816dda1f442af651d7f39cfba215b18e5b9d7c91",
+      "inbox_gemini_sha256": "f12fe73835deab24884057ba0dc060ec4f508e9ef474a33b288b59a205260635",
+      "protocol": "gmem-ai-gemini-grok-chatgpt-v2",
+      "status": "IMPORTED"
+    },
+    "inner-dev-D": {
+      "receipt_sha256": "1293f27a84e81a3f13c16cfb70bb10f23fb463614b84ffb26b10082aee06c3d7",
+      "manifest_sha256": "e572e618ca5c4f93e06332d7afe8cb4d9fa3d6659f800aacd2943bde778fce22",
+      "inbox_gemini_sha256": "cf6299e8539f376eff0555708b5977dba78ccc325d0451d19a64465717a6bcd3",
+      "protocol": "gmem-ai-gemini-grok-chatgpt-v2",
+      "status": "IMPORTED"
+    }
+  },
+  "remaining": {
+    "inner-dev-N": {
+      "protocol": "gmem-ai-gemini-grok-chatgpt-v2",
+      "content_sha256": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+      "n_rows": 321,
+      "n_double_review_rows": 55,
+      "double_review_groups": [
+        "dev|T1|sess_a22d6d6836f0",
+        "dev|T1|sess_07056fd8e171",
+        "dev|T1|sess_ae73cd9fda7f",
+        "dev|T1|sess_b6de9bc88262",
+        "dev|T1|sess_67e3a8d0d22c",
+        "dev|T1|sess_98a37ad0bd04",
+        "dev|T1|sess_5ef01fcf022a",
+        "dev|T1|sess_aab6260e47c5",
+        "dev|T1|sess_abab1eae1cb9",
+        "dev|T1|sess_fa1882582cb6",
+        "dev|T1|sess_3eea1ef88916",
+        "dev|T1|sess_f627deee2950",
+        "dev|T1|sess_e93d781daac5",
+        "dev|T1|sess_061dc6b884a1"
+      ],
+      "ordered_row_keys_sha256": "ce2a9398a0d7101705ad5dab2f5864cbe70bc389282a21fea897cc7484520a9a",
+      "receipt_status": "PENDING",
+      "inbox_files": [],
+      "manifest_sha256": "f4e0c42531ac06c754ab3c9840ab8195d919e45f597a898ac35ead7675a5986e"
+    },
+    "fit-pilot-60-D": {
+      "protocol": "gmem-ai-gemini-grok-chatgpt-v2",
+      "content_sha256": "abf50e658db78e372001b94623af445eac9330de8cdaa7e9cc89dbe1252be405",
+      "n_rows": 139,
+      "n_double_review_rows": 23,
+      "double_review_groups": [
+        "dev|T1|sess_27cecc624b7a",
+        "dev|T1|sess_300f8f854faa",
+        "dev|T1|sess_9c28fddb7936",
+        "dev|T1|sess_8792761f21a6",
+        "dev|T1|sess_7f532cca8725",
+        "dev|T1|sess_f9df1482e399",
+        "dev|T1|sess_c29511355282",
+        "dev|T1|sess_34ba4a4ce04c",
+        "dev|T1|sess_9d3865c4d3de",
+        "dev|T1|sess_e0b33be20901",
+        "dev|T1|sess_771b992a0b6d",
+        "dev|T1|sess_c9a388f15e65"
+      ],
+      "ordered_row_keys_sha256": "5ab43515e518227c3203dadeda3522bcfa175e60601547eaedda9a712d0e3b3c",
+      "receipt_status": "PENDING",
+      "inbox_files": [],
+      "manifest_sha256": "a442813a19c49a74ae896fda8fde727d9ff2481780677ecb1525bed89cee7aa6"
+    },
+    "fit-pilot-60-N": {
+      "protocol": "gmem-ai-gemini-grok-chatgpt-v2",
+      "content_sha256": "fa3bd64c5a74a9f0977aa0c23bb83ded0d0fe6023fb1810956761e6b0b29cd60",
+      "n_rows": 296,
+      "n_double_review_rows": 60,
+      "double_review_groups": [
+        "dev|T1|sess_27cecc624b7a",
+        "dev|T1|sess_300f8f854faa",
+        "dev|T1|sess_9c28fddb7936",
+        "dev|T1|sess_8792761f21a6",
+        "dev|T1|sess_7f532cca8725",
+        "dev|T1|sess_f9df1482e399",
+        "dev|T1|sess_c29511355282",
+        "dev|T1|sess_34ba4a4ce04c",
+        "dev|T1|sess_9d3865c4d3de",
+        "dev|T1|sess_e0b33be20901",
+        "dev|T1|sess_771b992a0b6d",
+        "dev|T1|sess_c9a388f15e65"
+      ],
+      "ordered_row_keys_sha256": "a166544022936e1a3f0f5005b6aa572c905132ae9f7ccce4995cd0f6944e9377",
+      "receipt_status": "PENDING",
+      "inbox_files": [],
+      "manifest_sha256": "ad88ba60d4551b1881d56592b2d958dff467b17e745f6cce1df0be98fb2f1070"
+    },
+    "fit-pilot-60-H": {
+      "protocol": "gmem-ai-gemini-grok-chatgpt-v2",
+      "content_sha256": "2ba909333233a8d96ac1423df4e8a819a62b59915b1d34fced5d4736957e7dcf",
+      "n_rows": 236,
+      "n_double_review_rows": 40,
+      "double_review_groups": [
+        "dev|T1|sess_27cecc624b7a",
+        "dev|T1|sess_300f8f854faa",
+        "dev|T1|sess_9c28fddb7936",
+        "dev|T1|sess_8792761f21a6",
+        "dev|T1|sess_7f532cca8725",
+        "dev|T1|sess_f9df1482e399",
+        "dev|T1|sess_c29511355282",
+        "dev|T1|sess_34ba4a4ce04c",
+        "dev|T1|sess_9d3865c4d3de",
+        "dev|T1|sess_e0b33be20901",
+        "dev|T1|sess_771b992a0b6d",
+        "dev|T1|sess_c9a388f15e65"
+      ],
+      "ordered_row_keys_sha256": "c258493ff875b678d151bb7efaf47928b8102fa9b26b172797ef26a68b523f9d",
+      "receipt_status": "PENDING",
+      "inbox_files": [],
+      "manifest_sha256": "2384c0aa0ec0b8d75cd39e1fb502d0048a699b67dbd7c854ee9b3246b78b1dac"
+    }
+  },
+  "g0_status": "HOLD",
+  "save_temporarily": {
+    "inner-dev-N_gemini.jsonl": {
+      "exists": true,
+      "sha256": "69eac4045c39b6c377dfc5204bc57b4447e7da5a97974c03aa20b66a140e2bc8",
+      "n_lines": 160
+    },
+    "inner-dev-N_grok.jsonl": {
+      "exists": true,
+      "sha256": "c4f89662ef9d4e2d14102688d0454b526a1962449b95fed21903b3cda3315801",
+      "n_lines": 55
+    }
+  }
+}

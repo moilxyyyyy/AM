@@ -1,0 +1,16 @@
+{
+ "CUDA_VISIBLE_DEVICES": "",
+ "PYTHONHASHSEED": "42",
+ "b_stage_runtime_fields": "NOT_RUN",
+ "cpu_count": 128,
+ "gpu_hardware": "NOT_QUERIED (CPU-only stage)",
+ "machine": "x86_64",
+ "mem_total": "1056446652 kB",
+ "peft": "0.17.1",
+ "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.39",
+ "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+ "torch": "2.6.0+cu124",
+ "torch_cuda_available": false,
+ "torch_cuda_initialized": false,
+ "transformers": "4.57.0"
+}

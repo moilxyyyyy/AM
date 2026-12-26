@@ -1,0 +1,578 @@
+{
+  "created_at": "2026-12-22T06:48:53Z",
+  "purpose": "inner-dev-D ChatGPT Round 2 final import backup",
+  "copied": [
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/chatgpt_packet.jsonl",
+        "sha256": "bc9ba3b5fe4372b5bfa4adcba221b351d9877375ceed2070abd251e873a69fa1",
+        "mtime": "2026-12-22T06:05:31.847876Z",
+        "mtime_epoch": 1797919531.8478756,
+        "size": 220283,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/inbox/inner-dev-D/chatgpt_packet.jsonl",
+        "sha256": "bc9ba3b5fe4372b5bfa4adcba221b351d9877375ceed2070abd251e873a69fa1",
+        "mtime": "2026-12-22T06:05:31.847876Z",
+        "mtime_epoch": 1797919531.8478756,
+        "size": 220283,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/chatgpt_packet_meta.json",
+        "sha256": "62b9d0b4cd5e0ca2a634dcb5e7316ff2672463b1300a7bada7c1c98b76bf6bde",
+        "mtime": "2026-12-22T06:05:31.848876Z",
+        "mtime_epoch": 1797919531.8488758,
+        "size": 198,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/inbox/inner-dev-D/chatgpt_packet_meta.json",
+        "sha256": "62b9d0b4cd5e0ca2a634dcb5e7316ff2672463b1300a7bada7c1c98b76bf6bde",
+        "mtime": "2026-12-22T06:05:31.848876Z",
+        "mtime_epoch": 1797919531.8488758,
+        "size": 198,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/gemini.jsonl",
+        "sha256": "cf6299e8539f376eff0555708b5977dba78ccc325d0451d19a64465717a6bcd3",
+        "mtime": "2026-12-22T04:28:48.677589Z",
+        "mtime_epoch": 1797913728.677589,
+        "size": 82321,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/inbox/inner-dev-D/gemini.jsonl",
+        "sha256": "cf6299e8539f376eff0555708b5977dba78ccc325d0451d19a64465717a6bcd3",
+        "mtime": "2026-12-22T04:28:48.677589Z",
+        "mtime_epoch": 1797913728.677589,
+        "size": 82321,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/grok.jsonl",
+        "sha256": "2b50d9a9c36ec6e298b55de3f4573926c8c69c87c2cde5d50f79b327845b3bd0",
+        "mtime": "2026-12-22T04:48:31.171388Z",
+        "mtime_epoch": 1797914911.1713884,
+        "size": 11247,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/inbox/inner-dev-D/grok.jsonl",
+        "sha256": "2b50d9a9c36ec6e298b55de3f4573926c8c69c87c2cde5d50f79b327845b3bd0",
+        "mtime": "2026-12-22T04:48:31.171388Z",
+        "mtime_epoch": 1797914911.1713884,
+        "size": 11247,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/grok_correction/correction_package.zip",
+        "sha256": "5d5f9891192f443b9a190286241b5b945314aecca13d86b1130d48c5910a0e62",
+        "mtime": "2026-12-22T04:36:56.824120Z",
+        "mtime_epoch": 1797914216.8241196,
+        "size": 22276,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/inbox/inner-dev-D/grok_correction/correction_package.zip",
+        "sha256": "5d5f9891192f443b9a190286241b5b945314aecca13d86b1130d48c5910a0e62",
+        "mtime": "2026-12-22T04:36:56.824120Z",
+        "mtime_epoch": 1797914216.8241196,
+        "size": 22276,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/grok_correction/correction_return.jsonl",
+        "sha256": "ceb518d07569703ea44d325b19a929ea293bad77b0290f156bd0e9d6d4d774cf",
+        "mtime": "2026-12-22T04:43:39.150389Z",
+        "mtime_epoch": 1797914619.1503887,
+        "size": 1207,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/inbox/inner-dev-D/grok_correction/correction_return.jsonl",
+        "sha256": "ceb518d07569703ea44d325b19a929ea293bad77b0290f156bd0e9d6d4d774cf",
+        "mtime": "2026-12-22T04:43:39.150389Z",
+        "mtime_epoch": 1797914619.1503887,
+        "size": 1207,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/grok_correction/merge_audit.json",
+        "sha256": "84ae73b4030f8f4ca1edab531d8cdcbe0e8ad208aa5ac345b432d3deaccd7506",
+        "mtime": "2026-12-22T04:48:31.173388Z",
+        "mtime_epoch": 1797914911.1733885,
+        "size": 8414,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/inbox/inner-dev-D/grok_correction/merge_audit.json",
+        "sha256": "84ae73b4030f8f4ca1edab531d8cdcbe0e8ad208aa5ac345b432d3deaccd7506",
+        "mtime": "2026-12-22T04:48:31.173388Z",
+        "mtime_epoch": 1797914911.1733885,
+        "size": 8414,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/grok_correction/merge_manifest.json",
+        "sha256": "e9727bcb0bddf16ca7d99d06604434201222a604dd1b32cd9c24b667f74163fb",
+        "mtime": "2026-12-22T04:48:31.182389Z",
+        "mtime_epoch": 1797914911.1823885,
+        "size": 2880,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/inbox/inner-dev-D/grok_correction/merge_manifest.json",
+        "sha256": "e9727bcb0bddf16ca7d99d06604434201222a604dd1b32cd9c24b667f74163fb",
+        "mtime": "2026-12-22T04:48:31.182389Z",
+        "mtime_epoch": 1797914911.1823885,
+        "size": 2880,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/grok_correction/original_submission.jsonl",
+        "sha256": "87717a6c76d33f26e71518800b5a9a29a897f9ab9ec355b127d2f128427164b2",
+        "mtime": "2026-12-22T04:03:49.519303Z",
+        "mtime_epoch": 1797912229.5193026,
+        "size": 11247,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/inbox/inner-dev-D/grok_correction/original_submission.jsonl",
+        "sha256": "87717a6c76d33f26e71518800b5a9a29a897f9ab9ec355b127d2f128427164b2",
+        "mtime": "2026-12-22T04:03:49.519303Z",
+        "mtime_epoch": 1797912229.5193026,
+        "size": 11247,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/inner-dev-D.json",
+        "sha256": "3998c64b13905476bd303539c0095d4398e6df5d8111808f3bbfa4d29c3c946d",
+        "mtime": "2026-12-22T06:05:31.859876Z",
+        "mtime_epoch": 1797919531.8598762,
+        "size": 4618,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/receipts/inner-dev-D.json",
+        "sha256": "3998c64b13905476bd303539c0095d4398e6df5d8111808f3bbfa4d29c3c946d",
+        "mtime": "2026-12-22T06:05:31.859876Z",
+        "mtime_epoch": 1797919531.8598762,
+        "size": 4618,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/imported/inner-dev-D.json",
+        "sha256": "131ee348af5cda3bba2c8c506700056994053970a7fa5ffa8546881844489238",
+        "mtime": "2026-12-22T06:05:31.859876Z",
+        "mtime_epoch": 1797919531.8598762,
+        "size": 2682,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/imported/inner-dev-D.json",
+        "sha256": "131ee348af5cda3bba2c8c506700056994053970a7fa5ffa8546881844489238",
+        "mtime": "2026-12-22T06:05:31.859876Z",
+        "mtime_epoch": 1797919531.8598762,
+        "size": 2682,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/chatgpt_packet.jsonl",
+        "sha256": "bc9ba3b5fe4372b5bfa4adcba221b351d9877375ceed2070abd251e873a69fa1",
+        "mtime": "2026-12-22T06:05:31.847876Z",
+        "mtime_epoch": 1797919531.8478756,
+        "size": 220283,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/packet/chatgpt_packet.jsonl",
+        "sha256": "bc9ba3b5fe4372b5bfa4adcba221b351d9877375ceed2070abd251e873a69fa1",
+        "mtime": "2026-12-22T06:05:31.847876Z",
+        "mtime_epoch": 1797919531.8478756,
+        "size": 220283,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-D/chatgpt_packet_meta.json",
+        "sha256": "62b9d0b4cd5e0ca2a634dcb5e7316ff2672463b1300a7bada7c1c98b76bf6bde",
+        "mtime": "2026-12-22T06:05:31.848876Z",
+        "mtime_epoch": 1797919531.8488758,
+        "size": 198,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/packet/chatgpt_packet_meta.json",
+        "sha256": "62b9d0b4cd5e0ca2a634dcb5e7316ff2672463b1300a7bada7c1c98b76bf6bde",
+        "mtime": "2026-12-22T06:05:31.848876Z",
+        "mtime_epoch": 1797919531.8488758,
+        "size": 198,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/outbox/inner-dev-D/chatgpt.zip",
+        "sha256": "bf26c3b7196aed5858859e7ae53349e6de4bde445fe1620c879186124e967504",
+        "mtime": "2026-12-22T06:05:31.856876Z",
+        "mtime_epoch": 1797919531.856876,
+        "size": 57696,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/packet/chatgpt.zip",
+        "sha256": "bf26c3b7196aed5858859e7ae53349e6de4bde445fe1620c879186124e967504",
+        "mtime": "2026-12-22T06:05:31.856876Z",
+        "mtime_epoch": 1797919531.856876,
+        "size": 57696,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/decisions/G0.json",
+        "sha256": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f",
+        "mtime": "2026-12-21T16:59:36.807361Z",
+        "mtime_epoch": 1797872376.8073606,
+        "size": 3097,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/G0.json",
+        "sha256": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f",
+        "mtime": "2026-12-21T16:59:36.807361Z",
+        "mtime_epoch": 1797872376.8073606,
+        "size": 3097,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/inner-dev-H.json",
+        "sha256": "33b96d66f6fe8ad74b71fcb8a323f11aa4e34e68174931b6a9d0a9ceedf7cfc7",
+        "mtime": "2026-12-22T03:43:28.951593Z",
+        "mtime_epoch": 1797911008.951593,
+        "size": 19428,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/receipts/inner-dev-H.json",
+        "sha256": "33b96d66f6fe8ad74b71fcb8a323f11aa4e34e68174931b6a9d0a9ceedf7cfc7",
+        "mtime": "2026-12-22T03:43:28.951593Z",
+        "mtime_epoch": 1797911008.951593,
+        "size": 19428,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/imported/inner-dev-H.json",
+        "sha256": "5c715007c9667f8ee8091bcdb1053e70edc13c07142f4a6a66753c9c1e919e2e",
+        "mtime": "2026-12-22T03:43:28.946593Z",
+        "mtime_epoch": 1797911008.9465928,
+        "size": 83591,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/imported/inner-dev-H.json",
+        "sha256": "5c715007c9667f8ee8091bcdb1053e70edc13c07142f4a6a66753c9c1e919e2e",
+        "mtime": "2026-12-22T03:43:28.946593Z",
+        "mtime_epoch": 1797911008.9465928,
+        "size": 83591,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-D.json",
+        "sha256": "a2485658bd7c2e545857f3862176823336c794d670144f714618c9bd0b3b138b",
+        "mtime": "2026-12-21T16:59:23.969488Z",
+        "mtime_epoch": 1797872363.9694881,
+        "size": 1943,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/isolation/fit-pilot-60-D/receipt.json",
+        "sha256": "a2485658bd7c2e545857f3862176823336c794d670144f714618c9bd0b3b138b",
+        "mtime": "2026-12-21T16:59:23.969488Z",
+        "mtime_epoch": 1797872363.9694881,
+        "size": 1943,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-H.json",
+        "sha256": "c0cd75d50b38243418dd6d58c86ff3dd546b638f8bcd1ed6fbd9c3eff89f7820",
+        "mtime": "2026-12-21T16:59:24.215486Z",
+        "mtime_epoch": 1797872364.2154858,
+        "size": 1943,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/isolation/fit-pilot-60-H/receipt.json",
+        "sha256": "c0cd75d50b38243418dd6d58c86ff3dd546b638f8bcd1ed6fbd9c3eff89f7820",
+        "mtime": "2026-12-21T16:59:24.215486Z",
+        "mtime_epoch": 1797872364.2154858,
+        "size": 1943,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-N.json",
+        "sha256": "8ec2ce784b9e94e16be528a246fd20f402f537da764ba8c657178159d48caefa",
+        "mtime": "2026-12-21T16:59:24.036488Z",
+        "mtime_epoch": 1797872364.0364876,
+        "size": 1943,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/isolation/fit-pilot-60-N/receipt.json",
+        "sha256": "8ec2ce784b9e94e16be528a246fd20f402f537da764ba8c657178159d48caefa",
+        "mtime": "2026-12-21T16:59:24.036488Z",
+        "mtime_epoch": 1797872364.0364876,
+        "size": 1943,
+        "mode": "-rw-r--r--"
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/inner-dev-N.json",
+        "sha256": "52f6de2e0a1a422707bfabba199fb4b0fc282b657cb912f9eb2be91d82eb08fc",
+        "mtime": "2026-12-21T16:59:24.419484Z",
+        "mtime_epoch": 1797872364.4194837,
+        "size": 1937,
+        "mode": "-rw-r--r--"
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/inner-dev-D_chatgpt_round2_final_20261222T0648Z/isolation/inner-dev-N/receipt.json",
+        "sha256": "52f6de2e0a1a422707bfabba199fb4b0fc282b657cb912f9eb2be91d82eb08fc",
+        "mtime": "2026-12-21T16:59:24.419484Z",
+        "mtime_epoch": 1797872364.4194837,
+        "size": 1937,
+        "mode": "-rw-r--r--"
+      }
+    }
+  ],
+  "isolation_other_batches": {
+    "fit-pilot-60-D": {
+      "receipt": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-D.json",
+        "sha256": "a2485658bd7c2e545857f3862176823336c794d670144f714618c9bd0b3b138b",
+        "mtime": "2026-12-21T16:59:23.969488Z",
+        "mtime_epoch": 1797872363.9694881,
+        "size": 1943,
+        "mode": "-rw-r--r--"
+      },
+      "ledger": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/imported/fit-pilot-60-D.json",
+        "exists": false
+      },
+      "inbox_exists": true,
+      "inbox_files": {}
+    },
+    "fit-pilot-60-H": {
+      "receipt": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-H.json",
+        "sha256": "c0cd75d50b38243418dd6d58c86ff3dd546b638f8bcd1ed6fbd9c3eff89f7820",
+        "mtime": "2026-12-21T16:59:24.215486Z",
+        "mtime_epoch": 1797872364.2154858,
+        "size": 1943,
+        "mode": "-rw-r--r--"
+      },
+      "ledger": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/imported/fit-pilot-60-H.json",
+        "exists": false
+      },
+      "inbox_exists": true,
+      "inbox_files": {}
+    },
+    "fit-pilot-60-N": {
+      "receipt": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-N.json",
+        "sha256": "8ec2ce784b9e94e16be528a246fd20f402f537da764ba8c657178159d48caefa",
+        "mtime": "2026-12-21T16:59:24.036488Z",
+        "mtime_epoch": 1797872364.0364876,
+        "size": 1943,
+        "mode": "-rw-r--r--"
+      },
+      "ledger": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/imported/fit-pilot-60-N.json",
+        "exists": false
+      },
+      "inbox_exists": true,
+      "inbox_files": {}
+    },
+    "inner-dev-N": {
+      "receipt": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/inner-dev-N.json",
+        "sha256": "52f6de2e0a1a422707bfabba199fb4b0fc282b657cb912f9eb2be91d82eb08fc",
+        "mtime": "2026-12-21T16:59:24.419484Z",
+        "mtime_epoch": 1797872364.4194837,
+        "size": 1937,
+        "mode": "-rw-r--r--"
+      },
+      "ledger": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/imported/inner-dev-N.json",
+        "exists": false
+      },
+      "inbox_exists": true,
+      "inbox_files": {}
+    }
+  },
+  "inner_dev_H_inbox": {
+    "chatgpt.jsonl": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/chatgpt.jsonl",
+      "sha256": "7a260ccf9363745c60ffd29ff7a80b6e6fee05723b6e3d6b0e9f176a480fde0c",
+      "mtime": "2026-12-22T03:25:32.051985Z",
+      "mtime_epoch": 1797909932.0519848,
+      "size": 45931,
+      "mode": "-rw-r--r--"
+    },
+    "chatgpt_correction/correction_package.zip": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/chatgpt_correction/correction_package.zip",
+      "sha256": "fa33dcf5e4ff659ab009e3a69788fd277e45b81488f5f7e5897beceaf17170e6",
+      "mtime": "2026-12-22T03:01:48.347417Z",
+      "mtime_epoch": 1797908508.3474166,
+      "size": 68072,
+      "mode": "-rw-r--r--"
+    },
+    "chatgpt_correction/correction_return.jsonl": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/chatgpt_correction/correction_return.jsonl",
+      "sha256": "98b8cb6365ff116987d1ed6803937bd49686a58c48c370adc339b83a0f324db4",
+      "mtime": "2026-12-22T03:14:10.963881Z",
+      "mtime_epoch": 1797909250.9638805,
+      "size": 18091,
+      "mode": "-rw-r--r--"
+    },
+    "chatgpt_correction/merge_audit.json": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/chatgpt_correction/merge_audit.json",
+      "sha256": "b78885d722eff20629c7a08f2693594086f6dd5e31c4b45aaec9f76c3f4bbde2",
+      "mtime": "2026-12-22T03:25:32.054985Z",
+      "mtime_epoch": 1797909932.0549848,
+      "size": 21962,
+      "mode": "-rw-r--r--"
+    },
+    "chatgpt_correction/merge_manifest.json": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/chatgpt_correction/merge_manifest.json",
+      "sha256": "61a9c55ba56d7e064762f9bd54f5bd628460bec6d8c7f99d219ddf59629c0ccb",
+      "mtime": "2026-12-22T03:25:32.061985Z",
+      "mtime_epoch": 1797909932.0619848,
+      "size": 3182,
+      "mode": "-rw-r--r--"
+    },
+    "chatgpt_correction/original_submission.jsonl": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/chatgpt_correction/original_submission.jsonl",
+      "sha256": "e6046b98d35539e0bc2ee07f47b431b4670557ac9301e35f88f137ee39528d4a",
+      "mtime": "2026-12-22T02:52:52.996182Z",
+      "mtime_epoch": 1797907972.9961817,
+      "size": 44850,
+      "mode": "-rw-r--r--"
+    },
+    "chatgpt_packet.jsonl": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/chatgpt_packet.jsonl",
+      "sha256": "94447f9a9c16bdab491a5f308f5f08f6bd3c9ac189875969601e6d77e02bc102",
+      "mtime": "2026-12-21T19:39:48.615639Z",
+      "mtime_epoch": 1797881988.6156392,
+      "size": 520642,
+      "mode": "-rw-r--r--"
+    },
+    "chatgpt_packet_meta.json": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/chatgpt_packet_meta.json",
+      "sha256": "20bc287286678af5d10cf81d38009fdb7fc39011cb082de1f1b1b2e95fa544fd",
+      "mtime": "2026-12-21T19:39:48.616639Z",
+      "mtime_epoch": 1797881988.6166391,
+      "size": 198,
+      "mode": "-rw-r--r--"
+    },
+    "correction_audit.json": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/correction_audit.json",
+      "sha256": "bd1151ba19fc19c61372e211bdd3e45cdfdfc373e8ec11c6d04e6fc949d0c452",
+      "mtime": "2026-12-21T19:32:29.538306Z",
+      "mtime_epoch": 1797881549.5383058,
+      "size": 10676,
+      "mode": "-rw-r--r--"
+    },
+    "corrections/gemini_correction.jsonl": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/corrections/gemini_correction.jsonl",
+      "sha256": "b364dbd5b139bbdd8e0cfbad6c154ed31b6637e527deff014fbd0fd1e4d2aa0a",
+      "mtime": "2026-12-21T19:25:36.145396Z",
+      "mtime_epoch": 1797881136.1453955,
+      "size": 500,
+      "mode": "-rw-r--r--"
+    },
+    "corrections/grok_correction.jsonl": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/corrections/grok_correction.jsonl",
+      "sha256": "94228af5c2a541b2a58c9ee903cb1a0bad3de044797b6c4cebc940b3aed3e0f1",
+      "mtime": "2026-12-21T19:27:17.188563Z",
+      "mtime_epoch": 1797881237.1885629,
+      "size": 4612,
+      "mode": "-rw-r--r--"
+    },
+    "gemini.jsonl": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/gemini.jsonl",
+      "sha256": "f12fe73835deab24884057ba0dc060ec4f508e9ef474a33b288b59a205260635",
+      "mtime": "2026-12-21T19:32:29.248305Z",
+      "mtime_epoch": 1797881549.2483046,
+      "size": 131510,
+      "mode": "-rw-r--r--"
+    },
+    "grok.jsonl": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/grok.jsonl",
+      "sha256": "a559defe6ff7328d7b34ab0594fdf3eee5b2723d185ae5f26a9eb92ec258224a",
+      "mtime": "2026-12-21T19:32:29.249305Z",
+      "mtime_epoch": 1797881549.2493045,
+      "size": 22716,
+      "mode": "-rw-r--r--"
+    },
+    "originals/gemini.jsonl": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/originals/gemini.jsonl",
+      "sha256": "57c1a138966a936b2f7a2d9ed15cba86f7a0f5c1deb7935decc72bbeeca1bfd9",
+      "mtime": "2026-12-21T18:15:43.668747Z",
+      "mtime_epoch": 1797876943.668747,
+      "size": 131774,
+      "mode": "-rw-r--r--"
+    },
+    "originals/grok.jsonl": {
+      "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-H/originals/grok.jsonl",
+      "sha256": "ac695b3144f050f4880c586181c5ef7d8197578ce72bbfed41cd8dae30f4ccb6",
+      "mtime": "2026-12-21T18:19:16.701803Z",
+      "mtime_epoch": 1797877156.7018032,
+      "size": 22750,
+      "mode": "-rw-r--r--"
+    }
+  },
+  "restore_notes": [
+    "Restore inbox/inner-dev-D from backup/inbox/inner-dev-D",
+    "Restore receipt from backup/receipts/inner-dev-D.json",
+    "Restore ledger from backup/imported/inner-dev-D.json",
+    "Restore G0 from backup/G0.json"
+  ]
+}

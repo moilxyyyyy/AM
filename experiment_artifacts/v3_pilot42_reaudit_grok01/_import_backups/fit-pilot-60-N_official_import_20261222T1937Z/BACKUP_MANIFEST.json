@@ -1,0 +1,541 @@
+{
+  "created_at": "2026-12-22T19:37:38Z",
+  "purpose": "fit-pilot-60-N official import backup",
+  "backup_dir": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z",
+  "inbox_listing_before": [],
+  "ledger_fit_pilot_60_N_present_before": false,
+  "copied": [
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-N.json",
+        "sha256": "84cfc2767835280e94c45ae8872f772acc3b05de8fa15125c0cd576ffc33f4d8",
+        "mtime": "2026-12-22T09:42:10.581207Z",
+        "mtime_epoch": 1797932530.5812068,
+        "size": 1943,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-N.json",
+        "sha256": "84cfc2767835280e94c45ae8872f772acc3b05de8fa15125c0cd576ffc33f4d8",
+        "mtime": "2026-12-22T09:42:10.581207Z",
+        "mtime_epoch": 1797932530.5812068,
+        "size": 1943,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-H.json",
+        "sha256": "f538a6c9bbcfb4b12204d86d3229a79e496858cc3f01f0eb3947d7c6b3780558",
+        "mtime": "2026-12-22T09:42:10.778205Z",
+        "mtime_epoch": 1797932530.7782047,
+        "size": 1943,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-H.json",
+        "sha256": "f538a6c9bbcfb4b12204d86d3229a79e496858cc3f01f0eb3947d7c6b3780558",
+        "mtime": "2026-12-22T09:42:10.778205Z",
+        "mtime_epoch": 1797932530.7782047,
+        "size": 1943,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-D.json",
+        "sha256": "bee77614f87393b9388350226690a4a2fa287576df2f4a1e538874e806a22526",
+        "mtime": "2026-12-22T09:42:10.513208Z",
+        "mtime_epoch": 1797932530.5132077,
+        "size": 1943,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/fit-pilot-60-D.json",
+        "sha256": "bee77614f87393b9388350226690a4a2fa287576df2f4a1e538874e806a22526",
+        "mtime": "2026-12-22T09:42:10.513208Z",
+        "mtime_epoch": 1797932530.5132077,
+        "size": 1943,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/inner-dev-N.json",
+        "sha256": "49cf727371bc6437b655823e3528e3304870b529cff5dd69c672a92061fe0414",
+        "mtime": "2026-12-22T16:33:41.545482Z",
+        "mtime_epoch": 1797957221.5454824,
+        "size": 7342,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/inner-dev-N.json",
+        "sha256": "49cf727371bc6437b655823e3528e3304870b529cff5dd69c672a92061fe0414",
+        "mtime": "2026-12-22T16:33:41.545482Z",
+        "mtime_epoch": 1797957221.5454824,
+        "size": 7342,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/inner-dev-H.json",
+        "sha256": "33b96d66f6fe8ad74b71fcb8a323f11aa4e34e68174931b6a9d0a9ceedf7cfc7",
+        "mtime": "2026-12-22T03:43:28.951593Z",
+        "mtime_epoch": 1797911008.951593,
+        "size": 19428,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/inner-dev-H.json",
+        "sha256": "33b96d66f6fe8ad74b71fcb8a323f11aa4e34e68174931b6a9d0a9ceedf7cfc7",
+        "mtime": "2026-12-22T03:43:28.951593Z",
+        "mtime_epoch": 1797911008.951593,
+        "size": 19428,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/inner-dev-D.json",
+        "sha256": "1293f27a84e81a3f13c16cfb70bb10f23fb463614b84ffb26b10082aee06c3d7",
+        "mtime": "2026-12-22T06:49:03.354713Z",
+        "mtime_epoch": 1797922143.3547132,
+        "size": 7092,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/inner-dev-D.json",
+        "sha256": "1293f27a84e81a3f13c16cfb70bb10f23fb463614b84ffb26b10082aee06c3d7",
+        "mtime": "2026-12-22T06:49:03.354713Z",
+        "mtime_epoch": 1797922143.3547132,
+        "size": 7092,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/decisions/G0.json",
+        "sha256": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f",
+        "mtime": "2026-12-21T16:59:36.807361Z",
+        "mtime_epoch": 1797872376.8073606,
+        "size": 3097,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/gmem_research/runs/v3_pilot42_reaudit_grok01/decisions/G0.json",
+        "sha256": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f",
+        "mtime": "2026-12-21T16:59:36.807361Z",
+        "mtime_epoch": 1797872376.8073606,
+        "size": 3097,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/gmem_research/runs/v3_pilot42_reaudit_grok01/locks/G0.json",
+        "sha256": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f",
+        "mtime": "2026-12-21T16:59:36.807361Z",
+        "mtime_epoch": 1797872376.8073606,
+        "size": 3097,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/gmem_research/runs/v3_pilot42_reaudit_grok01/locks/G0.json",
+        "sha256": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f",
+        "mtime": "2026-12-21T16:59:36.807361Z",
+        "mtime_epoch": 1797872376.8073606,
+        "size": 3097,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/outbox/fit-pilot-60-N/manifest.json",
+        "sha256": "b51a3685a6ff3be5020fa13c69b9eff32da7165bf77a0b601edf77fa3b246f6b",
+        "mtime": "2026-12-22T09:42:10.553207Z",
+        "mtime_epoch": 1797932530.5532072,
+        "size": 23445,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/private_reviews/v3_pilot42_reaudit_grok01/outbox/fit-pilot-60-N/manifest.json",
+        "sha256": "b51a3685a6ff3be5020fa13c69b9eff32da7165bf77a0b601edf77fa3b246f6b",
+        "mtime": "2026-12-22T09:42:10.553207Z",
+        "mtime_epoch": 1797932530.5532072,
+        "size": 23445,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/packets/fit-pilot-60-N/chatgpt_packet.jsonl",
+        "sha256": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+        "mtime": "2026-12-22T18:06:42.079328Z",
+        "mtime_epoch": 1797962802.0793283,
+        "size": 270007,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/private_reviews/v3_pilot42_reaudit_grok01/packets/fit-pilot-60-N/chatgpt_packet.jsonl",
+        "sha256": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+        "mtime": "2026-12-22T18:06:42.079328Z",
+        "mtime_epoch": 1797962802.0793283,
+        "size": 270007,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/packets/fit-pilot-60-N/chatgpt_packet_meta.json",
+        "sha256": "b46ba3b863d475bf80b534b5e53f7ccc31fef2b6e523c75986d444fcbe100650",
+        "mtime": "2026-12-22T18:06:42.079328Z",
+        "mtime_epoch": 1797962802.0793283,
+        "size": 201,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/private_reviews/v3_pilot42_reaudit_grok01/packets/fit-pilot-60-N/chatgpt_packet_meta.json",
+        "sha256": "b46ba3b863d475bf80b534b5e53f7ccc31fef2b6e523c75986d444fcbe100650",
+        "mtime": "2026-12-22T18:06:42.079328Z",
+        "mtime_epoch": 1797962802.0793283,
+        "size": 201,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/packets/fit-pilot-60-N/chatgpt.zip",
+        "sha256": "89a4a66803c9212ee6d28bf12a05f4443d6dceb53d0caca4c468ed7ce0aec0d0",
+        "mtime": "2026-12-22T18:06:42.086328Z",
+        "mtime_epoch": 1797962802.0863283,
+        "size": 47256,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/private_reviews/v3_pilot42_reaudit_grok01/packets/fit-pilot-60-N/chatgpt.zip",
+        "sha256": "89a4a66803c9212ee6d28bf12a05f4443d6dceb53d0caca4c468ed7ce0aec0d0",
+        "mtime": "2026-12-22T18:06:42.086328Z",
+        "mtime_epoch": 1797962802.0863283,
+        "size": 47256,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_grok_primary_final_candidate.jsonl",
+        "sha256": "f9997d7a8ced40c0b8106e9ed7f8673925b597429a49866dc36bbd1d4c041d0f",
+        "mtime": "2026-12-22T17:59:59.923679Z",
+        "mtime_epoch": 1797962399.9236789,
+        "size": 158540,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/Save_temporarily/fit-pilot-60-N_v3_grok_primary_final_candidate.jsonl",
+        "sha256": "f9997d7a8ced40c0b8106e9ed7f8673925b597429a49866dc36bbd1d4c041d0f",
+        "mtime": "2026-12-22T17:59:59.923679Z",
+        "mtime_epoch": 1797962399.9236789,
+        "size": 158540,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_gemini_secondary_final_candidate.jsonl",
+        "sha256": "1cea74bd85cf63cbfc4303c4f3d9d378f0df30324d2a5888e748e998781d06e1",
+        "mtime": "2026-12-22T17:59:59.923679Z",
+        "mtime_epoch": 1797962399.9236789,
+        "size": 31858,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/Save_temporarily/fit-pilot-60-N_v3_gemini_secondary_final_candidate.jsonl",
+        "sha256": "1cea74bd85cf63cbfc4303c4f3d9d378f0df30324d2a5888e748e998781d06e1",
+        "mtime": "2026-12-22T17:59:59.923679Z",
+        "mtime_epoch": 1797962399.9236789,
+        "size": 31858,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_round2_final_candidate.jsonl",
+        "sha256": "d16d1e6750be3a2503b1c69169f37ac3e90bf2e3f0937701759bf60177bbc41e",
+        "mtime": "2026-12-22T19:31:30.776323Z",
+        "mtime_epoch": 1797967890.7763228,
+        "size": 64750,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/Save_temporarily/fit-pilot-60-N_v3_chatgpt_round2_final_candidate.jsonl",
+        "sha256": "d16d1e6750be3a2503b1c69169f37ac3e90bf2e3f0937701759bf60177bbc41e",
+        "mtime": "2026-12-22T19:31:30.776323Z",
+        "mtime_epoch": 1797967890.7763228,
+        "size": 64750,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_round2_merge_audit.json",
+        "sha256": "39bdb1b9891d01db7fbf66db35445e9317c81e3ede9c1bd3e6d6617e4a53ddaa",
+        "mtime": "2026-12-22T19:31:30.819323Z",
+        "mtime_epoch": 1797967890.8193226,
+        "size": 33805,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/Save_temporarily/fit-pilot-60-N_v3_chatgpt_round2_merge_audit.json",
+        "sha256": "39bdb1b9891d01db7fbf66db35445e9317c81e3ede9c1bd3e6d6617e4a53ddaa",
+        "mtime": "2026-12-22T19:31:30.819323Z",
+        "mtime_epoch": 1797967890.8193226,
+        "size": 33805,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_line28_correction_returned.jsonl",
+        "sha256": "bb134a9ed53cae46374cb7033648c0df0c31b6219975ef9fd8a7dc2a31c5431d",
+        "mtime": "2026-12-22T19:27:24.393477Z",
+        "mtime_epoch": 1797967644.3934774,
+        "size": 1961,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/Save_temporarily/fit-pilot-60-N_v3_chatgpt_line28_correction_returned.jsonl",
+        "sha256": "bb134a9ed53cae46374cb7033648c0df0c31b6219975ef9fd8a7dc2a31c5431d",
+        "mtime": "2026-12-22T19:27:24.393477Z",
+        "mtime_epoch": 1797967644.3934774,
+        "size": 1961,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_line34_correction_returned.jsonl",
+        "sha256": "854b8b2da4e57bb3ef8f467c432437c018c9d335bf8caa3334f39a556a642d4c",
+        "mtime": "2026-12-22T19:20:32.159608Z",
+        "mtime_epoch": 1797967232.1596081,
+        "size": 1961,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/Save_temporarily/fit-pilot-60-N_v3_chatgpt_line34_correction_returned.jsonl",
+        "sha256": "854b8b2da4e57bb3ef8f467c432437c018c9d335bf8caa3334f39a556a642d4c",
+        "mtime": "2026-12-22T19:20:32.159608Z",
+        "mtime_epoch": 1797967232.1596081,
+        "size": 1961,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_line28_user_semantic_resolution.json",
+        "sha256": "34947cc8cf1f00ef0e40cdbedcf172bcd4e262604a5afe8b90b5c7cc0ef2ac50",
+        "mtime": "2026-12-22T19:31:12.671406Z",
+        "mtime_epoch": 1797967872.6714058,
+        "size": 2469,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/Save_temporarily/fit-pilot-60-N_v3_chatgpt_line28_user_semantic_resolution.json",
+        "sha256": "34947cc8cf1f00ef0e40cdbedcf172bcd4e262604a5afe8b90b5c7cc0ef2ac50",
+        "mtime": "2026-12-22T19:31:12.671406Z",
+        "mtime_epoch": 1797967872.6714058,
+        "size": 2469,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/Save_temporarily/fit-pilot-60-N_v3_chatgpt_line34_user_semantic_resolution.json",
+        "sha256": "6a341055ab74569579e4878e089c19c4943f9a43bd62ed1a7e495b51ad45ce4c",
+        "mtime": "2026-12-22T19:25:11.037133Z",
+        "mtime_epoch": 1797967511.0371325,
+        "size": 2716,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/Save_temporarily/fit-pilot-60-N_v3_chatgpt_line34_user_semantic_resolution.json",
+        "sha256": "6a341055ab74569579e4878e089c19c4943f9a43bd62ed1a7e495b51ad45ce4c",
+        "mtime": "2026-12-22T19:25:11.037133Z",
+        "mtime_epoch": 1797967511.0371325,
+        "size": 2716,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/fit-pilot-60-N/chatgpt_round2_merge/merge_audit.json",
+        "sha256": "39bdb1b9891d01db7fbf66db35445e9317c81e3ede9c1bd3e6d6617e4a53ddaa",
+        "mtime": "2026-12-22T19:31:30.820323Z",
+        "mtime_epoch": 1797967890.8203228,
+        "size": 33805,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/private_reviews/v3_pilot42_reaudit_grok01/corrections/fit-pilot-60-N/chatgpt_round2_merge/merge_audit.json",
+        "sha256": "39bdb1b9891d01db7fbf66db35445e9317c81e3ede9c1bd3e6d6617e4a53ddaa",
+        "mtime": "2026-12-22T19:31:30.820323Z",
+        "mtime_epoch": 1797967890.8203228,
+        "size": 33805,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/fit-pilot-60-N/chatgpt_line28_correction/user_semantic_resolution.json",
+        "sha256": "34947cc8cf1f00ef0e40cdbedcf172bcd4e262604a5afe8b90b5c7cc0ef2ac50",
+        "mtime": "2026-12-22T19:31:10.315417Z",
+        "mtime_epoch": 1797967870.3154166,
+        "size": 2469,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/private_reviews/v3_pilot42_reaudit_grok01/corrections/fit-pilot-60-N/chatgpt_line28_correction/user_semantic_resolution.json",
+        "sha256": "34947cc8cf1f00ef0e40cdbedcf172bcd4e262604a5afe8b90b5c7cc0ef2ac50",
+        "mtime": "2026-12-22T19:31:10.315417Z",
+        "mtime_epoch": 1797967870.3154166,
+        "size": 2469,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/fit-pilot-60-N/chatgpt_line34_correction/user_semantic_resolution.json",
+        "sha256": "6a341055ab74569579e4878e089c19c4943f9a43bd62ed1a7e495b51ad45ce4c",
+        "mtime": "2026-12-22T19:25:08.795144Z",
+        "mtime_epoch": 1797967508.7951438,
+        "size": 2716,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/private_reviews/v3_pilot42_reaudit_grok01/corrections/fit-pilot-60-N/chatgpt_line34_correction/user_semantic_resolution.json",
+        "sha256": "6a341055ab74569579e4878e089c19c4943f9a43bd62ed1a7e495b51ad45ce4c",
+        "mtime": "2026-12-22T19:25:08.795144Z",
+        "mtime_epoch": 1797967508.7951438,
+        "size": 2716,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/imported/inner-dev-D.json",
+        "sha256": "5c3386f4750ee83aa90b89fc1e02714c8a3034cb39d582a65a6dd9e548d017c7",
+        "mtime": "2026-12-22T06:49:03.353713Z",
+        "mtime_epoch": 1797922143.3537133,
+        "size": 44333,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/private_reviews/v3_pilot42_reaudit_grok01/imported/inner-dev-D.json",
+        "sha256": "5c3386f4750ee83aa90b89fc1e02714c8a3034cb39d582a65a6dd9e548d017c7",
+        "mtime": "2026-12-22T06:49:03.353713Z",
+        "mtime_epoch": 1797922143.3537133,
+        "size": 44333,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/imported/inner-dev-H.json",
+        "sha256": "5c715007c9667f8ee8091bcdb1053e70edc13c07142f4a6a66753c9c1e919e2e",
+        "mtime": "2026-12-22T03:43:28.946593Z",
+        "mtime_epoch": 1797911008.9465928,
+        "size": 83591,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/private_reviews/v3_pilot42_reaudit_grok01/imported/inner-dev-H.json",
+        "sha256": "5c715007c9667f8ee8091bcdb1053e70edc13c07142f4a6a66753c9c1e919e2e",
+        "mtime": "2026-12-22T03:43:28.946593Z",
+        "mtime_epoch": 1797911008.9465928,
+        "size": 83591,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    },
+    {
+      "src": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/imported/inner-dev-N.json",
+        "sha256": "4eba27886711b268d5dca33d268593574566b55a35ca6991a89a3109441be4c5",
+        "mtime": "2026-12-22T16:33:41.544482Z",
+        "mtime_epoch": 1797957221.5444825,
+        "size": 84994,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      },
+      "backup": {
+        "path": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/_import_backups/fit-pilot-60-N_official_import_20261222T1937Z/private_reviews/v3_pilot42_reaudit_grok01/imported/inner-dev-N.json",
+        "sha256": "4eba27886711b268d5dca33d268593574566b55a35ca6991a89a3109441be4c5",
+        "mtime": "2026-12-22T16:33:41.544482Z",
+        "mtime_epoch": 1797957221.5444825,
+        "size": 84994,
+        "mode": "-rw-r--r--",
+        "is_dir": false
+      }
+    }
+  ],
+  "absent": [
+    "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/imported/fit-pilot-60-N.json"
+  ],
+  "protected_sha256": {
+    "grok_candidate": "f9997d7a8ced40c0b8106e9ed7f8673925b597429a49866dc36bbd1d4c041d0f",
+    "gemini_candidate": "1cea74bd85cf63cbfc4303c4f3d9d378f0df30324d2a5888e748e998781d06e1",
+    "chatgpt_candidate": "d16d1e6750be3a2503b1c69169f37ac3e90bf2e3f0937701759bf60177bbc41e",
+    "packet": "bc73d875a321c319033b467c83338c8731aa5bf83173461c48f75fc96de1a4c6",
+    "receipt": "84cfc2767835280e94c45ae8872f772acc3b05de8fa15125c0cd576ffc33f4d8",
+    "g0": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f",
+    "g0_lock": "04f72bc448e697ce056cd4fcbdfb0b94cab51e8eb7154aa5cb932911d5782e9f"
+  }
+}

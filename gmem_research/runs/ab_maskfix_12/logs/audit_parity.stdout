@@ -1,0 +1,7 @@
+{
+ "command": "audit parity",
+ "exit_code": 0,
+ "status": "PARITY_OK",
+ "evidence_level": "RUN_CONSISTENT",
+ "problems": []
+}

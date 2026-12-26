@@ -1,0 +1,33 @@
+{
+ "command": "status",
+ "exit_code": 0,
+ "a0": "A0_PASS",
+ "a1": "A1_PASS",
+ "banner": "EXPLORATORY_ONLY · T2_H · S_ASSUMED · OUTPUT_REVIEW_ONLY · INNER_DEV · SINGLE_SEED · NOT_FOR_FORMAL_CLAIMS",
+ "by_stage": {
+  "B0": {
+   "gpu_wall_seconds": 0
+  },
+  "B1": {
+   "gpu_wall_seconds": 0
+  },
+  "B2": {
+   "gpu_wall_seconds": 0
+  }
+ },
+ "e2v_allowed": false,
+ "formal": false,
+ "gpu_wall_seconds": 0,
+ "ledger_seq": 0,
+ "next_allowed": "DELIVER_AND_WAIT_FOR_INDEPENDENT_REVIEW",
+ "reason_codes": [],
+ "scope": "a0-a1",
+ "steps": {
+  "archive": "ARCHIVE_OK",
+  "mask": "A1_PASS",
+  "parity": "PARITY_OK",
+  "preflight": "OK",
+  "sources": "PANEL_LOCKED"
+ },
+ "updated_at": "2026-12-26T16:35:43+00:00"
+}

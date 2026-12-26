@@ -1,0 +1,5 @@
+command: /data/lxy/agent_memory/gmem_research/.venv/bin/python -m pytest -q -p no:cacheprovider tests/ab -m not gpu and not real_review and not later_stage --junitxml=/data/lxy/agent_memory/gmem_research/runs/ab_maskfix_12/tests/junit_ab.xml
+started: 2026-12-26T16:29:31Z
+head: 17b77ecd37e2cf0b66f90b396561ed6dd0d256c8
+exit_code: 0
+finished: 2026-12-26T16:29:35Z

@@ -1,0 +1,17 @@
+{
+ "by_stage": {
+  "B0": {
+   "gpu_wall_seconds": 0
+  },
+  "B1": {
+   "gpu_wall_seconds": 0
+  },
+  "B2": {
+   "gpu_wall_seconds": 0
+  }
+ },
+ "gpu_wall_seconds": 0,
+ "kernel_seconds": null,
+ "ledger_seq": 0,
+ "note": "no device was ever requested"
+}

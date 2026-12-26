@@ -1,0 +1,136 @@
+{
+ "files": {
+  "ar": {
+   ".gitattributes": {
+    "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+    "size": 1519
+   },
+   "DOWNLOAD_COMPLETE": {
+    "sha256": "67d77d33bf8fa2eb0a938d8b19283c062fb208dc0daf595951ff495b5b8d215c",
+    "size": 25
+   },
+   "LICENSE": {
+    "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "size": 11343
+   },
+   "README.md": {
+    "sha256": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+    "size": 6240
+   },
+   "config.json": {
+    "sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+    "size": 663
+   },
+   "generation_config.json": {
+    "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+    "size": 243
+   },
+   "merges.txt": {
+    "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "size": 1671839
+   },
+   "model-00001-of-00004.safetensors": {
+    "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+    "size": 3945441440
+   },
+   "model-00002-of-00004.safetensors": {
+    "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+    "size": 3864726352
+   },
+   "model-00003-of-00004.safetensors": {
+    "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+    "size": 3864726424
+   },
+   "model-00004-of-00004.safetensors": {
+    "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+    "size": 3556377672
+   },
+   "model.safetensors.index.json": {
+    "sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+    "size": 27752
+   },
+   "tokenizer.json": {
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "size": 7031645
+   },
+   "tokenizer_config.json": {
+    "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "size": 7305
+   },
+   "vocab.json": {
+    "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "size": 2776833
+   }
+  },
+  "illada": {
+   ".gitattributes": {
+    "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+    "size": 1570
+   },
+   "README.md": {
+    "sha256": "c68c4f54ad1e775a716b524dfe8f2e9b44a3ae2e1aa986e9954e6f8b232eb9d9",
+    "size": 2409
+   },
+   "SECURITY.md": {
+    "sha256": "c84d3d6f3dd568cef99f92b814fad172bf24032dfbc74e5b2e8dce34eeff08aa",
+    "size": 1647
+   },
+   "chat_template.jinja": {
+    "sha256": "4c0696ce96da7decef9d0419c2affed0a1f9c81e5a04d57be3e11c35d760b0c3",
+    "size": 477
+   },
+   "config.json": {
+    "sha256": "0f5e568f30c8ec82e873a375e95e58d90ef820288602aeccf781336a08dcc797",
+    "size": 944
+   },
+   "configuration_illada.py": {
+    "sha256": "8ca8233bc3ce24e56a1d4d6831ad58985dfe76e93b6f81aa8244e8cf93959e22",
+    "size": 3039
+   },
+   "generation_config.json": {
+    "sha256": "8f0b8e28e4c68f30c9a33ee683e164b7f38f3482b7288c0bdee3054b3cbaef63",
+    "size": 111
+   },
+   "model-00001-of-00004.safetensors": {
+    "sha256": "e52af019b8efaffbe1822e198b9f7b78c16eab1184828780a08332899fe3f6b5",
+    "size": 4962001760
+   },
+   "model-00002-of-00004.safetensors": {
+    "sha256": "d4865d9ab8093bcf4dcdfc72fa9b5ee311fc67c4f4afee29d2196e8e4384ce22",
+    "size": 4915916160
+   },
+   "model-00003-of-00004.safetensors": {
+    "sha256": "714c3e95bb4ad642e6c0d51555c8f47668325b82b7d41bbf6300d36576a39be2",
+    "size": 4999819336
+   },
+   "model-00004-of-00004.safetensors": {
+    "sha256": "1946922b274b94b5a74476d9beefd9e72854eaddc80d2c8173a47f3cbf59cfa0",
+    "size": 1623221024
+   },
+   "model.safetensors.index.json": {
+    "sha256": "19f02e7c986842891c1f33bc8e0476b6353fa966b3e7994f899b599e8d0fe865",
+    "size": 23986
+   },
+   "modeling_illada.py": {
+    "sha256": "8b8edfb29e201d057c98521432f5f6f024e39e1bf6c5072a152f2d6c8a2dfc39",
+    "size": 22286
+   },
+   "special_tokens_map.json": {
+    "sha256": "9e66df9d6089b48c17db12b1db9d9ca85ebb893c263c16ab606389726623995d",
+    "size": 563
+   },
+   "tokenizer.json": {
+    "sha256": "62dd8b84b725abc895c3c845fb2632e53d9ebaabfb49443f9c8a117dec8668c7",
+    "size": 11880930
+   },
+   "tokenizer_config.json": {
+    "sha256": "2cfba70a90cd68fbc9a6f6db9837cd4bd09d9dd2e370eb2235dc73d9a787ee79",
+    "size": 22480
+   }
+  }
+ },
+ "models": {
+  "ar": "/data/lxy/agent_memory/models/Qwen2.5-7B-Instruct",
+  "illada": "/data/lxy/agent_memory/models/iLLaDA-8B-Instruct"
+ }
+}

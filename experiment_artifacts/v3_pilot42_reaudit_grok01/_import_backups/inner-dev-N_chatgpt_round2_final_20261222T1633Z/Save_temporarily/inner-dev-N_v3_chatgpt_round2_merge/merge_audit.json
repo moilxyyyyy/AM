@@ -1,0 +1,1467 @@
+{
+  "batch_id": "inner-dev-N",
+  "correction_applied": true,
+  "correction_package_sha256": "df445a22d5b5111af6f26b8c18f30a0e3ad345be1a3ed42fc16f34282cd0b9e2",
+  "correction_prompt_sha256": "e8b1781ad28d8f823117f32e9456535e4c01aa41a97aeed5d6efc4ef8fd274eb",
+  "correction_queue_sha256": "6485cfe2444f5ffcf14b256ed194a6353ed95b0be8bf69229e938a47aaa65630",
+  "correction_return_sha256": "f8ab9cf5fbdaedcb16631adc0c1fec700ea1492c9e8ea30e217e4ae07c28ba6b",
+  "formal_prompt_sha256": "cedd185b4a6116776d5a74c42c61dc248826b3f25a258e33fd6146b478e96992",
+  "human_signed": false,
+  "imported": false,
+  "inbox_written": false,
+  "mechanism_version": "chatgpt-round2-correction-merge-v2",
+  "merged_at": "2026-12-22T16:19:13Z",
+  "merged_candidate_sha256": "58ca1397de3a0d897186e07101f914f961d3c4bf52195504fb7d2165f83f8176",
+  "n_correction_rows": 34,
+  "n_merged_rows": 55,
+  "n_original_rows": 55,
+  "n_replaced_rows": 34,
+  "n_retained_rows": 21,
+  "n_row_key_aliases": 1,
+  "note": "Candidate file is a revised ChatGPT submission for later authorized import. It is not an unrevised original model output.",
+  "original_queue_sha256": "bcdcf5046e51dec22a4d0a00cf27705598253201b7160da1e94d8852d4d65a76",
+  "original_submission_sha256": "2a7381bb7fcc2528f279262c6a36aba48ace39f718406700df5e709f16013d91",
+  "original_subset_sha256": "e512f72ec026b2fca964c5c2d1e2e8cad96a490ee0f6da420ab214bc4cfb6ab3",
+  "packet_sha256": "8eb4b092da7f3784a7e49052328a1ccea3b8b9003dead0502aec033f0613db04",
+  "replaced_row_mapping": [
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 160,
+                "end": 290,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 160,
+                "end": 284,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "49c1aa9fd356d30cb31276ecd3a6a6d64ee73cad89f2228ed45910ec7468d801",
+      "original_scope": "project",
+      "revised_decision": "YES",
+      "revised_dependency": "linked",
+      "revised_reason": "direct",
+      "revised_scope": "project",
+      "round": 2,
+      "row_key": "49c1aa9fd356d30cb31276ecd3a6a6d64ee73cad89f2228ed45910ec7468d801",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 160,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 0,
+                "end": 154,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "7e37614a94b4a3203d803ae39fd646cb0fcecc8d8242f77c3fd396e0f6ae3f4c",
+      "original_scope": "project",
+      "revised_decision": "YES",
+      "revised_dependency": "linked",
+      "revised_reason": "direct",
+      "revised_scope": "project",
+      "round": 2,
+      "row_key": "7e37614a94b4a3203d803ae39fd646cb0fcecc8d8242f77c3fd396e0f6ae3f4c",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 223,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 48,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 25,
+                "end": 217,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "UNCLEAR",
+      "original_dependency": "linked",
+      "original_reason": "reannotation",
+      "original_returned_row_key": "a827065014de494e3e84a6e71ce983a386fffe5c4365c820d33730ddf093d6c1",
+      "original_scope": "personal",
+      "revised_decision": "UNCLEAR",
+      "revised_dependency": "linked",
+      "revised_reason": "reannotation",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "a827065014de494e3e84a6e71ce983a386fffe5c4365c820d33730ddf093d6c1",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 222,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 223,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 72,
+                "end": 105,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 112,
+                "end": 157,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 25,
+                "end": 43,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 94,
+                "end": 109,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "CONFLICT",
+      "original_dependency": "linked",
+      "original_reason": "explicit_contradiction",
+      "original_returned_row_key": "e11b1ea33c5751fe06824ddd196b00a85a637bea31559b356d10635ccf3afe4b",
+      "original_scope": "personal",
+      "revised_decision": "CONFLICT",
+      "revised_dependency": "linked",
+      "revised_reason": "explicit_contradiction",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "e11b1ea33c5751fe06824ddd196b00a85a637bea31559b356d10635ccf3afe4b",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "row_key": {
+          "original": "974165a7ba7280bf5754a2a639c4082fc3014ee3595f62bb8866f281f4984772",
+          "revised": "974165a7ba7280bf5754a2c639c4082fc3014ee3595f62bb8866f281f4984772"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 222,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 223,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 0,
+                "end": 48,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 85,
+                "end": 217,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "NO",
+      "original_dependency": "linked",
+      "original_reason": "missing_time",
+      "original_returned_row_key": "974165a7ba7280bf5754a2a639c4082fc3014ee3595f62bb8866f281f4984772",
+      "original_scope": "personal",
+      "revised_decision": "NO",
+      "revised_dependency": "linked",
+      "revised_reason": "missing_time",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "974165a7ba7280bf5754a2c639c4082fc3014ee3595f62bb8866f281f4984772",
+      "row_key_alias_applied": true,
+      "row_key_alias_reason": "Original ChatGPT return copied a one-character row_key typo (a2a instead of the official packet key a2c). The correction return restored the packet key. Original submission bytes stay unchanged; merge applies this single audited alias so the candidate matches the packet.",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 192,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 0,
+                "end": 126,
+                "ref": "N:000014"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 186,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 0,
+                "end": 120,
+                "ref": "N:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "1ca879cc5956fe62be8ebdbfb85c321bcf3e4e3627fcc9952ae9e738141d0cd2",
+      "original_scope": "project",
+      "revised_decision": "YES",
+      "revised_dependency": "linked",
+      "revised_reason": "direct",
+      "revised_scope": "project",
+      "round": 2,
+      "row_key": "1ca879cc5956fe62be8ebdbfb85c321bcf3e4e3627fcc9952ae9e738141d0cd2",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 21,
+                "end": 188,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 0,
+                "end": 182,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "UNCLEAR",
+      "original_dependency": "linked",
+      "original_reason": "reannotation",
+      "original_returned_row_key": "59b9c904a7b51819bbb46018e70575e173e56e3203ff5b69cee8b0b2be946c5a",
+      "original_scope": "project",
+      "revised_decision": "UNCLEAR",
+      "revised_dependency": "linked",
+      "revised_reason": "reannotation",
+      "revised_scope": "project",
+      "round": 2,
+      "row_key": "59b9c904a7b51819bbb46018e70575e173e56e3203ff5b69cee8b0b2be946c5a",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 174,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 65,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 168,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 59,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "UNCLEAR",
+      "original_dependency": "linked",
+      "original_reason": "reannotation",
+      "original_returned_row_key": "3d4ce52380533497dc0b48c0bacdaa6d25ce2543902b01afebfe90ddf37d670c",
+      "original_scope": "personal",
+      "revised_decision": "UNCLEAR",
+      "revised_dependency": "linked",
+      "revised_reason": "reannotation",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "3d4ce52380533497dc0b48c0bacdaa6d25ce2543902b01afebfe90ddf37d670c",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 174,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 65,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000002"
+              },
+              {
+                "begin": 0,
+                "end": 168,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 59,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "CONFLICT",
+      "original_dependency": "linked",
+      "original_reason": "explicit_contradiction",
+      "original_returned_row_key": "db3d4f39d615ee85b46ab8c942869be8bab0ecde313ad125379a4487ced64f8f",
+      "original_scope": "personal",
+      "revised_decision": "CONFLICT",
+      "revised_dependency": "linked",
+      "revised_reason": "explicit_contradiction",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "db3d4f39d615ee85b46ab8c942869be8bab0ecde313ad125379a4487ced64f8f",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "scope": {
+          "original": "project",
+          "revised": "personal"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 138,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 0,
+                "end": 132,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 168,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 59,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "UNCLEAR",
+      "original_dependency": "linked",
+      "original_reason": "reannotation",
+      "original_returned_row_key": "b7a87d142e422d13203875d7c8e5618ad40c6573bdc06620219392343906151d",
+      "original_scope": "project",
+      "revised_decision": "UNCLEAR",
+      "revised_dependency": "linked",
+      "revised_reason": "reannotation",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "b7a87d142e422d13203875d7c8e5618ad40c6573bdc06620219392343906151d",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "decision": {
+          "original": "YES",
+          "revised": "UNCLEAR"
+        },
+        "reason": {
+          "original": "direct",
+          "revised": "uncertain_time"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 174,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 65,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 42,
+                "end": 168,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 15,
+                "end": 59,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "5f714d62898dfaff1ff7c47c61b648ffa5df61a8df4da8a4dda4c1fd293aa749",
+      "original_scope": "personal",
+      "revised_decision": "UNCLEAR",
+      "revised_dependency": "linked",
+      "revised_reason": "uncertain_time",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "5f714d62898dfaff1ff7c47c61b648ffa5df61a8df4da8a4dda4c1fd293aa749",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 81,
+                "end": 177,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 88,
+                "end": 170,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "4568bbe213d4faeb035536762b8e903795d6f8a81de383cecb2e5b777d532491",
+      "original_scope": "project",
+      "revised_decision": "YES",
+      "revised_dependency": "linked",
+      "revised_reason": "direct",
+      "revised_scope": "project",
+      "round": 2,
+      "row_key": "4568bbe213d4faeb035536762b8e903795d6f8a81de383cecb2e5b777d532491",
+      "submitted_at": "2026-12-22T14:50:00Z"
+    },
+    {
+      "changed_fields": {
+        "scope": {
+          "original": "project",
+          "revised": "personal"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 181,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 66,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 40,
+                "end": 71,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 5,
+                "end": 60,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "CONFLICT",
+      "original_dependency": "linked",
+      "original_reason": "explicit_contradiction",
+      "original_returned_row_key": "728fc041928f004c8405657967ca73c71ae240fdfdbbe749782085c84e8ebb1d",
+      "original_scope": "project",
+      "revised_decision": "CONFLICT",
+      "revised_dependency": "linked",
+      "revised_reason": "explicit_contradiction",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "728fc041928f004c8405657967ca73c71ae240fdfdbbe749782085c84e8ebb1d",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "scope": {
+          "original": "project",
+          "revised": "personal"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 181,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 66,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 40,
+                "end": 175,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 5,
+                "end": 60,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "f653a2003d98cbda777f30829d1c18e692285fd965a4195962b7db8e2eb556b1",
+      "original_scope": "project",
+      "revised_decision": "YES",
+      "revised_dependency": "linked",
+      "revised_reason": "direct",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "f653a2003d98cbda777f30829d1c18e692285fd965a4195962b7db8e2eb556b1",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "decision": {
+          "original": "UNCLEAR",
+          "revised": "NO"
+        },
+        "reason": {
+          "original": "uncertain_reference",
+          "revised": "missing_ref"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 359,
+                "ref": "N:000004"
+              }
+            ]
+          ],
+          "revised": []
+        }
+      },
+      "original_decision": "UNCLEAR",
+      "original_dependency": "unrelated",
+      "original_reason": "uncertain_reference",
+      "original_returned_row_key": "273e44db4891299393414e1f611b2c2ae012cb85808488f25aaf4dabdb2e1ab8",
+      "original_scope": "personal",
+      "revised_decision": "NO",
+      "revised_dependency": "unrelated",
+      "revised_reason": "missing_ref",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "273e44db4891299393414e1f611b2c2ae012cb85808488f25aaf4dabdb2e1ab8",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 140,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 37,
+                "end": 134,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "ec91aa5e2161a540a0f93c64e576856e296bf975e5676a03992876487210d5d3",
+      "original_scope": "personal",
+      "revised_decision": "YES",
+      "revised_dependency": "linked",
+      "revised_reason": "direct",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "ec91aa5e2161a540a0f93c64e576856e296bf975e5676a03992876487210d5d3",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 140,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 37,
+                "end": 134,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "f5af2cb9e1ee07d9618c283da6e15645707516005c2c714c6004df7a241fc2e3",
+      "original_scope": "personal",
+      "revised_decision": "YES",
+      "revised_dependency": "linked",
+      "revised_reason": "direct",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "f5af2cb9e1ee07d9618c283da6e15645707516005c2c714c6004df7a241fc2e3",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 113,
+                "ref": "N:000011"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 10,
+                "end": 71,
+                "ref": "N:000011"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "independent_same_subject",
+      "original_reason": "direct",
+      "original_returned_row_key": "e03d059fec65d3d0d36b8339cb4ee0494f8e3890389f489d883101048dc5d700",
+      "original_scope": "personal",
+      "revised_decision": "YES",
+      "revised_dependency": "independent_same_subject",
+      "revised_reason": "direct",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "e03d059fec65d3d0d36b8339cb4ee0494f8e3890389f489d883101048dc5d700",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 207,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 0,
+                "end": 91,
+                "ref": "N:000014"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 41,
+                "end": 201,
+                "ref": "N:000012"
+              },
+              {
+                "begin": 9,
+                "end": 85,
+                "ref": "N:000014"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "dfa43a17f43801150bf508ee57c2f2156d269b854cbd202dcacb23645594e42f",
+      "original_scope": "personal",
+      "revised_decision": "YES",
+      "revised_dependency": "linked",
+      "revised_reason": "direct",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "dfa43a17f43801150bf508ee57c2f2156d269b854cbd202dcacb23645594e42f",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {},
+      "original_decision": "YES",
+      "original_dependency": "independent_same_subject",
+      "original_reason": "direct",
+      "original_returned_row_key": "82a19e7c6623fd7aeccd604ff4fdad76c2f6f57453108a83bc3d518a2b2d68cc",
+      "original_scope": "personal",
+      "revised_decision": "YES",
+      "revised_dependency": "independent_same_subject",
+      "revised_reason": "direct",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "82a19e7c6623fd7aeccd604ff4fdad76c2f6f57453108a83bc3d518a2b2d68cc",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "decision": {
+          "original": "YES",
+          "revised": "UNCLEAR"
+        },
+        "reason": {
+          "original": "contextual",
+          "revised": "reannotation"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 148,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 207,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 19,
+                "end": 109,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 90,
+                "end": 201,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "contextual",
+      "original_returned_row_key": "a1cf5917419ec3fff209c2556898a8cedafb0a67976db5654224ecc3884b3674",
+      "original_scope": "personal",
+      "revised_decision": "UNCLEAR",
+      "revised_dependency": "linked",
+      "revised_reason": "reannotation",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "a1cf5917419ec3fff209c2556898a8cedafb0a67976db5654224ecc3884b3674",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {},
+      "original_decision": "YES",
+      "original_dependency": "independent_same_subject",
+      "original_reason": "direct",
+      "original_returned_row_key": "f21936f45c8dda5d1cf3dec0c37d3a6ea397c2fe40f16ebc1542a66d58a3f368",
+      "original_scope": "personal",
+      "revised_decision": "YES",
+      "revised_dependency": "independent_same_subject",
+      "revised_reason": "direct",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "f21936f45c8dda5d1cf3dec0c37d3a6ea397c2fe40f16ebc1542a66d58a3f368",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "dependency": {
+          "original": "linked",
+          "revised": "independent_same_subject"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000001"
+              },
+              {
+                "begin": 0,
+                "end": 138,
+                "ref": "N:000002"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000001"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "dda9567593c26f89e55dd7eb32da077ace40d87849bff668ebd4b34a22205002",
+      "original_scope": "personal",
+      "revised_decision": "YES",
+      "revised_dependency": "independent_same_subject",
+      "revised_reason": "direct",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "dda9567593c26f89e55dd7eb32da077ace40d87849bff668ebd4b34a22205002",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "scope": {
+          "original": "project",
+          "revised": "personal"
+        }
+      },
+      "original_decision": "UNCLEAR",
+      "original_dependency": "unrelated",
+      "original_reason": "uncertain_time",
+      "original_returned_row_key": "9380657d071929cfcb85e875b240789f33726b1050a1998cb20f47b90aaecf8f",
+      "original_scope": "project",
+      "revised_decision": "UNCLEAR",
+      "revised_dependency": "unrelated",
+      "revised_reason": "uncertain_time",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "9380657d071929cfcb85e875b240789f33726b1050a1998cb20f47b90aaecf8f",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {},
+      "original_decision": "UNCLEAR",
+      "original_dependency": "linked",
+      "original_reason": "uncertain_time",
+      "original_returned_row_key": "c484ad3a8db111d204fc20171874b55567d8b12e56466a49e887193b03d3731f",
+      "original_scope": "project",
+      "revised_decision": "UNCLEAR",
+      "revised_dependency": "linked",
+      "revised_reason": "uncertain_time",
+      "revised_scope": "project",
+      "round": 2,
+      "row_key": "c484ad3a8db111d204fc20171874b55567d8b12e56466a49e887193b03d3731f",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "decision": {
+          "original": "YES",
+          "revised": "UNCLEAR"
+        },
+        "reason": {
+          "original": "direct",
+          "revised": "reannotation"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 109,
+                "ref": "N:000000"
+              },
+              {
+                "begin": 0,
+                "end": 213,
+                "ref": "N:000006"
+              },
+              {
+                "begin": 0,
+                "end": 224,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "96d7e2db8fe94006a4d3497fbb302399aecf16e712415d5cfbb9162ab7ed05b9",
+      "original_scope": "personal",
+      "revised_decision": "UNCLEAR",
+      "revised_dependency": "linked",
+      "revised_reason": "reannotation",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "96d7e2db8fe94006a4d3497fbb302399aecf16e712415d5cfbb9162ab7ed05b9",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "decision": {
+          "original": "UNCLEAR",
+          "revised": "YES"
+        },
+        "reason": {
+          "original": "uncertain_reference",
+          "revised": "direct"
+        },
+        "scope": {
+          "original": "unknown",
+          "revised": "project"
+        }
+      },
+      "original_decision": "UNCLEAR",
+      "original_dependency": "linked",
+      "original_reason": "uncertain_reference",
+      "original_returned_row_key": "2e38e265a0df833aabf836ab28ea1f8f187b5e9020803875976586bf99703d83",
+      "original_scope": "unknown",
+      "revised_decision": "YES",
+      "revised_dependency": "linked",
+      "revised_reason": "direct",
+      "revised_scope": "project",
+      "round": 2,
+      "row_key": "2e38e265a0df833aabf836ab28ea1f8f187b5e9020803875976586bf99703d83",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {},
+      "original_decision": "YES",
+      "original_dependency": "linked",
+      "original_reason": "direct",
+      "original_returned_row_key": "904d4a409a85bc2f1cd1564c1781e1dd1099234b4ae4b8e7438b1d330168fc77",
+      "original_scope": "project",
+      "revised_decision": "YES",
+      "revised_dependency": "linked",
+      "revised_reason": "direct",
+      "revised_scope": "project",
+      "round": 2,
+      "row_key": "904d4a409a85bc2f1cd1564c1781e1dd1099234b4ae4b8e7438b1d330168fc77",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {},
+      "original_decision": "NO",
+      "original_dependency": "linked",
+      "original_reason": "missing_change",
+      "original_returned_row_key": "bb65325ec5e302f8d7de6e5fba402dc89110a61761c2954be0d6b7b4b2e76a36",
+      "original_scope": "personal",
+      "revised_decision": "NO",
+      "revised_dependency": "linked",
+      "revised_reason": "missing_change",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "bb65325ec5e302f8d7de6e5fba402dc89110a61761c2954be0d6b7b4b2e76a36",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "reason": {
+          "original": "direct",
+          "revised": "contextual"
+        },
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 66,
+                "ref": "N:000006"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 46,
+                "end": 66,
+                "ref": "N:000006"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "unrelated",
+      "original_reason": "direct",
+      "original_returned_row_key": "ed13368b39f9fe2589ef2d9f026c334b7cd7740b2ff3fe3bdcdf4ce2826685cf",
+      "original_scope": "personal",
+      "revised_decision": "YES",
+      "revised_dependency": "unrelated",
+      "revised_reason": "contextual",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "ed13368b39f9fe2589ef2d9f026c334b7cd7740b2ff3fe3bdcdf4ce2826685cf",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 73,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 0,
+                "end": 29,
+                "ref": "N:000010"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 40,
+                "end": 67,
+                "ref": "N:000008"
+              },
+              {
+                "begin": 8,
+                "end": 23,
+                "ref": "N:000010"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "unrelated",
+      "original_reason": "direct",
+      "original_returned_row_key": "2a083b34ecf66d2c90e02582849bbadda3d24003359dc916b296f0218b89eab1",
+      "original_scope": "personal",
+      "revised_decision": "YES",
+      "revised_dependency": "unrelated",
+      "revised_reason": "direct",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "2a083b34ecf66d2c90e02582849bbadda3d24003359dc916b296f0218b89eab1",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 0,
+                "end": 96,
+                "ref": "N:000002"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "ref": "O:000000"
+              },
+              {
+                "begin": 54,
+                "end": 90,
+                "ref": "N:000002"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "UNCLEAR",
+      "original_dependency": "linked",
+      "original_reason": "reannotation",
+      "original_returned_row_key": "2eff99f961a1f96b7cee376a0266bb145a2f42a38a7f5c439b07c4e12fa99847",
+      "original_scope": "project",
+      "revised_decision": "UNCLEAR",
+      "revised_dependency": "linked",
+      "revised_reason": "reannotation",
+      "revised_scope": "project",
+      "round": 2,
+      "row_key": "2eff99f961a1f96b7cee376a0266bb145a2f42a38a7f5c439b07c4e12fa99847",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 198,
+                "ref": "N:000008"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 64,
+                "end": 192,
+                "ref": "N:000008"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "UNCLEAR",
+      "original_dependency": "linked",
+      "original_reason": "uncertain_time",
+      "original_returned_row_key": "2b1f323a6cd8f271f2de5c1a4848fa71f5e17f652625585105573236d868e281",
+      "original_scope": "project",
+      "revised_decision": "UNCLEAR",
+      "revised_dependency": "linked",
+      "revised_reason": "uncertain_time",
+      "revised_scope": "project",
+      "round": 2,
+      "row_key": "2b1f323a6cd8f271f2de5c1a4848fa71f5e17f652625585105573236d868e281",
+      "submitted_at": null
+    },
+    {
+      "changed_fields": {
+        "support_paths": {
+          "original": [
+            [
+              {
+                "begin": 0,
+                "end": 162,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 40,
+                "ref": "N:000012"
+              }
+            ]
+          ],
+          "revised": [
+            [
+              {
+                "begin": 108,
+                "end": 156,
+                "ref": "N:000010"
+              },
+              {
+                "begin": 0,
+                "end": 34,
+                "ref": "N:000012"
+              }
+            ]
+          ]
+        }
+      },
+      "original_decision": "YES",
+      "original_dependency": "unrelated",
+      "original_reason": "direct",
+      "original_returned_row_key": "8c5cb3e2b8ff95afde0de16d0a2e4777268eacf5f41ec19ed4d44ec88082703d",
+      "original_scope": "personal",
+      "revised_decision": "YES",
+      "revised_dependency": "unrelated",
+      "revised_reason": "direct",
+      "revised_scope": "personal",
+      "round": 2,
+      "row_key": "8c5cb3e2b8ff95afde0de16d0a2e4777268eacf5f41ec19ed4d44ec88082703d",
+      "submitted_at": null
+    }
+  ],
+  "retained_row_keys": [
+    "1e808a068f946191a577087111b57cb5920c0b24958067b9eb4650daa2c77f93",
+    "df5fd312fe06257294d129f8cb2507d195241f0b5c36476a70026e11c42cf047",
+    "b3e9205ab51a12301d0e21cc011a8dfff31300e24a3cecc45270a39bb1bae456",
+    "d3ece5465559f87290faf5505a55cb689a79a62e17303524357f2bf4ae2c4595",
+    "34c84f972e6302bf830a2f564495f1a397e3edbc59c832a80227275848e3b09b",
+    "05c971c8fc0f55a334894d813184a212055e25ebefaaa0a5cce9f3e71d88ba4d",
+    "ad7be49fad60525d0701ba2fb234169e6a1743e56d0a86528ed6d908b00ffe08",
+    "9ea44827f50fd66044112ae484806746e97ba0126195def15be11d07c38fa8f2",
+    "f505f24c27dbf9e85123efdb58538d62b8acaa5b95650a88a394d5086ff6d4da",
+    "ff1f4d170347a6bbc2543315e84f78de997fe1fd8181bad33fede484129ab617",
+    "409b66514d56736545deea13812977fb2c880f35d3fee21c2ec5e8c587d26e15",
+    "704875134dd423dae3a4efc693636430805fd16469a394cea9ad675924f5d009",
+    "25f153ff13f610fddf896c38abaa52f50e4e5bd8ae0c1c9545a8488454496a01",
+    "1f31a8e327e20748f8ee18344b3526488658e04fc82c3ed5fd55a3df767848d7",
+    "0266127e4efc033170c331bfa429fe328b27d6b51630609bd49db2bd0a1a61bd",
+    "1d1c9164595bf33aef2c2c6f2e72f3aac4882148d00cab10ad5d2fc5d304104e",
+    "ec27b88ac9b0f4f329d06b60096877f662b8e08f753a917399f2cdd80826e764",
+    "1d991324196dbe7cddb41eec7d1592730da90928b28ffca628a2b11224f55480",
+    "b1a54cbdbdbb60f002f605b81dff54d2b7b888414484c0d1e3f293e6ed9f4ddd",
+    "055c398547199d77864b056a4505743857ca89e4f6ff84a1590704796801b42a",
+    "b3dbe84f54c34fdd67635477d00cc69ca37a84052d83da22aa1c0c4335f38e4e"
+  ],
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "reviewer": "chatgpt_web",
+  "revised_row_keys": [
+    "49c1aa9fd356d30cb31276ecd3a6a6d64ee73cad89f2228ed45910ec7468d801",
+    "7e37614a94b4a3203d803ae39fd646cb0fcecc8d8242f77c3fd396e0f6ae3f4c",
+    "a827065014de494e3e84a6e71ce983a386fffe5c4365c820d33730ddf093d6c1",
+    "e11b1ea33c5751fe06824ddd196b00a85a637bea31559b356d10635ccf3afe4b",
+    "974165a7ba7280bf5754a2c639c4082fc3014ee3595f62bb8866f281f4984772",
+    "1ca879cc5956fe62be8ebdbfb85c321bcf3e4e3627fcc9952ae9e738141d0cd2",
+    "59b9c904a7b51819bbb46018e70575e173e56e3203ff5b69cee8b0b2be946c5a",
+    "3d4ce52380533497dc0b48c0bacdaa6d25ce2543902b01afebfe90ddf37d670c",
+    "db3d4f39d615ee85b46ab8c942869be8bab0ecde313ad125379a4487ced64f8f",
+    "b7a87d142e422d13203875d7c8e5618ad40c6573bdc06620219392343906151d",
+    "5f714d62898dfaff1ff7c47c61b648ffa5df61a8df4da8a4dda4c1fd293aa749",
+    "4568bbe213d4faeb035536762b8e903795d6f8a81de383cecb2e5b777d532491",
+    "728fc041928f004c8405657967ca73c71ae240fdfdbbe749782085c84e8ebb1d",
+    "f653a2003d98cbda777f30829d1c18e692285fd965a4195962b7db8e2eb556b1",
+    "273e44db4891299393414e1f611b2c2ae012cb85808488f25aaf4dabdb2e1ab8",
+    "ec91aa5e2161a540a0f93c64e576856e296bf975e5676a03992876487210d5d3",
+    "f5af2cb9e1ee07d9618c283da6e15645707516005c2c714c6004df7a241fc2e3",
+    "e03d059fec65d3d0d36b8339cb4ee0494f8e3890389f489d883101048dc5d700",
+    "dfa43a17f43801150bf508ee57c2f2156d269b854cbd202dcacb23645594e42f",
+    "82a19e7c6623fd7aeccd604ff4fdad76c2f6f57453108a83bc3d518a2b2d68cc",
+    "a1cf5917419ec3fff209c2556898a8cedafb0a67976db5654224ecc3884b3674",
+    "f21936f45c8dda5d1cf3dec0c37d3a6ea397c2fe40f16ebc1542a66d58a3f368",
+    "dda9567593c26f89e55dd7eb32da077ace40d87849bff668ebd4b34a22205002",
+    "9380657d071929cfcb85e875b240789f33726b1050a1998cb20f47b90aaecf8f",
+    "c484ad3a8db111d204fc20171874b55567d8b12e56466a49e887193b03d3731f",
+    "96d7e2db8fe94006a4d3497fbb302399aecf16e712415d5cfbb9162ab7ed05b9",
+    "2e38e265a0df833aabf836ab28ea1f8f187b5e9020803875976586bf99703d83",
+    "904d4a409a85bc2f1cd1564c1781e1dd1099234b4ae4b8e7438b1d330168fc77",
+    "bb65325ec5e302f8d7de6e5fba402dc89110a61761c2954be0d6b7b4b2e76a36",
+    "ed13368b39f9fe2589ef2d9f026c334b7cd7740b2ff3fe3bdcdf4ce2826685cf",
+    "2a083b34ecf66d2c90e02582849bbadda3d24003359dc916b296f0218b89eab1",
+    "2eff99f961a1f96b7cee376a0266bb145a2f42a38a7f5c439b07c4e12fa99847",
+    "2b1f323a6cd8f271f2de5c1a4848fa71f5e17f652625585105573236d868e281",
+    "8c5cb3e2b8ff95afde0de16d0a2e4777268eacf5f41ec19ed4d44ec88082703d"
+  ],
+  "round_retained": 2,
+  "round_retained_note": "Audit round is ChatGPT round=2. Unrevised original rows keep their original round metadata.",
+  "row_key_aliases": [
+    {
+      "canonical_row_key": "974165a7ba7280bf5754a2c639c4082fc3014ee3595f62bb8866f281f4984772",
+      "original_line": 9,
+      "original_returned_row_key": "974165a7ba7280bf5754a2a639c4082fc3014ee3595f62bb8866f281f4984772",
+      "reason": "Original ChatGPT return copied a one-character row_key typo (a2a instead of the official packet key a2c). The correction return restored the packet key. Original submission bytes stay unchanged; merge applies this single audited alias so the candidate matches the packet."
+    }
+  ],
+  "signed_by_agent": false,
+  "source_paths": {
+    "batch_manifest": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/outbox/inner-dev-N/manifest.json",
+    "correction_prompt": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/chatgpt/chatgpt_correction.md",
+    "correction_return": "/data/lxy/agent_memory/Save_temporarily/inner-dev-N_v3_chatgpt_correction_returned.jsonl",
+    "formal_prompt": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/chatgpt/chatgpt_adjudication.md",
+    "original_chatgpt": "/data/lxy/agent_memory/Save_temporarily/inner-dev-N_v3_chatgpt_returned.jsonl",
+    "package_zip": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/corrections/inner-dev-N/chatgpt/chatgpt_correction.zip",
+    "packet": "/data/lxy/agent_memory/private_reviews/v3_pilot42_reaudit_grok01/inbox/inner-dev-N/chatgpt_packet.jsonl"
+  },
+  "submitted_at_policy": "preserve_original_values",
+  "validation": {
+    "candidate_rows_revalidated": 55,
+    "duplicate_row_key": 0,
+    "missing_row_key": 0,
+    "ok": true,
+    "order_changed": 0
+  }
+}

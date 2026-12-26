@@ -1,0 +1,6 @@
+{
+ "command": "preflight",
+ "exit_code": 0,
+ "status": "OK",
+ "gpu_wall_seconds": 0
+}

@@ -1,0 +1,28 @@
+{
+  "batch_id": "inner-dev-N",
+  "original_line": 47,
+  "row_key": "2e38e265a0df833aabf836ab28ea1f8f187b5e9020803875976586bf99703d83",
+  "prior_status": "MANUAL_REVIEW_REQUIRED",
+  "user_resolution": {
+    "choice": "A",
+    "code": "ACCEPT_AS_PROJECT_CONTEXT"
+  },
+  "retained_labels": {
+    "decision": "YES",
+    "reason": "direct",
+    "scope": "project"
+  },
+  "semantic_boundary": {
+    "record_means": "该记录仅表示用户要求在 Tanya 的代拟消息中加入晚班相关内容。",
+    "may_store_as": "可以作为项目级写作设定保存。",
+    "does_not_mean_tanya_real_evening_shift": "不代表 Tanya 现实中确实从事晚班工作。",
+    "does_not_mean_user_evening_shift": "不代表用户本人有晚班工作。",
+    "must_not_convert_to_real_schedule_or_occupation": "不得将其转化为现实人物排班或职业事实。"
+  },
+  "chatgpt_original_return_modified": false,
+  "chatgpt_correction_return_modified": false,
+  "chatgpt_adjudication_note_modified": false,
+  "merged_candidate_modified": false,
+  "semantic_review_json_overwritten": false,
+  "note": "用户已明确裁决第 47 行选择 A。本文件只记录人工语义边界，不修改 ChatGPT 原始回传、纠错返回、adjudication_note、semantic_review.json 或 55 行合并候选。"
+}

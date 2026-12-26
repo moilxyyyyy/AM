@@ -1,0 +1,85 @@
+{
+ "command": "audit sources",
+ "exit_code": 0,
+ "status": "PANEL_LOCKED",
+ "eligibility": {
+  "banner": "EXPLORATORY_ONLY · T2_H · S_ASSUMED · OUTPUT_REVIEW_ONLY · INNER_DEV · SINGLE_SEED · NOT_FOR_FORMAL_CLAIMS",
+  "counts": {
+   "fit": {
+    "sources_before_filter": 385,
+    "kept": 309,
+    "I_AR": 309,
+    "I_iLLaDA": 309,
+    "F_ar_v3": 384,
+    "F_illada_v3": 384,
+    "I_common": 309,
+    "F_common": 384,
+    "I_by_F_common": {
+     "I0_F0": 1,
+     "I0_F1": 75,
+     "I1_F0": 0,
+     "I1_F1": 309
+    },
+    "excluded_only_by_roundtrip": 0,
+    "n_distribution_kept": {
+     "0": 1,
+     "1": 12,
+     "2": 280,
+     "3": 16
+    }
+   },
+   "inner_dev": {
+    "sources_before_filter": 69,
+    "kept": 57,
+    "I_AR": 58,
+    "I_iLLaDA": 57,
+    "F_ar_v3": 69,
+    "F_illada_v3": 69,
+    "I_common": 57,
+    "F_common": 69,
+    "I_by_F_common": {
+     "I0_F0": 0,
+     "I0_F1": 12,
+     "I1_F0": 0,
+     "I1_F1": 57
+    },
+    "excluded_only_by_roundtrip": 0,
+    "n_distribution_kept": {
+     "1": 1,
+     "2": 51,
+     "3": 4,
+     "4": 1
+    }
+   }
+  },
+  "train": {
+   "n_rows": 926,
+   "n_groups": 309,
+   "modes": {
+    "FULL": 309,
+    "PLAN": 309,
+    "FILL": 308
+   },
+   "slot_distribution": {
+    "1": 12,
+    "2": 280,
+    "3": 16
+   },
+   "updates_per_epoch": 58,
+   "exposures": 2778
+  },
+  "eval": {
+   "E": 57,
+   "E_plus": 57,
+   "E2": 56,
+   "items_total": 119,
+   "multi_slot_sources": 56,
+   "n_distribution": {
+    "1": 1,
+    "2": 51,
+    "3": 4,
+    "4": 1
+   }
+  }
+ }
+}

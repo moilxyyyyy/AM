@@ -1,0 +1,37 @@
+{
+ "checks": {
+  "dev_t2_input": {
+   "observed_sha256": "552373af949e6799143c35f8ed3720dbe640ef8da1d34a5d8104df3e80b89d5a",
+   "old_lock_sha256": "552373af949e6799143c35f8ed3720dbe640ef8da1d34a5d8104df3e80b89d5a",
+   "path": "gmem_research/vendor/alps-v4/benchmark_data/dev/task2/model_input.jsonl",
+   "reason": null,
+   "status": "VERIFIED"
+  },
+  "dev_t2_reference": {
+   "observed_sha256": "7715db9e88b5e02291c142cb11a22b1f2d41ca72fad5d295b28abb5c2c5238c9",
+   "old_lock_sha256": "7715db9e88b5e02291c142cb11a22b1f2d41ca72fad5d295b28abb5c2c5238c9",
+   "path": "gmem_research/vendor/alps-v4/benchmark_data/dev/task2/reference_output.jsonl",
+   "reason": null,
+   "status": "VERIFIED"
+  },
+  "privileged_predictions": {
+   "observed_sha256": null,
+   "path": "experiment_artifacts/v3_h_exploratory_01/evaluation/privileged_predictions.jsonl",
+   "reason": "not opened before the panel lock",
+   "status": "PENDING_ARCHIVE"
+  },
+  "split_lock": {
+   "observed_sha256": "edfd4d15b5316ec0275739dd36cb0ba5770180ecc030b78d784f813279b98c09",
+   "old_lock_sha256": "edfd4d15b5316ec0275739dd36cb0ba5770180ecc030b78d784f813279b98c09",
+   "path": "gmem_research/runs/pilot42_e0fix/source/split_manifest.json",
+   "reason": null,
+   "status": "VERIFIED"
+  }
+ },
+ "source_hashes": {
+  "dev_t2_input": "552373af949e6799143c35f8ed3720dbe640ef8da1d34a5d8104df3e80b89d5a",
+  "dev_t2_reference": "7715db9e88b5e02291c142cb11a22b1f2d41ca72fad5d295b28abb5c2c5238c9",
+  "privileged_predictions": "d97940a46122b8e8ed7591e0fbf9c241e136e9f077746ace8899c51248f1ddf6",
+  "split_lock": "edfd4d15b5316ec0275739dd36cb0ba5770180ecc030b78d784f813279b98c09"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "b0_max": 1200,
+ "b1_max": 6600,
+ "exit_reserve": 120,
+ "gpu_wall_seconds": 14400,
+ "heartbeat_seconds": 10,
+ "note": "rules only; never rewritten by heartbeats",
+ "unit": "gpu_wall_seconds"
+}

@@ -1,0 +1,68 @@
+S_assumed:
+  desc: ''
+  sort: 15
+  value: YES_EXPLORATORY_ONLY
+S_cert:
+  desc: ''
+  sort: 14
+  value: NOT_REVIEWED
+arm:
+  desc: ''
+  sort: 3
+  value: illada_v3
+banner:
+  desc: ''
+  sort: 0
+  value: EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS
+context_cap:
+  desc: ''
+  sort: 11
+  value: 8192
+epochs:
+  desc: ''
+  sort: 5
+  value: 3
+formal:
+  desc: ''
+  sort: 16
+  value: false
+grad_accum:
+  desc: ''
+  sort: 8
+  value: 16
+lora_r:
+  desc: ''
+  sort: 12
+  value: 16
+lr:
+  desc: ''
+  sort: 6
+  value: 5.0e-05
+micro_batch_size:
+  desc: ''
+  sort: 7
+  value: 1
+n_rows:
+  desc: ''
+  sort: 9
+  value: 926
+protocol:
+  desc: ''
+  sort: 1
+  value: gmem-3.0-h-explore-s-assumed-v1
+resume:
+  desc: ''
+  sort: 13
+  value: false
+seed:
+  desc: ''
+  sort: 4
+  value: 42
+track_status:
+  desc: ''
+  sort: 2
+  value: EXPLORATORY_ONLY
+updates:
+  desc: ''
+  sort: 10
+  value: 174

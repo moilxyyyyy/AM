@@ -1,0 +1,98 @@
+{
+ "checked_at": "2026-12-26T16:35:45+00:00",
+ "checks": [
+  {
+   "check": "panel_train_sha",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "panel_eval_sha",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "panel_qualification_sha",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "three_source_files",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "privileged_predictions_sha",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "source_lock_four_verified",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "source_lock_sha256",
+   "detail": "95f859757be6dc0c684926286b7c6813ce17690e94ed02950a25290697b6b734",
+   "ok": true
+  },
+  {
+   "check": "parity_lock",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "mask_exposure_log",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "mask_status",
+   "detail": "A1_PASS",
+   "ok": true
+  },
+  {
+   "check": "noise_source_unchanged_since_replay",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "protected_history_and_formal_files_unchanged",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "formal_g0_unchanged",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "migrated_files_keep_mode_and_blob",
+   "detail": "669/669",
+   "ok": true
+  },
+  {
+   "check": "old_tree_absent",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "no_review_packets_or_review_locks",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "no_gpu_usage",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "no_denied_artifact_reads",
+   "detail": "",
+   "ok": true
+  }
+ ],
+ "note": "A decision, review registry and GPU artifacts are out of scope",
+ "ok": true,
+ "scope": "a0-a1"
+}

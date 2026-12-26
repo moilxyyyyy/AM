@@ -1,0 +1,27 @@
+{
+  "batch_id": "fit-batch2-60-H",
+  "human_signed": false,
+  "manifest_sha256": "c47593c49f8ac0a8b6367cf4e17c4c28f0d6058f8fc6c8bd3629a4e63657a20c",
+  "members": [
+    "grok_primary.md",
+    "grok_queue.jsonl",
+    "manifest.json",
+    "package_manifest.json",
+    "submitted_at_raw_policy.md"
+  ],
+  "model_expected": "Grok 4.7",
+  "n_rows": 225,
+  "prompt_file": "grok_primary.md",
+  "prompt_sha256": "98954393ded65f37b39603965623bc3b50680486aee811fbedd1a9bfbf90c62b",
+  "purpose": "grok_primary_round1",
+  "queue_file": "grok_queue.jsonl",
+  "queue_sha256": "aa09d3b3449cd9b7b7260c14daf9e4f88fa92fd228874286ce591b6b9040ee3e",
+  "review_protocol": "gmem-ai-grok-gemini-chatgpt-v3",
+  "reviewer": "grok_cursor_ask",
+  "reviewer_role": "primary",
+  "round": 1,
+  "signed_by_agent": false,
+  "staging_only": true,
+  "submitted_at_policy_sha256": "171e94515a63b8525919ff20ee504349dd39f1a234ecfeafb107d96705bffcbe",
+  "view": "H"
+}

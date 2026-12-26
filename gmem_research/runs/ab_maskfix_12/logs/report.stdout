@@ -1,0 +1,6 @@
+{
+ "command": "report",
+ "exit_code": 0,
+ "status": "REPORT_WRITTEN",
+ "path": "gmem_research/runs/ab_maskfix_12/delivery/AB_A0_A1_REVIEW_REPORT.md"
+}

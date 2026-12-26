@@ -1,0 +1,139 @@
+{
+ "arms": {
+  "ar_v3": {
+   "adapter_sha256_observed": "1f764119e12aa8b812e854d8874fba22b579a63581122e104cc9b63701fceb17",
+   "base_model_path": "/data/lxy/agent_memory/models/Qwen2.5-7B-Instruct",
+   "checks": {
+    "adapter_config_lora": true,
+    "adapter_sha256": true,
+    "driver_exit_zero": true,
+    "epoch_token_totals": true,
+    "launch_snapshot_matches": true,
+    "metrics_replay_exact": true,
+    "provenance_adapter_sha256": true,
+    "status_pass_926_rows_174_updates": true
+   },
+   "comparison": {
+    "cursor_semantics": "logged cursor is the batch start (before the step); effective_tokens includes that batch",
+    "duplicate_steps": [],
+    "first_mismatches": [],
+    "n_mismatch": 0,
+    "steps_logged": 174,
+    "steps_replayed": 174
+   },
+   "effective_tokens_by_epoch_replay": [
+    58469,
+    58469,
+    58469
+   ],
+   "launch_snapshot": {
+    "config": {
+     "S_assumed": "YES_EXPLORATORY_ONLY",
+     "S_cert": "NOT_REVIEWED",
+     "arm": "ar_v3",
+     "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+     "context_cap": 8192,
+     "epochs": 3,
+     "formal": false,
+     "grad_accum": 16,
+     "lora_r": 16,
+     "lr": 5e-05,
+     "micro_batch_size": 1,
+     "n_rows": 926,
+     "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+     "resume": false,
+     "seed": 42,
+     "track_status": "EXPLORATORY_ONLY",
+     "updates": 174
+    },
+    "git_at_launch": {
+     "branch": "ai-review-ensemble-v1",
+     "commit": "cde6f6c43b5add626faaa051492d65bb369a4e7a",
+     "remote_url": "https://gitee.com/ur-lab/Agent-Memory"
+    },
+    "run_dir": "gmem_research/runs/v3_h_exploratory_01/swanlab/run-20261223_085229-yafv3ug0"
+   }
+  },
+  "illada_v3": {
+   "adapter_sha256_observed": "ebb1d86dce061ff357c168d08f8e7a487831b8fd84415e3d770683c3c267607a",
+   "base_model_path": "/data/lxy/agent_memory/models/iLLaDA-8B-Instruct",
+   "checks": {
+    "adapter_config_lora": true,
+    "adapter_sha256": true,
+    "driver_exit_zero": true,
+    "epoch_token_totals": true,
+    "launch_snapshot_matches": true,
+    "metrics_replay_exact": true,
+    "provenance_adapter_sha256": true,
+    "status_pass_926_rows_174_updates": true
+   },
+   "comparison": {
+    "cursor_semantics": "logged cursor is the batch start (before the step); effective_tokens includes that batch",
+    "duplicate_steps": [],
+    "first_mismatches": [],
+    "n_mismatch": 0,
+    "steps_logged": 174,
+    "steps_replayed": 174
+   },
+   "effective_tokens_by_epoch_replay": [
+    179941,
+    181148,
+    182286
+   ],
+   "launch_snapshot": {
+    "config": {
+     "S_assumed": "YES_EXPLORATORY_ONLY",
+     "S_cert": "NOT_REVIEWED",
+     "arm": "illada_v3",
+     "banner": "EXPLORATORY_ONLY — H_ONLY — S_ASSUMED — NOT_FOR_FORMAL_CLAIMS",
+     "context_cap": 8192,
+     "epochs": 3,
+     "formal": false,
+     "grad_accum": 16,
+     "lora_r": 16,
+     "lr": 5e-05,
+     "micro_batch_size": 1,
+     "n_rows": 926,
+     "protocol": "gmem-3.0-h-explore-s-assumed-v1",
+     "resume": false,
+     "seed": 42,
+     "track_status": "EXPLORATORY_ONLY",
+     "updates": 174
+    },
+    "git_at_launch": {
+     "branch": "ai-review-ensemble-v1",
+     "commit": "cde6f6c43b5add626faaa051492d65bb369a4e7a",
+     "remote_url": "https://gitee.com/ur-lab/Agent-Memory"
+    },
+    "run_dir": "gmem_research/runs/v3_h_exploratory_01/swanlab/run-20261223_085615-asvmi5ds"
+   }
+  }
+ },
+ "checks": {
+  "config_sha_matches_training_commit": true,
+  "h_common_group_hashes_equal": true,
+  "input_hashes_equal": true,
+  "prompt_hashes_equal": true,
+  "row_count_equal": true,
+  "training_code_unchanged_between_first_commit_and_baseline": true,
+  "training_code_unchanged_in_worktree_vs_baseline": true
+ },
+ "evidence_level": "RUN_CONSISTENT",
+ "historic_rows": {
+  "blob_base_commit": "b592b808c74edf8bfd02ca4033ded581810ddd93",
+  "blob_expected": "b592b808c74edf8bfd02ca4033ded581810ddd93",
+  "blob_worktree": "b592b808c74edf8bfd02ca4033ded581810ddd93",
+  "bytes": 733189,
+  "sha256": "292b9e79eff3289abe21a24e9e955dc0d56130e410c3c6e05e95df7443efe0fd"
+ },
+ "limits": [
+  "历史训练代码在运行时尚未提交（SwanLab 记录的 HEAD 为 cde6f6c，探索代码首次提交于 d272942），运行期源码只能由唯一提交版本、状态文件与逐步计数链间接佐证。",
+  "没有保存逐曝光的真实输入张量，历史输入内容不可直接验证。",
+  "历史训练入口未在模型/PEFT 初始化前设置 torch 种子，旧 AR 与旧 iLLaDA 的 LoRA 初始化 RNG 未知。",
+  "原命令行日志未单独保存；启动记录以 driver.log、SwanLab 同期配置快照和仓库调度脚本联合佐证。"
+ ],
+ "n_rows": 926,
+ "problems": [],
+ "row_field_differences": 0,
+ "status": "PARITY_OK"
+}

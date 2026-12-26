@@ -1,0 +1,11 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 137.09it/s]
+{"name": "v1_single", "ok": true, "error_code": null, "seconds": 190.06873611698393, "text": "[\"[\\\" \\\"]\"]"}
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 136.98it/s]
+{"name": "v3_single", "ok": true, "error_code": null, "seconds": 188.70905860699713, "text": "[\"[\\\" \\\",\\\" \\\",\\\" \\\"]\"]"}
+{"name": "v3_null_scope_schema", "ok": true, "error_code": null, "seconds": 188.8453665060224, "text": "[\"[\\\" \\\",\\\" \\\",\\\" \\\"]\"]"}
+{"name": "unicode_escape", "ok": true, "error_code": null, "seconds": 188.01031839009374, "text": "[\"[\\\" \\\"]\"]"}
+{"name": "multi_joint", "ok": true, "error_code": null, "seconds": 196.87341943907086, "text": "[\"[\\\" \\\",\\\",\\\",\\\" \\\"]\", \"[\\\" \\\",\\\" \\\",\\\" \\\"]\"]"}
+{"name": "multi_serial", "ok": true, "error_code": null, "seconds": 189.6556527930079, "text": "[\"[\\\" \\\",\\\",\\\",\\\" \\\"]\", \"[\\\" \\\",\\\",\\\",\\\" \\\"]\"]"}
+{"name": "noop", "ok": true, "error_code": null, "seconds": 0.0, "text": ""}
+{"status": "PASS", "n": 8, "failed": []}

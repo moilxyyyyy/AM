@@ -1,0 +1,5 @@
+mode,serial,exposures,affected,affected_ratio,content_restored_exposures,only_eos_restored_exposures,ge2_slots_content_restored,forced_full,realized_full,partial,restored_content,restored_first_eos,restored_tail,n_P,n_M,unmasked_content,unmasked_first_eos,unmasked_tail,active_diff,unexpected_diff,missing_diff,future_leaks,rng_diff_exposures,fixed_mismatch_exposures
+FILL,False,689,511,0.7416545718432511,506,5,466,0,178,511,15860,495,30930,132000,84715,15860,495,30930,0,0,0,0,0,0
+FILL,True,235,0,0.0,0,0,0,0,62,173,0,0,0,22560,14805,2496,78,5181,0,0,0,0,0,0
+FULL,False,927,696,0.7508090614886731,689,7,0,0,231,696,39703,341,170920,593280,382316,39703,341,170920,0,0,0,0,0,0
+PLAN,False,927,648,0.6990291262135923,566,82,0,36,279,648,2640,280,24533,88992,61539,2640,280,24533,0,0,0,0,0,0
