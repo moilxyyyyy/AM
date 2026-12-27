@@ -32,7 +32,7 @@ def _hook(event, args):
                 _S["denied"].append("write:" + path)
                 raise PermissionError(f"write outside worker area: {path}")
             return
-        if _under(path, _S["guarded"]) and not _under(path, _S["read"]):
+        if _under(path, _S["guarded"]) and not (_under(path, _S["read"]) or _under(path, _S["write"])):
             _S["denied"].append("read:" + path)
             raise PermissionError(f"read not whitelisted: {path}")
         _S["opened"].add(path)
