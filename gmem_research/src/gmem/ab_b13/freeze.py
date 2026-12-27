@@ -81,7 +81,10 @@ def preflight(ctx, fingerprint=True) -> dict:
         run = read_json(run_path)
         require(run["execution_profile"] == REVISION and run["protocol"] == PROTOCOL, "HOLD_EXISTING_RUN", "a different execution is frozen here")
     else:
-        extra = [p.name for p in ctx.out.iterdir() if p.name not in ("tests", "logs")] if ctx.out.is_dir() else []
+        # The CLI's own write lock exists before preflight runs; nothing else may be in runtime/.
+        lock_only = all(p.name == "command.lock" for p in (ctx.out / "runtime").rglob("*")) if (ctx.out / "runtime").is_dir() else True
+        allowed = ("tests", "logs", "runtime") if lock_only else ("tests", "logs")
+        extra = [p.name for p in ctx.out.iterdir() if p.name not in allowed] if ctx.out.is_dir() else []
         require(not extra, "HOLD_EXISTING_RUN", f"unexpected existing files: {extra}")
         require(not (ctx.data / "train").exists(), "HOLD_EXISTING_RUN", "training artifacts exist without a run record")
         run = {"run_id": f"b13-{now()[:10].replace('-', '')}-{uuid.uuid4().hex[:8]}", "protocol": PROTOCOL, "execution_profile": REVISION, "created_at": now()}

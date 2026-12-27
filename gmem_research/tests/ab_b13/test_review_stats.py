@@ -287,6 +287,29 @@ def test_lost_anonymisation_key_is_a_hold(sealed):
 
 
 # -- locks, tests gate and package ------------------------------------------------------
+def test_preflight_through_the_cli_tolerates_only_its_own_lock(tmp_path, monkeypatch):
+    from gmem.ab_b13 import __main__ as cli
+
+    ctx = synth.make_ctx(tmp_path)
+    (ctx.out / "run.json").unlink()
+    for path in (ctx.out / "locks").glob("*"):
+        path.unlink()
+    (ctx.out / "locks").rmdir()
+    monkeypatch.setattr(cli, "load_context", lambda config, data: ctx)
+    monkeypatch.setattr(freeze, "versions", lambda: dict(freeze.EXPECTED_VERSIONS))
+    monkeypatch.setattr(freeze, "check_parent", lambda c: {})
+    monkeypatch.setattr(freeze, "check_sources", lambda c: {})
+    real = freeze.preflight
+    monkeypatch.setattr(freeze, "preflight", lambda c: real(c, fingerprint=False))
+    assert cli.main(["--config", "x", "--data-root", "y", "preflight"]) == 0
+    assert read_json(ctx.out / "run.json")["execution_profile"] == "SHARED_GPU_AUTO_V1"
+    assert cli.main(["--config", "x", "--data-root", "y", "preflight"]) == 0
+    (ctx.out / "run.json").unlink()
+    write_json(ctx.out / "runtime" / "dispatch.jsonl", {})
+    assert cli.main(["--config", "x", "--data-root", "y", "preflight"]) == 20
+
+
+
 def test_code_drift_and_test_report_gate(tmp_path, monkeypatch):
     ctx = synth.make_ctx(tmp_path)
     (ctx.package / "a.py").write_text("x = 1\n", encoding="utf-8")
