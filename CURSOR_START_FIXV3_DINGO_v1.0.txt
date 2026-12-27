@@ -1,0 +1,37 @@
+FIXV3_DINGO_JOINT_01 启动词（由 Cursor 按任务书 §10 命令块整理）
+
+set -euo pipefail
+cd /data/lxy/agent_memory/gmem_research
+export PYTHONPATH="$PWD/src" PYTHONHASHSEED=42 PYTHONDONTWRITEBYTECODE=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
+export DGO_ALLOWED_VISIBLE="${CUDA_VISIBLE_DEVICES-UNSET}"
+export CUDA_VISIBLE_DEVICES=""
+W=/data/lxy/agent_memory/.local_runs/fixv3_dingo_joint_01
+CFG=configs/ab/fixv3_dingo.yaml
+.venv/bin/python -m gmem.fixv3_dingo --config "$CFG" bootstrap
+PY="$(cat "$W/python.path")"
+export TRITON_CACHE_DIR="$W/triton" HF_MODULES_CACHE="$W/hf_modules"
+export TMPDIR="$W/tmp"
+dgo_cpu() { "$PY" -m gmem.fixv3_dingo --config "$CFG" "$@"; }
+dgo_cpu preflight
+"$PY" -m pytest -q -p no:cacheprovider tests/fixv3_dingo --junitxml="$W/cpu_tests.xml"
+dgo_cpu verify cpu
+# 首次执行：确认没有他人的预暂存文件后仅提交本轮实现。
+git diff --cached --quiet || { echo "HOLD_GIT"; exit 20; }
+git add -- src/gmem/fixv3_dingo tests/fixv3_dingo configs/ab/fixv3_dingo.yaml \
+  ../CURSOR_TASK_DLM_Memory_FIXV3_DINGO_v1.0.md ../CURSOR_START_FIXV3_DINGO_v1.0.txt
+git diff --cached --check
+git diff --cached --name-status
+git commit -m "Add isolated FIX-V3 Joint DINGO protocol and diagnostics"
+dgo_cpu freeze
+dgo_cpu verify ready
+dgo_cpu dispatch
+dgo_cpu verify raw
+dgo_cpu seal
+dgo_cpu compare
+dgo_cpu report
+dgo_cpu verify final
+dgo_cpu deliver
+
+恢复：新 shell 重新设置上述环境与解释器，先 dgo_cpu status；仅证实资源中断且锁相同时，
+dgo_cpu verify ready 后 dgo_cpu dispatch --resume。

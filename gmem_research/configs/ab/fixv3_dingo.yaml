@@ -1,0 +1,22 @@
+protocol: FIXV3_DINGO_JOINT_01
+run_id: fixv3_dingo_joint_01
+base_commit: ccc792c9a8d85e5ab158bc78be9deb3c881ed62b
+parent_run_id: b13-20261227-e4f76220
+arm: FIX-J+DINGO
+task: T2
+view: H
+population: inner_dev
+assumption: S_ASSUMED
+plan: P_STAR
+schema: value_label_time_scope
+model: /data/lxy/agent_memory/models/iLLaDA-8B-Instruct
+endpoint: FIX
+seed: 42
+decode: {mode: joint, width: 96, context: 8192, rounds: 64, temperature: 0, cfg_scale: 0, batch_size: 1, resample: false}
+projection: {remaining_tokens: 0, require_complete: true, greedy: false, defer_validation: true}
+scheduler: {allow_shared: true, max_workers: 2, resource_poll_seconds: 30}
+bootstrap: {seed: 2701, replicates: 10000}
+train: false
+review: false
+serial: false
+formal: false
