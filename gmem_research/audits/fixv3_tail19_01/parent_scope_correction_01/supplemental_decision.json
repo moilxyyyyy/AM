@@ -1,0 +1,52 @@
+{
+ "code_commit": "4e919fa4468824e6b677b54c0c295524798f1e64",
+ "coordination": "NOT_ESTIMABLE",
+ "engineering": "SEALED_WITH_DOCUMENTED_CORRECTION",
+ "freeze_sha256": "cbc91bddfe6bbef866a721d3704bd9d4ff5b13581204b9d33d98e9d0a8baf4b2",
+ "frozen_asset_integrity": "PASS",
+ "historical_parent_integrity": "PASS",
+ "metrics": {
+  "C0": 13,
+  "C1": 14,
+  "L0": 3,
+  "L1": 1,
+  "R0": 14,
+  "R1": 14,
+  "body_changed_0": 17,
+  "body_changed_1": 16,
+  "classes": {
+   "slot0": {
+    "CHANGE": 13,
+    "GAIN": 2,
+    "LOSS": 1,
+    "SAME": 1,
+    "UNKNOWN": 2
+   },
+   "slot1": {
+    "CHANGE": 14,
+    "GAIN": 1,
+    "LOSS": 0,
+    "SAME": 0,
+    "UNKNOWN": 4
+   }
+  },
+  "j0_readable": {
+   "slot0": 15,
+   "slot1": 14
+  },
+  "pure_swap_in_C1": 0,
+  "threshold_sensitivity": {
+   "4": "CROSS_SLOT_VALUE_SENSITIVE",
+   "5": "CROSS_SLOT_VALUE_SENSITIVE",
+   "6": "CROSS_SLOT_VALUE_SENSITIVE"
+  },
+  "verdict": "CROSS_SLOT_VALUE_SENSITIVE"
+ },
+ "next_allowed": "REPORT_ONLY",
+ "original_verify_final": "HOLD_PARENT",
+ "parent_scope_correction": "PASS",
+ "research_verdict": "CROSS_SLOT_VALUE_SENSITIVE",
+ "seal_sha256": "ac758c4e7bc0a0544da8b5e7b0677e1687c0714b8a7eb3534863d93416800bd2",
+ "semantic": "NOT_ASSESSED",
+ "supplemental_verify_final": "PASS"
+}

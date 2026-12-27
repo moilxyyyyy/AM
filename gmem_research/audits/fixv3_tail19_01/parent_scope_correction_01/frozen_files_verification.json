@@ -1,0 +1,172 @@
+{
+ "audit_before_freeze": {
+  "freeze_at": "2026-12-27T15:07:51.647+00:00",
+  "frozen_sha256": "d708c8c6c5e97216e7fc1377546403b6387a73f706a8b2cbfa87522867541a5a",
+  "parent_before_sha256": "9e283620ed3a13213468a319e13143db3ca8781dc1ed6d9830761c8531b58761",
+  "successful_audit_at": "2026-12-27T15:06:40.203+00:00"
+ },
+ "code_commit": "4e919fa4468824e6b677b54c0c295524798f1e64",
+ "endpoint_tensors": "b9d90cdcd5b119846b734d85c65b0327e15d5451491daf9e59ab00af6bf29d57",
+ "files": {
+  "CURSOR_START_FIXV3_Tail19_v1.0.txt": {
+   "commit_sha256": "556345611e3300ba2f671df3397fda3620bebfa5586a9526b62dba1e52628eb7",
+   "disk_sha256": "556345611e3300ba2f671df3397fda3620bebfa5586a9526b62dba1e52628eb7",
+   "git_blob": "90b4d969264cc3ef3079f17760091272a6824172",
+   "lock_sha256": "556345611e3300ba2f671df3397fda3620bebfa5586a9526b62dba1e52628eb7",
+   "mode": "100644",
+   "pass": true
+  },
+  "CURSOR_TASK_FIXV3_CPU_Errata_Tail19_v1.0.md": {
+   "commit_sha256": "4bbb38e204663cab04c0e90dfe9cce8475bf56cb7114d6f98ba9795cdb02c6b6",
+   "disk_sha256": "4bbb38e204663cab04c0e90dfe9cce8475bf56cb7114d6f98ba9795cdb02c6b6",
+   "git_blob": "06747929e549ce27dff11941ed59a0dc01bb19f4",
+   "lock_sha256": "4bbb38e204663cab04c0e90dfe9cce8475bf56cb7114d6f98ba9795cdb02c6b6",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/configs/ab/fixv3_tail19.yaml": {
+   "commit_sha256": "eba34ae5c15a05381bb9f92cb03bb2b5ea8e4d2119da467bda5f9dd82eb97f05",
+   "disk_sha256": "eba34ae5c15a05381bb9f92cb03bb2b5ea8e4d2119da467bda5f9dd82eb97f05",
+   "git_blob": "656f107079571e07ed7fcac05f28ee7fc61231b5",
+   "lock_sha256": "eba34ae5c15a05381bb9f92cb03bb2b5ea8e4d2119da467bda5f9dd82eb97f05",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/configs/ab/tail19.csv": {
+   "commit_sha256": "efdea017ab0648add173e5253f7d46ce5a165926a442d4c0d9b99f27d13abc50",
+   "disk_sha256": "efdea017ab0648add173e5253f7d46ce5a165926a442d4c0d9b99f27d13abc50",
+   "git_blob": "f9ff9245d3cc55950bb29de8b1decaef03b8af9e",
+   "lock_sha256": "efdea017ab0648add173e5253f7d46ce5a165926a442d4c0d9b99f27d13abc50",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/__init__.py": {
+   "commit_sha256": "4fc1dd2ce6df08af201d3ab045ce0d5d012102bdc5fc5b3b7e679cf4e3c49050",
+   "disk_sha256": "4fc1dd2ce6df08af201d3ab045ce0d5d012102bdc5fc5b3b7e679cf4e3c49050",
+   "git_blob": "3dc56a56dec0d47f653d4100cb629efcd7887224",
+   "lock_sha256": "4fc1dd2ce6df08af201d3ab045ce0d5d012102bdc5fc5b3b7e679cf4e3c49050",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/__main__.py": {
+   "commit_sha256": "6c6e08e14d9b7d60e09293d4d4cb200488f088c4098e476cd2985df411a5445c",
+   "disk_sha256": "6c6e08e14d9b7d60e09293d4d4cb200488f088c4098e476cd2985df411a5445c",
+   "git_blob": "4397206857fde2d9e788ae5cf75e7eb6b5d6cc98",
+   "lock_sha256": "6c6e08e14d9b7d60e09293d4d4cb200488f088c4098e476cd2985df411a5445c",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/audit.py": {
+   "commit_sha256": "d708c8c6c5e97216e7fc1377546403b6387a73f706a8b2cbfa87522867541a5a",
+   "disk_sha256": "d708c8c6c5e97216e7fc1377546403b6387a73f706a8b2cbfa87522867541a5a",
+   "git_blob": "b192b2f7878db1fbed9fdff6837ae0466793058e",
+   "lock_sha256": "d708c8c6c5e97216e7fc1377546403b6387a73f706a8b2cbfa87522867541a5a",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/deliver.py": {
+   "commit_sha256": "f39be4f0c8855e007b3f876d913a89a8e5b340bc79bca87cfa82d6eba4c59890",
+   "disk_sha256": "f39be4f0c8855e007b3f876d913a89a8e5b340bc79bca87cfa82d6eba4c59890",
+   "git_blob": "bf7176f9a6c5ee446945c35f2aecfc368bc9fe3f",
+   "lock_sha256": "f39be4f0c8855e007b3f876d913a89a8e5b340bc79bca87cfa82d6eba4c59890",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/dispatch.py": {
+   "commit_sha256": "5436ca1137a4326ffcc1256f07454223df9b933d73b64ee9c870c01428e29259",
+   "disk_sha256": "5436ca1137a4326ffcc1256f07454223df9b933d73b64ee9c870c01428e29259",
+   "git_blob": "2701ab8bc6b027c990c10a0531a8987c126eb2c1",
+   "lock_sha256": "5436ca1137a4326ffcc1256f07454223df9b933d73b64ee9c870c01428e29259",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/engine.py": {
+   "commit_sha256": "d503821e5a104d36f332b1fd14cab23865c873afcb4d8f59ba920d36e935211e",
+   "disk_sha256": "d503821e5a104d36f332b1fd14cab23865c873afcb4d8f59ba920d36e935211e",
+   "git_blob": "af2e970c97ac3a4de7d769f8b6f1da27e3dc23a1",
+   "lock_sha256": "d503821e5a104d36f332b1fd14cab23865c873afcb4d8f59ba920d36e935211e",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/guard.py": {
+   "commit_sha256": "42d5fa0b49317e97d3e4a091af7d88a6d7e37da54b9faec403654118ef4e869e",
+   "disk_sha256": "42d5fa0b49317e97d3e4a091af7d88a6d7e37da54b9faec403654118ef4e869e",
+   "git_blob": "b5da8697ffa0bdbfa3ae971a9ab2972064bf690a",
+   "lock_sha256": "42d5fa0b49317e97d3e4a091af7d88a6d7e37da54b9faec403654118ef4e869e",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/metrics.py": {
+   "commit_sha256": "23530d834d04a8800cb6507a9b4c1fc79670de86cb27a3ad8cb232a198609e55",
+   "disk_sha256": "23530d834d04a8800cb6507a9b4c1fc79670de86cb27a3ad8cb232a198609e55",
+   "git_blob": "3cfcb6aecd8e6ee9f5840c3e789ac34e4f488ee6",
+   "lock_sha256": "23530d834d04a8800cb6507a9b4c1fc79670de86cb27a3ad8cb232a198609e55",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/panel.py": {
+   "commit_sha256": "677a8228d7a7be2114c3fd74e5a7a5de18f6c4c410f1ebc974a1fb55ecdbb493",
+   "disk_sha256": "677a8228d7a7be2114c3fd74e5a7a5de18f6c4c410f1ebc974a1fb55ecdbb493",
+   "git_blob": "a6dc21a0fbfb830fbc4b343b72df515eae74c036",
+   "lock_sha256": "677a8228d7a7be2114c3fd74e5a7a5de18f6c4c410f1ebc974a1fb55ecdbb493",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/replay.py": {
+   "commit_sha256": "4e3ee3c49a2b938f733d33a0f94126d2d52d8b1b5d31e402508a17abb745c1e5",
+   "disk_sha256": "4e3ee3c49a2b938f733d33a0f94126d2d52d8b1b5d31e402508a17abb745c1e5",
+   "git_blob": "2750be3f274d5cace6c1259cb967cac228a43214",
+   "lock_sha256": "4e3ee3c49a2b938f733d33a0f94126d2d52d8b1b5d31e402508a17abb745c1e5",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/util.py": {
+   "commit_sha256": "d33c064f96b25ad69855eae0b15754fd0cfe0be44f86cacd2b1ffcc1e3edd6b8",
+   "disk_sha256": "d33c064f96b25ad69855eae0b15754fd0cfe0be44f86cacd2b1ffcc1e3edd6b8",
+   "git_blob": "2119eae172b500950138785380177be05b8fdfe9",
+   "lock_sha256": "d33c064f96b25ad69855eae0b15754fd0cfe0be44f86cacd2b1ffcc1e3edd6b8",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/src/gmem/fixv3_tail19/worker.py": {
+   "commit_sha256": "b389b974fc71ed306c35ad4fadcc4c259a26d3032dc03d2f81a6c9b10edb9575",
+   "disk_sha256": "b389b974fc71ed306c35ad4fadcc4c259a26d3032dc03d2f81a6c9b10edb9575",
+   "git_blob": "428a5968263d7796997caca0caa34b737c5feb8c",
+   "lock_sha256": "b389b974fc71ed306c35ad4fadcc4c259a26d3032dc03d2f81a6c9b10edb9575",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/tests/fixv3_tail19/conftest.py": {
+   "commit_sha256": "d3d724410edfb144c76fba9b1ecbacf29c75705c95ef03e0cb2a610dfcfa06d2",
+   "disk_sha256": "d3d724410edfb144c76fba9b1ecbacf29c75705c95ef03e0cb2a610dfcfa06d2",
+   "git_blob": "6bb5c602e21e9182616afd7e53e33fa096805761",
+   "lock_sha256": "d3d724410edfb144c76fba9b1ecbacf29c75705c95ef03e0cb2a610dfcfa06d2",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/tests/fixv3_tail19/test_cpu.py": {
+   "commit_sha256": "9b4840620a19ce4f4ca142d4e9b8de8defced259fbd697d6a579bff71f057d8d",
+   "disk_sha256": "9b4840620a19ce4f4ca142d4e9b8de8defced259fbd697d6a579bff71f057d8d",
+   "git_blob": "e0ac16bbdb4bfb3e60695f1210eed8c9df1b4fd9",
+   "lock_sha256": "9b4840620a19ce4f4ca142d4e9b8de8defced259fbd697d6a579bff71f057d8d",
+   "mode": "100644",
+   "pass": true
+  },
+  "gmem_research/tests/fixv3_tail19/test_gates.py": {
+   "commit_sha256": "e6372319ab40102e5a4f6a7b98295c36878ccb1935af7708dd9c26240ffb2528",
+   "disk_sha256": "e6372319ab40102e5a4f6a7b98295c36878ccb1935af7708dd9c26240ffb2528",
+   "git_blob": "6469b067a2e69fd03234598fd12bc2fe0c620b06",
+   "lock_sha256": "e6372319ab40102e5a4f6a7b98295c36878ccb1935af7708dd9c26240ffb2528",
+   "mode": "100644",
+   "pass": true
+  }
+ },
+ "freeze_sha256": "cbc91bddfe6bbef866a721d3704bd9d4ff5b13581204b9d33d98e9d0a8baf4b2",
+ "pass": true,
+ "test_gates_before_freeze": {
+  "absent_from_parent_before": true,
+  "freeze_at": "2026-12-27T15:07:51.647+00:00",
+  "frozen_sha256": "e6372319ab40102e5a4f6a7b98295c36878ccb1935af7708dd9c26240ffb2528",
+  "successful_test_at": "2026-12-27T15:07:41.866+00:00"
+ }
+}

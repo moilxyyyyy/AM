@@ -1,0 +1,14 @@
+{
+ "code_commit": "4e919fa4468824e6b677b54c0c295524798f1e64",
+ "engineering": "SEALED_WITH_DOCUMENTED_CORRECTION",
+ "freeze_sha256": "cbc91bddfe6bbef866a721d3704bd9d4ff5b13581204b9d33d98e9d0a8baf4b2",
+ "frozen_asset_integrity": "PASS",
+ "historical_parent_integrity": "PASS",
+ "next_allowed": "REPORT_ONLY",
+ "original_verify_final": "HOLD_PARENT",
+ "parent_scope_correction": "PASS",
+ "research_verdict": "CROSS_SLOT_VALUE_SENSITIVE",
+ "seal_sha256": "ac758c4e7bc0a0544da8b5e7b0677e1687c0714b8a7eb3534863d93416800bd2",
+ "semantic": "NOT_ASSESSED",
+ "supplemental_verify_final": "PASS"
+}

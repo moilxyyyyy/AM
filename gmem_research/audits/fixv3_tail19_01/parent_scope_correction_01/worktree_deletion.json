@@ -1,0 +1,12 @@
+{
+ "base_tree": "100644 blob 65c42613753ed9cca7b4df659bf85d5b56f8fedf\tDLM_Generative_Memory_H_Exploratory_Track_Progress_20261224.md",
+ "code_commit_changes_path": false,
+ "code_commit_tree": "100644 blob 65c42613753ed9cca7b4df659bf85d5b56f8fedf\tDLM_Generative_Memory_H_Exploratory_Track_Progress_20261224.md",
+ "evidence_limit": "Git records the tracked blob at BASE, the code commit, and HEAD, and the current absence from the working tree. Git does not store the timestamp of an uncommitted deletion. The first status check of this task observed the deletion before bootstrap, but that observation is not a repository object.",
+ "head_tree": "100644 blob 65c42613753ed9cca7b4df659bf85d5b56f8fedf\tDLM_Generative_Memory_H_Exploratory_Track_Progress_20261224.md",
+ "included_in_delivery_commit": false,
+ "path": "DLM_Generative_Memory_H_Exploratory_Track_Progress_20261224.md",
+ "restored": false,
+ "this_round_modified_tracked_blob": false,
+ "working_tree_present": false
+}

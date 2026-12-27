@@ -1,0 +1,37 @@
+{
+ "C0": 13,
+ "C1": 14,
+ "L0": 3,
+ "L1": 1,
+ "R0": 14,
+ "R1": 14,
+ "body_changed_0": 17,
+ "body_changed_1": 16,
+ "classes": {
+  "slot0": {
+   "CHANGE": 13,
+   "GAIN": 2,
+   "LOSS": 1,
+   "SAME": 1,
+   "UNKNOWN": 2
+  },
+  "slot1": {
+   "CHANGE": 14,
+   "GAIN": 1,
+   "LOSS": 0,
+   "SAME": 0,
+   "UNKNOWN": 4
+  }
+ },
+ "j0_readable": {
+  "slot0": 15,
+  "slot1": 14
+ },
+ "pure_swap_in_C1": 0,
+ "threshold_sensitivity": {
+  "4": "CROSS_SLOT_VALUE_SENSITIVE",
+  "5": "CROSS_SLOT_VALUE_SENSITIVE",
+  "6": "CROSS_SLOT_VALUE_SENSITIVE"
+ },
+ "verdict": "CROSS_SLOT_VALUE_SENSITIVE"
+}

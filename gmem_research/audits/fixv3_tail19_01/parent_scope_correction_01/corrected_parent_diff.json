@@ -1,0 +1,18 @@
+{
+ "excluded_count": 17,
+ "historical_remaining": 834,
+ "vs_current": {
+  "added": [],
+  "changed": [],
+  "metadata_only": [],
+  "mode_changed": [],
+  "removed": []
+ },
+ "vs_original_after": {
+  "added": [],
+  "changed": [],
+  "metadata_only": [],
+  "mode_changed": [],
+  "removed": []
+ }
+}

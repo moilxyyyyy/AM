@@ -1,0 +1,320 @@
+{
+ "gmem_research/configs/ab/fixv3_tail19.yaml": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "eba34ae5c15a05381bb9f92cb03bb2b5ea8e4d2119da467bda5f9dd82eb97f05",
+   "size": 643,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "eba34ae5c15a05381bb9f92cb03bb2b5ea8e4d2119da467bda5f9dd82eb97f05",
+   "size": 643,
+   "type": "file"
+  },
+  "current_sha256": "eba34ae5c15a05381bb9f92cb03bb2b5ea8e4d2119da467bda5f9dd82eb97f05",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/configs/ab/tail19.csv": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "efdea017ab0648add173e5253f7d46ce5a165926a442d4c0d9b99f27d13abc50",
+   "size": 964,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "efdea017ab0648add173e5253f7d46ce5a165926a442d4c0d9b99f27d13abc50",
+   "size": 964,
+   "type": "file"
+  },
+  "current_sha256": "efdea017ab0648add173e5253f7d46ce5a165926a442d4c0d9b99f27d13abc50",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/__init__.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "4fc1dd2ce6df08af201d3ab045ce0d5d012102bdc5fc5b3b7e679cf4e3c49050",
+   "size": 394,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "4fc1dd2ce6df08af201d3ab045ce0d5d012102bdc5fc5b3b7e679cf4e3c49050",
+   "size": 394,
+   "type": "file"
+  },
+  "current_sha256": "4fc1dd2ce6df08af201d3ab045ce0d5d012102bdc5fc5b3b7e679cf4e3c49050",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/__main__.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "6c6e08e14d9b7d60e09293d4d4cb200488f088c4098e476cd2985df411a5445c",
+   "size": 18989,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "6c6e08e14d9b7d60e09293d4d4cb200488f088c4098e476cd2985df411a5445c",
+   "size": 18989,
+   "type": "file"
+  },
+  "current_sha256": "6c6e08e14d9b7d60e09293d4d4cb200488f088c4098e476cd2985df411a5445c",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/audit.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "d708c8c6c5e97216e7fc1377546403b6387a73f706a8b2cbfa87522867541a5a",
+   "size": 37524,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "9e283620ed3a13213468a319e13143db3ca8781dc1ed6d9830761c8531b58761",
+   "size": 37514,
+   "type": "file"
+  },
+  "current_sha256": "d708c8c6c5e97216e7fc1377546403b6387a73f706a8b2cbfa87522867541a5a",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/deliver.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "f39be4f0c8855e007b3f876d913a89a8e5b340bc79bca87cfa82d6eba4c59890",
+   "size": 3606,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "f39be4f0c8855e007b3f876d913a89a8e5b340bc79bca87cfa82d6eba4c59890",
+   "size": 3606,
+   "type": "file"
+  },
+  "current_sha256": "f39be4f0c8855e007b3f876d913a89a8e5b340bc79bca87cfa82d6eba4c59890",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/dispatch.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "5436ca1137a4326ffcc1256f07454223df9b933d73b64ee9c870c01428e29259",
+   "size": 8741,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "5436ca1137a4326ffcc1256f07454223df9b933d73b64ee9c870c01428e29259",
+   "size": 8741,
+   "type": "file"
+  },
+  "current_sha256": "5436ca1137a4326ffcc1256f07454223df9b933d73b64ee9c870c01428e29259",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/engine.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "d503821e5a104d36f332b1fd14cab23865c873afcb4d8f59ba920d36e935211e",
+   "size": 3234,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "d503821e5a104d36f332b1fd14cab23865c873afcb4d8f59ba920d36e935211e",
+   "size": 3234,
+   "type": "file"
+  },
+  "current_sha256": "d503821e5a104d36f332b1fd14cab23865c873afcb4d8f59ba920d36e935211e",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/guard.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "42d5fa0b49317e97d3e4a091af7d88a6d7e37da54b9faec403654118ef4e869e",
+   "size": 3632,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "42d5fa0b49317e97d3e4a091af7d88a6d7e37da54b9faec403654118ef4e869e",
+   "size": 3632,
+   "type": "file"
+  },
+  "current_sha256": "42d5fa0b49317e97d3e4a091af7d88a6d7e37da54b9faec403654118ef4e869e",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/metrics.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "23530d834d04a8800cb6507a9b4c1fc79670de86cb27a3ad8cb232a198609e55",
+   "size": 11377,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "23530d834d04a8800cb6507a9b4c1fc79670de86cb27a3ad8cb232a198609e55",
+   "size": 11377,
+   "type": "file"
+  },
+  "current_sha256": "23530d834d04a8800cb6507a9b4c1fc79670de86cb27a3ad8cb232a198609e55",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/panel.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "677a8228d7a7be2114c3fd74e5a7a5de18f6c4c410f1ebc974a1fb55ecdbb493",
+   "size": 5639,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "677a8228d7a7be2114c3fd74e5a7a5de18f6c4c410f1ebc974a1fb55ecdbb493",
+   "size": 5639,
+   "type": "file"
+  },
+  "current_sha256": "677a8228d7a7be2114c3fd74e5a7a5de18f6c4c410f1ebc974a1fb55ecdbb493",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/replay.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "4e3ee3c49a2b938f733d33a0f94126d2d52d8b1b5d31e402508a17abb745c1e5",
+   "size": 8111,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "4e3ee3c49a2b938f733d33a0f94126d2d52d8b1b5d31e402508a17abb745c1e5",
+   "size": 8111,
+   "type": "file"
+  },
+  "current_sha256": "4e3ee3c49a2b938f733d33a0f94126d2d52d8b1b5d31e402508a17abb745c1e5",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/util.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "d33c064f96b25ad69855eae0b15754fd0cfe0be44f86cacd2b1ffcc1e3edd6b8",
+   "size": 6979,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "d33c064f96b25ad69855eae0b15754fd0cfe0be44f86cacd2b1ffcc1e3edd6b8",
+   "size": 6979,
+   "type": "file"
+  },
+  "current_sha256": "d33c064f96b25ad69855eae0b15754fd0cfe0be44f86cacd2b1ffcc1e3edd6b8",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/src/gmem/fixv3_tail19/worker.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "b389b974fc71ed306c35ad4fadcc4c259a26d3032dc03d2f81a6c9b10edb9575",
+   "size": 8120,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "b389b974fc71ed306c35ad4fadcc4c259a26d3032dc03d2f81a6c9b10edb9575",
+   "size": 8120,
+   "type": "file"
+  },
+  "current_sha256": "b389b974fc71ed306c35ad4fadcc4c259a26d3032dc03d2f81a6c9b10edb9575",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/tests/fixv3_tail19/conftest.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "d3d724410edfb144c76fba9b1ecbacf29c75705c95ef03e0cb2a610dfcfa06d2",
+   "size": 166,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "d3d724410edfb144c76fba9b1ecbacf29c75705c95ef03e0cb2a610dfcfa06d2",
+   "size": 166,
+   "type": "file"
+  },
+  "current_sha256": "d3d724410edfb144c76fba9b1ecbacf29c75705c95ef03e0cb2a610dfcfa06d2",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/tests/fixv3_tail19/test_cpu.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "9b4840620a19ce4f4ca142d4e9b8de8defced259fbd697d6a579bff71f057d8d",
+   "size": 10065,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": {
+   "mode": "0o644",
+   "sha256": "9b4840620a19ce4f4ca142d4e9b8de8defced259fbd697d6a579bff71f057d8d",
+   "size": 10065,
+   "type": "file"
+  },
+  "current_sha256": "9b4840620a19ce4f4ca142d4e9b8de8defced259fbd697d6a579bff71f057d8d",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ },
+ "gmem_research/tests/fixv3_tail19/test_gates.py": {
+  "after": {
+   "mode": "0o644",
+   "sha256": "e6372319ab40102e5a4f6a7b98295c36878ccb1935af7708dd9c26240ffb2528",
+   "size": 6454,
+   "type": "file"
+  },
+  "authorized_new_path": true,
+  "before": null,
+  "current_sha256": "e6372319ab40102e5a4f6a7b98295c36878ccb1935af7708dd9c26240ffb2528",
+  "in_base": false,
+  "in_code_commit": true,
+  "reason": "absent from BASE and present in code commit 4e919fa"
+ }
+}
