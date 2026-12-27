@@ -1,0 +1,35 @@
+请在 /data/lxy/agent_memory 执行仓库根目录的 @CURSOR_TASK_FIXV3_FixedPositions19_v1.0.md 。
+
+若只收到本段提示，请将其原样保存为根目录 CURSOR_START_FIXV3_FixedPositions19_v1.0.txt。
+
+GitHub 仓库 moilxyyyyy/AM，分支 h-explore-s-assumed-v1，基线 c5ce8680cfdb7114f4bc8f65221070106b3d9237。
+
+先通读全文，按任务书实现和执行 FIXV3_FIXED_POS19_01，完成后暂停。
+
+只运行 Fixed-J0、Fixed-T1 各 19 例。
+
+由独立 CPU 程序从 Tail19 封存 J0 的每轮 commits 仅提取绝对位置。
+
+两臂共用位置表，但每一轮都必须以各自当前画布真正前向，在指定位置重新取合法 argmax。严禁复制历史 token、候选、logits 或画布。
+
+自然熵排序只作影子记录。Fixed-T1 只在原 t_star 三位自然提交后，把第一槽末位自然得到的 220 改成 EOS=2 一次。
+
+历史结果只供 CPU 审计、位置提取和独立核验使用，推理进程不能读取。
+
+先完成父资产清单、单独的代码锁、CPU 校验、负测和冻结。
+
+历史路径以 BASE 定义，本轮新增文件以 CODE 锁定，保留原工作树已有删除，不恢复不提交。
+
+先跑 #02、#03 并核验，计入正式 19 对，通过后再跑余下 17 对。
+
+允许共享和双卡并行不同来源，配对同卡，无 GPU 时间上限。
+
+先封存再比较。验收必须先读锁定原件，再独立只读复算，禁止覆盖待验结果。
+
+按任务书交付原始轨迹、统计、逐例表、报告、测试、验收回执与复审包，快进推送 GitHub 并 fetch 逐文件核验，按 §7.3 回传。
+
+出现 HOLD 或 WAIT 即保留现场并报告，不调阈值、不换来源、不擅自解冻或补正。
+
+禁止修改原始封存结果，禁止 AI Review、人工语义标注、FIX-S、重训、其他推理臂和后续实验。
+
+成功后停在 FIXED_POS19_COMPLETE_WAIT_INDEPENDENT_REVIEW。
