@@ -1,0 +1,11 @@
+请在 /data/lxy/agent_memory 执行 FIXV3_FO_MATCHED_V1。先通读随附的 @CURSOR_TASK_FIXV3_PProbe19_Closeout_FILL_Only_v1.0.md 、P-Probe19 原件与补正代码、B13 训练及推理实现。把任务书和本段分别原样保存为仓库根目录同名 Markdown 和 CURSOR_START_FIXV3_PProbe19_Closeout_FILL_Only_v1.0.txt。按新任务书实际完成实现、测试、执行、独立验收和 GitHub 交付。
+
+仓库 moilxyyyyy/AM，分支 h-explore-s-assumed-v1，BASE=edd3aa7e658960f3ad2254708387782b0ffbd847。只在本轮白名单新增文件。保留全部历史封存、首错、补正、旧 PASS 和用户原有工作树删除，不恢复、不提交该删除。先锁 BASE 父集，再单独锁本轮实现和工件。
+
+先做 C 阶段 CPU 收尾。只从历史原件重建，不加载旧模型，不重跑任何探针。独立复算 72 行词表、18 个位置、19 个来源，核查旧 ZIP 与 Git 差异。旧工程保持 INCOMPLETE、route=null、candidate_route=MIXED_OR_UNRESOLVED。已知不可恢复项如实登记。C 通过、新 T01–T14 全过、CODE、freeze 和 ready 全部验收后自动进入 F 阶段。
+
+仅从同一 iLLaDA 基座新训 MIX 和 FO 两个 LoRA。严格执行原 926 行批次的稀疏投影，均为 174 步，共享 924 次 FILL 曝光。FO 只训练 FILL，保留原批 16 或 14 的分母，禁止重新拼批或归一化。共享 FILL 的输入、噪声、权重、逐行 dropout 随机流均须对齐。保留 H=O+H₀+N₀、S_ASSUMED、原三元组表示和原生 Joint。先训练正式前 4 步，过门续训。两端点验收后各盲推 57 来源、119 槽。pilot 计入正式结果，两个 raw 全部封存后才允许 CPU 读取 gold 机械评分。
+
+可双卡并行，每臂一卡，允许与他人共享，无 GPU 墙钟上限。禁止 AI Review、S 审核、FIX-S、AR、DINGO、Value-only、额外训练或推理。严格执行任务书 §8–11，独立验收器不能复用生产评分或判定代码。冻结后遇硬错误保留现场并报告，不自行改锁、补正、绕过或重跑。
+
+通过后仅快进推送至指定 GitHub 远端，逐文件核验，按 §11.3 回传 SHA、证据链接、两臂配对结果、异常和 ZIP 摘要。完成后停在 FIXV3_FO_MATCHED_COMPLETE_WAIT_INDEPENDENT_REVIEW，不继续下一项研究。
