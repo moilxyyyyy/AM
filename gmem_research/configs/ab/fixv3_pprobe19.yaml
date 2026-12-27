@@ -1,0 +1,24 @@
+run_id: fixv3_p_probe19_01
+protocol: FIXV3_P_PROBE19_V1
+base: d14d3fdfa0d505917a0ac535e8cc175c24f7d7f4
+parent: fixv3_fixed_pos19_01
+task: T2
+view: H
+panel: inner_dev
+assumption: S_ASSUMED
+plan: P_STAR
+model: /data/lxy/agent_memory/models/iLLaDA-8B-Instruct
+endpoint: FIX
+seed: 42
+decode: {steps: 64, k: 3, slots: 2, width: 96, context: 8192, batch_size: 1, mask: 5, eos: 2, cfg_scale: 0, temperature: 0}
+position_source: J0_POSITIONS_ONLY
+prefix: LIVE_TWIN_UNTIL_FIRST_WRITE_DIFFERENCE
+edit: {slot: 0, offset: 95, old: 220, new: 2, once: true}
+probe: {slot: 1, include_all_simultaneous: true, order: [J220, T2, J2, T220], feedback: false}
+pilot: [42, 19]
+identity_control: 42
+gpu: {max_workers: 2, shared: true, poll_seconds: 30, oom_retry: 1}
+train: false
+serial: false
+review: false
+next_allowed: REPORT_ONLY

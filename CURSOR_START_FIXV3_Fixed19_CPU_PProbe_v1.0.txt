@@ -1,0 +1,11 @@
+请在 /data/lxy/agent_memory 执行 FIXV3_P_PROBE19_01。先通读随附 CURSOR_TASK_FIXV3_Fixed19_CPU_PProbe_v1.0.md、仓库适用的 AGENTS.md、Fixed19 旧任务书、原始源码与补正工件。将任务书和本段启动文本分别原样保存为仓库根目录的 CURSOR_TASK_FIXV3_Fixed19_CPU_PProbe_v1.0.md、CURSOR_START_FIXV3_Fixed19_CPU_PProbe_v1.0.txt。以新任务书为本轮唯一实验规范。请实际完成实现、测试、执行、独立验收和 GitHub 增量交付，不能只提交计划。
+
+起点为 GitHub moilxyyyyy/AM 的 h-explore-s-assumed-v1，BASE=d14d3fdfa0d505917a0ac535e8cc175c24f7d7f4。只新增本轮白名单文件。所有旧代码、封存、状态、原 HOLD_REPLAY 与补充回执原样保留，已有用户删除不恢复、不提交。父保护集由 BASE 定义，新代码独立锁 CODE，运行工件另锁。先按 §1–4、§7–9 完成 CPU 补证及全流程合成彩排。旧记录没有留存的如实列 UNAVAILABLE，禁止补造。正式冻结前解决实现问题。
+
+CPU 对四臂 19 例、38 槽、1,216 个配对轮次独立重建。K 与 E 严格区分。events.jsonl 必须从原始请求计算，19 行 SHA256=976f6f61eb27f99546302c5fcbf84663026126dfccb0c69abde045411a968ba0。CPU 验收、代码提交、冻结、ready 全过才自动进入 GPU，不需再等我批准。
+
+只跑 14 个有首写差事件的来源，先 #42 和 #19，验收过再跑其余 12 个。两张 A100 可并行，允许共享，不设 GPU 占用时限。按原 FIX 终点实时独立复现两条固定前缀，历史只提供位置与盲调度信息。严禁给 worker 历史 token 答案、q 清单、候选或旧画布。第 tau 轮在任何提交前读取 J220、T2，再只改 p 分别读取 J2、T220。临时画布只读，不写入、不反馈、不续跑。保留全部 18 个同轮目标的 72 行原始词表分数。有效前向共 1,410 次，其中新增临时换值 28 次。#42 只作正控制，#19 两位共用四次事件前向且不预设效应，主表按其余 13 个来源等权。
+
+禁止 AI Review、S 审核、语义评分、FIX-S、训练、其他模型或追加实验。任何 HOLD 均按任务书停止并保存证据。冻结后不得擅自修补、另开控制入口、解冻、重跑、换样或放宽门槛。无论研究路由如何，最终只允许 REPORT_ONLY。
+
+严格按 §9 使用独立 CLI。成功后仅向指向 moilxyyyyy/AM 的 GitHub 远端快进推送，逐文件核验，按 §9.3 回传完整 SHA、证据链接、首批与全量对账、四条件明细、异常、清单和 ZIP 摘要。最后停在 FIXV3_P_PROBE19_COMPLETE_WAIT_INDEPENDENT_REVIEW，等待独立复审。
