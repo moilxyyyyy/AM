@@ -147,8 +147,11 @@ def train_arm(root: Path, arm: str, plan, start_step: int, end_step: int, out_di
     write_jsonl(out_dir / "steps.jsonl", steps)
     adapter = ckpt_dir / "adapter"
     model.save_pretrained(adapter)
+    from peft.utils import get_peft_model_state_dict
+    peft_digest = state_digest(get_peft_model_state_dict(model).items())
     write_json(out_dir / "endpoint.json", {"arm": arm, "steps": end_step, "adapter": str(adapter),
                                            "trainable_sha256": state_digest((n, p.data) for n, p in trainable(model)),
+                                           "peft_digest": peft_digest,
                                            "frozen_sha256": frozen_digest(model),
                                            "adapter_sha256": sha_file(adapter / "adapter_model.safetensors")})
     return {"arm": arm, "exposures": len(exposures), "steps": end_step - start_step + 1}

@@ -43,12 +43,12 @@ def dispatch(paths, phase: str):
         elif phase == "infer-pilot":
             endpoint = json.loads((paths.d / "train" / arm / "endpoint.json").read_text())
             ticket.update({"adapter": str(paths.w / "train" / arm / "adapter"), "seqs": [1, 8, 38, 49],
-                           "endpoint_digest": endpoint.get("peft_digest", endpoint["trainable_sha256"])})
+                           "endpoint_digest": endpoint["peft_digest"]})
         elif phase == "infer-rest":
             endpoint = json.loads((paths.d / "train" / arm / "endpoint.json").read_text())
             seqs = [s for s in range(1, 58) if s not in (1, 8, 38, 49)]
             ticket.update({"adapter": str(paths.w / "train" / arm / "adapter"), "seqs": seqs,
-                           "endpoint_digest": endpoint.get("peft_digest", endpoint["trainable_sha256"])})
+                           "endpoint_digest": endpoint["peft_digest"]})
         else:
             require(False, "HOLD_IMPL", "phase")
         write_json(adir / "ticket.json", ticket)

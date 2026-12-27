@@ -63,7 +63,9 @@ def test_t10_first_string_and_overlap():
     assert first('["Alpha  Beta", "lab", null]') == "alpha beta"
     assert overlap("alpha beta", "alpha beta") == 1.0
     L, perm, values, clean = per_source(['["keep"]', '["new value"]'], [["keep", "lab", None]], {"drop": [], "n": 2}, [["new value", "lab", None], ["other", "lab", None]])
-    assert values[0] == ""
+    assert values[0] == "keep"
+    assert clean[0] == ""
+    assert clean[1] == "new value"
     assert L >= 0
 
 
