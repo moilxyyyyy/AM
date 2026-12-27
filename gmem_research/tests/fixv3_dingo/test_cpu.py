@@ -210,3 +210,54 @@ def test_jsonl_escapes_lone_surrogates():
     assert line_bytes({"t": "\ud800"}) == b'{"t":"\\ud800"}\n'
     assert guard.report()["scope"].startswith("python audit hook")
     assert Fraction(7, 57) < Fraction(3, 10)
+
+
+def test_dispatch_runs_smoke_barrier_and_is_idempotent(tmp_path, monkeypatch):
+    """Exercise the parent dispatch loop with fake workers that write terminal files."""
+    import json as _json
+
+    from gmem.fixv3_dingo import __main__ as cli
+
+    cfg = config.REGISTERED
+    ctx = Ctx(tmp_path, cfg)
+    (ctx.o1 / "locks").mkdir(parents=True)
+    (ctx.o1 / "freeze_sha256.txt").write_text("f\n")
+    write_status = {"completed": ["bootstrap", "preflight", "cpu", "freeze", "ready"], "stage": "ready", "execution": "RUNNING"}
+    (ctx.o1 / "status.json").write_text(_json.dumps(write_status))
+    (ctx.o1 / "parent_before.json").write_text(_json.dumps({"files": {}}))
+    monkeypatch.setattr(lock, "snapshot", lambda c: {})
+    monkeypatch.setattr(runtime, "smi", lambda: [])
+    monkeypatch.setattr(runtime, "external", lambda uid: "NOT_OBSERVED")
+    launched = []
+
+    class Proc:
+        def __init__(self, ticket):
+            self.ticket, self.pid, self.returncode = ticket, 1, None
+
+        def poll(self):
+            if self.returncode is None:
+                run_dir = Path(self.ticket["run_dir"])
+                (run_dir / "smoke.json").write_text("{}")
+                if (ctx.o1 / "runtime" / f"go_{self.ticket['attempt'].split('-')[1]}.json").is_file():
+                    for s in self.ticket["seqs"]:
+                        publish_new(ctx.request_file(s), b"{}\n")
+                    (run_dir / "result.json").write_text(_json.dumps({"status": "OK", "generated": len(self.ticket["seqs"]), "attempt": self.ticket["attempt"], "guard": {"denied": []}}))
+                    self.returncode = 0
+            return self.returncode
+
+        def wait(self):
+            return self.poll()
+
+    def popen(c, python, ticket, env, out, err):
+        t = _json.loads(Path(ticket).read_text())
+        launched.append((t["uuid"], tuple(t["seqs"]), env["CUDA_VISIBLE_DEVICES"]))
+        return Proc(t)
+
+    devices = [{"index": 0, "uuid": "GPU-a", "free_mib": 80000}, {"index": 1, "uuid": "GPU-b", "free_mib": 70000}]
+    monkeypatch.setattr(runtime, "_popen", popen)
+    out = runtime.dispatch(ctx, "python", False, devices_fn=lambda allowed: devices, sleep=lambda s: None, poll=0)
+    assert out["generated"] == 57 and len(launched) == 2 and launched[0][2] == launched[0][0]
+    assert not set(launched[0][1]) & set(launched[1][1])
+    again = runtime.dispatch(ctx, "python", True, devices_fn=lambda allowed: devices, sleep=lambda s: None, poll=0)
+    assert again == {"status": "ALREADY_COMPLETE", "generated": 0, "gpu_requested": False} and len(launched) == 2
+    assert cli.ORDER[-1] == "deliver"
