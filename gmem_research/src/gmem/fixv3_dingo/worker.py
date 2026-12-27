@@ -110,7 +110,7 @@ def main(argv=None) -> int:
         backend.model = model
         mounted = state_digest(get_peft_model_state_dict(model).items())
         n_tensors = len(get_peft_model_state_dict(model))
-        require(mounted == endpoint["tensors_digest"] and model.active_adapter == "default" and n_tensors == 448 and not getattr(model, "disable_adapters", False), "HOLD_IMPL", "mounted adapter differs")
+        require(mounted == endpoint["tensors_digest"] and model.active_adapter == "default" and n_tensors == 448 and not any(getattr(mod, "disable_adapters", False) is True for mod in model.modules()), "HOLD_IMPL", "mounted adapter differs")
         load_peak = torch.cuda.max_memory_allocated() / 2**20
         ops = RealOps()
         forwards = {"n": 0}
