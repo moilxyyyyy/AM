@@ -28,7 +28,7 @@ def _hook(event, args):
         mode, flags = (args[1] if len(args) > 1 else None), (args[2] if len(args) > 2 else 0)
         writing = (isinstance(mode, str) and any(c in mode for c in "wax+")) or (isinstance(flags, int) and flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND))
         if writing:
-            if not _under(path, _S["write"]):
+            if path != "/dev/null" and not _under(path, _S["write"]):
                 _S["denied"].append("write:" + path)
                 raise PermissionError(f"write outside worker area: {path}")
             return

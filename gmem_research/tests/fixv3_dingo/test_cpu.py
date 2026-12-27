@@ -200,6 +200,7 @@ try:
     open(root + "/gmem_research/runs/ab_maskfix_b13/status.json", "a").close()
 except PermissionError:
     bad += 1
+open("/dev/null", "w").close()
 print(bad, len(guard.report()["denied"]))
 """
     out = subprocess.run([sys.executable, "-c", code, str(ROOT / "gmem_research/src"), str(ROOT), str(tmp_path)], capture_output=True, text=True, check=True)
