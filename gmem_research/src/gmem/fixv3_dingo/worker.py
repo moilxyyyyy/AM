@@ -78,7 +78,8 @@ def main(argv=None) -> int:
         freeze_sha = (ctx.o1 / "freeze_sha256.txt").read_text().strip()
         require(freeze_sha == ticket["freeze_sha256"], "HOLD_DRIFT", "freeze digest")
         guard.install(
-            read=[ctx.t / "infer/inputs.jsonl", ctx.t / "train/FIX/adapter", ctx.b / "locks/endpoints.json", ctx.o1 / "locks", run_dir, ctx.w / "vendor_copy", ctx.w / "dfa_cache_ok"],
+            read=[ctx.t / "infer/inputs.jsonl", ctx.t / "train/FIX/adapter", ctx.b / "locks/endpoints.json", ctx.o1 / "locks", run_dir, ctx.w / "vendor_copy", ctx.w / "dfa_cache_ok",
+                  ctx.v / ".venv"],  # interpreter runtime libraries only; V's historical artifacts stay guarded
             write=[run_dir, ctx.d1 / "requests", ctx.d1 / "claims", ctx.w / "triton", ctx.w / "hf_modules", ctx.w / "tmp"],
             guarded=[ctx.root / "experiment_artifacts", ctx.pkg / "runs", ctx.pkg / "audits", ctx.pkg / "vendor", ctx.w],
         )
