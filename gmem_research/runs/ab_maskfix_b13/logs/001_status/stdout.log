@@ -1,0 +1,35 @@
+{
+ "command": "status",
+ "exit_code": 0,
+ "stage": "review",
+ "execution": "WAIT_CHANNEL",
+ "completed": [
+  "preflight",
+  "freeze",
+  "ready",
+  "b0_dispatch",
+  "b0",
+  "train",
+  "b1",
+  "infer_pair",
+  "structural",
+  "infer_serial",
+  "seal",
+  "pred",
+  "review_plan",
+  "report"
+ ],
+ "pending": [
+  "review",
+  "score",
+  "decide",
+  "final",
+  "deliver"
+ ],
+ "gpu_wall_seconds": 15070.815,
+ "gpu_elapsed_seconds": 7848.115,
+ "next_command": "review plan",
+ "reason_codes": [
+  "WAIT_CHANNEL: DATA/reviewer_registry.json is missing"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "command": "dispatch_infer-pair",
+ "exit_code": 0,
+ "status": "COMPLETE",
+ "recoveries": [],
+ "devices": [
+  {
+   "index": 0,
+   "uuid": "GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb",
+   "bus": "00000000:C7:00.0"
+  },
+  {
+   "index": 1,
+   "uuid": "GPU-e7a5fb8e-8d9f-11c1-c3f6-f02150fd152a",
+   "bus": "00000000:CA:00.0"
+  }
+ ]
+}

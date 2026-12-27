@@ -1,0 +1,20 @@
+{
+ "dev_t2_input": {
+  "expected_sha256": "552373af949e6799143c35f8ed3720dbe640ef8da1d34a5d8104df3e80b89d5a",
+  "observed_sha256": "552373af949e6799143c35f8ed3720dbe640ef8da1d34a5d8104df3e80b89d5a",
+  "path": "gmem_research/vendor/alps-v4/benchmark_data/dev/task2/model_input.jsonl",
+  "status": "VERIFIED"
+ },
+ "dev_t2_reference": {
+  "expected_sha256": "7715db9e88b5e02291c142cb11a22b1f2d41ca72fad5d295b28abb5c2c5238c9",
+  "observed_sha256": "7715db9e88b5e02291c142cb11a22b1f2d41ca72fad5d295b28abb5c2c5238c9",
+  "path": "gmem_research/vendor/alps-v4/benchmark_data/dev/task2/reference_output.jsonl",
+  "status": "VERIFIED"
+ },
+ "split_lock": {
+  "expected_sha256": "edfd4d15b5316ec0275739dd36cb0ba5770180ecc030b78d784f813279b98c09",
+  "observed_sha256": "edfd4d15b5316ec0275739dd36cb0ba5770180ecc030b78d784f813279b98c09",
+  "path": "gmem_research/runs/pilot42_e0fix/source/split_manifest.json",
+  "status": "VERIFIED"
+ }
+}

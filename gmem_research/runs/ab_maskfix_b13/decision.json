@@ -1,0 +1,55 @@
+{
+ "arms": {
+  "AR": {
+   "endpoint_sha256": "005c395fdb29553d0a8d33cc5c8044dc2608faf5543fca9adfd41fbfd98dd5e4",
+   "metrics_path": null,
+   "n_complete": 57,
+   "n_expected": 57,
+   "status": "COMPLETE"
+  },
+  "FIX-J": {
+   "endpoint_sha256": "ca9ba3692a67067714b1fa6f4bb00196ebc8a1e05b7ead865ea923093732aa5b",
+   "metrics_path": null,
+   "n_complete": 57,
+   "n_expected": 57,
+   "status": "COMPLETE"
+  },
+  "FIX-S": {
+   "endpoint_sha256": "ca9ba3692a67067714b1fa6f4bb00196ebc8a1e05b7ead865ea923093732aa5b",
+   "metrics_path": null,
+   "n_complete": 0,
+   "n_expected": 57,
+   "status": "SKIP_UPPER_BOUND"
+  }
+ },
+ "capability": "NOT_ASSESSED",
+ "comparisons": {
+  "FIX-J_vs_AR": {
+   "n": null,
+   "population": "E+",
+   "status": "NOT_ASSESSED",
+   "table_path": null
+  },
+  "FIX-J_vs_FIX-S": {
+   "n": null,
+   "population": "E2",
+   "status": "NOT_ASSESSED",
+   "table_path": null
+  }
+ },
+ "coordination": "NOT_ESTIMABLE",
+ "delivery": "STOP_DELIVERY",
+ "e2v_allowed": false,
+ "execution": "WAIT_REVIEW",
+ "formal": false,
+ "next_allowed": "REPORT_ONLY",
+ "reason_codes": [
+  "STOP_DELIVERY",
+  "NOT_ASSESSED:review or scoring incomplete"
+ ],
+ "review_quality": "NOT_ASSESSED",
+ "revision": "SHARED_GPU_AUTO_V1",
+ "robustness": "NOT_APPLICABLE",
+ "run_id": "b13-20261227-e4f76220",
+ "source_lock_sha256": "40f462c8b3f851371fdfd39b891efcf13baf75eb62c2228154b78e1002e26d80"
+}

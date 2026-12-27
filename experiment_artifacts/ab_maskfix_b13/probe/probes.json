@@ -1,0 +1,8 @@
+{
+ "rule": "fit double-slot FILL outside the groups of the first 64 exposures, sorted by SHA256('ab-probe|'+uid)",
+ "uids": [
+  "a7737161598d1268d26113a463c16de35700d2732adfdee063c469d3528875ec",
+  "1b237c02f652534b955b87718eef5a941d6bf429c153db8730651252474a9141",
+  "ca134096df2ea4c87eba7a05969624f0f2a3b2b3f2f59d60abb17ae882bc35d3"
+ ]
+}

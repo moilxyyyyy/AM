@@ -1,0 +1,84 @@
+{
+ "comparisons": {
+  "FIX-J_vs_AR": "E+ (57)",
+  "FIX-J_vs_FIX-S": "E2 (56)"
+ },
+ "decision_thresholds": {
+  "capable_J": 0.4,
+  "capable_JA": -0.1,
+  "clean": 0.2,
+  "delivery_B_J": 0.3,
+  "joint_diff": 0.05,
+  "sensitivity": {
+   "capability": [
+    0.35,
+    0.45
+   ],
+   "joint": [
+    0.03,
+    0.08
+   ]
+  },
+  "stop_JA_hi": -0.2,
+  "stop_J_hi": 0.3,
+  "u": 0.2
+ },
+ "expected": {
+  "active_per_epoch": {
+   "ar": [
+    58469,
+    58469,
+    58469
+   ],
+   "illada": [
+    179941,
+    181148,
+    182286
+   ]
+  },
+  "first64_changed": 42
+ },
+ "inference": {
+  "arms": [
+   "AR",
+   "FIX-J",
+   "FIX-S"
+  ],
+  "order": "SHA256('ab11-eval|'+group_key)",
+  "slot_width": 96,
+  "steps": 64,
+  "trigger": {
+   "condition": "FIX-S runs on all 57 iff B_J >= 0.30",
+   "name": "B_J",
+   "threshold": "3/10"
+  }
+ },
+ "protocol": "B13_FRESH_ONLY",
+ "run_id": "b13-20261227-e4f76220",
+ "seed": 42,
+ "training": {
+  "arms": {
+   "AR": {
+    "noise_fn": null,
+    "role": "ar",
+    "start": "Qwen2.5-7B base, fresh LoRA, step 0"
+   },
+   "BUG4": {
+    "diagnostic_only": true,
+    "noise_fn": "gmem.experiment.h_explore_loss.apply_dlm_noise",
+    "role": "illada",
+    "steps": 4
+   },
+   "FIX": {
+    "noise_fn": "gmem.ab.noise.apply_dlm_noise_fixed",
+    "resume_from": "FIX4 step 4",
+    "role": "illada"
+   }
+  },
+  "epochs": 3,
+  "exposures": 2778,
+  "rows_sha256": "ad22563b1a01be2c10d9c88f49940f27d0f62bbf0258a97c463b00e596883289",
+  "steps": 174,
+  "steps_per_epoch": 58
+ }
+}

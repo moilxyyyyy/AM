@@ -1,0 +1,22 @@
+{
+ "command": "verify_b0",
+ "exit_code": 0,
+ "status": "TRAINABLE",
+ "changed_exposures": 42,
+ "checks": {
+  "eight_steps_finite": true,
+  "exposures_64_each": true,
+  "same_rows_targets_weights_active": true,
+  "same_lr_and_step_rng": true,
+  "same_initialisation": true,
+  "changed_inputs_42": true,
+  "inputs_matched_audit": true,
+  "nonzero_grad_each_arm": true,
+  "parameters_updated_each_arm": true,
+  "base_frozen": true,
+  "noise_functions": true,
+  "same_device": true,
+  "logit_check": true,
+  "fix4_checkpoint_restorable": true
+ }
+}

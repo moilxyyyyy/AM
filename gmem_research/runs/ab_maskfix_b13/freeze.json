@@ -1,0 +1,43 @@
+{
+ "eval": {
+  "gold_sha256": "8a46a1d53d1916d67b9f6fae2339d0c3499eb80b0d29b3201b709efa0d28b79c",
+  "inputs_sha256": "7f14f02efa1cc584ff6b7ae5f71b2a80baabd318a20a2c4b157735b4428268b0",
+  "items": 119,
+  "n": 57
+ },
+ "first64_changed": 42,
+ "fit_inputs_sha256": "2e526631202ccf60d36771559b5a35262cbc9c029fc072319a1c9943ea516314",
+ "lock_sha256": {
+  "code": "391d1e4b817ca8b4d7ffa6040ba7d072095d8e5fa4980dc60193cc31aa023e40",
+  "methods": "b400feeb7b125331b7b00fc9791d9fae39b05910b6c4a10f0f7e669a453f2f13",
+  "parent": "7dccf16aa6032560ad6e29b7e9c435c241eb84db8dd1214e1ebd1d8ccbfb8cb1",
+  "review": "d23eb4c79dcc21a86cf2492f5701fe85b50858ba24a4c46956f337d6632b9e16",
+  "source": "40f462c8b3f851371fdfd39b891efcf13baf75eb62c2228154b78e1002e26d80"
+ },
+ "prefix_parity": {
+  "fill_rows_checked": 308,
+  "rows_checked": 926
+ },
+ "probe_uids": [
+  "a7737161598d1268d26113a463c16de35700d2732adfdee063c469d3528875ec",
+  "1b237c02f652534b955b87718eef5a941d6bf429c153db8730651252474a9141",
+  "ca134096df2ea4c87eba7a05969624f0f2a3b2b3f2f59d60abb17ae882bc35d3"
+ ],
+ "run_id": "b13-20261227-e4f76220",
+ "source_lock_sha256": "40f462c8b3f851371fdfd39b891efcf13baf75eb62c2228154b78e1002e26d80",
+ "tests": {
+  "ab": {
+   "failed": 0,
+   "sha256": "31502aa9e6ad94846c92000f7e53973c88df08e31a8661f53d4e890789423b4d",
+   "skipped": 0,
+   "tests": 70
+  },
+  "b13": {
+   "failed": 0,
+   "sha256": "163e798f840aa055d69e63d8744b86d260b75f2557a235f791ff43b7f2074c12",
+   "skipped": 0,
+   "tests": 64
+  }
+ },
+ "train_sha256": "ad22563b1a01be2c10d9c88f49940f27d0f62bbf0258a97c463b00e596883289"
+}

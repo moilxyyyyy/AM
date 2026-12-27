@@ -1,0 +1,91 @@
+{
+ "command": "review_plan",
+ "exit_code": 0,
+ "phase_budget": {
+  "CAL": 6,
+  "B": 64
+ },
+ "reviewable_sources": 57,
+ "dedup_candidates": 64,
+ "mechanical_candidates": 0,
+ "double_review_sources": 16,
+ "double_reviewable": 16,
+ "arms": [
+  "AR",
+  "FIX-J"
+ ],
+ "primary": {
+  "first_packets": 15,
+  "input_tokens": [
+   4860,
+   10739,
+   12869,
+   12980,
+   13876,
+   13958,
+   15034,
+   15923,
+   16881,
+   17294,
+   17332,
+   18597,
+   19307,
+   20116,
+   20852
+  ],
+  "estimated_output": [
+   1720,
+   2692,
+   3024,
+   3024,
+   3024,
+   3024,
+   3424,
+   3424,
+   3684,
+   3684,
+   3684,
+   3684,
+   3684,
+   3824,
+   4344
+  ]
+ },
+ "secondary": {
+  "first_packets": 4,
+  "input_tokens": [
+   12368,
+   14500,
+   19653,
+   20019
+  ],
+  "estimated_output": [
+   3684,
+   3684,
+   3824,
+   5004
+  ]
+ },
+ "arbiter_if_all_double": {
+  "first_packets": 4,
+  "input_tokens": [
+   14611,
+   15708,
+   17738,
+   18489
+  ],
+  "estimated_output": [
+   3024,
+   3024,
+   4484,
+   5664
+  ]
+ },
+ "CAL": {
+  "first_packets": 3,
+  "max_transfers": 6
+ },
+ "B_minimum_transfers": 19,
+ "B_worst_first_transfers": 23,
+ "status": "PLANNED"
+}

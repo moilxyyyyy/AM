@@ -1,0 +1,22 @@
+{
+ "command": "structural",
+ "exit_code": 0,
+ "B_J": {
+  "num": 7,
+  "den": 57,
+  "value": 0.12280701754385964
+ },
+ "trigger_serial": false,
+ "arms": {
+  "AR": {
+   "n": 57,
+   "legacy_valid": 57,
+   "strict_valid": 57
+  },
+  "FIX-J": {
+   "n": 57,
+   "legacy_valid": 7,
+   "strict_valid": 7
+  }
+ }
+}

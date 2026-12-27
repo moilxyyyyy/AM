@@ -1,0 +1,6 @@
+{
+ "command": "review_register",
+ "exit_code": 10,
+ "status": "WAIT_CHANNEL",
+ "reason": "WAIT_CHANNEL: DATA/reviewer_registry.json is missing"
+}

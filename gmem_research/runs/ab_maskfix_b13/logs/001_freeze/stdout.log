@@ -1,0 +1,12 @@
+{
+ "command": "freeze",
+ "exit_code": 0,
+ "eval": {
+  "n": 57,
+  "items": 119,
+  "inputs_sha256": "7f14f02efa1cc584ff6b7ae5f71b2a80baabd318a20a2c4b157735b4428268b0",
+  "gold_sha256": "8a46a1d53d1916d67b9f6fae2339d0c3499eb80b0d29b3201b709efa0d28b79c"
+ },
+ "first64_changed": 42,
+ "probe_uids": 3
+}

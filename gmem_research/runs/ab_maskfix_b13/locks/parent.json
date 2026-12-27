@@ -1,0 +1,47 @@
+{
+ "a0": "A0_PASS",
+ "a1": "A1_PASS",
+ "checks": {
+  "experiment_artifacts/ab_maskfix_12/audit/masks.jsonl": {
+   "expected_sha256": "d753d37dda5bb1e9311ed32e7a3158531ad05b16ca6e3cd9c054b271e02aa05a",
+   "observed_sha256": "d753d37dda5bb1e9311ed32e7a3158531ad05b16ca6e3cd9c054b271e02aa05a",
+   "ok": true
+  },
+  "experiment_artifacts/ab_maskfix_12/freeze/eval_panel.json": {
+   "expected_sha256": "26629924d8de6624098bd3f68adfdd9f0cfb720a9424952f12b328eeae776d2c",
+   "observed_sha256": "26629924d8de6624098bd3f68adfdd9f0cfb720a9424952f12b328eeae776d2c",
+   "ok": true
+  },
+  "experiment_artifacts/ab_maskfix_12/freeze/train.jsonl": {
+   "expected_sha256": "ad22563b1a01be2c10d9c88f49940f27d0f62bbf0258a97c463b00e596883289",
+   "observed_sha256": "ad22563b1a01be2c10d9c88f49940f27d0f62bbf0258a97c463b00e596883289",
+   "ok": true
+  },
+  "experiment_artifacts/ab_maskfix_12/source/qualification.jsonl": {
+   "expected_sha256": "eb6896accb4790d4e061475dc7c52b7cb51c2051fa26e7926e3b54ef3cfe3873",
+   "observed_sha256": "eb6896accb4790d4e061475dc7c52b7cb51c2051fa26e7926e3b54ef3cfe3873",
+   "ok": true
+  },
+  "gmem_research/runs/ab_maskfix_12/env/model_fingerprints.json": {
+   "expected_sha256": "1a9e7605211aa2ba13238ec99a9f796a931e79bcb2d7d644e6126017c416709d",
+   "observed_sha256": "1a9e7605211aa2ba13238ec99a9f796a931e79bcb2d7d644e6126017c416709d",
+   "ok": true
+  },
+  "gmem_research/runs/ab_maskfix_12/locks/panel.json": {
+   "expected_sha256": "7f8ef3c51a66ca654bb85f0931252ee60224c4faaf38d24cf4c4b0c88b3e63d1",
+   "observed_sha256": "7f8ef3c51a66ca654bb85f0931252ee60224c4faaf38d24cf4c4b0c88b3e63d1",
+   "ok": true
+  },
+  "gmem_research/runs/ab_maskfix_12/locks/parity.json": {
+   "expected_sha256": "e767a12133592f907da6f8e436f17866df2c6c008fc86ab682bfe5bf6debb163",
+   "observed_sha256": "e767a12133592f907da6f8e436f17866df2c6c008fc86ab682bfe5bf6debb163",
+   "ok": true
+  },
+  "gmem_research/runs/ab_maskfix_12/status.json": {
+   "expected_sha256": "04d5af2deb41a4605f3f673d4adef5683f6da70913e4005e174080ca1695efff",
+   "observed_sha256": "04d5af2deb41a4605f3f673d4adef5683f6da70913e4005e174080ca1695efff",
+   "ok": true
+  }
+ },
+ "parity": "PARITY_OK"
+}

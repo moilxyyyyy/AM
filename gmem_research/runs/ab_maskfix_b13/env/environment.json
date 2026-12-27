@@ -1,0 +1,14 @@
+{
+ "cpu_count": 128,
+ "determinism": {
+  "PYTHONHASHSEED": "42",
+  "note": "same settings as the registered historical training",
+  "torch_deterministic_algorithms": false
+ },
+ "offline": true,
+ "peft": "0.17.1",
+ "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.39",
+ "python": "3.11.18",
+ "torch": "2.6.0+cu124",
+ "transformers": "4.57.0"
+}

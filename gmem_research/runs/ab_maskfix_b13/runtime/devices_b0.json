@@ -1,0 +1,28 @@
+{
+ "at": "2026-12-27T05:47:25.564+00:00",
+ "devices": [
+  {
+   "bus": "00000000:C7:00.0",
+   "free_mib": 76105,
+   "index": 0,
+   "name": "NVIDIA A100-SXM4-80GB",
+   "total_mib": 81920,
+   "util": "1",
+   "uuid": "GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb"
+  },
+  {
+   "bus": "00000000:CA:00.0",
+   "free_mib": 76122,
+   "index": 1,
+   "name": "NVIDIA A100-SXM4-80GB",
+   "total_mib": 81920,
+   "util": "6",
+   "uuid": "GPU-e7a5fb8e-8d9f-11c1-c3f6-f02150fd152a"
+  }
+ ],
+ "inherited_CUDA_VISIBLE_DEVICES": null,
+ "visible_uuids": [
+  "GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb",
+  "GPU-e7a5fb8e-8d9f-11c1-c3f6-f02150fd152a"
+ ]
+}

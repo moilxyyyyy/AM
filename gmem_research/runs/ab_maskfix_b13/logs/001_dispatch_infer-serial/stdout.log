@@ -1,0 +1,6 @@
+{
+ "command": "dispatch_infer-serial",
+ "exit_code": 0,
+ "status": "SKIP_UPPER_BOUND",
+ "gpu_requested": false
+}

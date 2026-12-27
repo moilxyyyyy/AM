@@ -1,0 +1,21 @@
+{
+ "arm": "FIX",
+ "attempt_id": "train-FIX-a01",
+ "batch": "train",
+ "device_uuid": "GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb",
+ "lock_sha256": {
+  "code": "391d1e4b817ca8b4d7ffa6040ba7d072095d8e5fa4980dc60193cc31aa023e40",
+  "methods": "b400feeb7b125331b7b00fc9791d9fae39b05910b6c4a10f0f7e669a453f2f13",
+  "parent": "7dccf16aa6032560ad6e29b7e9c435c241eb84db8dd1214e1ebd1d8ccbfb8cb1",
+  "review": "d23eb4c79dcc21a86cf2492f5701fe85b50858ba24a4c46956f337d6632b9e16",
+  "source": "40f462c8b3f851371fdfd39b891efcf13baf75eb62c2228154b78e1002e26d80"
+ },
+ "model": "illada",
+ "run_dir": "/data/lxy/agent_memory/gmem_research/runs/ab_maskfix_b13/runtime/B1/FIX/train-FIX-a01",
+ "run_id": "b13-20261227-e4f76220",
+ "scheduler_pid": 1610080,
+ "session_id": "78fe3c889f72498791ff8bd71336a3bb",
+ "stage": "B1",
+ "ticket_path": "/data/lxy/agent_memory/gmem_research/runs/ab_maskfix_b13/runtime/B1/FIX/train-FIX-a01/ticket.json",
+ "wall_before": 0.0
+}

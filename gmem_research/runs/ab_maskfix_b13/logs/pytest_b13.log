@@ -1,0 +1,10 @@
+................................................................         [100%]
+=============================== warnings summary ===============================
+tests/ab_b13/test_peft_real.py::test_save_reload_checkpoint_with_real_peft[illada]
+tests/ab_b13/test_peft_real.py::test_save_reload_checkpoint_with_real_peft[ar]
+  /data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+64 passed, 2 warnings in 442.10s (0:07:22)
+b13 exit 0

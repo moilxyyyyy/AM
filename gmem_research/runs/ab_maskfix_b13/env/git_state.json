@@ -1,0 +1,18 @@
+{
+ "branch": "h-explore-s-assumed-v1",
+ "diff_stat_vs_base": [
+  " 37 files changed, 6741 insertions(+), 443 deletions(-)"
+ ],
+ "head": "533cd03e6d8d6e277229bb9bd338ccdfa86ad717",
+ "status": [
+  "D DLM_Generative_Memory_H_Exploratory_Track_Progress_20261224.md",
+  "?? Save_temporarily/fit-pilot-60-D_v3_chatgpt_packet_audit.json",
+  "?? Save_temporarily/fit-pilot-60-H_note_revision_bundle.zip",
+  "?? Save_temporarily/fit-pilot-60-H_v3_chatgpt_correction_blind_note_revised_audit.json",
+  "?? Save_temporarily/fit-pilot-60-H_v3_chatgpt_correction_blind_note_revised_candidate.jsonl",
+  "?? gmem_research/runs/ab_maskfix_b13/",
+  "?? gmem_research/runs/v3_h_exploratory_01/EXP1/tmp_adapter_ar/",
+  "?? gmem_research/runs/v3_h_exploratory_01/EXP1/tmp_adapter_illada/",
+  "?? gmem_research/runs/v3_h_exploratory_01/packages/"
+ ]
+}

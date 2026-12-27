@@ -1,0 +1,220 @@
+{
+ "command": [
+  "python",
+  "-m",
+  "gmem.ab_b13",
+  "--config",
+  "configs/ab/maskfix_b13.yaml",
+  "--data-root",
+  "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13",
+  "review",
+  "plan"
+ ],
+ "denied_reads": [],
+ "exit_code": 0,
+ "finished_at": "2026-12-27T08:00:33.490+00:00",
+ "head": "533cd03e6d8d6e277229bb9bd338ccdfa86ad717",
+ "pid": 1705941,
+ "started_at": "2026-12-27T08:00:24.549+00:00",
+ "status_after": {
+  "banner": "EXPLORATORY_ONLY · T2_H · S_ASSUMED · OUTPUT_REVIEW_ONLY · INNER_DEV · SINGLE_SEED · NOT_FOR_FORMAL_CLAIMS",
+  "by_arm": {
+   "AR": {
+    "gpu_elapsed_seconds": 7355.479,
+    "gpu_wall_seconds": 7355.479
+   },
+   "B0": {
+    "gpu_elapsed_seconds": 462.717,
+    "gpu_wall_seconds": 462.717
+   },
+   "FIX": {
+    "gpu_elapsed_seconds": 5247.456,
+    "gpu_wall_seconds": 5247.456
+   },
+   "FIX-J": {
+    "gpu_elapsed_seconds": 1996.751,
+    "gpu_wall_seconds": 1996.751
+   },
+   "PROBE": {
+    "gpu_elapsed_seconds": 8.413,
+    "gpu_wall_seconds": 8.413
+   }
+  },
+  "by_device": {
+   "ALL_VISIBLE": {
+    "gpu_elapsed_seconds": 8.413,
+    "gpu_wall_seconds": 8.413
+   },
+   "GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb": {
+    "gpu_elapsed_seconds": 7706.923,
+    "gpu_wall_seconds": 7706.923
+   },
+   "GPU-e7a5fb8e-8d9f-11c1-c3f6-f02150fd152a": {
+    "gpu_elapsed_seconds": 7355.479,
+    "gpu_wall_seconds": 7355.479
+   }
+  },
+  "by_stage": {
+   "B0": {
+    "gpu_elapsed_seconds": 462.717,
+    "gpu_wall_seconds": 462.717
+   },
+   "B1": {
+    "gpu_elapsed_seconds": 5380.234,
+    "gpu_wall_seconds": 10627.537
+   },
+   "B2": {
+    "gpu_elapsed_seconds": 1996.751,
+    "gpu_wall_seconds": 3972.148
+   },
+   "PROBE": {
+    "gpu_elapsed_seconds": 8.413,
+    "gpu_wall_seconds": 8.413
+   }
+  },
+  "completed": [
+   "preflight",
+   "freeze",
+   "ready",
+   "b0_dispatch",
+   "b0",
+   "train",
+   "b1",
+   "infer_pair",
+   "structural",
+   "infer_serial",
+   "seal",
+   "pred",
+   "review_plan"
+  ],
+  "e2v_allowed": false,
+  "execution": "RUNNING",
+  "formal": false,
+  "gpu_elapsed_seconds": 7848.115,
+  "gpu_wall_seconds": 15070.815,
+  "meter_incomplete": false,
+  "next_allowed": "REPORT_ONLY",
+  "next_command": "review plan",
+  "parent_lock_sha256": "7dccf16aa6032560ad6e29b7e9c435c241eb84db8dd1214e1ebd1d8ccbfb8cb1",
+  "pending": [
+   "review",
+   "score",
+   "decide",
+   "report",
+   "final",
+   "deliver"
+  ],
+  "reason_codes": [],
+  "review_transfers": {
+   "B": 0,
+   "CAL": 0
+  },
+  "revision": "SHARED_GPU_AUTO_V1",
+  "run_id": "b13-20261227-e4f76220",
+  "skip_serial": "SKIP_UPPER_BOUND",
+  "source_lock_sha256": "40f462c8b3f851371fdfd39b891efcf13baf75eb62c2228154b78e1002e26d80",
+  "stage": "review",
+  "updated_at": "2026-12-27T08:00:33.480+00:00",
+  "worker_status": {}
+ },
+ "status_before": {
+  "banner": "EXPLORATORY_ONLY · T2_H · S_ASSUMED · OUTPUT_REVIEW_ONLY · INNER_DEV · SINGLE_SEED · NOT_FOR_FORMAL_CLAIMS",
+  "by_arm": {
+   "AR": {
+    "gpu_elapsed_seconds": 7355.479,
+    "gpu_wall_seconds": 7355.479
+   },
+   "B0": {
+    "gpu_elapsed_seconds": 462.717,
+    "gpu_wall_seconds": 462.717
+   },
+   "FIX": {
+    "gpu_elapsed_seconds": 5247.456,
+    "gpu_wall_seconds": 5247.456
+   },
+   "FIX-J": {
+    "gpu_elapsed_seconds": 1996.751,
+    "gpu_wall_seconds": 1996.751
+   },
+   "PROBE": {
+    "gpu_elapsed_seconds": 8.413,
+    "gpu_wall_seconds": 8.413
+   }
+  },
+  "by_device": {
+   "ALL_VISIBLE": {
+    "gpu_elapsed_seconds": 8.413,
+    "gpu_wall_seconds": 8.413
+   },
+   "GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb": {
+    "gpu_elapsed_seconds": 7706.923,
+    "gpu_wall_seconds": 7706.923
+   },
+   "GPU-e7a5fb8e-8d9f-11c1-c3f6-f02150fd152a": {
+    "gpu_elapsed_seconds": 7355.479,
+    "gpu_wall_seconds": 7355.479
+   }
+  },
+  "by_stage": {
+   "B0": {
+    "gpu_elapsed_seconds": 462.717,
+    "gpu_wall_seconds": 462.717
+   },
+   "B1": {
+    "gpu_elapsed_seconds": 5380.234,
+    "gpu_wall_seconds": 10627.537
+   },
+   "B2": {
+    "gpu_elapsed_seconds": 1996.751,
+    "gpu_wall_seconds": 3972.148
+   },
+   "PROBE": {
+    "gpu_elapsed_seconds": 8.413,
+    "gpu_wall_seconds": 8.413
+   }
+  },
+  "completed": [
+   "preflight",
+   "freeze",
+   "ready",
+   "b0_dispatch",
+   "b0",
+   "train",
+   "b1",
+   "infer_pair",
+   "structural",
+   "infer_serial",
+   "seal",
+   "pred"
+  ],
+  "e2v_allowed": false,
+  "execution": "RUNNING",
+  "formal": false,
+  "gpu_elapsed_seconds": 7848.115,
+  "gpu_wall_seconds": 15070.815,
+  "meter_incomplete": false,
+  "next_allowed": "REPORT_ONLY",
+  "next_command": "review plan",
+  "parent_lock_sha256": "7dccf16aa6032560ad6e29b7e9c435c241eb84db8dd1214e1ebd1d8ccbfb8cb1",
+  "pending": [
+   "review",
+   "score",
+   "decide",
+   "report",
+   "final",
+   "deliver"
+  ],
+  "reason_codes": [],
+  "review_transfers": {
+   "B": 0,
+   "CAL": 0
+  },
+  "revision": "SHARED_GPU_AUTO_V1",
+  "run_id": "b13-20261227-e4f76220",
+  "skip_serial": "SKIP_UPPER_BOUND",
+  "source_lock_sha256": "40f462c8b3f851371fdfd39b891efcf13baf75eb62c2228154b78e1002e26d80",
+  "stage": "pred",
+  "updated_at": "2026-12-27T07:59:51.591+00:00",
+  "worker_status": {}
+ }
+}

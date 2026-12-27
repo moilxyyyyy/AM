@@ -1,0 +1,11 @@
+{
+ "command": "verify_pred",
+ "exit_code": 0,
+ "status": "PRED_OK",
+ "arms": {
+  "AR": 57,
+  "FIX-J": 57
+ },
+ "requests": 114,
+ "slots": 238
+}

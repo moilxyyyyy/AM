@@ -1,0 +1,20 @@
+{
+ "command": [
+  "python",
+  "-m",
+  "gmem.ab_b13",
+  "--config",
+  "configs/ab/maskfix_b13.yaml",
+  "--data-root",
+  "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13",
+  "preflight"
+ ],
+ "denied_reads": [],
+ "exit_code": 20,
+ "finished_at": "2026-12-27T05:30:25.512+00:00",
+ "head": "1870a7ff974e56b15bfa9cf5e9e79619f5a2a185",
+ "pid": 1590172,
+ "started_at": "2026-12-27T05:30:25.381+00:00",
+ "status_after": null,
+ "status_before": null
+}

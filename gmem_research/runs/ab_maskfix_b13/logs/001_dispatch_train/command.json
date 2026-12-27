@@ -1,0 +1,186 @@
+{
+ "command": [
+  "python",
+  "-m",
+  "gmem.ab_b13",
+  "--config",
+  "configs/ab/maskfix_b13.yaml",
+  "--data-root",
+  "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13",
+  "dispatch",
+  "--batch",
+  "train"
+ ],
+ "denied_reads": [],
+ "exit_code": 0,
+ "finished_at": "2026-12-27T07:25:02.330+00:00",
+ "head": "533cd03e6d8d6e277229bb9bd338ccdfa86ad717",
+ "pid": 1610080,
+ "started_at": "2026-12-27T05:55:18.904+00:00",
+ "status_after": {
+  "banner": "EXPLORATORY_ONLY · T2_H · S_ASSUMED · OUTPUT_REVIEW_ONLY · INNER_DEV · SINGLE_SEED · NOT_FOR_FORMAL_CLAIMS",
+  "by_arm": {
+   "AR": {
+    "gpu_elapsed_seconds": 5380.082,
+    "gpu_wall_seconds": 5380.082
+   },
+   "B0": {
+    "gpu_elapsed_seconds": 462.717,
+    "gpu_wall_seconds": 462.717
+   },
+   "FIX": {
+    "gpu_elapsed_seconds": 5247.456,
+    "gpu_wall_seconds": 5247.456
+   },
+   "PROBE": {
+    "gpu_elapsed_seconds": 5.808,
+    "gpu_wall_seconds": 5.808
+   }
+  },
+  "by_device": {
+   "ALL_VISIBLE": {
+    "gpu_elapsed_seconds": 5.808,
+    "gpu_wall_seconds": 5.808
+   },
+   "GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb": {
+    "gpu_elapsed_seconds": 5710.172,
+    "gpu_wall_seconds": 5710.172
+   },
+   "GPU-e7a5fb8e-8d9f-11c1-c3f6-f02150fd152a": {
+    "gpu_elapsed_seconds": 5380.082,
+    "gpu_wall_seconds": 5380.082
+   }
+  },
+  "by_stage": {
+   "B0": {
+    "gpu_elapsed_seconds": 462.717,
+    "gpu_wall_seconds": 462.717
+   },
+   "B1": {
+    "gpu_elapsed_seconds": 5380.234,
+    "gpu_wall_seconds": 10627.537
+   },
+   "PROBE": {
+    "gpu_elapsed_seconds": 5.808,
+    "gpu_wall_seconds": 5.808
+   }
+  },
+  "completed": [
+   "preflight",
+   "freeze",
+   "ready",
+   "b0_dispatch",
+   "b0",
+   "train"
+  ],
+  "e2v_allowed": false,
+  "execution": "RUNNING",
+  "formal": false,
+  "gpu_elapsed_seconds": 5848.759,
+  "gpu_wall_seconds": 11096.062,
+  "meter_incomplete": false,
+  "next_allowed": "REPORT_ONLY",
+  "next_command": "dispatch --batch train",
+  "parent_lock_sha256": "7dccf16aa6032560ad6e29b7e9c435c241eb84db8dd1214e1ebd1d8ccbfb8cb1",
+  "pending": [
+   "b1",
+   "infer_pair",
+   "structural",
+   "infer_serial",
+   "seal",
+   "pred",
+   "review",
+   "score",
+   "decide",
+   "report",
+   "final",
+   "deliver"
+  ],
+  "reason_codes": [],
+  "review_transfers": {
+   "B": 0,
+   "CAL": 0
+  },
+  "revision": "SHARED_GPU_AUTO_V1",
+  "run_id": "b13-20261227-e4f76220",
+  "source_lock_sha256": "40f462c8b3f851371fdfd39b891efcf13baf75eb62c2228154b78e1002e26d80",
+  "stage": "train",
+  "updated_at": "2026-12-27T07:25:02.319+00:00",
+  "worker_status": {}
+ },
+ "status_before": {
+  "banner": "EXPLORATORY_ONLY · T2_H · S_ASSUMED · OUTPUT_REVIEW_ONLY · INNER_DEV · SINGLE_SEED · NOT_FOR_FORMAL_CLAIMS",
+  "by_arm": {
+   "B0": {
+    "gpu_elapsed_seconds": 462.717,
+    "gpu_wall_seconds": 462.717
+   },
+   "PROBE": {
+    "gpu_elapsed_seconds": 3.066,
+    "gpu_wall_seconds": 3.066
+   }
+  },
+  "by_device": {
+   "ALL_VISIBLE": {
+    "gpu_elapsed_seconds": 3.066,
+    "gpu_wall_seconds": 3.066
+   },
+   "GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb": {
+    "gpu_elapsed_seconds": 462.717,
+    "gpu_wall_seconds": 462.717
+   }
+  },
+  "by_stage": {
+   "B0": {
+    "gpu_elapsed_seconds": 462.717,
+    "gpu_wall_seconds": 462.717
+   },
+   "PROBE": {
+    "gpu_elapsed_seconds": 3.066,
+    "gpu_wall_seconds": 3.066
+   }
+  },
+  "completed": [
+   "preflight",
+   "freeze",
+   "ready",
+   "b0_dispatch",
+   "b0"
+  ],
+  "e2v_allowed": false,
+  "execution": "RUNNING",
+  "formal": false,
+  "gpu_elapsed_seconds": 465.783,
+  "gpu_wall_seconds": 465.783,
+  "meter_incomplete": false,
+  "next_allowed": "REPORT_ONLY",
+  "next_command": "dispatch --batch train",
+  "parent_lock_sha256": "7dccf16aa6032560ad6e29b7e9c435c241eb84db8dd1214e1ebd1d8ccbfb8cb1",
+  "pending": [
+   "train",
+   "b1",
+   "infer_pair",
+   "structural",
+   "infer_serial",
+   "seal",
+   "pred",
+   "review",
+   "score",
+   "decide",
+   "report",
+   "final",
+   "deliver"
+  ],
+  "reason_codes": [],
+  "review_transfers": {
+   "B": 0,
+   "CAL": 0
+  },
+  "revision": "SHARED_GPU_AUTO_V1",
+  "run_id": "b13-20261227-e4f76220",
+  "source_lock_sha256": "40f462c8b3f851371fdfd39b891efcf13baf75eb62c2228154b78e1002e26d80",
+  "stage": "b0",
+  "updated_at": "2026-12-27T05:55:11.358+00:00",
+  "worker_status": {}
+ }
+}

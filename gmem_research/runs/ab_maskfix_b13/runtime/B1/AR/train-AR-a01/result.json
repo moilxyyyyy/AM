@@ -1,0 +1,46 @@
+{
+ "exit_code": 0,
+ "finished_at": "2026-12-27T07:25:00.727+00:00",
+ "pid": 1610197,
+ "read_audit": {
+  "denied": [],
+  "opened": [
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/freeze/fit_inputs.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/freeze/train.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/probe/probes.json",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/.ADAPTER_OK.json.1610197.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/.ar_alignment.json.1610197.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/.provenance.json.1610197.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/.summary.json.1610197.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/adapter/README.md",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/adapter/adapter_config.json",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/adapter/adapter_model.safetensors",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/ckpt/.epoch_1_step58.pt.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/ckpt/.epoch_2_step116.pt.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/ckpt/.epoch_3_step174.pt.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/ckpt/.latest.json.1610197.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/ckpt/.latest.pt.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/ckpt/latest.pt",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/exposures.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/init/.init.json.1610197.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/init/.init.pt.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/init/init.json",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/init/init.pt",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/metrics.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/provenance.json",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/AR/summary.json",
+   "/data/lxy/agent_memory/gmem_research/runs/ab_maskfix_b13/locks/methods.json",
+   "/data/lxy/agent_memory/gmem_research/runs/ab_maskfix_b13/locks/parent.json",
+   "/data/lxy/agent_memory/gmem_research/runs/ab_maskfix_b13/locks/source.json"
+  ]
+ },
+ "started_at": "2026-12-27T05:55:22.169+00:00",
+ "status": "OK",
+ "summary": {
+  "adapter_model_sha256": "005c395fdb29553d0a8d33cc5c8044dc2608faf5543fca9adfd41fbfd98dd5e4",
+  "device_free_mib_at_end": 46775,
+  "peak_allocated_mb": 20673.3369140625,
+  "peak_allocated_mb_process": 32192.4970703125,
+  "status": "ADAPTER_OK"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "active_per_epoch": [
+  58469,
+  58469,
+  58469
+ ],
+ "adapter_model_sha256": "005c395fdb29553d0a8d33cc5c8044dc2608faf5543fca9adfd41fbfd98dd5e4",
+ "checks": {
+  "active_per_epoch": true,
+  "all_finite": true,
+  "all_inputs_matched": true,
+  "exposures_2778": true,
+  "final_lr_zero": true,
+  "fixed_noise_calls_2778": true,
+  "reload": true,
+  "steps_174": true
+ },
+ "completed_at": "2026-12-27T07:25:00.556+00:00",
+ "endpoint_probe": [],
+ "epoch_mean_loss": [
+  0.9133853077884466,
+  0.5822313553703945,
+  0.48421242377131407
+ ],
+ "frozen_sha256": "fb65944d8533aa7cf1eea827b82c35a4f247b5e011485c19ee84d005e7ad7024",
+ "model": {
+  "base_dtypes": [
+   "torch.bfloat16"
+  ],
+  "checkpointing": {
+   "enabled": true,
+   "reason": null,
+   "requested": true,
+   "use_reentrant": false
+  },
+  "lora_dtypes": [
+   "torch.float32"
+  ],
+  "lora_tensors": 392,
+  "role": "ar",
+  "sdpa": {
+   "applied": true,
+   "implementation": "sdpa",
+   "reason": null,
+   "requested": true
+  },
+  "trainable_parameters": 40370176
+ },
+ "peak_allocated_mb": 20673.3369140625,
+ "peak_reserved_mb": 28918.0,
+ "reload": {
+  "allclose": true,
+  "argmax_equal": true,
+  "ce": 0.33038243651390076,
+  "ce_abs_diff": 0.0,
+  "lora_tensors_equal": true,
+  "max_abs": 0.0,
+  "positions": [
+   4773,
+   4785,
+   4796,
+   4803,
+   4823,
+   4843
+  ],
+  "probe_uid": "a7737161598d1268d26113a463c16de35700d2732adfdee063c469d3528875ec"
+ },
+ "status": "ADAPTER_OK",
+ "train_arm": "AR",
+ "train_gpu_wall_seconds": 5326.716
+}

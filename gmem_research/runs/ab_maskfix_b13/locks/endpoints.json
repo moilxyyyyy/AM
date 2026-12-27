@@ -1,0 +1,26 @@
+{
+ "checks": {
+  "ar_no_noise_fn": true,
+  "ar_supervision_counts": true,
+  "fix_prefix_unchanged": true,
+  "fix_supervision_counts": true,
+  "row_by_row_identical_schedule": true,
+  "same_length_2778": true,
+  "weights_from_table": true
+ },
+ "endpoints": {
+  "AR": {
+   "adapter_dir": "experiment_artifacts/ab_maskfix_b13/train/AR/adapter",
+   "adapter_model_sha256": "005c395fdb29553d0a8d33cc5c8044dc2608faf5543fca9adfd41fbfd98dd5e4",
+   "role": "ar",
+   "tensors_digest": "427eec567d979fcb3a891d95b44a71932e304fc2e34acabcfa7fa7143a199b6d"
+  },
+  "FIX": {
+   "adapter_dir": "experiment_artifacts/ab_maskfix_b13/train/FIX/adapter",
+   "adapter_model_sha256": "ca9ba3692a67067714b1fa6f4bb00196ebc8a1e05b7ead865ea923093732aa5b",
+   "role": "illada",
+   "tensors_digest": "b9d90cdcd5b119846b734d85c65b0327e15d5451491daf9e59ab00af6bf29d57"
+  }
+ },
+ "run_id": "b13-20261227-e4f76220"
+}

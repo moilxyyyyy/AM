@@ -1,0 +1,17 @@
+{"at":"2026-12-27T05:47:26.145+00:00","event":"LAUNCH","batch":"b0","arm":"B0","attempt_id":"b0-B0-a01","device_uuid":"GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb","device_index":0,"bus":"00000000:C7:00.0","external_load":"OBSERVED","free_mib":76122,"worker_pid":1603501}
+{"at":"2026-12-27T05:55:08.750+00:00","event":"EXIT","batch":"b0","arm":"B0","attempt_id":"b0-B0-a01","exit_code":0,"result_status":"OK","reason":null,"free_mib_after":81142}
+{"at":"2026-12-27T05:55:08.768+00:00","event":"TASK_COMPLETE","batch":"b0","arm":"B0","attempt_id":"b0-B0-a01"}
+{"at":"2026-12-27T05:55:21.927+00:00","event":"LAUNCH","batch":"train","arm":"FIX","attempt_id":"train-FIX-a01","device_uuid":"GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb","device_index":0,"bus":"00000000:C7:00.0","external_load":"NOT_OBSERVED","free_mib":81142,"worker_pid":1610190}
+{"at":"2026-12-27T05:55:22.077+00:00","event":"LAUNCH","batch":"train","arm":"AR","attempt_id":"train-AR-a01","device_uuid":"GPU-e7a5fb8e-8d9f-11c1-c3f6-f02150fd152a","device_index":1,"bus":"00000000:CA:00.0","external_load":"NOT_OBSERVED","free_mib":81142,"worker_pid":1610197}
+{"at":"2026-12-27T07:22:49.491+00:00","event":"EXIT","batch":"train","arm":"FIX","attempt_id":"train-FIX-a01","exit_code":0,"result_status":"OK","reason":null,"free_mib_after":81142}
+{"at":"2026-12-27T07:22:49.662+00:00","event":"TASK_COMPLETE","batch":"train","arm":"FIX","attempt_id":"train-FIX-a01"}
+{"at":"2026-12-27T07:25:02.162+00:00","event":"EXIT","batch":"train","arm":"AR","attempt_id":"train-AR-a01","exit_code":0,"result_status":"OK","reason":null,"free_mib_after":81142}
+{"at":"2026-12-27T07:25:02.210+00:00","event":"TASK_COMPLETE","batch":"train","arm":"AR","attempt_id":"train-AR-a01"}
+{"at":"2026-12-27T07:25:46.349+00:00","event":"LAUNCH","batch":"infer-pair","arm":"FIX-J","attempt_id":"infer-pair-FIX-J-a01","device_uuid":"GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb","device_index":0,"bus":"00000000:C7:00.0","external_load":"NOT_OBSERVED","free_mib":81142,"worker_pid":1674026}
+{"at":"2026-12-27T07:25:46.539+00:00","event":"LAUNCH","batch":"infer-pair","arm":"AR","attempt_id":"infer-pair-AR-a01","device_uuid":"GPU-e7a5fb8e-8d9f-11c1-c3f6-f02150fd152a","device_index":1,"bus":"00000000:CA:00.0","external_load":"NOT_OBSERVED","free_mib":81142,"worker_pid":1674030}
+{"at":"2026-12-27T07:58:41.934+00:00","event":"EXIT","batch":"infer-pair","arm":"AR","attempt_id":"infer-pair-AR-a01","exit_code":0,"result_status":"OK","reason":null,"free_mib_after":81142}
+{"at":"2026-12-27T07:58:41.992+00:00","event":"TASK_COMPLETE","batch":"infer-pair","arm":"AR","attempt_id":"infer-pair-AR-a01"}
+{"at":"2026-12-27T07:59:03.100+00:00","event":"EXIT","batch":"infer-pair","arm":"FIX-J","attempt_id":"infer-pair-FIX-J-a01","exit_code":0,"result_status":"OK","reason":null,"free_mib_after":81142}
+{"at":"2026-12-27T07:59:03.171+00:00","event":"TASK_COMPLETE","batch":"infer-pair","arm":"FIX-J","attempt_id":"infer-pair-FIX-J-a01"}
+{"at":"2026-12-27T07:59:10.287+00:00","event":"SKIP_UPPER_BOUND","batch":"infer-serial"}
+{"at":"2026-12-27T07:59:39.615+00:00","event":"SKIP_UPPER_BOUND","batch":"infer-serial"}

@@ -1,0 +1,92 @@
+{
+ "checked_at": "2026-12-27T08:01:47.140+00:00",
+ "checks": [
+  {
+   "check": "parent_hashes",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "code_lock",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "lock_code",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "lock_methods",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "lock_parent",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "lock_review",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "lock_source",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "train_rows",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "blind_inputs",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "b0_trainable",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "endpoint_AR",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "endpoint_FIX",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "seal_AR",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "seal_FIX-J",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sealed_parent_and_formal_files_unchanged",
+   "detail": "[]",
+   "ok": true
+  },
+  {
+   "check": "meter_sessions_released",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "no_denied_reads_in_workers",
+   "detail": "[]",
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "scope": "progress"
+}

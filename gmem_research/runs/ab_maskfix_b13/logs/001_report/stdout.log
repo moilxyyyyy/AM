@@ -1,0 +1,5 @@
+{
+ "command": "report",
+ "exit_code": 0,
+ "report": "gmem_research/runs/ab_maskfix_b13/B13_REPORT.md"
+}

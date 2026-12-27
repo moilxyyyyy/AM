@@ -1,0 +1,14 @@
+{
+ "command": "verify_b1",
+ "exit_code": 0,
+ "status": "B1_PASS",
+ "checks": {
+  "same_length_2778": true,
+  "row_by_row_identical_schedule": true,
+  "weights_from_table": true,
+  "fix_supervision_counts": true,
+  "ar_supervision_counts": true,
+  "ar_no_noise_fn": true,
+  "fix_prefix_unchanged": true
+ }
+}

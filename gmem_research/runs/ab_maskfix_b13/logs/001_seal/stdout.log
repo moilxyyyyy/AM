@@ -1,0 +1,10 @@
+{
+ "command": "seal",
+ "exit_code": 0,
+ "requests": 114,
+ "slots": 238,
+ "arms": [
+  "AR",
+  "FIX-J"
+ ]
+}

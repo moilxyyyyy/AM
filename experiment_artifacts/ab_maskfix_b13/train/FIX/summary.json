@@ -1,0 +1,144 @@
+{
+ "active_per_epoch": [
+  179941,
+  181148,
+  182286
+ ],
+ "adapter_model_sha256": "ca9ba3692a67067714b1fa6f4bb00196ebc8a1e05b7ead865ea923093732aa5b",
+ "checks": {
+  "active_per_epoch": true,
+  "all_finite": true,
+  "all_inputs_matched": true,
+  "exposures_2778": true,
+  "final_lr_zero": true,
+  "fixed_noise_calls_2778": true,
+  "reload": true,
+  "steps_174": true
+ },
+ "completed_at": "2026-12-27T07:22:47.079+00:00",
+ "endpoint_probe": [
+  {
+   "body_ce": 5.603289604187012,
+   "body_n": 67,
+   "body_top1": 0.0746268630027771,
+   "input": "full",
+   "input_sha256": "3da43a5ed09516b3ef994906229fd7575d6963958bf1e85bdbea76242b5b74f8",
+   "labels_sha256": "37a7d2d5c3f43d36dd13ca0ca280f4f2148f4ef5f6fccd129522a3c0c22e0f57",
+   "tail_ce": 0.5435500741004944,
+   "tail_n": 125,
+   "tail_top1": 0.9440000653266907,
+   "uid": "a7737161598d1268d26113a463c16de35700d2732adfdee063c469d3528875ec"
+  },
+  {
+   "body_ce": 0.39206352829933167,
+   "body_n": 34,
+   "body_top1": 0.9117646813392639,
+   "input": "partial",
+   "input_sha256": "e7ec27ce87ab708441f00a035964b1ca484522aada16f68c9e12daf79543e12c",
+   "labels_sha256": "61465863d68b95c7ead698d0b945272e001dc0290496d0f9d898f730c44bb39d",
+   "tail_ce": 0.000703062629327178,
+   "tail_n": 62,
+   "tail_top1": 1.0,
+   "uid": "a7737161598d1268d26113a463c16de35700d2732adfdee063c469d3528875ec"
+  },
+  {
+   "body_ce": 5.371933460235596,
+   "body_n": 71,
+   "body_top1": 0.09859155118465424,
+   "input": "full",
+   "input_sha256": "17fde73ed1ef2ec2a48e3ccd3ea0460ad2b17daf52fbe482df5f20accd77f258",
+   "labels_sha256": "65d2cc8469c7922c6b43714659260871489168ddf48194696b12641054e0a457",
+   "tail_ce": 0.6920097470283508,
+   "tail_n": 121,
+   "tail_top1": 0.950413167476654,
+   "uid": "1b237c02f652534b955b87718eef5a941d6bf429c153db8730651252474a9141"
+  },
+  {
+   "body_ce": 0.27844634652137756,
+   "body_n": 36,
+   "body_top1": 0.8888888955116272,
+   "input": "partial",
+   "input_sha256": "5a6088c88d45324c1d1cffeb5250e612e02ebd6944764511cd5cab9e273e78f3",
+   "labels_sha256": "77f463872bf0cb9744ac60d8177ce4166900b290274fbbca5a869316eccfdefb",
+   "tail_ce": 0.0008548709447495639,
+   "tail_n": 60,
+   "tail_top1": 1.0,
+   "uid": "1b237c02f652534b955b87718eef5a941d6bf429c153db8730651252474a9141"
+  },
+  {
+   "body_ce": 6.038218975067139,
+   "body_n": 65,
+   "body_top1": 0.10769230872392654,
+   "input": "full",
+   "input_sha256": "1661f4465bf764c2ee864a09ebeb9f32158926aaf923d57cbbbb7493f3d85de1",
+   "labels_sha256": "8feb7e7075c2261c329ff67daa88cb9eb8f952552843b4ae935770ae81dd543d",
+   "tail_ce": 0.7620706558227539,
+   "tail_n": 127,
+   "tail_top1": 0.9291338324546814,
+   "uid": "ca134096df2ea4c87eba7a05969624f0f2a3b2b3f2f59d60abb17ae882bc35d3"
+  },
+  {
+   "body_ce": 0.2899682819843292,
+   "body_n": 33,
+   "body_top1": 0.9090909361839294,
+   "input": "partial",
+   "input_sha256": "c42ea6acd505561c49d5f14ca48255b1b8a08399e9352af55db23e2a6c4dd49d",
+   "labels_sha256": "180bf69ae4ac07731b5ff376ab67b0d41d7a563faef0af5fb781bcef19b2c165",
+   "tail_ce": 0.0007229240145534277,
+   "tail_n": 63,
+   "tail_top1": 1.0,
+   "uid": "ca134096df2ea4c87eba7a05969624f0f2a3b2b3f2f59d60abb17ae882bc35d3"
+  }
+ ],
+ "epoch_mean_loss": [
+  1.9842378893942072,
+  1.4372675067797862,
+  1.3606417741371906
+ ],
+ "frozen_sha256": "33e7280578502c68a15486ccb6eb54ad1ba3aa5c4fa852f4816d7f5b3dbd6f58",
+ "model": {
+  "base_dtypes": [
+   "torch.bfloat16"
+  ],
+  "checkpointing": {
+   "enabled": true,
+   "reason": null,
+   "requested": true,
+   "use_reentrant": false
+  },
+  "lora_dtypes": [
+   "torch.float32"
+  ],
+  "lora_tensors": 448,
+  "role": "illada",
+  "sdpa": {
+   "applied": true,
+   "implementation": "sdpa",
+   "reason": null,
+   "requested": true
+  },
+  "trainable_parameters": 41943040
+ },
+ "peak_allocated_mb": 21404.30517578125,
+ "peak_reserved_mb": 29664.0,
+ "reload": {
+  "allclose": true,
+  "argmax_equal": true,
+  "ce": 0.3722691833972931,
+  "ce_abs_diff": 0.0,
+  "lora_tensors_equal": true,
+  "max_abs": 0.0,
+  "positions": [
+   4240,
+   4288,
+   4335,
+   4341,
+   4389,
+   4436
+  ],
+  "probe_uid": "a7737161598d1268d26113a463c16de35700d2732adfdee063c469d3528875ec"
+ },
+ "status": "ADAPTER_OK",
+ "train_arm": "FIX",
+ "train_gpu_wall_seconds": 5197.087
+}

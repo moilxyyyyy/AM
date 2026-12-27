@@ -1,0 +1,7 @@
+{
+ "command": "verify_progress",
+ "exit_code": 0,
+ "ok": true,
+ "failed": [],
+ "n_checks": 17
+}

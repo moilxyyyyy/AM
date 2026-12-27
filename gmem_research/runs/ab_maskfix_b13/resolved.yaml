@@ -1,0 +1,127 @@
+protocol: B13_FRESH_ONLY
+execution_profile: SHARED_GPU_AUTO_V1
+run: ab_maskfix_b13
+parent_run: ab_maskfix_12
+base_commit: 2c95bb01a20c1577d9741aa9e0b492ce25a37bfe
+fresh_training:
+- ar
+- illada
+prediction_arms:
+- AR
+- FIX-J
+- FIX-S
+score_pairs:
+- - FIX-J
+  - AR
+- - FIX-J
+  - FIX-S
+historical_predictions: false
+formal: false
+seed: 42
+device: cuda:0
+scheduler:
+  mode: auto
+  allow_shared_gpu: true
+  max_workers: 2
+  preferred_physical_index:
+    illada: 0
+    ar: 1
+  single_gpu_order:
+    train:
+    - illada
+    - ar
+    infer:
+    - FIX-J
+    - AR
+  resource_poll_seconds: 30
+models:
+  ar: Qwen2.5-7B-Instruct
+  illada: iLLaDA-8B-Instruct
+placements:
+  train: fit
+  eval: inner_dev
+input_review: false
+assumption:
+  S_assumed: YES_EXPLORATORY_ONLY
+  S_cert: NOT_REVIEWED
+common_arms:
+- ar_v3
+- illada_v3
+schema: value_label_time_scope
+task: T2
+view: H
+canvas:
+  context: 8192
+  max_slots: 6
+  full: 640
+  plan: 96
+  fill: 96
+noise:
+  serial_p: 0.25
+  full_mask_p: 0.25
+  mask_floor: 0.05
+  tail_weight: 0.05
+  tail_cap: 0.2
+training:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+  dtype: bfloat16
+  optimizer: adamw
+  lr: 5.0e-05
+  betas:
+  - 0.9
+  - 0.999
+  eps: 1.0e-08
+  weight_decay: 0.01
+  grad_clip: 1.0
+  epochs: 3
+  micro_batch_size: 1
+  grad_accum_single: 16
+  warmup_ratio: 0.05
+  gradient_checkpointing: true
+  scheduler: cosine
+decode:
+  steps: 64
+  temperature: 0
+  cfg_scale: 0
+  batch_size: 1
+  retry: 0
+review:
+  protocol: ab-output-ai-v11
+  primary: grok_cursor_ask
+  secondary: gemini_web
+  arbiter: chatgpt_web
+  transport: file
+  allow_model_api: false
+  human_signed: false
+  max_format_repair: 1
+  double_review_sources: 16
+  challenge_sources: 2
+  chunk_sources: 4
+  max_input_qwen_tokens: 24000
+  max_output_tokens_per_packet: 8192
+  max_sessions_b: 64
+  max_sessions_cal: 6
+telemetry:
+  field: gpu_wall_seconds
+  elapsed_field: gpu_elapsed_seconds
+  heartbeat_seconds: 10
+bootstrap:
+  seed: 2701
+  replicates: 10000
+paths:
+  qwen: /data/lxy/agent_memory/models/Qwen2.5-7B-Instruct
+  illada: /data/lxy/agent_memory/models/iLLaDA-8B-Instruct
+  vendor: /data/lxy/agent_memory/gmem_research/vendor
+  split_lock: runs/pilot42_e0fix/source/split_manifest.json
+run_id: b13-20261227-e4f76220
+source_lock_sha256: 40f462c8b3f851371fdfd39b891efcf13baf75eb62c2228154b78e1002e26d80

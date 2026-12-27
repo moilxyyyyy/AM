@@ -1,0 +1,53 @@
+{
+ "answer_schema_sha256": "9cfd7d1a41f7dccbec52087f1e58c3a0a14cbbd04a6af4facd8121f8c52130c8",
+ "budget": {
+  "B": 64,
+  "CAL": 6
+ },
+ "calibration": {
+  "critical": [
+   4,
+   7,
+   8,
+   10,
+   12
+  ],
+  "pass_min": 11
+ },
+ "fixtures_sha256": "946efe4d9a0d88309e01afdf76c23f575db791480bae480e46adff8762dccf7a",
+ "limits": {
+  "challenge": 2,
+  "chunk_sources": 4,
+  "double_sources": 16,
+  "input_tokens": 24000,
+  "output_tokens": 8192,
+  "repairs": 1
+ },
+ "prompts": {
+  "arbiter": "836244cdff9a42929ab2178ea435b18277a837f2d80200772f29a5cc05994cff",
+  "common": "69fc0ec36bb1838b93506b661b756da17033e7b3f93b52476ec4d2ce5fb6f3ee",
+  "primary": "32c040ab9ffbf8ec1c50c16b03ebf5a9701906db46487546fab93b5b352a8b56",
+  "repair": "5b8bfb0ea6386b0b56e5a94cd9bb2e2900b93ad707e203130a2ca553cbedfade",
+  "secondary": "1ded6e61f94c2a02caf18f927619dc67cb6f40ead7a98f84c9295daa9f46b7e6"
+ },
+ "protocol": "ab-output-ai-v11",
+ "reliability": {
+  "core_unresolved": 0.1,
+  "min_double": 12,
+  "min_positive_union": 10,
+  "positive_agreement": 0.7,
+  "sensitivity_abs": 0.2,
+  "sensitivity_sign": 0.1,
+  "state_agreement": 0.8
+ },
+ "roles": {
+  "arbiter": "chatgpt_web",
+  "primary": "grok_cursor_ask",
+  "secondary": "gemini_web"
+ },
+ "salts": {
+  "challenge": "ab11-challenge|",
+  "double": "ab11-r2|",
+  "eval_order": "ab11-eval|"
+ }
+}

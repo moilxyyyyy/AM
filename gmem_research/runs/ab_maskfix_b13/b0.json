@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-27T05:55:11.347+00:00",
+ "changed_exposures": 42,
+ "checks": {
+  "base_frozen": true,
+  "changed_inputs_42": true,
+  "eight_steps_finite": true,
+  "exposures_64_each": true,
+  "fix4_checkpoint_restorable": true,
+  "inputs_matched_audit": true,
+  "logit_check": true,
+  "noise_functions": true,
+  "nonzero_grad_each_arm": true,
+  "parameters_updated_each_arm": true,
+  "same_device": true,
+  "same_initialisation": true,
+  "same_lr_and_step_rng": true,
+  "same_rows_targets_weights_active": true
+ },
+ "status": "TRAINABLE"
+}

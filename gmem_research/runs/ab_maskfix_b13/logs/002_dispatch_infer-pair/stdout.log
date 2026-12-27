@@ -1,0 +1,6 @@
+{
+ "command": "dispatch_infer-pair",
+ "exit_code": 0,
+ "status": "ALREADY_COMPLETE",
+ "gpu_requested": false
+}

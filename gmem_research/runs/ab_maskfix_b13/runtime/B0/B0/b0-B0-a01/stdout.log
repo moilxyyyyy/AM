@@ -1,0 +1,9 @@
+BUG4 step 1/174 loss=7.8854 lr=5.556e-06 sec=33.1
+BUG4 step 2/174 loss=7.2646 lr=1.111e-05 sec=31.8
+BUG4 step 3/174 loss=7.7398 lr=1.667e-05 sec=33.4
+BUG4 step 4/174 loss=7.6687 lr=2.222e-05 sec=27.5
+FIX4 step 1/174 loss=4.2295 lr=5.556e-06 sec=31.4
+FIX4 step 2/174 loss=3.4765 lr=1.111e-05 sec=30.0
+FIX4 step 3/174 loss=3.0943 lr=1.667e-05 sec=31.6
+FIX4 step 4/174 loss=4.5710 lr=2.222e-05 sec=27.0
+{"status": "OK", "exit_code": 0, "reason": null}

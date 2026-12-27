@@ -1,0 +1,18 @@
+{
+ "allclose": true,
+ "argmax_equal": true,
+ "ce": 0.7220525741577148,
+ "ce_abs_diff": 1.0132789611816406e-06,
+ "ce_at_pos_minus_1": 0.7220525741577148,
+ "ce_at_pos_negative_control": 17.175260543823242,
+ "max_abs": 0.0625,
+ "positions": [
+  4773,
+  4785,
+  4796,
+  4803,
+  4823,
+  4843
+ ],
+ "uid": "a7737161598d1268d26113a463c16de35700d2732adfdee063c469d3528875ec"
+}

@@ -1,0 +1,44 @@
+{
+ "exit_code": 0,
+ "finished_at": "2026-12-27T05:55:07.326+00:00",
+ "pid": 1603501,
+ "read_audit": {
+  "denied": [],
+  "opened": [
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_12/audit/masks.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/freeze/fit_inputs.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/freeze/train.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/probe/probes.json",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/BUG4/.summary.json.1603501.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/BUG4/ckpt/.latest.json.1603501.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/BUG4/ckpt/.latest.pt.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/BUG4/ckpt/latest.pt",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/BUG4/exposures.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/BUG4/metrics.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX4/.probe_init.json.1603501.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX4/.summary.json.1603501.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX4/ckpt/.latest.json.1603501.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX4/ckpt/.latest.pt.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX4/ckpt/latest.pt",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX4/exposures.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX4/init/.init.json.1603501.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX4/init/.init.pt.tmp",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX4/init/init.pt",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX4/metrics.jsonl"
+  ]
+ },
+ "started_at": "2026-12-27T05:47:26.243+00:00",
+ "status": "OK",
+ "summary": {
+  "BUG4": {
+   "peak_allocated_mb": 20498.2001953125,
+   "steps": 4
+  },
+  "FIX4": {
+   "peak_allocated_mb": 20498.2001953125,
+   "steps": 4
+  },
+  "device_free_mib_at_end": 80527,
+  "peak_allocated_mb_process": 20498.2001953125
+ }
+}

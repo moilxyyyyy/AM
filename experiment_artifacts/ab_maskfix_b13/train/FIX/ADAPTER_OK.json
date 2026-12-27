@@ -1,0 +1,7 @@
+{
+ "adapter_model_sha256": "ca9ba3692a67067714b1fa6f4bb00196ebc8a1e05b7ead865ea923093732aa5b",
+ "provenance_sha256": "24783cfc0f8d6b3e6dc2d1ccf7dd945d17f92da6054d36caa54664a76f9acd00",
+ "run_id": "b13-20261227-e4f76220",
+ "summary_sha256": "6057c57b34d8b9d29cd4c1802e8ab2a399a9fdf610039b4d2e3cfeae4df8f26d",
+ "train_arm": "FIX"
+}
