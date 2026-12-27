@@ -158,10 +158,10 @@ def cmd_freeze(ctx) -> dict:
         lock.check_code_lock(ctx)
         return {"freeze_sha256": (ctx.o1 / "freeze_sha256.txt").read_text().strip(), "idempotent": True}
     pre = read_json(ctx.o1 / "env" / "preflight.json")
-    from transformers import AutoTokenizer
-
     from gmem.fixv3_dingo import dfa
 
+    dfa.check_copy(ctx, read_json(ctx.w / "vendor_copy.json"))
+    dfa.activate(ctx)
     tok = dfa.tokenizer(ctx)
     canv = lock.canvases(ctx, tok, lock.inputs(ctx))
     write_json(ctx.lock("parent.json"), {"locked": lock.LOCKED, "cross": pre["cross"], "models": pre["models"], "parent_snapshot_sha256": read_json(ctx.o1 / "parent_before.json")["summary_sha256"]})
