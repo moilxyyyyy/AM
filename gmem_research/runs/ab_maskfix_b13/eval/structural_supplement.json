@@ -1,0 +1,40 @@
+{
+ "source": "DATA/pred/<arm>.jsonl of the sealed run",
+ "seal_sha256": "11b1d5c0dc03ab4c1455f4284be9b1abeb3fc912ec1ce3a18fca46c7e236adc8",
+ "arms": {
+  "AR": {
+   "requests": 57,
+   "legacy_valid": 57,
+   "strict_valid": 57,
+   "legal_but_has_blank_field": 0,
+   "slots_total": 119,
+   "slot_status": {
+    "GENERATED": 119
+   },
+   "slots_generated_with_eos": 119,
+   "slots_generated_without_eos": 0,
+   "error_code_counts": {},
+   "technical_failures": 0,
+   "forwards_total": 3735,
+   "peak_mb_max": 19061.19921875
+  },
+  "FIX-J": {
+   "requests": 57,
+   "legacy_valid": 7,
+   "strict_valid": 7,
+   "legal_but_has_blank_field": 0,
+   "slots_total": 119,
+   "slot_status": {
+    "GENERATED": 119
+   },
+   "slots_generated_with_eos": 119,
+   "slots_generated_without_eos": 0,
+   "error_code_counts": {
+    "json_invalid:Unterminated string starting at": 50
+   },
+   "technical_failures": 0,
+   "forwards_total": 3648,
+   "peak_mb_max": 19434.70166015625
+  }
+ }
+}

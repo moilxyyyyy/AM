@@ -1,0 +1,418 @@
+{
+ "sources_sha256": {
+  "infer/inputs.jsonl": "7f14f02efa1cc584ff6b7ae5f71b2a80baabd318a20a2c4b157735b4428268b0",
+  "pred/seal.json": "11b1d5c0dc03ab4c1455f4284be9b1abeb3fc912ec1ce3a18fca46c7e236adc8",
+  "structural.json": "f9666b898d55a77313481a03a791a6acdb6bd350997736afc013657e73b336b1",
+  "locks/endpoints.json": "2186d859c816714f7518e722a576db209a5fe06b95c9772cea4f3d2462695d9b",
+  "maps/dedup.json": "ff613d924214f4e00998add8193bb4ec389e33dfe444e9893c0ee13439a5b9ff",
+  "pred/raw/AR.jsonl": "6872025376517d7d3234b4048e9f1cf6e27a489b0036f911bf7f07b347bb2eb4",
+  "pred/AR.jsonl": "28b16558a84b7ce6fa0c1e961f3edceec2dc12d84c5f0327116060229eca4c86",
+  "pred/raw/FIX-J.jsonl": "19424a3c1a10042bbb4ac25f273a12ce199ff8ab0c307af8a30433851083881f",
+  "pred/FIX-J.jsonl": "8cb0e809d23c7f0f74e521c7bc4d3245d1ff3036b3487623ef20d6720bd38302"
+ },
+ "adapters": {
+  "FIX": {
+   "file_sha256": "ca9ba3692a67067714b1fa6f4bb00196ebc8a1e05b7ead865ea923093732aa5b",
+   "tensors_digest": "b9d90cdcd5b119846b734d85c65b0327e15d5451491daf9e59ab00af6bf29d57",
+   "tensors": 448,
+   "dtypes": [
+    "F32"
+   ]
+  },
+  "AR": {
+   "file_sha256": "005c395fdb29553d0a8d33cc5c8044dc2608faf5543fca9adfd41fbfd98dd5e4",
+   "tensors_digest": "427eec567d979fcb3a891d95b44a71932e304fc2e34acabcfa7fa7143a199b6d",
+   "tensors": 392,
+   "dtypes": [
+    "F32"
+   ]
+  }
+ },
+ "runtime": {
+  "AR": {
+   "device_uuid": "GPU-e7a5fb8e-8d9f-11c1-c3f6-f02150fd152a",
+   "attempt": "infer-pair-AR-a01",
+   "wall_before": 5380.082,
+   "denied": 0,
+   "opened": [
+    "experiment_artifacts/ab_maskfix_b13/infer/inputs.jsonl",
+    "experiment_artifacts/ab_maskfix_b13/pred/raw/AR.jsonl",
+    "experiment_artifacts/ab_maskfix_b13/train/AR/adapter/adapter_config.json",
+    "experiment_artifacts/ab_maskfix_b13/train/AR/adapter/adapter_model.safetensors",
+    "gmem_research/runs/ab_maskfix_b13/locks/endpoints.json",
+    "gmem_research/runs/ab_maskfix_b13/run.json"
+   ],
+   "peak_process_mib": 16233.17431640625
+  },
+  "FIX-J": {
+   "device_uuid": "GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb",
+   "attempt": "infer-pair-FIX-J-a01",
+   "wall_before": 0.0,
+   "denied": 0,
+   "opened": [
+    "experiment_artifacts/ab_maskfix_b13/infer/inputs.jsonl",
+    "experiment_artifacts/ab_maskfix_b13/pred/raw/FIX-J.jsonl",
+    "experiment_artifacts/ab_maskfix_b13/train/FIX/adapter/adapter_config.json",
+    "experiment_artifacts/ab_maskfix_b13/train/FIX/adapter/adapter_model.safetensors",
+    "gmem_research/runs/ab_maskfix_b13/locks/endpoints.json",
+    "gmem_research/runs/ab_maskfix_b13/run.json"
+   ],
+   "peak_process_mib": 16892.93408203125
+  }
+ },
+ "ar_mechanics": {
+  "eos": 119,
+  "max_slot_prefix_len": 7297
+ },
+ "fix_mechanics": {
+  "max_canvas_len": 7485
+ },
+ "B_J": "7/57",
+ "tables": {
+  "AR": {
+   "by_n": {
+    "1": {
+     "illegal": 0,
+     "legal": 1,
+     "req_all_slots_failed": 0,
+     "req_exactly_one_slot_failed": 0,
+     "req_multi_slot_failed": 0,
+     "requests": 1,
+     "slot_blank_field": 0,
+     "slot_empty_body": 0,
+     "slot_first_eos_at_0": 0,
+     "slot_no_eos": 0,
+     "slot_no_eos_and_failed": 0,
+     "slot_ok": 1,
+     "slots": 1,
+     "strict": 1
+    },
+    "2": {
+     "illegal": 0,
+     "legal": 51,
+     "req_all_slots_failed": 0,
+     "req_exactly_one_slot_failed": 0,
+     "req_multi_slot_failed": 0,
+     "requests": 51,
+     "slot_blank_field": 0,
+     "slot_empty_body": 0,
+     "slot_first_eos_at_0": 0,
+     "slot_no_eos": 0,
+     "slot_no_eos_and_failed": 0,
+     "slot_ok": 102,
+     "slots": 102,
+     "strict": 51
+    },
+    "3": {
+     "illegal": 0,
+     "legal": 4,
+     "req_all_slots_failed": 0,
+     "req_exactly_one_slot_failed": 0,
+     "req_multi_slot_failed": 0,
+     "requests": 4,
+     "slot_blank_field": 0,
+     "slot_empty_body": 0,
+     "slot_first_eos_at_0": 0,
+     "slot_no_eos": 0,
+     "slot_no_eos_and_failed": 0,
+     "slot_ok": 12,
+     "slots": 12,
+     "strict": 4
+    },
+    "4": {
+     "illegal": 0,
+     "legal": 1,
+     "req_all_slots_failed": 0,
+     "req_exactly_one_slot_failed": 0,
+     "req_multi_slot_failed": 0,
+     "requests": 1,
+     "slot_blank_field": 0,
+     "slot_empty_body": 0,
+     "slot_first_eos_at_0": 0,
+     "slot_no_eos": 0,
+     "slot_no_eos_and_failed": 0,
+     "slot_ok": 4,
+     "slots": 4,
+     "strict": 1
+    }
+   },
+   "hist": {
+    "1": {
+     "first_eos_position": {
+      "16-31": 1
+     }
+    },
+    "2": {
+     "first_eos_position": {
+      "16-31": 61,
+      "32-63": 40,
+      "8-15": 1
+     }
+    },
+    "3": {
+     "first_eos_position": {
+      "16-31": 7,
+      "32-63": 4,
+      "8-15": 1
+     }
+    },
+    "4": {
+     "first_eos_position": {
+      "16-31": 3,
+      "32-63": 1
+     }
+    }
+   }
+  },
+  "FIX-J": {
+   "by_n": {
+    "1": {
+     "first_error_json": 1,
+     "illegal": 1,
+     "legal": 0,
+     "req_all_slots_failed": 1,
+     "req_exactly_one_slot_failed": 1,
+     "req_multi_slot_failed": 0,
+     "requests": 1,
+     "slot_blank_field": 0,
+     "slot_empty_body": 0,
+     "slot_first_eos_at_0": 0,
+     "slot_json": 1,
+     "slot_no_eos": 0,
+     "slot_no_eos_and_failed": 0,
+     "slots": 1,
+     "strict": 0
+    },
+    "2": {
+     "first_error_json": 44,
+     "illegal": 44,
+     "legal": 7,
+     "req_all_slots_failed": 30,
+     "req_exactly_one_slot_failed": 14,
+     "req_multi_slot_failed": 30,
+     "requests": 51,
+     "slot_blank_field": 0,
+     "slot_empty_body": 0,
+     "slot_first_eos_at_0": 0,
+     "slot_json": 74,
+     "slot_no_eos": 0,
+     "slot_no_eos_and_failed": 0,
+     "slot_ok": 28,
+     "slots": 102,
+     "strict": 7
+    },
+    "3": {
+     "first_error_json": 4,
+     "illegal": 4,
+     "legal": 0,
+     "req_all_slots_failed": 2,
+     "req_exactly_one_slot_failed": 0,
+     "req_multi_slot_failed": 4,
+     "requests": 4,
+     "slot_blank_field": 0,
+     "slot_empty_body": 0,
+     "slot_first_eos_at_0": 0,
+     "slot_json": 10,
+     "slot_no_eos": 0,
+     "slot_no_eos_and_failed": 0,
+     "slot_ok": 2,
+     "slots": 12,
+     "strict": 0
+    },
+    "4": {
+     "first_error_json": 1,
+     "illegal": 1,
+     "legal": 0,
+     "req_all_slots_failed": 1,
+     "req_exactly_one_slot_failed": 0,
+     "req_multi_slot_failed": 1,
+     "requests": 1,
+     "slot_blank_field": 0,
+     "slot_empty_body": 0,
+     "slot_first_eos_at_0": 0,
+     "slot_json": 4,
+     "slot_no_eos": 0,
+     "slot_no_eos_and_failed": 0,
+     "slots": 4,
+     "strict": 0
+    }
+   },
+   "hist": {
+    "1": {
+     "first_failed_slot_index": {
+      "0": 1
+     },
+     "first_eos_position": {
+      "1-7": 1
+     },
+     "first_eos_position_round|failed": {
+      "49-64": 1
+     },
+     "earliest_eos_commit_round|failed": {
+      "1": 1
+     }
+    },
+    "2": {
+     "first_failed_slot_index": {
+      "0": 36,
+      "1": 8
+     },
+     "first_eos_position": {
+      "16-31": 66,
+      "1-7": 16,
+      "32-63": 15,
+      "8-15": 5
+     },
+     "first_eos_position_round|failed": {
+      "49-64": 36,
+      "33-48": 38
+     },
+     "earliest_eos_commit_round|failed": {
+      "2-8": 33,
+      "1": 38,
+      "9-16": 3
+     },
+     "first_eos_position_round|ok": {
+      "33-48": 14,
+      "49-64": 14
+     },
+     "earliest_eos_commit_round|ok": {
+      "1": 13,
+      "2-8": 14,
+      "9-16": 1
+     }
+    },
+    "3": {
+     "first_failed_slot_index": {
+      "0": 3,
+      "1": 1
+     },
+     "first_eos_position": {
+      "16-31": 9,
+      "32-63": 3
+     },
+     "first_eos_position_round|failed": {
+      "49-64": 7,
+      "33-48": 3
+     },
+     "earliest_eos_commit_round|failed": {
+      "2-8": 6,
+      "1": 4
+     },
+     "first_eos_position_round|ok": {
+      "33-48": 2
+     },
+     "earliest_eos_commit_round|ok": {
+      "2-8": 1,
+      "1": 1
+     }
+    },
+    "4": {
+     "first_failed_slot_index": {
+      "0": 1
+     },
+     "first_eos_position": {
+      "32-63": 1,
+      "16-31": 3
+     },
+     "first_eos_position_round|failed": {
+      "33-48": 4
+     },
+     "earliest_eos_commit_round|failed": {
+      "2-8": 3,
+      "1": 1
+     }
+    }
+   }
+  }
+ },
+ "checks_total": 26865,
+ "mismatches": 0,
+ "checks_by_group": {
+  "B_J.reconcile_illegal": 1,
+  "B_J.terms": 1,
+  "B_J.value": 1,
+  "adapter.file_sha": 2,
+  "adapter.files": 6,
+  "adapter.inventory": 6,
+  "adapter.ok_marker": 2,
+  "adapter.path": 2,
+  "adapter.per_tensor": 2,
+  "adapter.tensor_digest": 2,
+  "ar.cap8192_prefix": 119,
+  "ar.cap8192_with_reserve": 119,
+  "ar.cap96": 119,
+  "ar.eos_flag": 119,
+  "ar.first_input": 57,
+  "ar.forwards": 57,
+  "ar.mode": 57,
+  "ar.nothing_after_eos": 119,
+  "ar.prefix": 119,
+  "ar.slot_count": 57,
+  "ar.slot_forwards": 119,
+  "ar.special_tokens": 119,
+  "ar.stop_state": 119,
+  "counts.totals": 2,
+  "derived.all_nonblank": 114,
+  "derived.copied_fields": 1026,
+  "derived.error_code": 114,
+  "derived.legacy_valid": 114,
+  "derived.nonblank_value_slots": 114,
+  "derived.parsed_items": 114,
+  "derived.slot_status": 114,
+  "derived.slots": 114,
+  "derived.strict_valid": 114,
+  "derived.trace_sha": 114,
+  "fix.64_forwards": 57,
+  "fix.active": 3648,
+  "fix.canvas_shape": 57,
+  "fix.commit_count": 3648,
+  "fix.commit_positions": 3648,
+  "fix.commit_token": 11424,
+  "fix.ids": 1,
+  "fix.initial_canvas": 57,
+  "fix.mode_positions": 57,
+  "fix.replay": 57,
+  "fix.residual_mask": 57,
+  "fix.slot_status": 57,
+  "inputs.unique": 1,
+  "lock.dedup": 1,
+  "lock.derived": 2,
+  "lock.inputs": 1,
+  "lock.no_serial": 1,
+  "lock.raw": 2,
+  "lock.seal_counts": 1,
+  "lock.seal_ids": 1,
+  "parse.ar_raw_text": 119,
+  "rows.order_unique": 2,
+  "rows.provenance.derived": 114,
+  "rows.provenance.raw": 114,
+  "rows.public_digest.derived": 114,
+  "rows.public_digest.raw": 114,
+  "rows.seal_ckpt": 2,
+  "rows.tensor_attempt": 114,
+  "runtime.denied": 2,
+  "runtime.device": 2,
+  "runtime.read_scope": 2,
+  "runtime.single_attempt": 2,
+  "runtime.status": 2,
+  "runtime.summary": 2,
+  "runtime.tensor_digest": 2,
+  "runtime.ticket": 2
+ },
+ "mismatch_by_group": {},
+ "tokenizer_files_sha256": {
+  "AR": {
+   "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "FIX-J": {
+   "chat_template.jinja": "4c0696ce96da7decef9d0419c2affed0a1f9c81e5a04d57be3e11c35d760b0c3",
+   "special_tokens_map.json": "9e66df9d6089b48c17db12b1db9d9ca85ebb893c263c16ab606389726623995d",
+   "tokenizer.json": "62dd8b84b725abc895c3c845fb2632e53d9ebaabfb49443f9c8a117dec8668c7",
+   "tokenizer_config.json": "2cfba70a90cd68fbc9a6f6db9837cd4bd09d9dd2e370eb2235dc73d9a787ee79"
+  }
+ }
+}

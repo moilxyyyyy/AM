@@ -1,0 +1,26 @@
+{
+ "exit_code": 0,
+ "finished_at": "2026-12-27T07:59:01.660+00:00",
+ "pid": 1674026,
+ "read_audit": {
+  "denied": [],
+  "opened": [
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/infer/inputs.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/pred/raw/FIX-J.jsonl",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX/adapter/adapter_config.json",
+   "/data/lxy/agent_memory/experiment_artifacts/ab_maskfix_b13/train/FIX/adapter/adapter_model.safetensors",
+   "/data/lxy/agent_memory/gmem_research/runs/ab_maskfix_b13/locks/endpoints.json",
+   "/data/lxy/agent_memory/gmem_research/runs/ab_maskfix_b13/run.json"
+  ]
+ },
+ "started_at": "2026-12-27T07:25:46.434+00:00",
+ "status": "OK",
+ "summary": {
+  "adapter_tensors_digest": "b9d90cdcd5b119846b734d85c65b0327e15d5451491daf9e59ab00af6bf29d57",
+  "arm": "FIX-J",
+  "completed": 57,
+  "device_free_mib_at_end": 51203,
+  "generated": 57,
+  "peak_allocated_mb_process": 16892.93408203125
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "collected": "after the audit run, same host and same virtual environment; not captured during the run itself",
+ "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.39",
+ "audit_python": "3.11.18",
+ "audit_interpreter": "/data/lxy/agent_memory/gmem_research/.venv/bin/python",
+ "snapshot_python": "Python 3.11.18",
+ "packages": {
+  "transformers": "4.57.0",
+  "tokenizers": "0.22.2",
+  "safetensors": "0.8.0",
+  "PyYAML": "6.0.4",
+  "torch": "2.6.0+cu124"
+ },
+ "environment_variables_for_audit": {
+  "CUDA_VISIBLE_DEVICES": "",
+  "HF_HUB_OFFLINE": "1",
+  "TRANSFORMERS_OFFLINE": "1",
+  "HF_HOME": "<temp dir>/hf",
+  "LD_LIBRARY_PATH": "unset"
+ },
+ "git_head_during_audit": "60c39969d949d1377ff6ab26637cfc84c0002ba6"
+}

@@ -1,0 +1,25 @@
+{
+ "arms": {
+  "AR": {
+   "checkpoint_sha256": "005c395fdb29553d0a8d33cc5c8044dc2608faf5543fca9adfd41fbfd98dd5e4",
+   "derived_sha256": "28b16558a84b7ce6fa0c1e961f3edceec2dc12d84c5f0327116060229eca4c86",
+   "legacy_valid": 57,
+   "n": 57,
+   "raw_sha256": "6872025376517d7d3234b4048e9f1cf6e27a489b0036f911bf7f07b347bb2eb4",
+   "strict_valid": 57
+  },
+  "FIX-J": {
+   "checkpoint_sha256": "ca9ba3692a67067714b1fa6f4bb00196ebc8a1e05b7ead865ea923093732aa5b",
+   "derived_sha256": "8cb0e809d23c7f0f74e521c7bc4d3245d1ff3036b3487623ef20d6720bd38302",
+   "legacy_valid": 7,
+   "n": 57,
+   "raw_sha256": "19424a3c1a10042bbb4ac25f273a12ce199ff8ab0c307af8a30433851083881f",
+   "strict_valid": 7
+  }
+ },
+ "dedup_sha256": "ff613d924214f4e00998add8193bb4ec389e33dfe444e9893c0ee13439a5b9ff",
+ "endpoints_lock_sha256": "2186d859c816714f7518e722a576db209a5fe06b95c9772cea4f3d2462695d9b",
+ "requests": 114,
+ "run_id": "b13-20261227-e4f76220",
+ "slots": 238
+}

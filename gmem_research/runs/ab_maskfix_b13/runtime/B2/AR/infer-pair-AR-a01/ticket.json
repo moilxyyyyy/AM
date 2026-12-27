@@ -1,0 +1,22 @@
+{
+ "arm": "AR",
+ "attempt_id": "infer-pair-AR-a01",
+ "batch": "infer-pair",
+ "device_uuid": "GPU-e7a5fb8e-8d9f-11c1-c3f6-f02150fd152a",
+ "lock_sha256": {
+  "code": "391d1e4b817ca8b4d7ffa6040ba7d072095d8e5fa4980dc60193cc31aa023e40",
+  "endpoints": "2186d859c816714f7518e722a576db209a5fe06b95c9772cea4f3d2462695d9b",
+  "methods": "b400feeb7b125331b7b00fc9791d9fae39b05910b6c4a10f0f7e669a453f2f13",
+  "parent": "7dccf16aa6032560ad6e29b7e9c435c241eb84db8dd1214e1ebd1d8ccbfb8cb1",
+  "review": "d23eb4c79dcc21a86cf2492f5701fe85b50858ba24a4c46956f337d6632b9e16",
+  "source": "40f462c8b3f851371fdfd39b891efcf13baf75eb62c2228154b78e1002e26d80"
+ },
+ "model": "ar",
+ "run_dir": "/data/lxy/agent_memory/gmem_research/runs/ab_maskfix_b13/runtime/B2/AR/infer-pair-AR-a01",
+ "run_id": "b13-20261227-e4f76220",
+ "scheduler_pid": 1673890,
+ "session_id": "351d1861d003417d98e85e1e867d89ec",
+ "stage": "B2",
+ "ticket_path": "/data/lxy/agent_memory/gmem_research/runs/ab_maskfix_b13/runtime/B2/AR/infer-pair-AR-a01/ticket.json",
+ "wall_before": 5380.082
+}
