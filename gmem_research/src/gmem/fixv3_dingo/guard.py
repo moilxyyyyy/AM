@@ -9,7 +9,7 @@ from __future__ import annotations
 import os
 import sys
 
-_S: dict = {"on": False, "guarded": (), "read": (), "write": (), "opened": set(), "denied": []}
+_S: dict = {"on": False, "guarded": (), "read": (), "write": (), "opened": set(), "denied": [], "compilers": set()}
 
 
 def _under(path: str, roots) -> bool:
@@ -52,8 +52,15 @@ def _hook(event, args):
         _S["denied"].append("network")
         raise PermissionError("network disabled in worker")
     elif event == "subprocess.Popen":
-        _S["denied"].append("subprocess")
-        raise PermissionError("subprocess disabled in worker")
+        exe = os.fsdecode(args[0]) if args and args[0] is not None else ""
+        argv = args[1] if len(args) > 1 and isinstance(args[1], (list, tuple)) else []
+        words = [exe] + [os.fsdecode(x) for x in argv if isinstance(x, (str, bytes))]
+        text = " ".join(words)
+        python_child = os.path.basename(exe).startswith("python") or any(os.path.basename(w).startswith("python") for w in words[:1])
+        if python_child or "gmem" in text:
+            _S["denied"].append("subprocess:" + text[:200])
+            raise PermissionError("launching another Python or inference process is disabled in worker")
+        _S.setdefault("compilers", set()).add(os.path.basename(exe) or text[:80])
 
 
 def install(read, write, guarded) -> None:
@@ -68,4 +75,4 @@ def disable() -> None:
 
 
 def report() -> dict:
-    return {"opened": sorted(_S["opened"]), "denied": sorted(set(_S["denied"])), "scope": "python audit hook (open/list/mutate/socket/subprocess)"}
+    return {"opened": sorted(_S["opened"]), "denied": sorted(set(_S["denied"])), "compiler_subprocesses": sorted(_S.get("compilers", ())), "scope": "python audit hook (open/list/mutate/socket/subprocess)"}
