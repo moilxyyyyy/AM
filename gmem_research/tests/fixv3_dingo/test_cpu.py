@@ -262,3 +262,18 @@ def test_dispatch_runs_smoke_barrier_and_is_idempotent(tmp_path, monkeypatch):
     again = runtime.dispatch(ctx, "python", True, devices_fn=lambda allowed: devices, sleep=lambda s: None, poll=0)
     assert again == {"status": "ALREADY_COMPLETE", "generated": 0, "gpu_requested": False} and len(launched) == 2
     assert cli.ORDER[-1] == "deliver"
+
+
+def test_replay_uses_the_round_records_as_stored():
+    """The worker hashes round records that carry seq and request_id; replay must hash the same records."""
+    from gmem.ab.panel import digest
+    from gmem.fixv3_dingo.util import csha
+
+    ids, slots = [9, 9, 5, 5, 5, 5], [[2, 3, 4, 5]]
+    rounds, final = _rounds(ids, slots, digest)
+    stored = [{"seq": 1, "request_id": "r", **r} for r in rounds]
+    raw = {"trace_sha256": csha(stored), "final_canvas_sha256": digest(final), "slots": [{"token_ids": [final[p] for p in slots[0]]}],
+           "forwards": 128, "reveal_forwards": 64, "project_forwards": 64, "decode_calls": 64, "input_positions": 128 * len(ids)}
+    assert replay.replay_request(ids, slots, raw, stored, TinyStore(), {1, 2, 5}, digest)["rounds"] == 64
+    with pytest.raises(Hold):
+        replay.replay_request(ids, slots, raw, rounds, TinyStore(), {1, 2, 5}, digest)

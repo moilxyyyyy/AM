@@ -237,6 +237,10 @@ def verify_raw(ctx) -> dict:
     reqs = load_requests(ctx)
     raw_path, rounds_path = ctx.d1 / "pred/raw/FIX-J+DINGO.jsonl", ctx.d1 / "trace/rounds.jsonl"
     raw_bytes, rounds_bytes = merged_raw(ctx, reqs)
+    if ctx.lock("raw.json").is_file():
+        old = read_json(ctx.lock("raw.json"))
+        if raw_path.is_file() and __import__("hashlib").sha256(raw_bytes).hexdigest() != old["raw_sha256"]:
+            raise Hold("HOLD_DRIFT", "raw files changed after locking")
     lockrec = {"raw_sha256": __import__("hashlib").sha256(raw_bytes).hexdigest(), "rounds_sha256": __import__("hashlib").sha256(rounds_bytes).hexdigest(),
                "requests": {f"{r['raw']['seq']:03d}": sha_file(ctx.request_file(r["raw"]["seq"])) for r in reqs}, "attempts_sha256": sha_file(ctx.o1 / "runtime/attempts.jsonl")}
     if ctx.lock("raw.json").is_file():
@@ -262,7 +266,8 @@ def verify_raw(ctx) -> dict:
         require(raw["seq"] == seq and raw["request_id"] == rec["request_id"] and raw["freeze_sha256"] == freeze_sha and raw["checkpoint_sha256"] == endpoint["adapter_model_sha256"]
                 and raw["adapter_tensors_digest"] == endpoint["tensors_digest"] and raw["run_id"] == ctx.cfg["run_id"] and raw["arm"] == ctx.cfg["arm"], "HOLD_REPLAY", f"provenance seq {seq}")
         ids, slots = _dlm_fill_ids(stub, pseudo_source(rec), rec["plan"], rec["plan"]["n"])
-        res = replay.replay_request(ids, slots, raw, [{k: v for k, v in r.items() if k not in ("seq", "request_id")} for r in rounds], store, banned, digest)
+        require(all(r["seq"] == seq and r["request_id"] == rec["request_id"] for r in rounds), "HOLD_REPLAY", f"round identity seq {seq}")
+        res = replay.replay_request(ids, slots, raw, rounds, store, banned, digest)
         for s in raw["slots"]:
             cut = s["token_ids"].index(2) if 2 in s["token_ids"] else None
             require(s["text"] == tok.decode(s["token_ids"] if cut is None else s["token_ids"][:cut], skip_special_tokens=True), "HOLD_REPLAY", f"slot text seq {seq}")
