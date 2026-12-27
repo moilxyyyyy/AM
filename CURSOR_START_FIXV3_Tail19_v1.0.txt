@@ -1,0 +1,23 @@
+请读取仓库根目录 @CURSOR_TASK_FIXV3_CPU_Errata_Tail19_v1.0.md ，按全文实现并执行 FIXV3_TAIL19_01。
+
+若启动文本未落盘，将本提示原样保存为根目录 CURSOR_START_FIXV3_Tail19_v1.0.txt。
+
+工作目录 /data/lxy/agent_memory，分支 h-explore-s-assumed-v1，基线 e778420af666c182a2fe2f3a76cbc67f741dcf93。
+
+先核验 GitHub 和父工件，所有修改仅限本轮新增路径，保留 B13、DINGO 和正式 v3.2 原件与状态。
+
+先做 CPU 勘误、训练曝光复算、19 例面板重建和测试。按任务书提交代码并冻结，通过 ready 后继续同卡 J0/T1 配对推理。
+
+双卡可并行不同来源，允许共享，无 GPU 时间上限。先验首批，纳入正式 19 对。
+
+T1 仅在指定轮自然提交后把第一槽末位 220 改成 2 一次，其他条件严格照 FIX-J。不得回灌历史轨迹。逐轮核对现场 J0 与历史 J 及 T1 与 DINGO 的共同前缀，先封存再比较。
+
+通过所有门禁后完成机械指标、决策、报告、逐例表、独立复算及增量打包，快进推送至 GitHub 的 moilxyyyyy/AM 并 fetch 逐文件核验。
+
+按任务书 §8 回传完整 SHA、报告与工件链接、清单、ZIP 摘要、两槽五分类及所有偏差。
+
+任何 HOLD 或 WAIT 按书中规则暂停并说明证据，不改阈值、不换样本、不擅自解冻。
+
+严禁 AI Review、人工语义标注、S 审核、FIX-S、DINGO 或 AR 重推、其他干预、重训、FILL-only 或 Value-only 实验。
+
+完成后停在 TAIL19_COMPLETE_WAIT_INDEPENDENT_REVIEW，不启动任何后续研究。
