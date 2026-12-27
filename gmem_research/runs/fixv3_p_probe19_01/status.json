@@ -1,0 +1,1 @@
+{"completed":["bootstrap","cpu","test","verify_cpu","freeze","ready","verify_pilot","verify_raw","seal","score","report","final"],"execution":"DELIVERED","first_error":"HOLD_IMPL: workers [('w-5c10200c', 20, [42]), ('w-e20e93de', 20, [19])]","last_error":"HOLD_IMPL: workers [('w-5c10200c', 20, [42]), ('w-e20e93de', 20, [19])]","next_allowed":"REPORT_ONLY","stage":"deliver"}

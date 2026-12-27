@@ -1,0 +1,62 @@
+{
+  "experiment_artifacts/fixv3_p_probe19_01/cpu/events.jsonl": {
+    "bytes": 1557,
+    "sha256": "976f6f61eb27f99546302c5fcbf84663026126dfccb0c69abde045411a968ba0"
+  },
+  "experiment_artifacts/fixv3_p_probe19_01/dispatch/panel.jsonl": {
+    "bytes": 1273,
+    "sha256": "b7e6defaf7115330cf7fa0406ed028475cadcaf4a509161b40f5bdf6fefa9fa4"
+  },
+  "gmem_research/runs/fixv3_p_probe19_01/freeze_sha256.txt": {
+    "bytes": 65,
+    "sha256": "45a3a91e39ef6f8795773b653e4e1bb1aa641a02f24d4971d6e2eb3514641565"
+  },
+  "gmem_research/runs/fixv3_p_probe19_01/locks/protocol.json": {
+    "bytes": 3363,
+    "sha256": "edb987c7dc9d465876f214c2d9fb14dd6adcbe2224433d571b26e5858ee49e7d"
+  },
+  "gmem_research/runs/fixv3_p_probe19_01/runtime/w-5c10200c/error.txt": {
+    "bytes": 1615,
+    "sha256": "e814d8f7c4b114b9372754b54c6147d6f6be6fd3b14d936d4f8e7a4afbd8476e"
+  },
+  "gmem_research/runs/fixv3_p_probe19_01/runtime/w-5c10200c/exit.json": {
+    "bytes": 12,
+    "sha256": "ddb02247a248c598184047e21839fc21a7d0c9f5fbd000d6f3d867b69375efbe"
+  },
+  "gmem_research/runs/fixv3_p_probe19_01/runtime/w-5c10200c/ticket.json": {
+    "bytes": 429,
+    "sha256": "b92cda63d3769a64b93b34ebad462085bc98c643cf3ca73eb44c40070210303a"
+  },
+  "gmem_research/runs/fixv3_p_probe19_01/runtime/w-e20e93de/error.txt": {
+    "bytes": 1615,
+    "sha256": "e814d8f7c4b114b9372754b54c6147d6f6be6fd3b14d936d4f8e7a4afbd8476e"
+  },
+  "gmem_research/runs/fixv3_p_probe19_01/runtime/w-e20e93de/exit.json": {
+    "bytes": 12,
+    "sha256": "ddb02247a248c598184047e21839fc21a7d0c9f5fbd000d6f3d867b69375efbe"
+  },
+  "gmem_research/runs/fixv3_p_probe19_01/runtime/w-e20e93de/ticket.json": {
+    "bytes": 429,
+    "sha256": "cc0f0eb029194faf1189aa2e341a9e66f675b56aff443c537aef208ce8790d0d"
+  },
+  "gmem_research/runs/fixv3_p_probe19_01/status.json": {
+    "bytes": 309,
+    "sha256": "4e907b4575d254d73f0d9e0cf1cc5ac2918b7292c21927b4d7f4a5a547a3c01d"
+  },
+  "gmem_research/runs/fixv3_p_probe19_01/verify/ready.json": {
+    "bytes": 101,
+    "sha256": "dc4f67102812886cfb7bb43b9dabd5de0c0aa89711d1d99edc0ea09aefb60d5d"
+  },
+  "gmem_research/src/gmem/fixv3_pprobe19/dispatch.py": {
+    "bytes": 3992,
+    "sha256": "296135507b9a36e124715651b1242d0c2d12ad9d868c9d9da7b163edf1f296f7"
+  },
+  "gmem_research/src/gmem/fixv3_pprobe19/live.py": {
+    "bytes": 5668,
+    "sha256": "ad7243fe501cebe94ef0fd9a0aebf0ce8c1324f8306151bebe54152efe558146"
+  },
+  "gmem_research/src/gmem/fixv3_pprobe19/worker.py": {
+    "bytes": 7773,
+    "sha256": "1ca0d3ed6fbcbfee4849a271a7114183f5e46b7c47d5733e2badccc8a9f443a6"
+  }
+}

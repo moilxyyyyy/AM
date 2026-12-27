@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/peft/config.py", line 262, in _get_peft_type
+    config_file = hf_hub_download(
+                  ^^^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 106, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 154, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 'experiment_artifacts/ab_maskfix_b13/train/FIX/adapter'. Use `repo_type` argument if needed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/lxy/agent_memory/gmem_research/src/gmem/fixv3_pprobe19/worker.py", line 86, in main
+    model = PeftModel.from_pretrained(backend.model, endpoint["adapter_dir"], is_trainable=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/peft/peft_model.py", line 440, in from_pretrained
+    PeftConfig._get_peft_type(
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/site-packages/peft/config.py", line 268, in _get_peft_type
+    raise ValueError(f"Can't find '{CONFIG_NAME}' at '{model_id}'")
+ValueError: Can't find 'adapter_config.json' at 'experiment_artifacts/ab_maskfix_b13/train/FIX/adapter'
