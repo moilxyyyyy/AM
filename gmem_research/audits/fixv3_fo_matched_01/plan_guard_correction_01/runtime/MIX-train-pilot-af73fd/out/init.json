@@ -1,0 +1,1 @@
+{"arm":"MIX","frozen_sha256":"33e7280578502c68a15486ccb6eb54ad1ba3aa5c4fa852f4816d7f5b3dbd6f58","init_trainable_sha256":"90472fd29fee8fc7cb888a2eae58518392ab93f7758373330c2876116b3a5148","model":{"finite":true,"loss_impl":"selected_lm_head","n_loss_positions":567,"target_positions_in_loss":true}}

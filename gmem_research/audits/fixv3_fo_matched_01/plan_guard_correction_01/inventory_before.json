@@ -1,0 +1,54 @@
+{
+  "experiment_artifacts/fixv3_fo_matched_01/panel/FO.jsonl": {
+    "bytes": 103523,
+    "sha256": "7fae67bb4f91d33a1e1a901ace473d9888d40a24f5906d409da93c9c98e5d6d3"
+  },
+  "experiment_artifacts/fixv3_fo_matched_01/panel/MIX.jsonl": {
+    "bytes": 311186,
+    "sha256": "87ef75443b28cce3d1818ce93d463bf45454eb092e0bf678a99925f41a90be55"
+  },
+  "gmem_research/runs/fixv3_fo_matched_01/freeze_sha256.txt": {
+    "bytes": 65,
+    "sha256": "2f46919d57438453924c741b29ccc982c5ee3432f3acc6fd4754900a6d8e32dd"
+  },
+  "gmem_research/runs/fixv3_fo_matched_01/locks/protocol.json": {
+    "bytes": 3550,
+    "sha256": "f2882da560624f1762d29497735df99b02c1f34e91f6c3018f9c298cd6ab4e6a"
+  },
+  "gmem_research/runs/fixv3_fo_matched_01/runtime/FO-train-pilot-76482c/error.txt": {
+    "bytes": 1094,
+    "sha256": "88ea5037b9fed36c1b72260f624b7dde42cfeae5c606f31a6e18f4dccb548794"
+  },
+  "gmem_research/runs/fixv3_fo_matched_01/runtime/FO-train-pilot-76482c/exit.json": {
+    "bytes": 13,
+    "sha256": "9b6df2dea93391edd8c98f0530eeb1a770317ae454888306140e796983727fef"
+  },
+  "gmem_research/runs/fixv3_fo_matched_01/runtime/FO-train-pilot-76482c/ticket.json": {
+    "bytes": 374,
+    "sha256": "160c1bcd49def6933cb40e01b49cd9bff83a2cdf4cb6f8a5e2397cecfcf9d74d"
+  },
+  "gmem_research/runs/fixv3_fo_matched_01/runtime/MIX-train-pilot-e3ae59/error.txt": {
+    "bytes": 1095,
+    "sha256": "8c720cebe4526683903c554414901aa9960c40adb89c2f26585cf50e85e901ef"
+  },
+  "gmem_research/runs/fixv3_fo_matched_01/runtime/MIX-train-pilot-e3ae59/exit.json": {
+    "bytes": 13,
+    "sha256": "9b6df2dea93391edd8c98f0530eeb1a770317ae454888306140e796983727fef"
+  },
+  "gmem_research/runs/fixv3_fo_matched_01/runtime/MIX-train-pilot-e3ae59/ticket.json": {
+    "bytes": 378,
+    "sha256": "ec1926fbb527a3a2d232bef712711ced071c1969ed8a26320895a589ad24838e"
+  },
+  "gmem_research/runs/fixv3_fo_matched_01/status.json": {
+    "bytes": 281,
+    "sha256": "a4c722580fa60da3db5990fa82f5b78d950e4bf6731ab7e99a5474c04048f19e"
+  },
+  "gmem_research/src/gmem/fixv3_fo/dispatch.py": {
+    "bytes": 4671,
+    "sha256": "0d40d046883b6f3538be573efbd94a6d3593d50371d3979b03a1a48b25e842ac"
+  },
+  "gmem_research/src/gmem/fixv3_fo/worker.py": {
+    "bytes": 2629,
+    "sha256": "f431baace8d9c341f7ee022034a9912b93afaf25ffa7ede093a0e168d5f81e64"
+  }
+}

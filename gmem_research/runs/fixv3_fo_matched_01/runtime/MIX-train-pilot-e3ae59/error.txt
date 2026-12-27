@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/data/lxy/agent_memory/gmem_research/src/gmem/fixv3_fo/worker.py", line 41, in main
+    plan = [json.loads(line) for line in Path(ticket["plan"]).read_text().splitlines() if line]
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/conda_envs/diffusion_memory/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/lxy/agent_memory/gmem_research/src/gmem/fixv3_fo/guard.py", line 48, in wrapped
+    check(file, mode)
+  File "/data/lxy/agent_memory/gmem_research/src/gmem/fixv3_fo/guard.py", line 38, in check
+    raise PermissionError(text)
+PermissionError: /data/lxy/agent_memory/experiment_artifacts/fixv3_fo_matched_01/panel/MIX.jsonl

@@ -1,0 +1,1 @@
+{"completed":["preflight","closeout","verify_closeout","panel","verify_cpu"],"execution":"HOLD_TEST","first_error":"HOLD_TEST: pytest","last_error":"HOLD_TEST: pytest","stage":"verify_cpu"}

@@ -1,0 +1,1 @@
+{"duplicate_dispatch":true,"duplicate_outputs_identical":true,"forwards":512,"note":"A second infer-pilot dispatch recomputed the same 8 requests. Published files match the duplicate byte for byte. The duplicate was not republished.","published_requests":8,"slots":20,"status":"PASS"}
