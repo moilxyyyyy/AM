@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-27T12:23:56.854+00:00",
+ "checks": [
+  "raw_replay",
+  "locked_parent",
+  "code_lock",
+  "derived_seal",
+  "parent_snapshot_unchanged",
+  "eval_files"
+ ],
+ "ok": true
+}

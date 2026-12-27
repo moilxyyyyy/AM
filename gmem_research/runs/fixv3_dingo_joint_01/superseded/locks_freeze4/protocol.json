@@ -1,0 +1,108 @@
+{
+ "anchors": {
+  "AR": [
+   119,
+   57,
+   57,
+   119,
+   117,
+   115,
+   53,
+   1
+  ],
+  "CLOSE": [
+   98,
+   44,
+   44,
+   92,
+   89,
+   85,
+   37,
+   1
+  ],
+  "CLOSE_REGEX": [
+   89,
+   39,
+   39,
+   81,
+   78,
+   75,
+   33,
+   1
+  ],
+  "FIX-J": [
+   30,
+   7,
+   7,
+   14,
+   13,
+   13,
+   6,
+   1
+  ]
+ },
+ "banner": "EXPLORATORY_ONLY · T2_H · S_ASSUMED · INNER_DEV · ORACLE_PLAN · SINGLE_SEED · NO_AI_REVIEW · NOT_FOR_FORMAL_CLAIMS",
+ "config": {
+  "arm": "FIX-J+DINGO",
+  "assumption": "S_ASSUMED",
+  "base_commit": "ccc792c9a8d85e5ab158bc78be9deb3c881ed62b",
+  "bootstrap": {
+   "replicates": 10000,
+   "seed": 2701
+  },
+  "decode": {
+   "batch_size": 1,
+   "cfg_scale": 0,
+   "context": 8192,
+   "mode": "joint",
+   "resample": false,
+   "rounds": 64,
+   "temperature": 0,
+   "width": 96
+  },
+  "endpoint": "FIX",
+  "formal": false,
+  "model": "/data/lxy/agent_memory/models/iLLaDA-8B-Instruct",
+  "parent_run_id": "b13-20261227-e4f76220",
+  "plan": "P_STAR",
+  "population": "inner_dev",
+  "projection": {
+   "defer_validation": true,
+   "greedy": false,
+   "remaining_tokens": 0,
+   "require_complete": true
+  },
+  "protocol": "FIXV3_DINGO_JOINT_01",
+  "review": false,
+  "run_id": "fixv3_dingo_joint_01",
+  "scheduler": {
+   "allow_shared": true,
+   "max_workers": 2,
+   "resource_poll_seconds": 30
+  },
+  "schema": "value_label_time_scope",
+  "seed": 42,
+  "serial": false,
+  "task": "T2",
+  "train": false,
+  "view": "H"
+ },
+ "expected": {
+  "decode_calls": 7616,
+  "first_reveals": 11424,
+  "forwards": 7296,
+  "input_positions": 29490944,
+  "requests": 57,
+  "rounds": 3648,
+  "slots": 119
+ },
+ "locks": {
+  "canvases.jsonl": "a290bb16f496c3da2956ee8bc37763cb0ef4c8f39902d34d83292a0788425ccf",
+  "code.json": "6fe7b027e40ce3ca91e4e51ac9f56002564abb663dc473145702aa6b0e3a728c",
+  "dfa.json": "5bda9fa069efbd033c19e95084b001bb66a3517a2eed14fb13d888ce480d8480",
+  "environment.json": "6db6ebdd4e12c204bbf5490065054c96b4bc5c75e183f703e3c50afa654ff388",
+  "parent.json": "3d53d3de7f77ad7ec836f147039ec5302d429ace9f8c34548c99716554377ef9"
+ },
+ "protocol": "FIXV3_DINGO_JOINT_01",
+ "run_id": "fixv3_dingo_joint_01"
+}

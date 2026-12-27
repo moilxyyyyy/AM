@@ -1,0 +1,149 @@
+{
+ "at": "2026-12-27T11:08:04.249+00:00",
+ "failed": 0,
+ "files": {
+  "CURSOR_START_FIXV3_DINGO_v1.0.txt": {
+   "mode": "100644",
+   "sha256": "96544a9187ca99f3790695c4a3090ab00a6757443f5bbf20d19de08976ce6d55"
+  },
+  "CURSOR_TASK_DLM_Memory_FIXV3_DINGO_v1.0.md": {
+   "mode": "100644",
+   "sha256": "a87479776b898a99b3e10f47fa5ae84a38abcc80b12822ce5761e471898af670"
+  },
+  "gmem_research/configs/ab/fixv3_dingo.yaml": {
+   "mode": "100644",
+   "sha256": "110444505312f3713a0b035b829aa793ae3d5ff2058415edcfcf25ca12ab4193"
+  },
+  "gmem_research/prompts/v3/common.txt": {
+   "mode": "100644",
+   "sha256": "8da2be973cd18f85b586bf4ed6012729871c58a7482c8dc60434d2243e29a771"
+  },
+  "gmem_research/prompts/v3/fill.txt": {
+   "mode": "100644",
+   "sha256": "7fa9b768dc70f18d8eadbbb98434730575a24c82f51c5d8c8ec9bab82a11849f"
+  },
+  "gmem_research/src/gmem/ab/panel.py": {
+   "mode": "100644",
+   "sha256": "4b1a509d88638fbe95986c0515c78edb96cb11b3d065897eb5f9e0efdfeb924b"
+  },
+  "gmem_research/src/gmem/ab_b13/freeze.py": {
+   "mode": "100644",
+   "sha256": "89b9bcc126fdb3b6d63abb777c6562a5a88993e8476e99a13b5fff8acc2242fa"
+  },
+  "gmem_research/src/gmem/ab_b13/infer.py": {
+   "mode": "100644",
+   "sha256": "996e85b4746f45b6f449e839b573ae051c079e234bd07edbcbad46d34cfc1d21"
+  },
+  "gmem_research/src/gmem/ab_b13/train.py": {
+   "mode": "100644",
+   "sha256": "41439ecdd1d3bf621a0d08449656a3c1ef88f48921be856c10ad678a5437587c"
+  },
+  "gmem_research/src/gmem/ab_b13/util.py": {
+   "mode": "100644",
+   "sha256": "822f940ea479503dda3abc4e8d24812aa32b75494022c6c3989be75ca4b2e5b2"
+  },
+  "gmem_research/src/gmem/datasets/alps_v3.py": {
+   "mode": "100644",
+   "sha256": "fff764ded1f84ec8f4b54af102dbc4284407d636bd838f57a4ce8380a742b626"
+  },
+  "gmem_research/src/gmem/experiment/h_explore_canvas.py": {
+   "mode": "100644",
+   "sha256": "2ae429073ee18d0d5582fe0449586486c500264e04a6570763dd47e98dfc28ca"
+  },
+  "gmem_research/src/gmem/experiment/h_explore_eval_generate.py": {
+   "mode": "100644",
+   "sha256": "4bdc9a2980ebd10dc2c266eea9e950f6c2d16d1f5f9bdf84974072a572dd4394"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/__init__.py": {
+   "mode": "100644",
+   "sha256": "fcaf8a0359c6266356284322d6623a10dc9df55013e87c78ccea41d5cc22e3c7"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/__main__.py": {
+   "mode": "100644",
+   "sha256": "7ef5fecb3bae1142b5e7f58b9be627ac96fa0762bf730e221f5bdfae332d2eae"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/compare.py": {
+   "mode": "100644",
+   "sha256": "da5adb9bdeff39c08160b21b2e06abbfb264b6e82af93ef8343a2797f8c8d27c"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/config.py": {
+   "mode": "100644",
+   "sha256": "d35d613b7e590d3ce06870504b22fa152d689580cd52b0bad702af325c0f3676"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/decode.py": {
+   "mode": "100644",
+   "sha256": "f17b89748897a30d6e540f5520397eda40c10362a62d071e2d4bf9dd706b08e9"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/deliver.py": {
+   "mode": "100644",
+   "sha256": "f7cc32755cdaa793f15d1dd758979ea73bc5122fc280520c2c154bc1f4130be9"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/dfa.py": {
+   "mode": "100644",
+   "sha256": "bbe6567050dc93cb6713b17a7abee2056cfc8dc9cf838bf3942688e8743d8352"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/guard.py": {
+   "mode": "100644",
+   "sha256": "b1826f1eae80b417a7c6cbcbfc95ef9068cb56b2a39f89bac2c5059f51c8d130"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/lock.py": {
+   "mode": "100644",
+   "sha256": "591d8905e377e9987275d0b3761018cca3e85eca2118e749f561a74f33b1b92d"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/replay.py": {
+   "mode": "100644",
+   "sha256": "6610a00cd071a3713de473af8a7b592b30b689858582438e7bfcb93427ada842"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/report.py": {
+   "mode": "100644",
+   "sha256": "93699e9230c882fffc0bcdea7507556ce03ae8fbc26243bd0fd6eaf781ea82a4"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/runtime.py": {
+   "mode": "100644",
+   "sha256": "450ef68d2d0d8900d0e9441aef7f822289de5cf1ccd63ea3bf8c386a7424a5f3"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/util.py": {
+   "mode": "100644",
+   "sha256": "0933ab7789f5feb2bc8350c1c09f6d121276c6885139fd3be6542a335d1f0900"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/worker.py": {
+   "mode": "100644",
+   "sha256": "e6a2530b6c4707e6e76bea0cafad5dbbc413ed429f4418b1a2346831482a327d"
+  },
+  "gmem_research/src/gmem/models/adapters.py": {
+   "mode": "100644",
+   "sha256": "172e57b82abda8722909d42c24f22c7a534eb366a2ce22d36086a66fa7f0ae0a"
+  },
+  "gmem_research/src/gmem/models/length_guard.py": {
+   "mode": "100644",
+   "sha256": "04f742afd5ea7a455e6756844813d3320a550afcf02dd1fa5caf189fdfd34305"
+  },
+  "gmem_research/src/gmem/models/prompt_v3.py": {
+   "mode": "100644",
+   "sha256": "5f663666b255ffbd4bff2c4867d363596ea341107c162e90c3171c99b4cb7754"
+  },
+  "gmem_research/src/gmem/models/sampler_v3.py": {
+   "mode": "100644",
+   "sha256": "5c431f2152ac05f03b7cd52fecb77d2f5fb7e6176b996ad8b09a57dac52c28d7"
+  },
+  "gmem_research/src/gmem/models/views_v3.py": {
+   "mode": "100644",
+   "sha256": "ab179601bfbb19385714188072c63e4352b942c12282b37fb00c566b37d27222"
+  },
+  "gmem_research/src/gmem/state/wire.py": {
+   "mode": "100644",
+   "sha256": "75c763cba516903312d357981122d44a6ec3b9f65fbc3ba47761476e4bf2af70"
+  },
+  "gmem_research/tests/fixv3_dingo/conftest.py": {
+   "mode": "100644",
+   "sha256": "2ce16caf030b46b515691e22e22b98333a3b392c6d7cc2c1751b166275215c84"
+  },
+  "gmem_research/tests/fixv3_dingo/test_cpu.py": {
+   "mode": "100644",
+   "sha256": "3b6d7b6257ea03c796151900bde277949303e0b914cbde4441868d5ddd5d8718"
+  }
+ },
+ "skipped": 0,
+ "tests": 16,
+ "xml_sha256": "07efdd762a9484a1870e574b6d303870f5be234771cff1465958de15cac85f41"
+}

@@ -1,0 +1,34 @@
+{
+ "cross": {
+  "code_files": 50,
+  "fix_adapter_sha256": "ca9ba3692a67067714b1fa6f4bb00196ebc8a1e05b7ead865ea923093732aa5b"
+ },
+ "locked": {
+  "experiment_artifacts/ab_maskfix_b13/infer/inputs.jsonl": "7f14f02efa1cc584ff6b7ae5f71b2a80baabd318a20a2c4b157735b4428268b0",
+  "experiment_artifacts/ab_maskfix_b13/pred/AR.jsonl": "28b16558a84b7ce6fa0c1e961f3edceec2dc12d84c5f0327116060229eca4c86",
+  "experiment_artifacts/ab_maskfix_b13/pred/FIX-J.jsonl": "8cb0e809d23c7f0f74e521c7bc4d3245d1ff3036b3487623ef20d6720bd38302",
+  "experiment_artifacts/ab_maskfix_b13/pred/raw/AR.jsonl": "6872025376517d7d3234b4048e9f1cf6e27a489b0036f911bf7f07b347bb2eb4",
+  "experiment_artifacts/ab_maskfix_b13/pred/raw/FIX-J.jsonl": "19424a3c1a10042bbb4ac25f273a12ce199ff8ab0c307af8a30433851083881f",
+  "experiment_artifacts/ab_maskfix_b13/pred/seal.json": "11b1d5c0dc03ab4c1455f4284be9b1abeb3fc912ec1ce3a18fca46c7e236adc8",
+  "experiment_artifacts/ab_maskfix_b13/score/gold.jsonl": "8a46a1d53d1916d67b9f6fae2339d0c3499eb80b0d29b3201b709efa0d28b79c",
+  "experiment_artifacts/ab_maskfix_b13/train/FIX/ADAPTER_OK.json": "1707f263563ee8779725515c613f2b448cc481b898ee3104b24505bafb84903d",
+  "experiment_artifacts/ab_maskfix_b13/train/FIX/adapter/adapter_config.json": "f3ba2546e86867099abadd30d89515bc2945cb466522997b0c285dac59425ef6",
+  "experiment_artifacts/ab_maskfix_b13/train/FIX/adapter/adapter_model.safetensors": "ca9ba3692a67067714b1fa6f4bb00196ebc8a1e05b7ead865ea923093732aa5b",
+  "gmem_research/audits/ab_maskfix_b13/prediction_release_01/manifest.sha256": "2f586acedbd79cb487634390b055876001ad26590545958dee7607f35e8b0459",
+  "gmem_research/runs/ab_maskfix_b13/decision.json": "2a9a159cfa0b34f83ece04670b3f425ae3eaf48b6666e8e7daa5dbf9f4f150db",
+  "gmem_research/runs/ab_maskfix_b13/env/model_fingerprints.json": "2cedfb3b0cf14accecdb76912e422111a3247a1ac6657cf307dee6a2c2408dfb",
+  "gmem_research/runs/ab_maskfix_b13/freeze.json": "172964c6fe5a4f58e1a3d6e6ad188b21da7dd3c679224c9e7a4296b4222ae0ea",
+  "gmem_research/runs/ab_maskfix_b13/locks/endpoints.json": "2186d859c816714f7518e722a576db209a5fe06b95c9772cea4f3d2462695d9b",
+  "gmem_research/runs/ab_maskfix_b13/status.json": "3e3bba03c4196c712be1031a0324108e858ff08f651c4ef1ed607b70722b4605",
+  "gmem_research/runs/ab_maskfix_b13/structural.json": "f9666b898d55a77313481a03a791a6acdb6bd350997736afc013657e73b336b1",
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/dingo_fill.py": "840b09f84df0085135cec4f8b9572797ed5795d4540e55d03de2989b122ad7ed",
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/schema_regex.json": "3ffbde4c664eee704e4c6e539e5f421684977e5789b0df38867b92b4e92e0472",
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/dfa.py": "556a3a4091d382e7e98bb4b428f0ea6c761c9583ea578591a896ccaa33c6d818",
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/models/constrained_decode.py": "497a98d76aac72186ce99533a93a6720a1ca4b4959ae7af42eaa2b09a938481c"
+ },
+ "models": {
+  "ar": 15,
+  "illada": 16
+ },
+ "parent_snapshot_sha256": "5d7b5f3ff1c2c5c7fd81e0fa093ea1e79bd4d57c9bb6528a8773dcfeecbb96f3"
+}

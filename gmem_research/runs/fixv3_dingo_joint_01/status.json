@@ -1,0 +1,22 @@
+{
+ "completed": [
+  "bootstrap",
+  "preflight",
+  "cpu",
+  "freeze",
+  "ready",
+  "dispatch",
+  "raw",
+  "seal",
+  "compare",
+  "report",
+  "final",
+  "deliver"
+ ],
+ "evidence": null,
+ "execution": "DELIVERED_WAIT_REVIEW",
+ "first_error": "HOLD_REPLAY: trace digest",
+ "freeze_sha256": "90f960b490163d133b98f6dba5ad0c9789f7ec843379a8a4ce0894738a79cb7b",
+ "recovery": "authorized refreeze after the replay digest mismatch; the 57 terminal files of freeze c9c426fa are kept under D1/superseded/freeze_c9c426fa; earlier freezes kept under O1/superseded/",
+ "stage": "deliver"
+}

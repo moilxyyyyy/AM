@@ -1,0 +1,295 @@
+{
+ "files": {
+  "CURSOR_START_FIXV3_DINGO_v1.0.txt": {
+   "mode": "100644",
+   "sha256": "96544a9187ca99f3790695c4a3090ab00a6757443f5bbf20d19de08976ce6d55"
+  },
+  "CURSOR_TASK_DLM_Memory_FIXV3_DINGO_v1.0.md": {
+   "mode": "100644",
+   "sha256": "a87479776b898a99b3e10f47fa5ae84a38abcc80b12822ce5761e471898af670"
+  },
+  "gmem_research/configs/ab/fixv3_dingo.yaml": {
+   "mode": "100644",
+   "sha256": "110444505312f3713a0b035b829aa793ae3d5ff2058415edcfcf25ca12ab4193"
+  },
+  "gmem_research/prompts/v3/common.txt": {
+   "mode": "100644",
+   "sha256": "8da2be973cd18f85b586bf4ed6012729871c58a7482c8dc60434d2243e29a771"
+  },
+  "gmem_research/prompts/v3/fill.txt": {
+   "mode": "100644",
+   "sha256": "7fa9b768dc70f18d8eadbbb98434730575a24c82f51c5d8c8ec9bab82a11849f"
+  },
+  "gmem_research/src/gmem/ab/panel.py": {
+   "mode": "100644",
+   "sha256": "4b1a509d88638fbe95986c0515c78edb96cb11b3d065897eb5f9e0efdfeb924b"
+  },
+  "gmem_research/src/gmem/ab_b13/freeze.py": {
+   "mode": "100644",
+   "sha256": "89b9bcc126fdb3b6d63abb777c6562a5a88993e8476e99a13b5fff8acc2242fa"
+  },
+  "gmem_research/src/gmem/ab_b13/infer.py": {
+   "mode": "100644",
+   "sha256": "996e85b4746f45b6f449e839b573ae051c079e234bd07edbcbad46d34cfc1d21"
+  },
+  "gmem_research/src/gmem/ab_b13/train.py": {
+   "mode": "100644",
+   "sha256": "41439ecdd1d3bf621a0d08449656a3c1ef88f48921be856c10ad678a5437587c"
+  },
+  "gmem_research/src/gmem/ab_b13/util.py": {
+   "mode": "100644",
+   "sha256": "822f940ea479503dda3abc4e8d24812aa32b75494022c6c3989be75ca4b2e5b2"
+  },
+  "gmem_research/src/gmem/datasets/alps_v3.py": {
+   "mode": "100644",
+   "sha256": "fff764ded1f84ec8f4b54af102dbc4284407d636bd838f57a4ce8380a742b626"
+  },
+  "gmem_research/src/gmem/experiment/h_explore_canvas.py": {
+   "mode": "100644",
+   "sha256": "2ae429073ee18d0d5582fe0449586486c500264e04a6570763dd47e98dfc28ca"
+  },
+  "gmem_research/src/gmem/experiment/h_explore_eval_generate.py": {
+   "mode": "100644",
+   "sha256": "4bdc9a2980ebd10dc2c266eea9e950f6c2d16d1f5f9bdf84974072a572dd4394"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/__init__.py": {
+   "mode": "100644",
+   "sha256": "fcaf8a0359c6266356284322d6623a10dc9df55013e87c78ccea41d5cc22e3c7"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/__main__.py": {
+   "mode": "100644",
+   "sha256": "79257b174d86d08cf432dc2a9646a5071f07d082a6a3a5db06726a03372e4055"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/compare.py": {
+   "mode": "100644",
+   "sha256": "da5adb9bdeff39c08160b21b2e06abbfb264b6e82af93ef8343a2797f8c8d27c"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/config.py": {
+   "mode": "100644",
+   "sha256": "d35d613b7e590d3ce06870504b22fa152d689580cd52b0bad702af325c0f3676"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/decode.py": {
+   "mode": "100644",
+   "sha256": "f17b89748897a30d6e540f5520397eda40c10362a62d071e2d4bf9dd706b08e9"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/deliver.py": {
+   "mode": "100644",
+   "sha256": "f7cc32755cdaa793f15d1dd758979ea73bc5122fc280520c2c154bc1f4130be9"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/dfa.py": {
+   "mode": "100644",
+   "sha256": "bbe6567050dc93cb6713b17a7abee2056cfc8dc9cf838bf3942688e8743d8352"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/guard.py": {
+   "mode": "100644",
+   "sha256": "6f13131f566be2cc36e8ca368806f6edb0edfe60fbcce52969540b67543a3792"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/lock.py": {
+   "mode": "100644",
+   "sha256": "591d8905e377e9987275d0b3761018cca3e85eca2118e749f561a74f33b1b92d"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/replay.py": {
+   "mode": "100644",
+   "sha256": "6610a00cd071a3713de473af8a7b592b30b689858582438e7bfcb93427ada842"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/report.py": {
+   "mode": "100644",
+   "sha256": "93699e9230c882fffc0bcdea7507556ce03ae8fbc26243bd0fd6eaf781ea82a4"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/runtime.py": {
+   "mode": "100644",
+   "sha256": "450ef68d2d0d8900d0e9441aef7f822289de5cf1ccd63ea3bf8c386a7424a5f3"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/util.py": {
+   "mode": "100644",
+   "sha256": "0933ab7789f5feb2bc8350c1c09f6d121276c6885139fd3be6542a335d1f0900"
+  },
+  "gmem_research/src/gmem/fixv3_dingo/worker.py": {
+   "mode": "100644",
+   "sha256": "e6a2530b6c4707e6e76bea0cafad5dbbc413ed429f4418b1a2346831482a327d"
+  },
+  "gmem_research/src/gmem/models/adapters.py": {
+   "mode": "100644",
+   "sha256": "172e57b82abda8722909d42c24f22c7a534eb366a2ce22d36086a66fa7f0ae0a"
+  },
+  "gmem_research/src/gmem/models/length_guard.py": {
+   "mode": "100644",
+   "sha256": "04f742afd5ea7a455e6756844813d3320a550afcf02dd1fa5caf189fdfd34305"
+  },
+  "gmem_research/src/gmem/models/prompt_v3.py": {
+   "mode": "100644",
+   "sha256": "5f663666b255ffbd4bff2c4867d363596ea341107c162e90c3171c99b4cb7754"
+  },
+  "gmem_research/src/gmem/models/sampler_v3.py": {
+   "mode": "100644",
+   "sha256": "5c431f2152ac05f03b7cd52fecb77d2f5fb7e6176b996ad8b09a57dac52c28d7"
+  },
+  "gmem_research/src/gmem/models/views_v3.py": {
+   "mode": "100644",
+   "sha256": "ab179601bfbb19385714188072c63e4352b942c12282b37fb00c566b37d27222"
+  },
+  "gmem_research/src/gmem/state/wire.py": {
+   "mode": "100644",
+   "sha256": "75c763cba516903312d357981122d44a6ec3b9f65fbc3ba47761476e4bf2af70"
+  },
+  "gmem_research/tests/fixv3_dingo/conftest.py": {
+   "mode": "100644",
+   "sha256": "2ce16caf030b46b515691e22e22b98333a3b392c6d7cc2c1751b166275215c84"
+  },
+  "gmem_research/tests/fixv3_dingo/test_cpu.py": {
+   "mode": "100644",
+   "sha256": "ecac7572a558eb9d2c0849767b208de95196fd095387480b381f6e121bf8941a"
+  }
+ },
+ "head_at_freeze": "864dff2e269491f621a159dbbb22dd5ec3d424d9",
+ "vendor_copy": {
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/dingo_fill.py": {
+   "blob": "e2cc6c1b7b74e821bb068976792e4e80bcadcac5",
+   "sha256": "840b09f84df0085135cec4f8b9572797ed5795d4540e55d03de2989b122ad7ed"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/schema_regex.json": {
+   "blob": "ad445ef7ca9c738b007749d3594c255c5a8188fd",
+   "sha256": "3ffbde4c664eee704e4c6e539e5f421684977e5789b0df38867b92b4e92e0472"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/__init__.py": {
+   "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/analyze_result.py": {
+   "blob": "a7c0ca94ca8a52e7d5d6a4839ad497b3c960bcef",
+   "sha256": "5f970e6214b036765a29adfae079b3fa6d1ec4c69d699b628e6cf3c977951475"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/dataset.py": {
+   "blob": "9b895ae31a0faed034e53f5523fdb6416fccdb05",
+   "sha256": "9c79a3ac83294acb52e19b984db4dc421e7d6177623a63e1273a1ab964316657"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/dfa.py": {
+   "blob": "046c21d9b1d20e647e8eb2f03390942a07874afe",
+   "sha256": "556a3a4091d382e7e98bb4b428f0ea6c761c9583ea578591a896ccaa33c6d818"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/evaluators/__init__.py": {
+   "blob": "80da79d9cba534e0ee4915f7053c91dd9a148af7",
+   "sha256": "62c0262d5ce119f580a769394411cd7d3140324bf8455c350294499109d2e410"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/evaluators/base_evaluator.py": {
+   "blob": "c49e0eb9a5a6fccc7c930705fd2fcc431cfe23ae",
+   "sha256": "979e66b229c78ca34d791eeee399b2aee1f50475fb6bb578da33623cd7f9fdf4"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/evaluators/gsm_evaluator.py": {
+   "blob": "0dc3265df05e8ab81a625b6dd27ad7c902b5ba2b",
+   "sha256": "c049ad1d12c189785e98bed5eca960cf27349cdac8ac5c366d22ca00ced02e08"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/evaluators/jsonmode_evaluator.py": {
+   "blob": "29548ae6aed51430e56aa5cd3ddce8f8ecfffa74",
+   "sha256": "27f759b4a8234c2cffd57818b76567cc156ead26c5389ed52569c2cbe7f57c23"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/get_avgs.py": {
+   "blob": "edd67a2739abcd01dfcb89ead9c380a3877fa1e4",
+   "sha256": "54a858edf416082a88be14d12ef40a3672f9ec94bd16f24b5d152102db1475e8"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/grammar_folder/__init__.py": {
+   "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/grammar_folder/build_gsm_regex.py": {
+   "blob": "5d87257a61d11331860279de38d88134734879c8",
+   "sha256": "c979d9a182e30afa32bce332709cc5a8efc39def89aeecd786b2d9517f35b7b1"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/grammar_folder/grammar_to_regex.py": {
+   "blob": "4c899b0293accdc59d52da36a4fc6b03f42cb624",
+   "sha256": "cd0b2f4fb8021621572aefb3eac53a2254ff1366437cab397fcd540518e04e1c"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/grammar_folder/gsm_symbolic.lark": {
+   "blob": "45f9c78fe708ab95419656b5b16ca16936c60723",
+   "sha256": "d4934c64cb1f1817fff4e7d06d5ea09ad4d82390075b07591ca0b7f3d7a92713"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/grammar_folder/gsm_symbolic_cot.lark": {
+   "blob": "ba316465c85466689fbb1b45af24c2b7338b3592",
+   "sha256": "aa420c5eb987559850c68393a12642a638ed6ded72077d4c8f67a8430d04938d"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/grammar_folder/gsm_symbolic_std.lark": {
+   "blob": "53a42ffa9d7c584035239344c13c631195f9435f",
+   "sha256": "787fea87e3e3839c8bf936851bf025bbc935bd1cf491404c54e77519f10fcaef"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/main.py": {
+   "blob": "759f7db8c951c3bf1e4cacbd0d403dae0098d56c",
+   "sha256": "dbec701b54912b42a4b54a109285acd41d05924476023fd8dabc64f62338fe1d"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/models/__init__.py": {
+   "blob": "8b7f858335be1aea2f76a28032473064a6299af2",
+   "sha256": "9ee91bab87990ef454bb148aa19c44cda9849816c5c3989670a5020b5f99ef65"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/models/base_model.py": {
+   "blob": "85f8e5b4db4a3197ed327f6415ec76398273d151",
+   "sha256": "4f30742ad2c219c4c975a409f43384f91b40f7a7cfd0be6d69c57b7c38b857bb"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/models/constrained_decode.py": {
+   "blob": "ec4174c0e52e1de336fdc64374c3071a9e10749d",
+   "sha256": "497a98d76aac72186ce99533a93a6720a1ca4b4959ae7af42eaa2b09a938481c"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/models/cuda_viterbi.py": {
+   "blob": "9570df94ea9ce7c2fce18ee7e33b98e3e93bad42",
+   "sha256": "b0ed1453d815792214753093b935af8f4c5fc6402fcf14c9dc30667cb84ad0b4"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/models/dream.py": {
+   "blob": "c8c635de03ff5ea14e0b07bdd22ec9b362c82139",
+   "sha256": "306aace4782c010af362a45c1fa920e683fceeddb7a6a8c4603bba64beac2ef0"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/models/gen_utils.py": {
+   "blob": "ea6ff1f326ef01ddca322a18ef2164ed08937a89",
+   "sha256": "e9bed114b1a091f4ada5f6440f3ab3521661b413a4d881d55d464050699aa4f6"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/models/llada.py": {
+   "blob": "d664ae200040a26abf65f2c3775cc0f52d426853",
+   "sha256": "62ed4c98a205bb022c9e10dd5a3100a2e39016dd0cd3f3f9f53088c0de6eeb12"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/models/viterbi.py": {
+   "blob": "f47354de71bcbabbb543cfca6c7cf693836cdeda",
+   "sha256": "51f6c0c8f2d1ed69b1daf3d4bc395fc9b2f7fb82bd6072fa24a99f23d1f1e897"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/prompt_templates/gsm_symbolic.yaml": {
+   "blob": "5aeeebb8abf18994d339fccfef5de300fd3ef9cd",
+   "sha256": "b191fd830661e364086ea35bc22998f2b1a1ee41ce830b4e54db59f19e056807"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/prompter.py": {
+   "blob": "7c018faeac6890c93a839221a2d2b4f14448d64e",
+   "sha256": "a0fbe4074ad3eb938b151757ea97a3c13ed6d7b8341e5bdf5827d504897f35b4"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/result_utils.py": {
+   "blob": "88acea10aadab15986d77c706e32f4d914d28439",
+   "sha256": "fde884f91c3fc13da098527496061891cef369dbd8a92c7c27f7345baf2391d0"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/run_exp.sh": {
+   "blob": "3118ffce0a13fa97d16706c082649332f964d3f3",
+   "sha256": "2a57dfe38288d2e71166bd47685ae88d1ad493ef772e9bc8b9bdfc554d526733"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/rust_dfa/Cargo.lock": {
+   "blob": "7af4d5a6211e458e8327c286f8137743bdbcf755",
+   "sha256": "23a0f4773699369365662fce709139c1791ffd781c3b486e49383ad6a9c482c0"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/rust_dfa/Cargo.toml": {
+   "blob": "2f3db3f4854047875c40936220b1ec55c6e8d5d8",
+   "sha256": "f219975de47149e86958941729f07b16d2af3f3cebfeff24ff093709fd32dd11"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/rust_dfa/README.md": {
+   "blob": "59aa12273a0a3443449ab2bfd5e074538946da90",
+   "sha256": "b7bdf14db808a3d6cd8dc98e99b2c169db62a88cf569ce0723ae6c6a0cba1ac3"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/rust_dfa/rdfa.py": {
+   "blob": "919e6d5f9ec806ca771cac588e3b4b292a671e35",
+   "sha256": "549b3ba09efdcffc8140aa5d0a4099a00be2d31d0b026b1cec27f622c581a854"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/rust_dfa/src/lib.rs": {
+   "blob": "f04eaf73c03e0de291b727976976f1c3d22cb3d0",
+   "sha256": "0175b7e0ab410568cd9fac48186bf1fee13e7d04b4d0183ed3e05c741b49d0f9"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/task_analysis.py": {
+   "blob": "7f075c0aeb52d75d7fe65f59afce5e42a8f92c35",
+   "sha256": "18c623b2e3ef4ceb957c7eb3472865905b9b56a61be1aee4dfc1e830c8f76b29"
+  },
+  "gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/vendor/DINGO/src/tokenization.py": {
+   "blob": "0d78de99d1c50c7d011e19c2abe19436c8185cff",
+   "sha256": "87e9ca7971958662657bebc4eab22458d4a9d653b8a88e05eaf963dd112d979b"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "adapter_sha256": "ca9ba3692a67067714b1fa6f4bb00196ebc8a1e05b7ead865ea923093732aa5b",
+ "derived_sha256": "3df886451bf90418a3871045197e4c038382300164dcb9f05fe90b7f61d0a5fe",
+ "dfa_edge_sha256": "e41345a53184de049f89eeba7fd1451331c750b125bda90882c10d3335179150",
+ "first_round_parity": {
+  "first_reveals": 181,
+  "groups": 57,
+  "mismatching_requests": []
+ },
+ "freeze_sha256": "90f960b490163d133b98f6dba5ad0c9789f7ec843379a8a4ce0894738a79cb7b",
+ "legacy_valid": 57,
+ "raw_lock_sha256": "c8c6b33b776d5109e9812c5640ddf15ee7d1878628874e7d1d44a552a0a5c730",
+ "raw_sha256": "1eb9a0abbc3f777d6aa07ac6f4451017d06a811ffb1e0c148e8901b606754485",
+ "replay": "PASS",
+ "requests": 57,
+ "rounds_sha256": "22ecd65dabe9fd8e06dabc5272312621a4fc95d271b4af859153edc6e2243066",
+ "run_id": "fixv3_dingo_joint_01",
+ "sealed_at": "2026-12-27T12:23:00.891+00:00",
+ "slots": 119,
+ "strict_valid": 48
+}

@@ -1,0 +1,38 @@
+{
+ "adapter_tensors": 448,
+ "cuda_backend": [
+  "triton"
+ ],
+ "first_path_intact": true,
+ "load_peak_allocated_mib": 14844.50830078125,
+ "mounted_digest": "b9d90cdcd5b119846b734d85c65b0327e15d5451491daf9e59ab00af6bf29d57",
+ "ok": true,
+ "paths": [
+  {
+   "end_state": 38,
+   "ok": true,
+   "partial": false,
+   "target": "[\"Coffee\",\"drink\",null]"
+  },
+  {
+   "end_state": 38,
+   "ok": true,
+   "partial": true,
+   "target": "[\"Coffee\",\"drink\",null]"
+  },
+  {
+   "end_state": 38,
+   "ok": true,
+   "partial": false,
+   "target": "[\"Walk daily\",\"habit\",\"long_term\"]"
+  },
+  {
+   "end_state": 38,
+   "ok": true,
+   "partial": true,
+   "target": "[\"Walk daily\",\"habit\",\"long_term\"]"
+  }
+ ],
+ "uuid": "GPU-6a3685b4-f894-6fbd-6d09-b0c4280749bb",
+ "vocab": 155136
+}

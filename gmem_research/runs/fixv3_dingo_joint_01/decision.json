@@ -1,0 +1,18 @@
+{
+ "b13_unchanged": true,
+ "coordination": "NOT_ESTIMABLE",
+ "engineering": "SEALED",
+ "fix_s_started": false,
+ "formal": false,
+ "inputs": {
+  "F_clean": 42,
+  "S": 48,
+  "U_clean": 96,
+  "ci_F_clean_low": -0.01754385964912286,
+  "ci_U_clean_low": 0.016528925619834767
+ },
+ "next_allowed": "REPORT_ONLY",
+ "research_verdict": "INCONCLUSIVE_REPORT_ONLY",
+ "review_started": false,
+ "semantic": "NOT_ASSESSED"
+}

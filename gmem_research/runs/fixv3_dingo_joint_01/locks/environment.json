@@ -1,0 +1,22 @@
+{
+ "at": "2026-12-27T09:49:25.334+00:00",
+ "base": {
+  "base": "ccc792c9a8d85e5ab158bc78be9deb3c881ed62b",
+  "head": "ccc792c9a8d85e5ab158bc78be9deb3c881ed62b"
+ },
+ "chosen": "/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/.venv/bin/python",
+ "tried": [
+  {
+   "exe": "/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/.venv/bin/python",
+   "peft": "0.17.1",
+   "python": "3.11.18",
+   "rust_dfa": "/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/.venv/lib/python3.11/site-packages/rust_dfa/__init__.py",
+   "rust_dfa_extension": [
+    "/data/lxy/agent_memory/gmem_research/runs/v3_h_exploratory_01/dingo_hfill_v1/.venv/lib/python3.11/site-packages/rust_dfa/rust_dfa.cpython-311-x86_64-linux-gnu.so"
+   ],
+   "torch": "2.6.0+cu124",
+   "transformers": "4.57.0"
+  }
+ ],
+ "vendor_copy_files": 37
+}
