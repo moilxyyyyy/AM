@@ -1,0 +1,8 @@
+{"argv":["--config","/data/lxy/agent_memory/gmem_research/configs/ab/fixv3_fixed19.yaml","bootstrap"],"at":"2026-12-27T15:59:13.018+00:00","command":"bootstrap","exit_code":0}
+{"argv":["--config","/data/lxy/agent_memory/gmem_research/configs/ab/fixv3_fixed19.yaml","audit"],"at":"2026-12-27T15:59:38.581+00:00","command":"audit","exit_code":0}
+{"argv":["--config","/data/lxy/agent_memory/gmem_research/configs/ab/fixv3_fixed19.yaml","extract"],"at":"2026-12-27T15:59:38.845+00:00","command":"extract","exit_code":0}
+{"argv":["--config","/data/lxy/agent_memory/gmem_research/configs/ab/fixv3_fixed19.yaml","test"],"at":"2026-12-27T16:00:11.642+00:00","command":"test","exit_code":0}
+{"argv":["--config","/data/lxy/agent_memory/gmem_research/configs/ab/fixv3_fixed19.yaml","freeze"],"at":"2026-12-27T16:00:15.312+00:00","command":"freeze","exit_code":0}
+{"argv":["--config","/data/lxy/agent_memory/gmem_research/configs/ab/fixv3_fixed19.yaml","verify","ready"],"at":"2026-12-27T16:00:15.404+00:00","command":"verify","exit_code":0}
+{"argv":["--config","/data/lxy/agent_memory/gmem_research/configs/ab/fixv3_fixed19.yaml","dispatch","--phase","pilot"],"at":"2026-12-27T16:01:27.689+00:00","command":"dispatch","exit_code":0}
+{"argv":["--config","/data/lxy/agent_memory/gmem_research/configs/ab/fixv3_fixed19.yaml","verify","pilot"],"at":"2026-12-27T16:01:34.230+00:00","command":"verify","exit_code":20}

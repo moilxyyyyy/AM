@@ -1,0 +1,1263 @@
+{
+ "deepest_rank": 11,
+ "id_diffs": 19,
+ "off_top3": 33,
+ "pairs": 19,
+ "rows": [
+  {
+   "edit_commits": [
+    [
+     2980,
+     220
+    ],
+    [
+     3075,
+     2
+    ],
+    [
+     2972,
+     2
+    ]
+   ],
+   "hist_request_id": "1c6d4d134812c6eabc675ff79fc1c90e",
+   "j0_z": "59b11176ad369f3cb46636df0ebfc75157feda95593457dde30253f0f1166ce7",
+   "next_j0_commits": [
+    [
+     2976,
+     127290
+    ],
+    [
+     3074,
+     2
+    ],
+    [
+     2978,
+     2754
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     2976,
+     2
+    ],
+    [
+     3074,
+     2
+    ],
+    [
+     2978,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     2978,
+     2
+    ],
+    [
+     2974,
+     2
+    ],
+    [
+     2979,
+     2
+    ]
+   ],
+   "p": 2980,
+   "request_id": "1c6d4d134812c6eabc675ff79fc1c90e",
+   "request_sha256": "b534d28de08706b8dacf71749602439606943bae4e8e6f4bc3c8d258683d8832",
+   "seq": 2,
+   "t1_z": "572fab0809495851dc1609ee939684b3a6bdac221eb80e42a2a856a4ec2aaeb6",
+   "t_star": 5
+  },
+  {
+   "edit_commits": [
+    [
+     2459,
+     220
+    ],
+    [
+     2554,
+     2
+    ],
+    [
+     2457,
+     2
+    ]
+   ],
+   "hist_request_id": "2992fcc85137fb417cf6baef5558019a",
+   "j0_z": "016a15a323752f577d3c2a7dd6d1684c17c4c3cbba86f698ae0c998ae8ab17d0",
+   "next_j0_commits": [
+    [
+     2451,
+     2
+    ],
+    [
+     2455,
+     2
+    ],
+    [
+     2453,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     2451,
+     2
+    ],
+    [
+     2455,
+     2
+    ],
+    [
+     2453,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     2451,
+     2
+    ],
+    [
+     2453,
+     2
+    ],
+    [
+     2458,
+     2
+    ]
+   ],
+   "p": 2459,
+   "request_id": "2992fcc85137fb417cf6baef5558019a",
+   "request_sha256": "07ee22355bb74c14d3d32313465ae067c4e64abe55347569a8de245abd9d96f5",
+   "seq": 3,
+   "t1_z": "389c4b2812159486792f1f4836db793555aeec9057fc721ece6df96997bc3a87",
+   "t_star": 5
+  },
+  {
+   "edit_commits": [
+    [
+     3630,
+     2
+    ],
+    [
+     3629,
+     2
+    ],
+    [
+     3639,
+     220
+    ]
+   ],
+   "hist_request_id": "1d8e1abf913e6c22835624d437c6418e",
+   "j0_z": "4cb18fa7d9c73ba1e95f525a36d7572e1206a1e6ded92453b0c95dbabfe03a24",
+   "next_j0_commits": [
+    [
+     3628,
+     2
+    ],
+    [
+     3635,
+     127290
+    ],
+    [
+     3626,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     3628,
+     2
+    ],
+    [
+     3635,
+     2
+    ],
+    [
+     3626,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     3637,
+     2
+    ],
+    [
+     3628,
+     2
+    ],
+    [
+     3632,
+     2
+    ]
+   ],
+   "p": 3639,
+   "request_id": "1d8e1abf913e6c22835624d437c6418e",
+   "request_sha256": "38da5e7d61b19ed7df1c54922aaef13323f5b4809c4514be1a888b349eac409e",
+   "seq": 4,
+   "t1_z": "b9f01fb2693214ad569b76cde014877ff436fb912e427ea68b684deb34677658",
+   "t_star": 3
+  },
+  {
+   "edit_commits": [
+    [
+     5149,
+     220
+    ],
+    [
+     5248,
+     2
+    ],
+    [
+     5136,
+     2
+    ]
+   ],
+   "hist_request_id": "3570b052a014da1e9b6b854adc4bf42b",
+   "j0_z": "797e009e24ab3c6160c01b064f2525bad670b8feaefc85cc465f5af60661c7cf",
+   "next_j0_commits": [
+    [
+     5147,
+     2754
+    ],
+    [
+     5141,
+     13059
+    ],
+    [
+     5146,
+     205
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     5147,
+     2
+    ],
+    [
+     5141,
+     2
+    ],
+    [
+     5146,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     5138,
+     2
+    ],
+    [
+     5147,
+     2
+    ],
+    [
+     5139,
+     2
+    ]
+   ],
+   "p": 5149,
+   "request_id": "3570b052a014da1e9b6b854adc4bf42b",
+   "request_sha256": "44a30262caeedb046a7a93044e31f0f562a633c8fab88f40f28bf0c75e3d1694",
+   "seq": 12,
+   "t1_z": "7525c5bb05b603c3706d74dd5f812fb30ef348c93856c4b5499710536c6b6a51",
+   "t_star": 3
+  },
+  {
+   "edit_commits": [
+    [
+     1878,
+     2
+    ],
+    [
+     1879,
+     2
+    ],
+    [
+     1889,
+     220
+    ]
+   ],
+   "hist_request_id": "521c6483190c2cacdce02e0a8b96e5a4",
+   "j0_z": "2d08a421c7b69892715ddb7aafcfbe9f75dd692f76ad98137e86a4520c47aaa3",
+   "next_j0_commits": [
+    [
+     1887,
+     2754
+    ],
+    [
+     1886,
+     205
+    ],
+    [
+     1988,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     1887,
+     2
+    ],
+    [
+     1886,
+     2
+    ],
+    [
+     1988,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     1887,
+     2
+    ],
+    [
+     1888,
+     2
+    ],
+    [
+     1881,
+     2
+    ]
+   ],
+   "p": 1889,
+   "request_id": "521c6483190c2cacdce02e0a8b96e5a4",
+   "request_sha256": "585daf33d18d679c97ab6da49896a275eaa53df966523d739c66803e7d276f12",
+   "seq": 13,
+   "t1_z": "c1f6bbd20d65739fb4076c4dacab91d02597aa1caa8e96554cc5ea5e322ba30a",
+   "t_star": 3
+  },
+  {
+   "edit_commits": [
+    [
+     4399,
+     220
+    ],
+    [
+     4397,
+     2
+    ],
+    [
+     4497,
+     2
+    ]
+   ],
+   "hist_request_id": "329df1a2d75c5f7e4377d7f799aec53f",
+   "j0_z": "60d7d60fef67c1212430317fc1cf4b37cda2a2bf21f241c046646bd31455cdb0",
+   "next_j0_commits": [
+    [
+     4391,
+     2
+    ],
+    [
+     4393,
+     2
+    ],
+    [
+     4395,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     4391,
+     2
+    ],
+    [
+     4393,
+     2
+    ],
+    [
+     4395,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     4398,
+     2
+    ],
+    [
+     4396,
+     2
+    ],
+    [
+     4393,
+     2
+    ]
+   ],
+   "p": 4399,
+   "request_id": "329df1a2d75c5f7e4377d7f799aec53f",
+   "request_sha256": "99ab00cfcfc10fd673f7a7c2e5981b8dca66981c9bfdc0b611753f44d5ebb250",
+   "seq": 16,
+   "t1_z": "2fb4368208ed5108959296369b3372cab86e96c90283c7e5b3c24c82a0ab6986",
+   "t_star": 4
+  },
+  {
+   "edit_commits": [
+    [
+     2460,
+     220
+    ],
+    [
+     2555,
+     2
+    ],
+    [
+     2452,
+     2
+    ]
+   ],
+   "hist_request_id": "e04364d3bef9908baa318bd3edd4f762",
+   "j0_z": "f3529c3eb31a2fd9ff76344436281d2f3a4e1efc11f1d27edc173d9e055912ff",
+   "next_j0_commits": [
+    [
+     2453,
+     2
+    ],
+    [
+     2554,
+     2
+    ],
+    [
+     2455,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     2453,
+     2
+    ],
+    [
+     2554,
+     2
+    ],
+    [
+     2455,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     2453,
+     2
+    ],
+    [
+     2454,
+     2
+    ],
+    [
+     2458,
+     2
+    ]
+   ],
+   "p": 2460,
+   "request_id": "e04364d3bef9908baa318bd3edd4f762",
+   "request_sha256": "ea20dcb6756951f33cdebb38a866d2767cf6cd64b921cdc870b9b13acca2b8de",
+   "seq": 17,
+   "t1_z": "fede7ed95acf2096e18d3b6f76cc3cdf05f84b022523bbc71c83d05baee444a5",
+   "t_star": 5
+  },
+  {
+   "edit_commits": [
+    [
+     3007,
+     2
+    ],
+    [
+     2907,
+     220
+    ],
+    [
+     2899,
+     2
+    ]
+   ],
+   "hist_request_id": "0edec4ce47fe67b9e3e3caf66b66641f",
+   "j0_z": "f1aea5b83034077a8fba743f9a72e5c59f23d93a2e2ac0890ed47d95f0ac3118",
+   "next_j0_commits": [
+    [
+     2900,
+     2
+    ],
+    [
+     2902,
+     2
+    ],
+    [
+     2901,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     2900,
+     2
+    ],
+    [
+     2902,
+     2
+    ],
+    [
+     2901,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     2901,
+     2
+    ],
+    [
+     2905,
+     2
+    ],
+    [
+     2903,
+     2
+    ]
+   ],
+   "p": 2907,
+   "request_id": "0edec4ce47fe67b9e3e3caf66b66641f",
+   "request_sha256": "2feecfb5ce7462cc87f23874d411d20f71f0944c6caf9a8ecf0fd2d6b24e24de",
+   "seq": 19,
+   "t1_z": "d5d7847845d1dc5f29d416bbeafbb7810b380875abdc5f6d078debd7b4102bc8",
+   "t_star": 4
+  },
+  {
+   "edit_commits": [
+    [
+     4182,
+     2
+    ],
+    [
+     4286,
+     2
+    ],
+    [
+     4191,
+     220
+    ]
+   ],
+   "hist_request_id": "4b324ad3d570e3e7060f778f6160e2a6",
+   "j0_z": "7715deb7ce6dae905cbfcd0cf947932fadd551c1e37b6dcf5c57dd3475939e65",
+   "next_j0_commits": [
+    [
+     4180,
+     2
+    ],
+    [
+     4285,
+     2
+    ],
+    [
+     4181,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     4180,
+     2
+    ],
+    [
+     4285,
+     2
+    ],
+    [
+     4181,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     4180,
+     2
+    ],
+    [
+     4190,
+     2
+    ],
+    [
+     4189,
+     2
+    ]
+   ],
+   "p": 4191,
+   "request_id": "4b324ad3d570e3e7060f778f6160e2a6",
+   "request_sha256": "4837f35814458af5410bbdf8359afc805400ab5dc9ddb2c1fccc0ec343e38885",
+   "seq": 20,
+   "t1_z": "05d95cf6bc841cd5af1bcb88eab610c86c1efb8f89ab06eb349faf24b6e02d59",
+   "t_star": 4
+  },
+  {
+   "edit_commits": [
+    [
+     5633,
+     2
+    ],
+    [
+     5634,
+     2
+    ],
+    [
+     5648,
+     220
+    ]
+   ],
+   "hist_request_id": "bfe3e344b18ad1d1ebdc2594419a6b28",
+   "j0_z": "3f12ab0d26029080db51f12a49e5d6938c609ace037e74027cb438b91d4f0ff2",
+   "next_j0_commits": [
+    [
+     5644,
+     127290
+    ],
+    [
+     5646,
+     2754
+    ],
+    [
+     5635,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     5644,
+     2
+    ],
+    [
+     5646,
+     2
+    ],
+    [
+     5635,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     5635,
+     2
+    ],
+    [
+     5638,
+     2
+    ],
+    [
+     5640,
+     2
+    ]
+   ],
+   "p": 5648,
+   "request_id": "bfe3e344b18ad1d1ebdc2594419a6b28",
+   "request_sha256": "85f8bfea7908fbf5f1145074990f731a6ed11d272d119b2e15abb46201a6d0e0",
+   "seq": 21,
+   "t1_z": "11dffd7a500b9c6a192b94fcb0381c65dcdb603415af53f5b83dad1c2c1a6d76",
+   "t_star": 3
+  },
+  {
+   "edit_commits": [
+    [
+     5652,
+     2
+    ],
+    [
+     5648,
+     2
+    ],
+    [
+     5664,
+     220
+    ]
+   ],
+   "hist_request_id": "ec15d06b78456c99fd74f60bd068c891",
+   "j0_z": "a1be6fde90c4c67a638cae78e0cd3778827991bc170a3f779b3e047d588419e5",
+   "next_j0_commits": [
+    [
+     5649,
+     2
+    ],
+    [
+     5662,
+     2754
+    ],
+    [
+     5661,
+     205
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     5649,
+     2
+    ],
+    [
+     5662,
+     2
+    ],
+    [
+     5661,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     5649,
+     2
+    ],
+    [
+     5650,
+     2
+    ],
+    [
+     5651,
+     2
+    ]
+   ],
+   "p": 5664,
+   "request_id": "ec15d06b78456c99fd74f60bd068c891",
+   "request_sha256": "848800319a1b373933d9d2b63c15a662b4ef5c4874e887fef369fdb63dcff12b",
+   "seq": 25,
+   "t1_z": "f69ba60dc2ffe56934f3b6d481b42b9f79d6350710d728c923bb35e3bbcb9fb2",
+   "t_star": 3
+  },
+  {
+   "edit_commits": [
+    [
+     4063,
+     2
+    ],
+    [
+     3964,
+     220
+    ],
+    [
+     3954,
+     2
+    ]
+   ],
+   "hist_request_id": "fb125dd90bec472791d506a2b470f739",
+   "j0_z": "3b83a85a42b2a0c83a7bc01bffa1d06ad130f5c9cb075933f1288d23998d6e12",
+   "next_j0_commits": [
+    [
+     3960,
+     127290
+    ],
+    [
+     3962,
+     2754
+    ],
+    [
+     3961,
+     205
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     3960,
+     2
+    ],
+    [
+     3962,
+     2
+    ],
+    [
+     3961,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     3962,
+     2
+    ],
+    [
+     3961,
+     2
+    ],
+    [
+     3963,
+     2
+    ]
+   ],
+   "p": 3964,
+   "request_id": "fb125dd90bec472791d506a2b470f739",
+   "request_sha256": "0f772196d3c95497e0ac7d71e91de4bb137ff5efc90181773af03532b472a790",
+   "seq": 28,
+   "t1_z": "ec3382da88dcf1d25088cdf0d8da4f431f1f6bf21078786468233ee32411d09b",
+   "t_star": 4
+  },
+  {
+   "edit_commits": [
+    [
+     1964,
+     2
+    ],
+    [
+     1970,
+     220
+    ],
+    [
+     1968,
+     2
+    ]
+   ],
+   "hist_request_id": "2727632a68b6269ed9ae7a33e028c090",
+   "j0_z": "d81986fb6b02d1b46c7710280cd12b77cc63175b74df572b0bede58d3e43bfb7",
+   "next_j0_commits": [
+    [
+     1962,
+     2
+    ],
+    [
+     1966,
+     2
+    ],
+    [
+     1965,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     1962,
+     2
+    ],
+    [
+     1966,
+     2
+    ],
+    [
+     1965,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     1962,
+     2
+    ],
+    [
+     1965,
+     2
+    ],
+    [
+     1963,
+     2
+    ]
+   ],
+   "p": 1970,
+   "request_id": "2727632a68b6269ed9ae7a33e028c090",
+   "request_sha256": "d5f7586618d5a207e85ecf37213421f4299b2ff37c0759bf17a2a79e4e054c98",
+   "seq": 41,
+   "t1_z": "0bf971d25d2fe7418cb555a4bcbafefb4fdfecb544beb71ed5e5b1753fa9fc14",
+   "t_star": 3
+  },
+  {
+   "edit_commits": [
+    [
+     3248,
+     2
+    ],
+    [
+     3244,
+     2
+    ],
+    [
+     3250,
+     220
+    ]
+   ],
+   "hist_request_id": "2a5e35db7f77dfdb2414dff12329777f",
+   "j0_z": "75d805bc63279a9e080da1610e8e730725b6c2d9b790cadb0a105d5b47efeff4",
+   "next_j0_commits": [
+    [
+     3242,
+     2
+    ],
+    [
+     3246,
+     2
+    ],
+    [
+     3243,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     3242,
+     2
+    ],
+    [
+     3246,
+     2
+    ],
+    [
+     3243,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     3249,
+     2
+    ],
+    [
+     3242,
+     2
+    ],
+    [
+     3245,
+     2
+    ]
+   ],
+   "p": 3250,
+   "request_id": "2a5e35db7f77dfdb2414dff12329777f",
+   "request_sha256": "bb412458b4a55c9c5b3d86eb75e6b99d4490c9ed509c01372ddb219464806d1f",
+   "seq": 42,
+   "t1_z": "8b02d3961402c4f2eb794964a7666a09aaee8387e65f6ac8fa68e6a1c27476e3",
+   "t_star": 4
+  },
+  {
+   "edit_commits": [
+    [
+     2528,
+     2
+    ],
+    [
+     2524,
+     2
+    ],
+    [
+     2540,
+     220
+    ]
+   ],
+   "hist_request_id": "90bb1273205d39f031baf1c2c4c4a5c1",
+   "j0_z": "5862969aef8c16d2e13703a4662bea2457dc5931d3cbf4885509afc712e0dae5",
+   "next_j0_commits": [
+    [
+     2525,
+     2
+    ],
+    [
+     2538,
+     2754
+    ],
+    [
+     2526,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     2525,
+     2
+    ],
+    [
+     2538,
+     2
+    ],
+    [
+     2526,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     2538,
+     2
+    ],
+    [
+     2525,
+     2
+    ],
+    [
+     2539,
+     2
+    ]
+   ],
+   "p": 2540,
+   "request_id": "90bb1273205d39f031baf1c2c4c4a5c1",
+   "request_sha256": "2f9261571df1aa68e145e7bf46ee09ba331c3284fe181e353df33806415be0c6",
+   "seq": 43,
+   "t1_z": "e2aefda8b8438e481ec07c360f0bf1d224f88760f87e37bb617a9549e545dad7",
+   "t_star": 2
+  },
+  {
+   "edit_commits": [
+    [
+     2333,
+     2
+    ],
+    [
+     2329,
+     2
+    ],
+    [
+     2342,
+     220
+    ]
+   ],
+   "hist_request_id": "3c0259655c498a797581af3a40d91652",
+   "j0_z": "e9a8b3fc750e79c56ef839a197c084a792b5b653f3064c9921a6a16192a7ce09",
+   "next_j0_commits": [
+    [
+     2340,
+     2754
+    ],
+    [
+     2328,
+     2
+    ],
+    [
+     2338,
+     127290
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     2340,
+     2
+    ],
+    [
+     2328,
+     2
+    ],
+    [
+     2338,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     2328,
+     2
+    ],
+    [
+     2331,
+     2
+    ],
+    [
+     2337,
+     2
+    ]
+   ],
+   "p": 2342,
+   "request_id": "3c0259655c498a797581af3a40d91652",
+   "request_sha256": "254da1827d6d3aef9a18e132563ba63615baacdfa040ad118f2f4d5c2b683339",
+   "seq": 45,
+   "t1_z": "ccc8d5b5ac907a883b8b3bfc5b2b46ddc3a3cea4a6152e6907c17f145f77155f",
+   "t_star": 4
+  },
+  {
+   "edit_commits": [
+    [
+     3787,
+     2
+    ],
+    [
+     3884,
+     2
+    ],
+    [
+     3789,
+     220
+    ]
+   ],
+   "hist_request_id": "b1abdb6f375952e264c6f2b0d4f432f3",
+   "j0_z": "d34e7ba3a0023c222f99559fe3d6be212494d2a91c420dbb503c7710bade5d59",
+   "next_j0_commits": [
+    [
+     3781,
+     2
+    ],
+    [
+     3785,
+     2
+    ],
+    [
+     3783,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     3781,
+     2
+    ],
+    [
+     3785,
+     2
+    ],
+    [
+     3783,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     3781,
+     2
+    ],
+    [
+     3788,
+     2
+    ],
+    [
+     3783,
+     2
+    ]
+   ],
+   "p": 3789,
+   "request_id": "b1abdb6f375952e264c6f2b0d4f432f3",
+   "request_sha256": "c162c7a21af4471dd3a6d2ae84f33bb3730b7791e159bf671c510fb0409469c1",
+   "seq": 46,
+   "t1_z": "128885cd4d4fbbcb0d6d944e959a763f46976ac19bf3851afcee4c862af4467e",
+   "t_star": 5
+  },
+  {
+   "edit_commits": [
+    [
+     2847,
+     220
+    ],
+    [
+     2837,
+     2
+    ],
+    [
+     2845,
+     2
+    ]
+   ],
+   "hist_request_id": "45a7840f3f9ecf0765d9c7bf2eabf613",
+   "j0_z": "5898dfe9e10a5d711384a134587477605aef8709942fb66329b2bf29d9befa90",
+   "next_j0_commits": [
+    [
+     2841,
+     2
+    ],
+    [
+     2840,
+     2
+    ],
+    [
+     2843,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     2841,
+     2
+    ],
+    [
+     2840,
+     2
+    ],
+    [
+     2843,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     2846,
+     2
+    ],
+    [
+     2839,
+     2
+    ],
+    [
+     2840,
+     2
+    ]
+   ],
+   "p": 2847,
+   "request_id": "45a7840f3f9ecf0765d9c7bf2eabf613",
+   "request_sha256": "bf5708eebb5476f9a207956b4932ab29d258cfda24e22d367eb6948e63205746",
+   "seq": 50,
+   "t1_z": "623110fffdfbfdd60539b3099576c28e7df24f69e803af9752c120fdedff749b",
+   "t_star": 4
+  },
+  {
+   "edit_commits": [
+    [
+     1934,
+     2
+    ],
+    [
+     1930,
+     2
+    ],
+    [
+     1943,
+     220
+    ]
+   ],
+   "hist_request_id": "b267b0b0b4371e903062f8497c1cb64f",
+   "j0_z": "a4540d158d29f2aa41a6f58c58da6eaaaa1207adeb7697bdd87344ad8a931d33",
+   "next_j0_commits": [
+    [
+     2042,
+     2
+    ],
+    [
+     1932,
+     2
+    ],
+    [
+     1941,
+     2754
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     2042,
+     2
+    ],
+    [
+     1932,
+     2
+    ],
+    [
+     1941,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     1942,
+     2
+    ],
+    [
+     1932,
+     2
+    ],
+    [
+     1940,
+     2
+    ]
+   ],
+   "p": 1943,
+   "request_id": "b267b0b0b4371e903062f8497c1cb64f",
+   "request_sha256": "398add2be85a1dcbea236d5799b842b90de5194b9e7838883c7b84a8920455ad",
+   "seq": 53,
+   "t1_z": "b986efbadc9a59028777a0ba86208a8616e563d36f0c35b1c1cc9c51aa6c537f",
+   "t_star": 3
+  }
+ ],
+ "t_star_sum": 71
+}

@@ -1,0 +1,145 @@
+{
+ "freeze_sha256": "371b82941449ad30c9a87b6c524c1c69918370bdae3690e90193021311abfc67",
+ "original_verify_pilot": "HOLD_REPLAY",
+ "pilot": [
+  {
+   "edit_commits": [
+    [
+     2980,
+     220
+    ],
+    [
+     3075,
+     2
+    ],
+    [
+     2972,
+     2
+    ]
+   ],
+   "hist_request_id": "1c6d4d134812c6eabc675ff79fc1c90e",
+   "j0_z": "59b11176ad369f3cb46636df0ebfc75157feda95593457dde30253f0f1166ce7",
+   "next_j0_commits": [
+    [
+     2976,
+     127290
+    ],
+    [
+     3074,
+     2
+    ],
+    [
+     2978,
+     2754
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     2976,
+     2
+    ],
+    [
+     3074,
+     2
+    ],
+    [
+     2978,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     2978,
+     2
+    ],
+    [
+     2974,
+     2
+    ],
+    [
+     2979,
+     2
+    ]
+   ],
+   "p": 2980,
+   "request_id": "1c6d4d134812c6eabc675ff79fc1c90e",
+   "request_sha256": "b534d28de08706b8dacf71749602439606943bae4e8e6f4bc3c8d258683d8832",
+   "seq": 2,
+   "t1_z": "572fab0809495851dc1609ee939684b3a6bdac221eb80e42a2a856a4ec2aaeb6",
+   "t_star": 5
+  },
+  {
+   "edit_commits": [
+    [
+     2459,
+     220
+    ],
+    [
+     2554,
+     2
+    ],
+    [
+     2457,
+     2
+    ]
+   ],
+   "hist_request_id": "2992fcc85137fb417cf6baef5558019a",
+   "j0_z": "016a15a323752f577d3c2a7dd6d1684c17c4c3cbba86f698ae0c998ae8ab17d0",
+   "next_j0_commits": [
+    [
+     2451,
+     2
+    ],
+    [
+     2455,
+     2
+    ],
+    [
+     2453,
+     2
+    ]
+   ],
+   "next_t1_commits": [
+    [
+     2451,
+     2
+    ],
+    [
+     2455,
+     2
+    ],
+    [
+     2453,
+     2
+    ]
+   ],
+   "next_t1_shadow": [
+    [
+     2451,
+     2
+    ],
+    [
+     2453,
+     2
+    ],
+    [
+     2458,
+     2
+    ]
+   ],
+   "p": 2459,
+   "request_id": "2992fcc85137fb417cf6baef5558019a",
+   "request_sha256": "07ee22355bb74c14d3d32313465ae067c4e64abe55347569a8de245abd9d96f5",
+   "seq": 3,
+   "t1_z": "389c4b2812159486792f1f4836db793555aeec9057fc721ece6df96997bc3a87",
+   "t_star": 5
+  }
+ ],
+ "pilot_sha256": {
+  "2": "b534d28de08706b8dacf71749602439606943bae4e8e6f4bc3c8d258683d8832",
+  "3": "07ee22355bb74c14d3d32313465ae067c4e64abe55347569a8de245abd9d96f5"
+ },
+ "replay_boundary_correction": "PASS",
+ "schedule_sha256": "7cdfbbe292ec659186213bde15c6f3febbab5dcfcb54e10dfd95576a724644b4",
+ "supplemental_verify_pilot": "PASS"
+}

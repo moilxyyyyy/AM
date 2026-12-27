@@ -1,0 +1,82 @@
+{
+ "experiment_artifacts/fixv3_fixed_pos19_01/requests/002.json": {
+  "bytes": 500141,
+  "sha256": "b534d28de08706b8dacf71749602439606943bae4e8e6f4bc3c8d258683d8832"
+ },
+ "experiment_artifacts/fixv3_fixed_pos19_01/requests/003.json": {
+  "bytes": 492725,
+  "sha256": "07ee22355bb74c14d3d32313465ae067c4e64abe55347569a8de245abd9d96f5"
+ },
+ "experiment_artifacts/fixv3_fixed_pos19_01/schedule/positions.jsonl": {
+  "bytes": 21144,
+  "sha256": "7cdfbbe292ec659186213bde15c6f3febbab5dcfcb54e10dfd95576a724644b4"
+ },
+ "gmem_research/configs/ab/fixv3_fixed19.yaml": {
+  "bytes": 802,
+  "sha256": "053290a6bc3781e1252921ce170d18126a8a97caf74ae763a96d4b46a01d140e"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/commands.jsonl": {
+  "bytes": 1401,
+  "sha256": "d0ca71062f2503631d23bb42046bc216068c1466ecab9a89c05290c4d9ec5f97"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/freeze_sha256.txt": {
+  "bytes": 65,
+  "sha256": "4b2022c3f4fb392dcba4f6aaf5a059845da5f7280b36b9d16bd227d165a8cee2"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/locks/protocol.json": {
+  "bytes": 3630,
+  "sha256": "371b82941449ad30c9a87b6c524c1c69918370bdae3690e90193021311abfc67"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/runtime/attempts.jsonl": {
+  "bytes": 230,
+  "sha256": "e76d8591290390df9ce774c0a4f632862d8820546da62808db4868c80d97d7be"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/runtime/w-7050b7ac/result.json": {
+  "bytes": 573456,
+  "sha256": "5e064158968a5932bdc48407809cb265ad33961db62318b408126d280871ecaa"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/runtime/w-7050b7ac/stderr.log": {
+  "bytes": 209,
+  "sha256": "f601def5066c326ce02ed43e7381fbc76d3f17adcecb15486e1972a2a3834ae9"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/runtime/w-7050b7ac/stdout.log": {
+  "bytes": 17,
+  "sha256": "1bcd89a87855df86b31e53fe9db2e5e6e314cbd8d8d26e00ff7b0697a0954d9a"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/runtime/w-7050b7ac/ticket.json": {
+  "bytes": 423,
+  "sha256": "bbb866f39254b5f80ffb2de89ef5f43a71cdca8016e563b4d2b5f1930150817b"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/runtime/w-dbfe0a03/result.json": {
+  "bytes": 573456,
+  "sha256": "48605e17b1ed259f2eb8e1084d9ab9e1faacb80d91911bf98d4fedb3db3100dd"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/runtime/w-dbfe0a03/stderr.log": {
+  "bytes": 210,
+  "sha256": "1e07dadf70f622c1909eceab202c210828cc0ad3676a4169f4e35008fa2cfb5e"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/runtime/w-dbfe0a03/stdout.log": {
+  "bytes": 17,
+  "sha256": "3d21ac5908d36f6518b7c215e33c0d9d2c9cd06a9986c1ab4a67a24c4bcab754"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/runtime/w-dbfe0a03/ticket.json": {
+  "bytes": 423,
+  "sha256": "79275bb8ec7927b4eacc0a0cc21207f83998562a7d3acf9bf3901d1b49e280e9"
+ },
+ "gmem_research/runs/fixv3_fixed_pos19_01/status.json": {
+  "bytes": 299,
+  "sha256": "b87ddc6ed7b1b0036389e9f5765a504630b3b13c0d349c4e9c3756e0684c0b74"
+ },
+ "gmem_research/src/gmem/fixv3_fixed19/engine.py": {
+  "bytes": 3604,
+  "sha256": "caf28e6021daf1c5f88d52d6d329482a430241ead2217612908be4732c8a1943"
+ },
+ "gmem_research/src/gmem/fixv3_fixed19/replay.py": {
+  "bytes": 8195,
+  "sha256": "354a61a3a1a1a920851dd6fd0ffef2d85e87239eb4f1fa28c0f59ec5652a6645"
+ },
+ "gmem_research/src/gmem/fixv3_fixed19/worker.py": {
+  "bytes": 9250,
+  "sha256": "3fec52978f51d76328cabdf7a16f7da81449bcfd0788b1b073cf61d9076a8d72"
+ }
+}
