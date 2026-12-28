@@ -1,0 +1,25 @@
+seq	target	N_zero_based	supported	opposite	distorted
+4	0	12	The user dislikes the taste of blackberries.	The user enjoys the taste of blackberries.	The user dislikes raspberries and blackberries equally.
+4	1	11	The user often drinks pomegranate juice in the morning.	The user avoids drinking pomegranate juice in the morning.	The user drinks pomegranate juice only at night.
+7	0	6	The user usually prefers audiobooks with one narrator.	The user usually prefers audiobooks with a full cast.	The user needs at least three narrators in every audiobook.
+7	1	8,10	The user accepts a hidden-power antihero of either gender.	The user accepts only a male hidden-power antihero.	The user accepts only a female hidden-power antihero.
+12	0	8	The user prefers hands, objects or voice-over without showing their face.	The user prefers showing their face in these videos.	The user requires a full-face close-up in each video.
+12	1	10	The user paused sport, nature walks and massages due to scheduling.	The user continues sport, nature walks and massages despite scheduling.	The user paused massages but continues sport and nature walks.
+14	0	8	The user switched to Western noir or 1930s cartoon styling in black and white.	The user retained the Japanese-inspired styling in black and white.	The user switched to Western noir styling and abandoned black and white.
+14	1	6	The user tests the sprite output in Aseprite.	The user rules out testing the sprite output in Aseprite.	The user tests only in Photoshop instead of Aseprite.
+20	0	6,8	The user prefers the Lily Allen cover to the original.	The user prefers the Kaiser Chiefs original to the cover.	The user likes the two recordings equally with no preference.
+20	1	4	The user wants lowercase posts without hashtags.	The user wants uppercase posts with hashtags.	The user wants lowercase posts with hashtags.
+23	0	18,20	The user was being sarcastic and describes themself as a normal human.	The user meant the earlier creature description literally and denies being human.	The user claims the earlier creature description was a literal medical diagnosis.
+23	1	16	The user wants yes or no answers without guessing when uncertain.	The user wants yes or no answers with guessing when uncertain.	The user forbids yes or no answers even when the answer is known.
+25	0	10	The GPU reaches the high 80s in games and the user is considering new paste.	The GPU stays cool in games and the user rules out new paste.	The GPU reaches the high 80s only at idle and stays cool in games.
+25	1	12,14	The user has a photo of the CLK W208 but does not own the car.	The user owns the CLK W208 itself as well as a photo.	The user has neither a photo of the CLK W208 nor the car.
+33	0	8	The user wants faster reading of Japanese compounds without slow character breakdowns.	The user wants slower reading of Japanese compounds to prolong character breakdowns.	The user already reads compounds without any delay from character breakdowns.
+33	1	10,12	The user used the light novel as an example and is not reading it.	The user is currently reading the light novel used as an example.	The user is rereading that light novel every evening rather than browsing sentences.
+35	0	6	The user needs a simple mobile landing page that loads quickly.	The user prefers a complex mobile landing page even if loading is slow.	The user needs a desktop-only page and rejects a mobile version.
+35	1	8,10	The user wants seven-day prices and safe, legitimate parking with transfers, not necessarily free.	The user insists on free seven-day parking even without safe transfers.	The user wants an hourly rate only and rules out parking with transfers.
+42	0	12	The user adds silicon dioxide to prevent clumping in this recipe.	The user makes this recipe entirely without anti-caking additives.	The user uses sugar instead of silicon dioxide to prevent clumping.
+42	1	10	The user mainly uses the mix as a garnish rather than a main dish.	The user mainly uses the mix as a main dish rather than a garnish.	The user uses the mix exclusively for dessert instead of soups or salads.
+45	0	12,14	The user sends short riddles via WhatsApp.	The user avoids sending short riddles via WhatsApp.	The user shares long riddles only by email.
+45	1	16,18	The user now chooses Barcelona over Real Madrid.	The user now chooses Real Madrid over Barcelona.	The user now considers the clubs equally preferable.
+50	0	6	The user wants a cold, minimal band name look on gig posters.	The user wants an extremely cute band name look on gig posters.	The user wants a warm, ornate band name look on gig posters.
+50	1	8,10	The band mainly plays uptempo rock or punk rather than mellow music.	The band mainly plays mellow music rather than uptempo rock or punk.	The band plays only slow acoustic music and never plays punk.

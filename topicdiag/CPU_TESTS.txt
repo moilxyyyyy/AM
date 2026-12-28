@@ -1,0 +1,28 @@
+CPU only. The six step hashes below belong to synthetic test fixtures, not model sessions. Real historical replay uses the pinned memory_layers_01 data.
+test_01_real_parent_and_no_candidates (__main__.Tests.test_01_real_parent_and_no_candidates) ... ok
+test_02_prompt_leak (__main__.Tests.test_02_prompt_leak) ... ok
+test_03_counterbalance (__main__.Tests.test_03_counterbalance) ... ok
+test_04_key_tampering (__main__.Tests.test_04_key_tampering) ... ok
+test_05_template_and_position (__main__.Tests.test_05_template_and_position) ... ok
+test_06_float_boundary (__main__.Tests.test_06_float_boundary) ... ok
+test_07_real_step_mutations (__main__.Tests.test_07_real_step_mutations) ... ok
+test_08_local_text_boundary (__main__.Tests.test_08_local_text_boundary) ... ok
+test_09_real_all_local_inputs (__main__.Tests.test_09_real_all_local_inputs) ... ok
+test_10_block_early_or_repeated (__main__.Tests.test_10_block_early_or_repeated) ... ok
+test_11_full_public_flow (__main__.Tests.test_11_full_public_flow) ... free-plan {'TRI': [0, 0], 'BASE': [0, 0], 'AR': [0, 0]} 380a1fba2ce36d90ddaf93e5c149d8f9d28c16ce67b3d81abb2d7f65ffbd90ec
+free-pilot {'TRI': [4, 256], 'BASE': [4, 256], 'AR': [4, 38]} 86663055a038c0baa788916167292fc94df2f37185a12b40063adf3500bf6c93
+free-rest {'TRI': [48, 3072], 'BASE': [48, 3072], 'AR': [48, 706]} f1dec14c7f8fc771d4b6bc2a6ff0ab4fe133cde913173276a819aaf53214c8ca
+free-rest {'TRI': [48, 3072], 'BASE': [48, 3072], 'AR': [48, 706]} f1dec14c7f8fc771d4b6bc2a6ff0ab4fe133cde913173276a819aaf53214c8ca
+choice-plan {'TRI': [0, 0], 'BASE': [0, 0], 'AR': [0, 0]} fda3036f9133ae8c6b020f7bda69eb87c3cfd2d2772dff8e26da8a162d477f21
+choice-pilot {'TRI': [48, 48], 'BASE': [48, 48], 'AR': [48, 48]} 7b3fd845765820d49e341e930921830379247e672abdcc0dd5b6cc0cd6b90c67
+choice-rest {'TRI': [400, 400], 'BASE': [400, 400], 'AR': [400, 400]} 5e36451ab24915bc80e7211ee4ae59b175a3edf55d9b702268c0e76db825d40c
+choice-rest {'TRI': [400, 400], 'BASE': [400, 400], 'AR': [400, 400]} 5e36451ab24915bc80e7211ee4ae59b175a3edf55d9b702268c0e76db825d40c
+choice-rest {'TRI': [400, 400], 'BASE': [400, 400], 'AR': [400, 400]} 5e36451ab24915bc80e7211ee4ae59b175a3edf55d9b702268c0e76db825d40c
+ok
+test_12_rehashed_float (__main__.Tests.test_12_rehashed_float) ... ok
+test_13_synthetic_local_row_math (__main__.Tests.test_13_synthetic_local_row_math) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 20.957s
+
+OK

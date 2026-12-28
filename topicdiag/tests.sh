@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+export PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -B topicdiag/test_diag.py
