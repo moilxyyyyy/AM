@@ -1,0 +1,10 @@
+protocol: FIXV3_MIX_VALUE_ONLY_01
+arms: [TRI, VAL]
+model: {role: illada, base_dtype: bfloat16, lora_dtype: float32, mask: 5, eos: 2, vocab: 155136}
+canvas: {context: 8192, full: 640, plan: 96, fill: 96}
+noise: {serial_p: 0.25, full_mask_p: 0.25, mask_floor: 0.05, tail_weight: 0.05, tail_cap: 0.20}
+lora: {r: 16, alpha: 32, dropout: 0.05, bias: none, use_rslora: false, targets: [q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj]}
+training: {seed: 42, epochs: 3, micro_batch_size: 1, parent_batch: 16, total_steps: 174, pilot_end: 4, warmup_steps: 9, optimizer: adamw, lr: 0.00005, betas: [0.9,0.999], eps: 1.0e-8, weight_decay: 0.01, grad_clip: 1.0}
+decode: {mode: joint, steps: 64, temperature: 0, cfg_scale: 0, batch_size: 1, retry: 0}
+bootstrap: {seed: 2701, replicates: 10000, unit: source}
+review: false

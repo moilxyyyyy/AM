@@ -1,0 +1,1 @@
+In each slot write only the memory value as plain text on one line. Do not wrap it in quotes or an array. Omit category labels and separate time fields. End immediately after the value.

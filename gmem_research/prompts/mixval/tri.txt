@@ -1,0 +1,1 @@
+In each slot write one JSON array [value,label,time_scope]. Use nonempty strings for value and label, and a string or null for time_scope. End immediately after the closing bracket.
