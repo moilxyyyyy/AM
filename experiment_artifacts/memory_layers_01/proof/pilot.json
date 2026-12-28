@@ -1,0 +1,47 @@
+{
+  "arms": {
+    "AR": {
+      "files": {
+        "15ec335195a64dc625753bb1.json": "651e1c6740b6b30aeae98e47279330ca5f72a781d3b28126f22100148e18052f",
+        "2915b97e694385f2548b607f.json": "6c18fcb196ee7588c42377434717109ba38b46c1a4779e0d0ac471c2f911c1d0",
+        "976476b9310a1024382f806f.json": "4111ec30d9fcabba4bcf2c04704fb7e3d30053891fe8f57159f93a33aa6dc1a9",
+        "cd6b091492cf990eca45c888.json": "593edbfa4e161a0433c821abe78b10de07ff914d6f8c217f661b41ff55d0325c",
+        "pilot-session.json": "405a64506197c7bea634762a2431a4f4f5a55e1a32345b92f4a4eab637654637",
+        "plan.json": "1163114d8e026d24c2715032181e4c9ed93d6a2728db94afc4c30b3bf5ae714d"
+      },
+      "forwards": 120,
+      "requests": 4,
+      "slots": 5
+    },
+    "BASE": {
+      "files": {
+        "15ec335195a64dc625753bb1.json": "9a516cba2e6d8ea4c551163198e8d7c69b62e837bd5608cdd86a3dff9744eef6",
+        "2915b97e694385f2548b607f.json": "21548fd0b5ab079d713f94eeec61c0137dbae847f5a60d306c5be62d777c88fd",
+        "976476b9310a1024382f806f.json": "5031cb7182b7167f5d595314560e01c2ea256eb98a484f10f2b95e930fa65bcc",
+        "cd6b091492cf990eca45c888.json": "8ed34826d259baf38d7c6947c3606b3d200206353c61f922f180b05d165a45ad",
+        "pilot-session.json": "c45e9375e81401d836aec88207cd1a1a95766469c7016532b4e51f3c2a37e9a6",
+        "plan.json": "ae606a8d8102ef99cdf5d3867fa392f7661651d4f46047e850977a180a636c92"
+      },
+      "forwards": 256,
+      "requests": 4,
+      "slots": 5
+    },
+    "TRI": {
+      "files": {
+        "15ec335195a64dc625753bb1.json": "cda97f0eb9b328ce5f0dc07daa97406694f3b6285d6331f3305b34728b8cd927",
+        "2915b97e694385f2548b607f.json": "511bf57158b53b9cdab356cf2be67314374bb5d41af5b4b054563ba2eade9b30",
+        "976476b9310a1024382f806f.json": "4bda0db6297ee3fc0e71f779b84f7346f083eb2b3961cdd4c5c86e310f15b0fe",
+        "cd6b091492cf990eca45c888.json": "6801493237000a8aca106419fed82df6466e46442f6fd438e3c7cf9ad3d60f11",
+        "pilot-session.json": "cfd894cca98e829ee12dbff86c0b31c67c63fcdcde155fb8d1b23ee2a1fadc01",
+        "plan.json": "db0fba540b6a1a280ff5182540d906760d2c43aaa60014b5a3a9301e61dc4354"
+      },
+      "forwards": 256,
+      "requests": 4,
+      "slots": 5
+    }
+  },
+  "mode": "LOCAL_CPU",
+  "panels": 87,
+  "semantic": "NOT_ASSESSED",
+  "stage": "pilot"
+}

@@ -1,0 +1,42 @@
+{
+  "arms": {},
+  "panels": 87,
+  "semantic": "NOT_ASSESSED",
+  "stage": "assets",
+  "verified_assets": {
+    "AR": [
+      "005c395fdb29553d0a8d33cc5c8044dc2608faf5543fca9adfd41fbfd98dd5e4",
+      "427eec567d979fcb3a891d95b44a71932e304fc2e34acabcfa7fa7143a199b6d",
+      "7a7b760703c5eea6a9db1d54316d654c9aa95b7de2e5bfe467a4a64cfc804b09"
+    ],
+    "TRI": [
+      "ec5abd6938546232bca238112f172b637442c7bdb3906c5acdbf8ef509d6da6e",
+      "da4ac33c402382b8cfcf77fcbfc82e05a2857581657b5f69d968139827a03510",
+      "f3ba2546e86867099abadd30d89515bc2945cb466522997b0c285dac59425ef6"
+    ],
+    "ar/config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+    "ar/generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+    "ar/merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "ar/model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+    "ar/model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+    "ar/model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+    "ar/model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+    "ar/model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+    "ar/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "ar/tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "ar/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "illada/chat_template.jinja": "4c0696ce96da7decef9d0419c2affed0a1f9c81e5a04d57be3e11c35d760b0c3",
+    "illada/config.json": "0f5e568f30c8ec82e873a375e95e58d90ef820288602aeccf781336a08dcc797",
+    "illada/configuration_illada.py": "8ca8233bc3ce24e56a1d4d6831ad58985dfe76e93b6f81aa8244e8cf93959e22",
+    "illada/generation_config.json": "8f0b8e28e4c68f30c9a33ee683e164b7f38f3482b7288c0bdee3054b3cbaef63",
+    "illada/model-00001-of-00004.safetensors": "e52af019b8efaffbe1822e198b9f7b78c16eab1184828780a08332899fe3f6b5",
+    "illada/model-00002-of-00004.safetensors": "d4865d9ab8093bcf4dcdfc72fa9b5ee311fc67c4f4afee29d2196e8e4384ce22",
+    "illada/model-00003-of-00004.safetensors": "714c3e95bb4ad642e6c0d51555c8f47668325b82b7d41bbf6300d36576a39be2",
+    "illada/model-00004-of-00004.safetensors": "1946922b274b94b5a74476d9beefd9e72854eaddc80d2c8173a47f3cbf59cfa0",
+    "illada/model.safetensors.index.json": "19f02e7c986842891c1f33bc8e0476b6353fa966b3e7994f899b599e8d0fe865",
+    "illada/modeling_illada.py": "8b8edfb29e201d057c98521432f5f6f024e39e1bf6c5072a152f2d6c8a2dfc39",
+    "illada/special_tokens_map.json": "9e66df9d6089b48c17db12b1db9d9ca85ebb893c263c16ab606389726623995d",
+    "illada/tokenizer.json": "62dd8b84b725abc895c3c845fb2632e53d9ebaabfb49443f9c8a117dec8668c7",
+    "illada/tokenizer_config.json": "2cfba70a90cd68fbc9a6f6db9837cd4bd09d9dd2e370eb2235dc73d9a787ee79"
+  }
+}

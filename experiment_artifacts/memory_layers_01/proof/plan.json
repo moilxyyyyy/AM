@@ -1,0 +1,32 @@
+{
+  "arms": {
+    "AR": {
+      "files": {
+        "plan.json": "1163114d8e026d24c2715032181e4c9ed93d6a2728db94afc4c30b3bf5ae714d"
+      },
+      "forwards": 0,
+      "requests": 0,
+      "slots": 0
+    },
+    "BASE": {
+      "files": {
+        "plan.json": "ae606a8d8102ef99cdf5d3867fa392f7661651d4f46047e850977a180a636c92"
+      },
+      "forwards": 0,
+      "requests": 0,
+      "slots": 0
+    },
+    "TRI": {
+      "files": {
+        "plan.json": "db0fba540b6a1a280ff5182540d906760d2c43aaa60014b5a3a9301e61dc4354"
+      },
+      "forwards": 0,
+      "requests": 0,
+      "slots": 0
+    }
+  },
+  "mode": "LOCAL_CPU",
+  "panels": 87,
+  "semantic": "NOT_ASSESSED",
+  "stage": "plan"
+}

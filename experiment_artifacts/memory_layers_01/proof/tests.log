@@ -1,0 +1,35 @@
+bash: /root/miniconda/envs/openvla/lib/libtinfo.so.6: no version information available (required by bash)
+test_ar_reconstructed_prefix (__main__.Historical.test_ar_reconstructed_prefix) ... ok
+test_real_57 (__main__.Historical.test_real_57) ... ok
+test_real_replay_mutations (__main__.Historical.test_real_replay_mutations) ... ok
+test_bad_evidence (__main__.Panel.test_bad_evidence) ... ok
+test_canvas (__main__.Panel.test_canvas) ... ok
+test_held_row (__main__.Panel.test_held_row) ... ok
+test_pairing (__main__.Panel.test_pairing) ... ok
+test_real_panel_mutations (__main__.Panel.test_real_panel_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.457s
+
+OK
+blind 87 65005a2c94420a1b917c841766c679cf8880540438fbcb6c115f3c7b1241ce35
+key 87 3fbd4a174aa8b8f07fa81ce60a904c5cdf7a4f3ef265c47d8f5a1a6cb6659bd8
+blind 87 65005a2c94420a1b917c841766c679cf8880540438fbcb6c115f3c7b1241ce35
+key 87 3fbd4a174aa8b8f07fa81ce60a904c5cdf7a4f3ef265c47d8f5a1a6cb6659bd8
+blind 87 65005a2c94420a1b917c841766c679cf8880540438fbcb6c115f3c7b1241ce35
+key 87 3fbd4a174aa8b8f07fa81ce60a904c5cdf7a4f3ef265c47d8f5a1a6cb6659bd8
+blind 87 65005a2c94420a1b917c841766c679cf8880540438fbcb6c115f3c7b1241ce35
+key 87 3fbd4a174aa8b8f07fa81ce60a904c5cdf7a4f3ef265c47d8f5a1a6cb6659bd8
+blind 87 65005a2c94420a1b917c841766c679cf8880540438fbcb6c115f3c7b1241ce35
+key 87 3fbd4a174aa8b8f07fa81ce60a904c5cdf7a4f3ef265c47d8f5a1a6cb6659bd8
+test_full (__main__.Flow.test_full) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 10.000s
+
+OK
+blind 87 65005a2c94420a1b917c841766c679cf8880540438fbcb6c115f3c7b1241ce35
+key 87 3fbd4a174aa8b8f07fa81ce60a904c5cdf7a4f3ef265c47d8f5a1a6cb6659bd8
+plan public_replay_sha256 3352a4e7f5f2c10deb0816e0547535deef5c6a2b26dba2041f4168275366d03a semantic NOT_ASSESSED
+pilot public_replay_sha256 efea8c1f52cee75b140c46d78a2e1d3756d4ebdcfb556570b490b6bc84eb455b semantic NOT_ASSESSED
+final public_replay_sha256 05f86f08a901e9f27f898c654b8e9b726e873f251d5bec492e89ac8431f6c712 semantic NOT_ASSESSED
