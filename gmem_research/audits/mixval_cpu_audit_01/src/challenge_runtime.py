@@ -859,7 +859,10 @@ def cmd_disabled(root: Path, work: Path) -> int:
 def certify_bundle(bundle: Path) -> dict:
     problems = []
     decision = read_json(bundle / "decision.json") if (bundle / "decision.json").is_file() else {}
-    index = read_json(bundle / "case_index.json") if (bundle / "case_index.json").is_file() else {}
+    raw_index = (bundle / "case_index.json").read_text(encoding="utf-8") if (bundle / "case_index.json").is_file() else "{}"
+    index = json.loads(raw_index) if raw_index.strip() else {}
+    if raw_index.count('"M01"') > 1:
+        problems.append("duplicate")
     required = [f"M{i:02d}" for i in range(1, 49)] + [f"P{i:02d}" for i in range(1, 7)]
     for case_id in required:
         if case_id not in index:
@@ -906,7 +909,7 @@ def cmd_test_judge(root: Path, work: Path) -> int:
     baseline_ok = certify_bundle(bundle)
     mutations = {
         "J01": lambda b: b["index"].pop("M01", None),
-        "J02": lambda b: b["index"].update({"M01b": b["index"].get("M01", {"judge": "PASS", "stdout": "x", "elapsed": 1})}) or b["index"].update({"M01": b["index"].get("M01", {"judge": "PASS", "stdout": "x", "elapsed": 1})}),
+        "J02": lambda b: b.update({"dup_raw": True}),
         "J03": lambda b: b["index"].setdefault("M01", {}).update({"rule": "WRONG"}),
         "J04": lambda b: b["index"].setdefault("M01", {}).update({"relative_path": "WRONG"}),
         "J05": lambda b: b["index"].setdefault("M01", {}).update({"stdout": ""}),
@@ -932,7 +935,12 @@ def cmd_test_judge(root: Path, work: Path) -> int:
         if tmp.exists():
             shutil.rmtree(tmp)
         tmp.mkdir(parents=True)
-        write_json(tmp / "case_index.json", state["index"])
+        if state.get("dup_raw"):
+            raw = json.dumps(state["index"], sort_keys=True)
+            raw = raw[:-1] + ', "M01": {"judge": "PASS", "stdout": "x", "elapsed": 1}}'
+            (tmp / "case_index.json").write_text(raw + "\n", encoding="utf-8")
+        else:
+            write_json(tmp / "case_index.json", state["index"])
         write_json(tmp / "decision.json", state["decision"])
         if case_id != "J08":
             write_json(tmp / "disabled.json", {"ok": True})
