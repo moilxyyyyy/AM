@@ -94,6 +94,8 @@ def apply_mutation(view: Path, case_id: str, spec: dict) -> dict:
     op = spec["op"]
     before = {}
     after = {}
+    if op == "P01":
+        return {"before": {}, "after": {}, "op": op}
     if op == "M01":
         zpath = materialize(view, "O/delivery/MIXVAL_Review_01.zip")
         before["sha"] = sha256_file(zpath)
