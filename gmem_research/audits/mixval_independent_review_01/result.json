@@ -1,0 +1,105 @@
+{
+  "evidence": {
+    "absolute_stdout": 97,
+    "certify_exit": {
+      "duplicate_H07": 0,
+      "failed_J": 0,
+      "failed_K": 0,
+      "failed_disabled": 0,
+      "fake_receipts": 0,
+      "missing_M17_control": 10,
+      "negative_time_control": 10,
+      "no_baseline_or_diffs_or_disabled_or_mutations": 0,
+      "route_flip": 0,
+      "score_flip": 0,
+      "wrong_rule": 0
+    },
+    "empty_stderr": 20,
+    "indexed": 97,
+    "judge_case": {
+      "M17": {
+        "changed_field": "step",
+        "judge": "PASS",
+        "substitute": 6
+      },
+      "M43": {
+        "changed_field": "observed",
+        "judge": "PASS",
+        "substitute": 19
+      },
+      "M48": {
+        "judge": "PASS",
+        "original": 873,
+        "retained": 2
+      }
+    },
+    "verify_package": {
+      "delete": {
+        "independent": "member set",
+        "original_exit": 0
+      },
+      "duplicate": {
+        "independent": "duplicate member",
+        "original_exit": 10
+      },
+      "intact": {
+        "independent": "intact",
+        "original_exit": 0
+      },
+      "replace": {
+        "independent": "content evidence/decision.json",
+        "original_exit": 0
+      }
+    },
+    "zero_elapsed": 23
+  },
+  "inputs": {
+    "experiment_artifacts/ab_maskfix_b13/score/gold.jsonl": "8a46a1d53d1916d67b9f6fae2339d0c3499eb80b0d29b3201b709efa0d28b79c",
+    "experiment_artifacts/fixv3_mix_value_only_01/eval/TRI/sources.jsonl": "19c95f8aa7c90421ce59d1e33b13d88485d488da988b867b778e1c396d3c614c",
+    "experiment_artifacts/fixv3_mix_value_only_01/eval/VAL/sources.jsonl": "b0ff36bce35fc0bed72a3cddcb66c9a1438a94be9d582487583e8d87279d3c13",
+    "experiment_artifacts/fixv3_mix_value_only_01/eval/metrics.json": "fbd39c4983d59f2a0a2dd84dcaeff46c69b21523cc4bb1ec88bf0581eac387eb"
+  },
+  "old_vs_replication": {
+    "Q_VAL": [
+      0,
+      22
+    ],
+    "dL_relax": [
+      -0.07980064209096277,
+      -0.09135930064210257
+    ]
+  },
+  "review": "REJECT_AUDITOR",
+  "text_replication": {
+    "C_TRI": 33,
+    "C_VAL": 22,
+    "DUP_TRI": 8,
+    "DUP_VAL": 5,
+    "L_TRI": 0.2254372917829012,
+    "L_VAL": 0.1456366496919384,
+    "L_end_TRI": 0.2254372917829012,
+    "L_end_VAL": 0.1456366496919384,
+    "L_relax_TRI": 0.23699595033404097,
+    "L_relax_VAL": 0.1456366496919384,
+    "Q_TRI": 7,
+    "Q_VAL": 22,
+    "R_TRI": 91,
+    "R_VAL": 67,
+    "S_TRI": 14,
+    "S_VAL": 30,
+    "U_TRI": 79,
+    "U_VAL": 59,
+    "Z_TRI": 14,
+    "Z_VAL": 24,
+    "candidate_route": "STOP_LEXICAL_REGRESSION",
+    "dC": -11,
+    "dDUP": -3,
+    "dL": -0.0798006420909628,
+    "dL_end": -0.0798006420909628,
+    "dL_relax": -0.09135930064210257,
+    "dZ": 10,
+    "hi": -0.02650090723372227,
+    "lo": -0.13211111844997342
+  },
+  "zip_sha256": "4f5af8ae964905c72ce7daf943af6f24b02515ec9c7b0ee9bf601a519c76cac4"
+}
