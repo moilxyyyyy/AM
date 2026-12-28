@@ -1,0 +1,11 @@
+{
+  "AUDIT_CODE": "27a15ea3f228ceed7703c8420bf8abd34c2d3af2",
+  "BASE": "9c870f1eeee03816730c2c324057a430c650a028",
+  "branch": "h-explore-s-assumed-v1",
+  "cuda_visible_devices": "",
+  "manifest_sha256": "36ad3ac8567dd270799bfececbf3782977884330073c27743351dce3145387ad",
+  "nonce_hex": "e5a2fdb1c9d691d6556794e39a6872be223812a2f71940d65176cd63abd17bef",
+  "offline": true,
+  "python": "3.11",
+  "zip_sha256": "01e8527208b231d317a9d34da616074b8eaaba18dabb0057c399d7f07d6a91ec"
+}

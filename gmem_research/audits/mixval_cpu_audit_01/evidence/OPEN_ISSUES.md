@@ -1,0 +1,4 @@
+- Historical freeze/seal/final receipts remain unbound.
+- Historical Q_VAL and dL_relax remain wrong in the original delivery.
+- CUDA RNG streams were not reconstructed; only recorded digest consistency was checked.
+- No model forward was run; vocab-row checks cover first-commit positions only.

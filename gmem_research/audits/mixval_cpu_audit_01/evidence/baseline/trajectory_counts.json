@@ -1,0 +1,26 @@
+{
+  "TRI": {
+    "cut0": 0,
+    "cut_1_7": 25,
+    "no_eos": 0,
+    "q0_hit": 3648,
+    "q0_n": 3648,
+    "rank": 368720,
+    "requests": 57,
+    "rounds": 3648,
+    "slots": 119,
+    "writes": 11424
+  },
+  "VAL": {
+    "cut0": 52,
+    "cut_1_7": 31,
+    "no_eos": 0,
+    "q0_hit": 3648,
+    "q0_n": 3648,
+    "rank": 368720,
+    "requests": 57,
+    "rounds": 3648,
+    "slots": 119,
+    "writes": 11424
+  }
+}

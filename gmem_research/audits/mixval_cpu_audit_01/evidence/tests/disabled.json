@@ -1,0 +1,83 @@
+{
+  "ABLATION_Q_COUNT": {
+    "case_id": "ABLATION_Q_COUNT",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "Q_COUNT missing on M43",
+    "returncode": 10,
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_Q_COUNT/run/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_Q_COUNT/run/stdout.txt"
+  },
+  "ABLATION_RANK_ORDER": {
+    "case_id": "ABLATION_RANK_ORDER",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "RANK_ORDER missing on M27",
+    "returncode": 10,
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_RANK_ORDER/run/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_RANK_ORDER/run/stdout.txt"
+  },
+  "ABLATION_STEP_CHAIN": {
+    "case_id": "ABLATION_STEP_CHAIN",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "STEP_CHAIN missing on M17",
+    "returncode": 10,
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_STEP_CHAIN/run/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_STEP_CHAIN/run/stdout.txt"
+  },
+  "DISABLED_A": {
+    "case_id": "DISABLED_A",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "always-zero misses strict baseline and business negatives",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/A"
+  },
+  "DISABLED_B": {
+    "case_id": "DISABLED_B",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "historical PASS accepted and M48 missed",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/B"
+  },
+  "DISABLED_C": {
+    "case_id": "DISABLED_C",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "count-only misses equal-length mutations",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/C"
+  },
+  "DISABLED_D": {
+    "case_id": "DISABLED_D",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "hash-only misses internally resigned mutations",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/D"
+  },
+  "DISABLED_E": {
+    "case_id": "DISABLED_E",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "frozen first findings miss M-B and repair controls",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/E"
+  },
+  "DISABLED_F": {
+    "case_id": "DISABLED_F",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "blanket reject lacks precise deltas and false-alarms P02/P06",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/F"
+  }
+}

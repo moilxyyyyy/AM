@@ -1,0 +1,33 @@
+{
+  "arms": {
+    "TRI": {
+      "active": 543375,
+      "adapter_sha256": "ec5abd6938546232bca238112f172b637442c7bdb3906c5acdbf8ef509d6da6e",
+      "exposures": 2778,
+      "fill_fallback_lines": [],
+      "fill_forced_full": 0,
+      "fill_serial": 235,
+      "peft_digest": "da4ac33c402382b8cfcf77fcbfc82e05a2857581657b5f69d968139827a03510",
+      "plan_forced_full": 36,
+      "steps": 174
+    },
+    "VAL": {
+      "active": 544077,
+      "adapter_sha256": "a07541c81239ad6248c50963f0a9f9dc3f05f211cc7fa92d271db438443d6a96",
+      "exposures": 2778,
+      "fill_fallback_lines": [
+        144,
+        435,
+        848,
+        1553,
+        2038,
+        2273
+      ],
+      "fill_forced_full": 6,
+      "fill_serial": 235,
+      "peft_digest": "bf65b87ac0476005d9e381b9d6ae6a1fccf3d076bb4fca4d39c0e82f776444c1",
+      "plan_forced_full": 36,
+      "steps": 174
+    }
+  }
+}

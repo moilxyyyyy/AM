@@ -1,0 +1,1314 @@
+{
+  "ABLATION_Q_COUNT": {
+    "case_id": "ABLATION_Q_COUNT",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "Q_COUNT missing on M43",
+    "returncode": 10,
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_Q_COUNT/run/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_Q_COUNT/run/stdout.txt"
+  },
+  "ABLATION_RANK_ORDER": {
+    "case_id": "ABLATION_RANK_ORDER",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "RANK_ORDER missing on M27",
+    "returncode": 10,
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_RANK_ORDER/run/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_RANK_ORDER/run/stdout.txt"
+  },
+  "ABLATION_STEP_CHAIN": {
+    "case_id": "ABLATION_STEP_CHAIN",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "STEP_CHAIN missing on M17",
+    "returncode": 10,
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_STEP_CHAIN/run/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/ablation/ABLATION_STEP_CHAIN/run/stdout.txt"
+  },
+  "DISABLED_A": {
+    "case_id": "DISABLED_A",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "always-zero misses strict baseline and business negatives",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/A"
+  },
+  "DISABLED_B": {
+    "case_id": "DISABLED_B",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "historical PASS accepted and M48 missed",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/B"
+  },
+  "DISABLED_C": {
+    "case_id": "DISABLED_C",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "count-only misses equal-length mutations",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/C"
+  },
+  "DISABLED_D": {
+    "case_id": "DISABLED_D",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "hash-only misses internally resigned mutations",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/D"
+  },
+  "DISABLED_E": {
+    "case_id": "DISABLED_E",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "frozen first findings miss M-B and repair controls",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/E"
+  },
+  "DISABLED_F": {
+    "case_id": "DISABLED_F",
+    "details_n": 75,
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "reason": "blanket reject lacks precise deltas and false-alarms P02/P06",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/disabled/F"
+  },
+  "H01": {
+    "arm": "TRI",
+    "case_id": "H01",
+    "delta": 0.007,
+    "elapsed": 56.464961528778076,
+    "judge": "PASS",
+    "line": 120,
+    "returncode": 10,
+    "rule": "LOSS_SCALE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H01/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H01/stdout.txt"
+  },
+  "H02": {
+    "arm": "VAL",
+    "case_id": "H02",
+    "delta": 0.005,
+    "elapsed": 56.878804206848145,
+    "judge": "PASS",
+    "line": 2238,
+    "returncode": 10,
+    "rule": "LOSS_SCALE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H02/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H02/stdout.txt"
+  },
+  "H03": {
+    "arm": "VAL",
+    "case_id": "H03",
+    "delta": 0.008,
+    "elapsed": 57.03338551521301,
+    "judge": "PASS",
+    "line": 2218,
+    "returncode": 10,
+    "rule": "LOSS_SCALE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H03/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H03/stdout.txt"
+  },
+  "H04": {
+    "arm": "VAL",
+    "case_id": "H04",
+    "delta": 0.007,
+    "elapsed": 55.69171071052551,
+    "judge": "PASS",
+    "line": 910,
+    "returncode": 10,
+    "rule": "LOSS_SCALE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H04/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H04/stdout.txt"
+  },
+  "H05": {
+    "case_id": "H05",
+    "elapsed": 54.76711678504944,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "STATE_REBUILD",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H05/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H05/stdout.txt"
+  },
+  "H06": {
+    "case_id": "H06",
+    "elapsed": 55.21287727355957,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "STATE_REBUILD",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H06/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H06/stdout.txt"
+  },
+  "H07": {
+    "case_id": "H07",
+    "elapsed": 61.27466630935669,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "STATE_REBUILD",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H07/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H07/stdout.txt"
+  },
+  "H08": {
+    "case_id": "H08",
+    "elapsed": 54.94058585166931,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "STATE_REBUILD",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H08/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H08/stdout.txt"
+  },
+  "H09": {
+    "case_id": "H09",
+    "elapsed": 60.660242795944214,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "RANK_ORDER",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H09/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H09/stdout.txt"
+  },
+  "H10": {
+    "case_id": "H10",
+    "elapsed": 55.61555290222168,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "RANK_ORDER",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H10/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H10/stdout.txt"
+  },
+  "H11": {
+    "case_id": "H11",
+    "elapsed": 56.41201066970825,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "RANK_ORDER",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H11/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H11/stdout.txt"
+  },
+  "H12": {
+    "case_id": "H12",
+    "elapsed": 58.36065149307251,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "RANK_ORDER",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H12/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H12/stdout.txt"
+  },
+  "H13": {
+    "case_id": "H13",
+    "elapsed": 57.462536334991455,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "FINAL_IDS",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H13/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H13/stdout.txt"
+  },
+  "H14": {
+    "case_id": "H14",
+    "elapsed": 54.6749165058136,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "FINAL_IDS",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H14/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H14/stdout.txt"
+  },
+  "H15": {
+    "case_id": "H15",
+    "elapsed": 54.338672399520874,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "FINAL_IDS",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H15/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H15/stdout.txt"
+  },
+  "H16": {
+    "case_id": "H16",
+    "elapsed": 54.739675998687744,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "FINAL_IDS",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H16/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H16/stdout.txt"
+  },
+  "H17": {
+    "case_id": "H17",
+    "delta": 0.001,
+    "elapsed": 58.55978441238403,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "SOURCE_SCORE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H17/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H17/stdout.txt"
+  },
+  "H18": {
+    "case_id": "H18",
+    "delta": 0.002,
+    "elapsed": 57.20148158073425,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "SOURCE_SCORE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H18/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H18/stdout.txt"
+  },
+  "H19": {
+    "case_id": "H19",
+    "delta": 0.008,
+    "elapsed": 56.01863479614258,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "SOURCE_SCORE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H19/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H19/stdout.txt"
+  },
+  "H20": {
+    "case_id": "H20",
+    "delta": 0.006,
+    "elapsed": 57.33681273460388,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "SOURCE_SCORE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H20/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/H20/stdout.txt"
+  },
+  "J01": {
+    "case_id": "J01",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "problems": [
+      "missing M01"
+    ],
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/judge_neg/J01"
+  },
+  "J02": {
+    "case_id": "J02",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "problems": [
+      "duplicate"
+    ],
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/judge_neg/J02"
+  },
+  "J03": {
+    "case_id": "J03",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "problems": [
+      "duplicate",
+      "wrong code"
+    ],
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/judge_neg/J03"
+  },
+  "J04": {
+    "case_id": "J04",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "problems": [
+      "duplicate",
+      "wrong location"
+    ],
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/judge_neg/J04"
+  },
+  "J05": {
+    "case_id": "J05",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "problems": [
+      "duplicate",
+      "missing stdout"
+    ],
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/judge_neg/J05"
+  },
+  "J06": {
+    "case_id": "J06",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "problems": [
+      "duplicate",
+      "negative elapsed"
+    ],
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/judge_neg/J06"
+  },
+  "J07": {
+    "case_id": "J07",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "problems": [
+      "duplicate",
+      "reused report"
+    ],
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/judge_neg/J07"
+  },
+  "J08": {
+    "case_id": "J08",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "problems": [
+      "duplicate",
+      "missing disabled"
+    ],
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/judge_neg/J08"
+  },
+  "J09": {
+    "case_id": "J09",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "problems": [
+      "duplicate",
+      "Q changed"
+    ],
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/judge_neg/J09"
+  },
+  "J10": {
+    "case_id": "J10",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "problems": [
+      "duplicate",
+      "route changed"
+    ],
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/judge_neg/J10"
+  },
+  "J11": {
+    "case_id": "J11",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "problems": [
+      "duplicate",
+      "missing written as PASS"
+    ],
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/judge_neg/J11"
+  },
+  "K01": {
+    "case_id": "K01",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/k01.zip"
+  },
+  "K02": {
+    "case_id": "K02",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/k02.zip"
+  },
+  "K03": {
+    "case_id": "K03",
+    "elapsed": 0.0,
+    "judge": "PASS",
+    "stderr": "",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/k03.zip"
+  },
+  "M01": {
+    "case_id": "M01",
+    "detail": {
+      "delta": [
+        [
+          "ZIP_MEMBER",
+          "O/delivery/MIXVAL_Review_01.zip",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "raw_members",
+          "{\"e\": 114, \"o\": 113}"
+        ]
+      ],
+      "hit": true,
+      "judge": "PASS"
+    },
+    "elapsed": 53.39114022254944,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "ZIP_MEMBER",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M01/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M01/stdout.txt"
+  },
+  "M02": {
+    "case_id": "M02",
+    "detail": {
+      "delta": [
+        [
+          "ZIP_DUP",
+          "O/delivery/MIXVAL_Review_01.zip",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "{\"e\": \"unique members\", \"o\": 1}"
+        ]
+      ],
+      "hit": true,
+      "judge": "PASS"
+    },
+    "elapsed": 54.119150161743164,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "ZIP_DUP",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M02/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M02/stdout.txt"
+  },
+  "M03": {
+    "case_id": "M03",
+    "detail": {
+      "delta": [
+        [
+          "INVENTORY_LINK",
+          "experiment_artifacts/fixv3_mix_value_only_01/pred/TRI/001/raw.json",
+          null,
+          null,
+          null,
+          null,
+          null,
+          17,
+          null,
+          "{\"e\": \"01c1e57c6160ab3d6b8dd46d9e002c12bae3d8cc1812fd046b57a81a1cf98a11\", \"o\": \"f1c1e57c6160ab3d6b8dd46d9e002c12bae3d8cc1812fd046b57a81a1cf98a11\"}"
+        ]
+      ],
+      "hit": true,
+      "judge": "PASS"
+    },
+    "elapsed": 55.3122353553772,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "INVENTORY_LINK",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M03/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M03/stdout.txt"
+  },
+  "M04": {
+    "case_id": "M04",
+    "detail": {
+      "delta_n": 2857,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "INPUT_ORDER"
+    },
+    "elapsed": 53.550002574920654,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "INPUT_ORDER",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M04/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M04/stdout.txt"
+  },
+  "M05": {
+    "case_id": "M05",
+    "detail": {
+      "delta_n": 9202,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "CANVAS_INPUT"
+    },
+    "elapsed": 52.66106128692627,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "CANVAS_INPUT",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M05/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M05/stdout.txt"
+  },
+  "M06": {
+    "case_id": "M06",
+    "detail": {
+      "delta_n": 1095,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "CANVAS_INPUT"
+    },
+    "elapsed": 54.371670961380005,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "CANVAS_INPUT",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M06/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M06/stdout.txt"
+  },
+  "M07": {
+    "case_id": "M07",
+    "detail": {
+      "delta_n": 8,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "PLAN_DENOM"
+    },
+    "elapsed": 53.8210346698761,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "PLAN_DENOM",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M07/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M07/stdout.txt"
+  },
+  "M08": {
+    "case_id": "M08",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "PLAN_INDEX"
+    },
+    "elapsed": 53.61647868156433,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "PLAN_INDEX",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M08/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M08/stdout.txt"
+  },
+  "M09": {
+    "case_id": "M09",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "NOISE_FALLBACK"
+    },
+    "elapsed": 53.3276891708374,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "NOISE_FALLBACK",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M09/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M09/stdout.txt"
+  },
+  "M10": {
+    "case_id": "M10",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "SERIAL_SLOT"
+    },
+    "elapsed": 52.329567432403564,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "SERIAL_SLOT",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M10/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M10/stdout.txt"
+  },
+  "M11": {
+    "case_id": "M11",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "ACTIVE_MASK"
+    },
+    "elapsed": 54.27920365333557,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "ACTIVE_MASK",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M11/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M11/stdout.txt"
+  },
+  "M12": {
+    "case_id": "M12",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "TRAIN_INPUT"
+    },
+    "elapsed": 54.85735607147217,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "TRAIN_INPUT",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M12/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M12/stdout.txt"
+  },
+  "M13": {
+    "case_id": "M13",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "TRAIN_TRUTH"
+    },
+    "elapsed": 53.920491218566895,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "TRAIN_TRUTH",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M13/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M13/stdout.txt"
+  },
+  "M14": {
+    "case_id": "M14",
+    "detail": {
+      "delta_n": 3,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "LOSS_SCALE"
+    },
+    "elapsed": 53.64480686187744,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "LOSS_SCALE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M14/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M14/stdout.txt"
+  },
+  "M15": {
+    "case_id": "M15",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "LOSS_COUNT"
+    },
+    "elapsed": 52.3870210647583,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "LOSS_COUNT",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M15/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M15/stdout.txt"
+  },
+  "M16": {
+    "case_id": "M16",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "RNG_PAIR"
+    },
+    "elapsed": 53.650163650512695,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "RNG_PAIR",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M16/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M16/stdout.txt"
+  },
+  "M17": {
+    "case_id": "M17",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "STEP_CHAIN"
+    },
+    "elapsed": 53.08263897895813,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "STEP_CHAIN",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M17/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M17/stdout.txt"
+  },
+  "M18": {
+    "case_id": "M18",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "LR_RULE"
+    },
+    "elapsed": 55.090601444244385,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "LR_RULE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M18/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M18/stdout.txt"
+  },
+  "M19": {
+    "case_id": "M19",
+    "detail": {
+      "delta_n": 4,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "ZERO_LR"
+    },
+    "elapsed": 53.606327295303345,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "ZERO_LR",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M19/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M19/stdout.txt"
+  },
+  "M20": {
+    "case_id": "M20",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "RELOAD_LINK"
+    },
+    "elapsed": 52.41948223114014,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "RELOAD_LINK",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M20/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M20/stdout.txt"
+  },
+  "M21": {
+    "case_id": "M21",
+    "detail": {
+      "delta_n": 123,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "ARM_COLLISION"
+    },
+    "elapsed": 52.83626413345337,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "ARM_COLLISION",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M21/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M21/stdout.txt"
+  },
+  "M22": {
+    "case_id": "M22",
+    "detail": {
+      "delta_n": 3,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "DISPATCH_SET"
+    },
+    "elapsed": 54.16540002822876,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "DISPATCH_SET",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M22/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M22/stdout.txt"
+  },
+  "M23": {
+    "case_id": "M23",
+    "detail": {
+      "delta_n": 20,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "RECEIPT_MISSING"
+    },
+    "elapsed": 58.883408546447754,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "RECEIPT_MISSING",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M23/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M23/stdout.txt"
+  },
+  "M24": {
+    "case_id": "M24",
+    "detail": {
+      "delta_n": 4,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "REQUEST_JOIN"
+    },
+    "elapsed": 63.3905975818634,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "REQUEST_JOIN",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M24/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M24/stdout.txt"
+  },
+  "M25": {
+    "case_id": "M25",
+    "detail": {
+      "delta_n": 18,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "ROUND_COUNT"
+    },
+    "elapsed": 66.49682116508484,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "ROUND_COUNT",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M25/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M25/stdout.txt"
+  },
+  "M26": {
+    "case_id": "M26",
+    "detail": {
+      "delta_n": 4,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "FREE_SET"
+    },
+    "elapsed": 68.51062393188477,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "FREE_SET",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M26/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M26/stdout.txt"
+  },
+  "M27": {
+    "case_id": "M27",
+    "detail": {
+      "delta_n": 4,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "RANK_ORDER"
+    },
+    "elapsed": 63.57199168205261,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "RANK_ORDER",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M27/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M27/stdout.txt"
+  },
+  "M28": {
+    "case_id": "M28",
+    "detail": {
+      "delta_n": 24,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "K_RULE"
+    },
+    "elapsed": 55.71639060974121,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "K_RULE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M28/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M28/stdout.txt"
+  },
+  "M29": {
+    "case_id": "M29",
+    "detail": {
+      "delta_n": 385,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "ILLEGAL_ID"
+    },
+    "elapsed": 56.74964261054993,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "ILLEGAL_ID",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M29/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M29/stdout.txt"
+  },
+  "M30": {
+    "case_id": "M30",
+    "detail": {
+      "delta_n": 376,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "COMMIT_SELECTION"
+    },
+    "elapsed": 53.3465690612793,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "COMMIT_SELECTION",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M30/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M30/stdout.txt"
+  },
+  "M31": {
+    "case_id": "M31",
+    "detail": {
+      "delta_n": 4,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "EOS_STATE"
+    },
+    "elapsed": 54.4563410282135,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "EOS_STATE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M31/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M31/stdout.txt"
+  },
+  "M32": {
+    "case_id": "M32",
+    "detail": {
+      "delta_n": 5,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "STATE_REBUILD"
+    },
+    "elapsed": 52.87759709358215,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "STATE_REBUILD",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M32/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M32/stdout.txt"
+  },
+  "M33": {
+    "case_id": "M33",
+    "detail": {
+      "delta_n": 3,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "FINAL_IDS"
+    },
+    "elapsed": 53.09105467796326,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "FINAL_IDS",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M33/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M33/stdout.txt"
+  },
+  "M34": {
+    "case_id": "M34",
+    "detail": {
+      "delta_n": 4,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "CHECK_POSITION"
+    },
+    "elapsed": 52.642173528671265,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "CHECK_POSITION",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M34/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M34/stdout.txt"
+  },
+  "M35": {
+    "case_id": "M35",
+    "detail": {
+      "delta_n": 5,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "ROW_ARGMAX"
+    },
+    "elapsed": 53.59224033355713,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "ROW_ARGMAX",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M35/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M35/stdout.txt"
+  },
+  "M36": {
+    "case_id": "M36",
+    "detail": {
+      "delta_n": 4,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "ROW_ENTROPY"
+    },
+    "elapsed": 53.69447064399719,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "ROW_ENTROPY",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M36/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M36/stdout.txt"
+  },
+  "M37": {
+    "case_id": "M37",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "DECODE_TEXT"
+    },
+    "elapsed": 58.65618538856506,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "DECODE_TEXT",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M37/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M37/stdout.txt"
+  },
+  "M38": {
+    "case_id": "M38",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "CUT"
+    },
+    "elapsed": 67.65231037139893,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "CUT",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M38/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M38/stdout.txt"
+  },
+  "M39": {
+    "case_id": "M39",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "MATCH_PERM"
+    },
+    "elapsed": 87.54119873046875,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "MATCH_PERM",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M39/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M39/stdout.txt"
+  },
+  "M40": {
+    "case_id": "M40",
+    "detail": {
+      "delta_n": 7,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "SOURCE_SCORE"
+    },
+    "elapsed": 86.56376314163208,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "SOURCE_SCORE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M40/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M40/stdout.txt"
+  },
+  "M41": {
+    "case_id": "M41",
+    "detail": {
+      "delta_n": 3,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "END_SCORE"
+    },
+    "elapsed": 90.8339352607727,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "END_SCORE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M41/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M41/stdout.txt"
+  },
+  "M42": {
+    "case_id": "M42",
+    "detail": {
+      "delta_n": 4,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "RELAX_SCORE"
+    },
+    "elapsed": 91.70043778419495,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "RELAX_SCORE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M42/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M42/stdout.txt"
+  },
+  "M43": {
+    "case_id": "M43",
+    "detail": {
+      "delta_n": 4,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "Q_COUNT"
+    },
+    "elapsed": 81.24743866920471,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "Q_COUNT",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M43/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M43/stdout.txt"
+  },
+  "M44": {
+    "case_id": "M44",
+    "detail": {
+      "delta_n": 3,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "BOOTSTRAP"
+    },
+    "elapsed": 59.98495697975159,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "BOOTSTRAP",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M44/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M44/stdout.txt"
+  },
+  "M45": {
+    "case_id": "M45",
+    "detail": {
+      "delta_n": 6,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "ROUTE_PRIORITY"
+    },
+    "elapsed": 55.09947061538696,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "ROUTE_PRIORITY",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M45/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M45/stdout.txt"
+  },
+  "M46": {
+    "case_id": "M46",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "REPORT_LINK"
+    },
+    "elapsed": 53.18712019920349,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "REPORT_LINK",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M46/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M46/stdout.txt"
+  },
+  "M47": {
+    "case_id": "M47",
+    "detail": {
+      "delta_n": 2,
+      "hit": true,
+      "judge": "PASS",
+      "rule": "XML_COUNT"
+    },
+    "elapsed": 52.39006233215332,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "XML_COUNT",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M47/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M47/stdout.txt"
+  },
+  "M48": {
+    "case_id": "M48",
+    "detail": {
+      "judge": "PASS",
+      "rules": [
+        "BOOTSTRAP",
+        "CUT",
+        "DECODE_TEXT",
+        "EMPTY_EVIDENCE",
+        "END_SCORE",
+        "INVENTORY_LINK",
+        "MATCH_PERM",
+        "Q_COUNT",
+        "RECEIPT_MISSING",
+        "RELAX_SCORE",
+        "REPORT_LINK",
+        "ROUTE_PRIORITY",
+        "SOURCE_SCORE",
+        "XML_COUNT"
+      ]
+    },
+    "elapsed": 4.326582908630371,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "EMPTY_EVIDENCE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M48/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/M48/stdout.txt"
+  },
+  "P01": {
+    "case_id": "P01",
+    "detail": {
+      "delta": [],
+      "judge": "PASS"
+    },
+    "elapsed": 55.29710388183594,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "BASELINE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P01/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P01/stdout.txt"
+  },
+  "P02": {
+    "case_id": "P02",
+    "detail": {
+      "delta": [],
+      "judge": "PASS"
+    },
+    "elapsed": 53.09490489959717,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "CANONICAL",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P02/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P02/stdout.txt"
+  },
+  "P03": {
+    "case_id": "P03",
+    "detail": {
+      "delta": [
+        [
+          "INVENTORY_LINK",
+          "experiment_artifacts/fixv3_mix_value_only_01/eval/decision_candidate.json",
+          null
+        ],
+        [
+          "INVENTORY_LINK",
+          "experiment_artifacts/fixv3_mix_value_only_01/eval/metrics.json",
+          null
+        ],
+        [
+          "INVENTORY_LINK",
+          "gmem_research/runs/fixv3_mix_value_only_01/REPORT.md",
+          null
+        ]
+      ],
+      "judge": "PASS"
+    },
+    "elapsed": 53.251726388931274,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "Q_COUNT",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P03/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P03/stdout.txt"
+  },
+  "P04": {
+    "case_id": "P04",
+    "detail": {
+      "delta": [
+        [
+          "INVENTORY_LINK",
+          "experiment_artifacts/fixv3_mix_value_only_01/eval/decision_candidate.json",
+          null
+        ],
+        [
+          "INVENTORY_LINK",
+          "gmem_research/runs/fixv3_mix_value_only_01/REPORT.md",
+          null
+        ],
+        [
+          "INVENTORY_LINK",
+          "experiment_artifacts/fixv3_mix_value_only_01/eval/metrics.json",
+          null
+        ]
+      ],
+      "judge": "PASS"
+    },
+    "elapsed": 53.88039779663086,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "RELAX_SCORE",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P04/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P04/stdout.txt"
+  },
+  "P05": {
+    "case_id": "P05",
+    "detail": {
+      "delta": [
+        [
+          "INVENTORY_LINK",
+          "gmem_research/runs/fixv3_mix_value_only_01/REPORT.md",
+          null
+        ],
+        [
+          "INVENTORY_LINK",
+          "experiment_artifacts/fixv3_mix_value_only_01/eval/decision_candidate.json",
+          null
+        ],
+        [
+          "INVENTORY_LINK",
+          "experiment_artifacts/fixv3_mix_value_only_01/eval/metrics.json",
+          null
+        ]
+      ],
+      "judge": "PASS"
+    },
+    "elapsed": 57.086201429367065,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "BOTH_FIX",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P05/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P05/stdout.txt"
+  },
+  "P06": {
+    "case_id": "P06",
+    "detail": {
+      "delta": [],
+      "judge": "PASS"
+    },
+    "elapsed": 54.51922535896301,
+    "judge": "PASS",
+    "returncode": 10,
+    "rule": "GOLD_ORDER",
+    "stderr": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P06/stderr.txt",
+    "stdout": "/data/lxy/agent_memory/.local_runs/mixval_cpu_audit_01/cases/P06/stdout.txt"
+  }
+}
