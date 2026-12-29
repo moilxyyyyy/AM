@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# One fresh run only. The operator separately invokes deliver.sh after inspection.
+set -Eeuo pipefail
+trap 'printf "STOP line=%s rc=%s command=%s\n" "$LINENO" "$?" "$BASH_COMMAND" >&2' ERR
+: "${DOC:?}" "${TASK_SHA:?}" "${G0:?}" "${A:?}" "${W:?}" "${R:?}"
+umask 077
+[[ "$A" = /data/lxy/agent_memory && "$R" = /data/lxy/agent_memory_competition01 && "$W" = "$A/.local_runs/memory_competition_01" ]]
+cd "$R"
+test "$(pwd -P)" = "$R"
+test "$(git rev-list --parents -n 1 HEAD)" = "$DOC 9176be466e5aba012090168f70ceec3b8770e26f"
+test -z "$(git status --porcelain)"
+test "$(sha256sum competitionrun/TASK.md | cut -d' ' -f1)" = "$TASK_SHA"
+D=experiment_artifacts/memory_competition_01
+for f in "$D" "$W"; do test ! -e "$f"; test ! -L "$f"; done
+case "$(git remote get-url github)" in
+ https://github.com/moilxyyyyy/AM|https://github.com/moilxyyyyy/AM.git|git@github.com:moilxyyyyy/AM.git) ;;
+ *) exit 2 ;;
+esac
+test "$(git remote get-url --push github)" = "$(git remote get-url github)"
+git fetch github refs/heads/research/memory-competition-01-run
+test "$(git rev-parse FETCH_HEAD)" = "$DOC"
+refs=$(git ls-remote --heads github refs/heads/research/memory-competition-01)
+test -z "$refs"
+source "$A/gmem_research/.venv/bin/activate"
+unset PYTHONOPTIMIZE
+export CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$R/gmem_research/src"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 WANDB_DISABLED=true SWANLAB_MODE=disabled
+python -VV
+df -h "$A/.local_runs"
+python -B -c 'from gmem.models.adapters import Backend; from gmem.ab_b13.train import state_digest; from gmem.experiment.h_explore_eval_generate import _choose; from peft import PeftModel'
+python -B -c 'import sys,os;sys.path.insert(0,"competitionrun");import stage_comp;stage_comp.gpu_device(os.environ["G0"])'
+for step in plan pilot rest export; do
+    date -u +%FT%TZ
+    python -B -u competitionrun/stage_comp.py "$step"
+    if [[ "$step" != export ]]; then test -s "$W/public/$step.lock"; fi
+    echo "$step rc=0"
+    date -u +%FT%TZ
+done
+test "$(find "$W/rows" -type f -name '*.f32' | wc -l)" -eq 6144
+test "$(find "$D" -type f | wc -l)" -eq 105
+(cd "$D" && sha256sum --quiet -c MANIFEST.sha256)
+python -B competitionrun/audit_run.py "$D" "$DOC"
+test -z "$(git diff --name-only)"
+test -z "$(git diff --cached --name-only)"
+sha256sum "$D"/{MANIFEST.sha256,plan.lock,pilot.lock,rest.lock}
+sha256sum "$D/MANIFEST.sha256" > "$W/verified"
+echo 'VERIFIED_LOCAL ready for scope review only'
