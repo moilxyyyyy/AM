@@ -1,22 +1,54 @@
-CPU only. Real parent replay and mutations. Synthetic logits and six-stage public export fixture. No GPU execution.
+CPU ONLY. Command: bash lengthdiag/tests.sh (stdout and stderr combined).
+Scratch Git HEAD is a fixture identifier, NOT the production DOC.
+Real parent snapshots, synthetic policy logits, fixture plan subprocess and six-stage public replay. No weights or GPU.
+3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ] 2.3.5
+choice-rest {'TRI': [400, 400], 'BASE': [400, 400], 'AR': [400, 400]} ac84f5fcf1be576d99aa714c3326d44df3203cac884f233b68f83ccf31905ebc
+TRI correct [16, 96, 92, 77, 50] selected empty [(-1, 4), (0, 4), (1, 23), (3, 17)]
+BASE correct [15, 43, 32, 27, 26] selected empty [(0, 12), (1, 14), (2, 10), (3, 12)]
+AR correct [16, 92, 88, 77, 78] selected empty [(0, 1), (1, 17), (3, 30)]
+old front 72/72 Counter({'positions': 274, 'edit': 28, 'sham_measurable': 17, 'short': 15})
 test_block (__main__.Test.test_block) ... ok
-test_flow (__main__.Test.test_flow) ... ok
+test_cli_plan (__main__.Test.test_cli_plan) ... ok
+test_flow (__main__.Test.test_flow) ... length-plan {'length-TRI': [0, 0]} 33cd9801169b8e56586ef55050e5fd464759ec57e8c1ec78da5e8712386e2773
+length-pilot {'length-TRI': [8, 1640]} d4f4051870eadefc87d75b189f6a2928f16658ef52a438d461f86ed2a3b4abf1
+length-rest {'length-TRI': [48, 9764]} 681e89d534fe7463e0b5a293f752bf1d9b0741e336156a284dff56289adc309e
+evidence-plan {'length-TRI': [48, 9764], 'evidence-TRI': [0, 0], 'evidence-AR': [0, 0]} 253019d8223c09d2e95cdb65c70cbd606736e19f8d19fa0a169fa8d337534037
+evidence-pilot {'length-TRI': [48, 9764], 'evidence-TRI': [36, 36], 'evidence-AR': [36, 36]} 9e70354153cb07d99c49afd9cb73d9a810b0e23d74e7a1af6d1a3d96b61feba5
+evidence-rest {'length-TRI': [48, 9764], 'evidence-TRI': [256, 256], 'evidence-AR': [256, 256]} 5f00e1df928f75731d09bff833893f8bb6f017ee8ea4df0bb0dcda353308727c
+evidence-rest {'length-TRI': [48, 9764], 'evidence-TRI': [256, 256], 'evidence-AR': [256, 256]} 5f00e1df928f75731d09bff833893f8bb6f017ee8ea4df0bb0dcda353308727c
+evidence-rest {'length-TRI': [48, 9764], 'evidence-TRI': [256, 256], 'evidence-AR': [256, 256]} 5f00e1df928f75731d09bff833893f8bb6f017ee8ea4df0bb0dcda353308727c
+evidence-rest {'length-TRI': [48, 9764], 'evidence-TRI': [256, 256], 'evidence-AR': [256, 256]} 5f00e1df928f75731d09bff833893f8bb6f017ee8ea4df0bb0dcda353308727c
+independent rejects ROUTE RESCORE EFFECT EVIDENCE_ROUTE
+regenerated locks+manifest BIND BIND
+regenerated locks+manifest UNCHANGED|NATURAL UNCHANGED
+regenerated locks+manifest POLICY POLICY
+regenerated locks+manifest PROBE PROBE
+regenerated locks+manifest SESSION SESSION
+regenerated locks+manifest CUE CUE
+regenerated locks+manifest PLAN_UNIQUE PLAN_UNIQUE
+regenerated locks+manifest DECISION DECISION
+regenerated locks+manifest BIND BIND
+regenerated locks+manifest DECISION DECISION
+regenerated locks+manifest PREFIX PREFIX
+evidence-rest {'length-TRI': [48, 9764], 'evidence-TRI': [256, 256], 'evidence-AR': [256, 256]} 5f00e1df928f75731d09bff833893f8bb6f017ee8ea4df0bb0dcda353308727c
+evidence-rest {'length-TRI': [48, 9764], 'evidence-TRI': [256, 256], 'evidence-AR': [256, 256]} 5f00e1df928f75731d09bff833893f8bb6f017ee8ea4df0bb0dcda353308727c
+ok
 test_panel (__main__.Test.test_panel) ... ok
 test_parent_and_replay (__main__.Test.test_parent_and_replay) ... ok
-test_policy_probe_and_float (__main__.Test.test_policy_probe_and_float) ... ok
+test_policy_probe_and_float (__main__.Test.test_policy_probe_and_float) ... local POLICY POLICY
+local PROBE PROBE
+local ORDER ORDER
+local AFTER AFTER
+local FINAL FINAL
+local ALTERNATIVE ALTERNATIVE
+ok
 test_real_choice_float (__main__.Test.test_real_choice_float) ... ok
 test_real_mutate (__main__.Test.test_real_mutate) ... ok
+test_repeat (__main__.Test.test_repeat) ... ok
+test_same_input (__main__.Test.test_same_input) ... ok
+test_summary (__main__.Test.test_summary) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 14.294s
+Ran 11 tests in 22.563s
 
 OK
-length-plan {'length-TRI': [0, 0]} 4ae5dfcacf212ffceae0ba3a2fe3720745eac1efb9bc7f706648a9f5975c21be
-length-pilot {'length-TRI': [8, 1536]} 0d65437bc868ec37b1d2f8333c92d26a6de0629af129a2f49dffc51628f035df
-length-rest {'length-TRI': [48, 9216]} 43bbfd1ec619b5a34e3b781ee668156771a572b78c75b127da79621d7d96b28f
-evidence-plan {'length-TRI': [48, 9216], 'evidence-TRI': [0, 0], 'evidence-AR': [0, 0]} caed032321a584d91f0df571be8cb7348c76e553ff00834352ff468e4d6a7e87
-evidence-pilot {'length-TRI': [48, 9216], 'evidence-TRI': [40, 40], 'evidence-AR': [40, 40]} 6be3972e0659c0ffee11997e85dc7d4ade8e98ee7559d3a0b9fb23bc2f5b2ba3
-evidence-rest {'length-TRI': [48, 9216], 'evidence-TRI': [304, 304], 'evidence-AR': [304, 304]} 82abd8c41fe0a1ffefa3739f4c9000348d4e5d0f9149ad6e30edaa48dea0074e
-evidence-rest {'length-TRI': [48, 9216], 'evidence-TRI': [304, 304], 'evidence-AR': [304, 304]} 82abd8c41fe0a1ffefa3739f4c9000348d4e5d0f9149ad6e30edaa48dea0074e
-evidence-rest {'length-TRI': [48, 9216], 'evidence-TRI': [304, 304], 'evidence-AR': [304, 304]} 82abd8c41fe0a1ffefa3739f4c9000348d4e5d0f9149ad6e30edaa48dea0074e
-evidence-rest {'length-TRI': [48, 9216], 'evidence-TRI': [304, 304], 'evidence-AR': [304, 304]} 82abd8c41fe0a1ffefa3739f4c9000348d4e5d0f9149ad6e30edaa48dea0074e

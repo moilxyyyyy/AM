@@ -29,8 +29,7 @@ def generate(c,mode,forward,choose,decode,ban,folder):
         ranked.sort(key=lambda a:(float.fromhex(a[2]),a[0]))
         if mode=='natural' and t==57:
             changed=x.copy()
-            for q in range(start+8,start+17):
-                if x[q]==2:changed[q]=5
+            if x[start+16]==2:changed[start+16]=5
             other=forward(changed)
             pairs=[]
             for q in free:

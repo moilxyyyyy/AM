@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 from inspect_run import validate as verify,v,ROOT,STEPS,HERE,MOUNTS,OLD,need,read,digest,stimuli
 
-BASE='8e82d25c7f94e4447ce9d9dbcfb5adeb9184629d'
+BASE='929535c60005fcaac786c6f4fa2d8371fe045306'
 
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=ROOT,text=True).strip()

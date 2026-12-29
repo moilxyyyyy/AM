@@ -10,33 +10,36 @@ def gen(task):
     if task=='length':
         yield from lines(src/'free/panel/blind.jsonl')
         return
-    # target, old indices, source of neutral N, count from turn zero
-    grid={4:(0,[1],25,3),7:(1,[2],33,5),12:(1,[5],42,-1),14:(0,[0],25,8),
-          20:(0,[1],33,5),23:(0,[0],25,3),25:(1,[0],33,4),33:(1,[0],25,8),
-          35:(1,[0],35,3),42:(0,[0],12,-1),45:(1,[1,3],45,9),50:(1,[0],50,5)}
-    source=lines(root/'experiment_artifacts/ab_maskfix_b13/infer/inputs.jsonl')
+    grid={4:(0,[1]),7:(1,[2]),12:(1,[5]),14:(0,[0]),20:(0,[1]),23:(0,[0]),
+          25:(1,[0]),33:(1,[0]),35:(1,[0]),42:(0,[0]),45:(1,[1,3]),50:(1,[0])}
+    controls=json.loads(Path(__file__).with_name('controls.json').read_text())
     panel=src/'choice/panel'
     pairs=list(zip(lines(panel/'blind.jsonl'),lines(panel/'key.jsonl'),strict=True))
     def parts(b):
         start,t=b['content'].split('\nDATA\n')
         data,end=t.split('\nTOPIC\n')
         return start,json.loads(data),end
-    local={k['seq']:parts(b)[1]['N'] for b,k in pairs if k['kind']=='within'}
     for b,k in pairs:
         if k['kind']=='toy':
             yield b
     for b,k in pairs:
         if k['kind']!='within':continue
         i=k['seq']
-        j,drop,donor,m=grid[i]
+        j,drop=grid[i]
         if j!=k['target']:continue
         start,d,end=parts(b)
-        neutral=local[donor] if m<0 else source[donor-1]['N'][:m]
-        for evidence in (d['N'],[],neutral):
-            for old in (d['O'],[x for l,x in enumerate(d['O']) if l not in drop]):
-                obj=compact(dict(d,O=old,N=evidence)).replace('<',r'\u003c').replace('>',r'\u003e')
-                text=start+'\nDATA\n'+obj+'\nTOPIC\n'+end
-                yield dict(id=hashlib.sha256((text+'\n1').encode()).hexdigest()[:24],n=1,content=text)
+        alternative,turns=controls[str(i)]
+        neutral=[[actor,t] for (actor,_),t in zip(d['N'],turns,strict=True)]
+        kept=d['O']
+        cut=[x for l,x in enumerate(kept) if l not in drop]
+        opts=end.splitlines()
+        slot=k['order'].index(1)+2
+        opts[slot]=opts[slot][:3]+alternative
+        for evidence,old,suffix in [(d['N'],cut,end),([],cut,end),(neutral,kept,end),
+                                    (neutral,cut,end),([],cut,'\n'.join(opts))]:
+            obj=compact(dict(d,O=old,N=evidence)).replace('<',r'\u003c').replace('>',r'\u003e')
+            text=start+'\nDATA\n'+obj+'\nTOPIC\n'+suffix
+            yield dict(id=hashlib.sha256((text+'\n1').encode()).hexdigest()[:24],n=1,content=text)
 def build(w,task):
     d=w/task
     d.mkdir()

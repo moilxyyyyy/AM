@@ -30,8 +30,8 @@ def main(phase,step,arm,w,a):
     require(torch.cuda.device_count()==1,'DEVICE')
     plan=json.loads((out/'plan.json').read_bytes())
     jobs=[(c,b) for i,(c,b) in enumerate(zip(plan['rows'],blind,strict=True))
-          if ((i<8 if phase=='length' else i<40)==(step=='pilot'))]
-    require(len(jobs)=={'length':{'pilot':8,'rest':40},'evidence':{'pilot':40,'rest':264}}[phase][step],'COUNT')
+          if ((i<8 if phase=='length' else i<36)==(step=='pilot'))]
+    require(len(jobs)=={'length':{'pilot':8,'rest':40},'evidence':{'pilot':36,'rest':220}}[phase][step],'COUNT')
     require(not any((out/(c['id']+'.json')).exists() for c,b in jobs),'EXISTS')
     start=time.time()
     backend=Backend('ar' if ar else 'illada',str(model_dir),'cuda:0').load()
@@ -64,7 +64,9 @@ def main(phase,step,arm,w,a):
                 from gmem.experiment.h_explore_eval_generate import _choose
                 ban=(set(backend.tokenizer.all_special_ids)|{5})-{2}
                 def forward(x):
-                    return backend.raw_logits(torch.tensor(x,dtype=torch.long,device=backend.device))
+                    logits=backend.raw_logits(torch.tensor(x,dtype=torch.long,device=backend.device))
+                    require(logits.shape==(len(x),155136) and bool(torch.isfinite(logits[-96:]).all()),'LOGITS')
+                    return logits
                 def decode(y):
                     return backend.tokenizer.decode(y,skip_special_tokens=False,clean_up_tokenization_spaces=False)
                 r=dict(id=c['id'],mount=mount,canvas=stamp(c))
