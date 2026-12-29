@@ -13,8 +13,11 @@ def main():
  g=parents();bk=panel.bank()
  need(ip.scene_bank()==bk,'POOL')
  previous=read(V1/'edits.json');positions=read(V1/'positions.json')
- changed={k for k in bk if bk[k]!=[previous[k]['text']]}
- need(len(changed)==25 and changed==set(positions['length_misses'])|{'4/11','7/6','12/9','42/10','42/11','45/13'},'V2_SCOPE')
+ e2=read(V2/'edits.json')
+ changed={k for k in bk if bk[k]!=[e2[k]['text']]}
+ need(len(changed)==15 and changed==REVISED and all(e2[k]['text'] not in bk[k] for k in changed),'V3_SCOPE')
+ need(all('date applies' not in t and 'pre-2019' not in t and 'entire set' not in t for k in ['7/6','7/7'] for t in bk[k]),'YEAR')
+ need(all('多远' not in t for t in bk['35/6']),'DISTANCE')
  oldplans={row['id']:row['prefix'] for row in read(V1/'plan.json')['rows']}
  misses=[r for r in positions['rows'] if not r['exact']]
  need(len(misses)==32 and len(positions['length_misses'])==19,'V1_COUNTS')
@@ -23,7 +26,7 @@ def main():
   check_gaps(original,neutral,*row['ranges'])
  tampered=neutral[:];tampered[6]+=1
  refuse('PROTECTED_GAP',lambda:check_gaps(original,tampered,*row['ranges']))
- print('v1 real 32 diagnostic rows / 19 length misses / v2 retained 26 revised 25')
+ print('v1 real 32 diagnostic rows / 19 length misses / v3 retained 36 revised 15')
  e={k:dict(index=0,text=v[0],delta=[0,0],matched=[True,True]) for k,v in bk.items()}
  b,p=panel.assemble(g,e)
  need(len(ip.recover(e,b,p))==48,'REAL_SOURCE')
@@ -73,10 +76,14 @@ def main():
   plans={row['id']:row for row in plan['rows']}
   pos=dict(rows=[],position_misses=[],length_misses=[],span_misses=[])
   old={r['id']:r for r in read(V1/'positions.json')['rows']}
+  prior_pos={r['id']:r for r in read(V2/'positions.json')['rows']}
+  prior_plan={r['id']:r for r in read(V2/'plan.json')['rows']}
   for pair in p:
    i,m=pair['id'],pair['neutral'];plans[m]=deepcopy(plans[i]);plans[m]['id']=m
    spans=old[i]['ranges'][0]
-   for start,_ in spans:plans[m]['prefix'][start]=999 if plans[i]['prefix'][start]!=999 else 998
+   plans[m]['prefix']=prior_plan[prior_pos[i]['neutral']]['prefix'][:]
+   for key,(start,end) in zip(pair['edits'],spans,strict=True):
+    if key in REVISED: plans[m]['prefix'][start]=999 if plans[i]['prefix'][start]!=999 else 998
    pos['rows'].append(dict(id=i,neutral=m,prefix=[len(plans[i]['prefix'])]*2,protected=[old[i]['protected'][0]]*2,ranges=[spans,spans],widths=[old[i]['widths'][0]]*2,exact=True))
   plan['rows']=[plans[x['id']] for x in b]
   for name,data in zip(FILES,[e,None,p,plan,pos,receipt(TIP,e,pos)],strict=True):
@@ -84,8 +91,18 @@ def main():
    else:publish(w/name,data)
   (w/'MANIFEST.sha256').write_bytes(manifest(w))
   need(replay(w,TIP)=='WAIT_TEXT_REVIEW','POSITIVE')
-  tie=deepcopy(e);tie['4/11']['matched'][1]=False
-  blocked=dict(pos,span_misses=['4/11'])
+  def mutate(pair,key,rule):
+   swap=deepcopy(plan);node=next(t for t in swap['rows'] if t['id']==pair['neutral'])
+   block=pair['edits'].index(key)
+   start=prior_pos[pair['id']]['ranges'][0][block][0]
+   node['prefix'][start]=998 if plans[pair['id']]['prefix'][start]!=998 else 997
+   (w/'plan.json').write_text(enc(swap));(w/'MANIFEST.sha256').write_bytes(manifest(w))
+   refuse(rule,lambda:replay(w,TIP))
+  mutate(p[0],'4/11','FIXED_PAIR')
+  mutate(next(t for t in p if '12/9' in t['edits']),'12/8','FIXED_SEGMENT')
+  (w/'plan.json').write_text(enc(plan))
+  tie=deepcopy(e);tie['7/6']['matched'][1]=False
+  blocked=dict(pos,span_misses=['7/6'])
   for name,data in [('edits.json',tie),('positions.json',blocked),('report.json',receipt(TIP,tie,blocked))]:
    (w/name).write_text(enc(data))
   (w/'MANIFEST.sha256').write_bytes(manifest(w))
@@ -102,12 +119,12 @@ def main():
   refuse('TOKEN_LEAK',lambda:replay(w,TIP))
   (w/'plan.json').write_text(enc(plan))
   # Synthetic variant on a rejected pair: do not trust a stale flag.
-  neg=deepcopy(pos);r=neg['rows'][0];r['exact']=False;r['protected'][1]='b'*64
+  neg=deepcopy(pos);r=neg['rows'][6];r['exact']=False;r['protected'][1]='b'*64
   neg['position_misses']=[r['id']]
   (w/'positions.json').write_text(enc(neg));(w/'report.json').write_text(enc(receipt(TIP,e,neg)))
   (w/'MANIFEST.sha256').write_bytes(manifest(w))
   need(replay(w,TIP)=='NEEDS_EDIT','GATE')
-  swap=deepcopy(plan);swap['rows'][1]['prefix'][6]+=1
+  swap=deepcopy(plan);next(t for t in swap['rows'] if t['id']==r['neutral'])['prefix'][6]+=1
   (w/'plan.json').write_text(enc(swap));(w/'MANIFEST.sha256').write_bytes(manifest(w))
   refuse('PROTECTED_GAP',lambda:replay(w,TIP))
   (w/'plan.json').write_text(enc(plan))

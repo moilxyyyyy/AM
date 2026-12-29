@@ -1,7 +1,7 @@
 """Preparation only. Local preflight and public immutable replay, no model entrypoint."""
 import os,sys,json,importlib.metadata,subprocess
 from pathlib import Path
-from panel import V1,H,R,A,D,P,TIP,parents,enc,build,read,lines,need,digest,audit
+from panel import V2,REVISED,V1,H,R,A,D,P,TIP,parents,enc,build,read,lines,need,digest,audit
 import inspect_panel as ip
 sys.path.insert(0,str(R/'boundarydiag'))
 from audit_boundary import public
@@ -37,11 +37,26 @@ def check_gaps(original,neutral,left,right):
   head=[0,1] if j else [0]
   tail=[0,1] if j<len(left) else [0]
   need(any(u[x:len(u)-y]==t[z:len(t)-w] for x in head for y in tail for z in head for w in tail),'PROTECTED_GAP')
+def retained(pair,row,neutral,prior,prior_plan):
+ # An earlier miss may shift later ranges. Compare the IDs in the actual
+ # interval for each fixed selection, including on diagnostic rows.
+ old=prior[pair['id']]
+ ref=prior_plan[old['neutral']]
+ if REVISED.isdisjoint(pair['edits']):
+  need(pair['neutral']==old['neutral'] and neutral==ref and row==old,'FIXED_PAIR')
+ for key,(u,v),(x,y) in zip(pair['edits'],row['ranges'][1],old['ranges'][1],strict=True):
+  if key not in REVISED:
+   need(neutral['prefix'][u:v]==ref['prefix'][x:y],'FIXED_SEGMENT')
 def replay(w,pin,tok=None):
  need({p.name for p in w.iterdir()}==set(FILES+['MANIFEST.sha256']) and all(p.is_file() and not p.is_symlink() for p in w.iterdir()),'SCOPE')
  need((w/'MANIFEST.sha256').read_bytes()==manifest(w),'MANIFEST')
  edits=read(w/'edits.json');blind=lines(w/'blind.jsonl');pairs=read(w/'pairs.json');plan=read(w/'plan.json');pos=read(w/'positions.json')
  ip.recover(edits,blind,pairs)
+ previous=read(V2/'edits.json')
+ need({k for k,w in edits.items() if w['text']!=previous[k]['text']}==REVISED,'REVISION')
+ need(all(w['matched']==[True,True] for k,w in edits.items() if k not in REVISED),'FIXED_MATCH')
+ prior_pos={r['id']:r for r in read(V2/'positions.json')['rows']}
+ prior_plan={r['id']:r for r in read(V2/'plan.json')['rows']}
  audit.validate_plan(plan,'TRI',{x['id']:(x,) for x in blind},tok)
  old=read(D/'plan.json');index={c['id']:c for c in plan['rows']}
  need(dict(plan,rows=old['rows'])==old and all(index[x['id']]==x for x in old['rows']),'REF')
@@ -70,6 +85,7 @@ def replay(w,pin,tok=None):
    delta={t for t,(x,y) in enumerate(zip(a['prefix'],b['prefix'])) if x!=y}
    allowed=[set(range(u,v)) for u,v in left]
    need(delta<=set.union(*allowed) and all(delta & block for block in allowed),'TOKEN_LEAK')
+  retained(k,r,b,prior_pos,prior_plan)
  if tok is not None:need(ip.check_local(edits,blind,pairs,plan,tok)==pos,'LOCAL')
  expected=receipt(pin,edits,pos)
  need(read(w/'report.json')==expected,'REPORT')

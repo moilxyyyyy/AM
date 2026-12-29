@@ -10,7 +10,7 @@ from audit import read,lines,need,digest,stamp
 A=R/'experiment_artifacts'
 P=A/'memory_topic_recognition_01/free'
 D=A/'memory_boundary_01'
-TIP='e90973a8fd9aa5514cb1e62261c4b2e7e10f3ed1'
+TIP='085880661bea94be2ddab70dcfe8dc057d7a516f'
 # Original N indices, inclusive. Ranges correspond to queried target 0 and 1.
 MAP={4:((11,11),(12,12)),7:((8,10),(6,7)),12:((10,10),(8,9)),14:((6,7),(8,8)),
 20:((4,4),(6,8)),23:((16,16),(18,20)),25:((12,14),(10,11)),33:((10,12),(8,9)),
@@ -24,7 +24,7 @@ def job(text):
  return dict(id=hashlib.sha256((text+'\n1').encode()).hexdigest()[:24],content=text,n=1)
 def bank():
  f=H/'scenes.txt'
- need(digest(f)=='f5cdb2d574ccf01d3294c35abf57788425672fcc0e97f757f9f6d2f3e11a3e3c','BANK')
+ need(digest(f)=='9717ee92bafe6d970d319b1bdbec3dcd19a908d93202779d820892d79dad740d','BANK')
  out={}
  for line in f.read_text().splitlines():
   if not line or line.startswith('#'):continue
@@ -34,9 +34,17 @@ def bank():
   need(key not in out and all(w.strip() and not re.search(r'[{}|\n<>"]|  ',w) for w in words),'SYNTAX')
   out[key]=words
  need(set(out)=={f'{s}/{q}' for s,ranges in MAP.items() for a,b in ranges for q in range(a,b+1)},'COVER')
+ previous=read(V2/'edits.json')
+ need(all((previous[k]['text'] not in vs if k in REVISED else vs==[previous[k]['text']]) for k,vs in out.items()),'V3_BANK')
  return out
 V1=A/'memory_competition_01_prep'
+V2=A/'memory_competition_01_prep2'
+REVISED=frozenset('7/6 7/7 12/9 20/4 23/16 23/19 25/13 33/12 35/10 35/6 45/16 45/12 45/13 50/10 50/6'.split())
 def prior_panel():
+ m2=V2/'MANIFEST.sha256'
+ need(digest(m2)=='28e95f15c6755f0584dbb5990d128b6988f4b9ebe20663d7c000ef73e54d2001','V2_MANIFEST')
+ for l in m2.read_text().splitlines():need(digest(V2/l[66:])==l[:64],'V2_FILE')
+ need(read(V2/'report.json')['status']=='WAIT_TEXT_REVIEW','V2_STATUS')
  m=V1/'MANIFEST.sha256'
  need(digest(m)=='1245566864871783a4e7aba172e8054949a71fc818ae8b4c47c3dc0b34737439','V1_MANIFEST')
  for l in m.read_text().splitlines():need(digest(V1/l[66:])==l[:64],'V1_FILE')
