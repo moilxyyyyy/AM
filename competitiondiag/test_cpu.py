@@ -12,18 +12,40 @@ def refuse(tag,f):
 def main():
  g=parents();bk=panel.bank()
  need(ip.scene_bank()==bk,'POOL')
- e={k:dict(index=0,text=v[0],delta=[0,0]) for k,v in bk.items()}
+ previous=read(V1/'edits.json');positions=read(V1/'positions.json')
+ changed={k for k in bk if bk[k]!=[previous[k]['text']]}
+ need(len(changed)==25 and changed==set(positions['length_misses'])|{'4/11','7/6','12/9','42/10','42/11','45/13'},'V2_SCOPE')
+ oldplans={row['id']:row['prefix'] for row in read(V1/'plan.json')['rows']}
+ misses=[r for r in positions['rows'] if not r['exact']]
+ need(len(misses)==32 and len(positions['length_misses'])==19,'V1_COUNTS')
+ for row in misses:
+  original,neutral=oldplans[row['id']],oldplans[row['neutral']]
+  check_gaps(original,neutral,*row['ranges'])
+ tampered=neutral[:];tampered[6]+=1
+ refuse('PROTECTED_GAP',lambda:check_gaps(original,tampered,*row['ranges']))
+ print('v1 real 32 diagnostic rows / 19 length misses / v2 retained 26 revised 25')
+ e={k:dict(index=0,text=v[0],delta=[0,0],matched=[True,True]) for k,v in bk.items()}
  b,p=panel.assemble(g,e)
  need(len(ip.recover(e,b,p))==48,'REAL_SOURCE')
  print('originals 48 / targets 24 / spans',len(e),'variants',sum(map(len,bk.values())))
- ctx=[('A','',4),('B','',4)]
- def fake(x):return list(x+' '*(x=='Bxxx'))
- need(panel.choose(['xxx','yyy','zzz'],ctx,fake)['index']==1,'BOTH')
- need(panel.choose(['x','zz'],ctx,fake)['delta']==[-1,-1],'MISS')
+ # Both planners must reject a length tie if its right or left edge shifts
+ # or its protected context changes. The second placement alone can veto.
+ def fake(text,**kwargs):
+  offsets=[(j,j+1) for j in range(len(text))]
+  ids=list(map(ord,text))
+  if text.startswith('Bxxx'):ids[0]=42
+  if text.startswith('Azzz'):offsets[0]=(0,2)
+  return dict(input_ids=ids,offset_mapping=offsets)
+ views=[('A','!'),('B','!')]
+ ctx=[(l,r,panel.profile(fake,l,'old',r)) for l,r in views]
+ for opts,rank,ok in [(['xxx','zzz','old','yyy'],3,True),(['x','yy'],1,False),(['xxx','zzz'],0,False)]:
+  chosen=panel.choose(opts,ctx,fake)
+  need(chosen==ip.select_independent(fake,views,'old',opts) and chosen['index']==rank and all(chosen['matched'])==ok,'MATCH_SEARCH')
+ print('PASS: length tie, one-sided leak, offset drift, duplicate tokens, nearest miss')
  bad=deepcopy(p);bad[0]['target']=1;refuse('KEY',lambda:ip.recover(e,b,bad))
  bad=deepcopy(e);bad['4/11']['text']='Disclosure of the answer';refuse('SCENE',lambda:ip.recover(bad,b,p))
  # Rehash modified neutral prompts and update the foreign key.
- for rule,was,now in [('PROTECTED','I prefer raspberries','I prefer apples'),('CONTEXT','Loves eating','Hates eating'),('PROMPT','berry preferences','blackberry aversion'),('PATCH','straightforward','easy')]:
+ for rule,was,now in [('PROTECTED','I prefer raspberries','I prefer apples'),('CONTEXT','Loves eating','Hates eating'),('PROMPT','berry preferences','blackberry aversion'),('PATCH','putting together','moving')]:
   w=deepcopy(b);t=deepcopy(p);w[1]=panel.job(w[1]['content'].replace(was,now));t[0]['neutral']=w[1]['id']
   refuse(rule,lambda:ip.recover(e,w,t))
  refuse('SIZE',lambda:ip.recover(e,b[:-1],p))
@@ -49,18 +71,28 @@ def main():
   # Synthetic public package only, no claim about actual rendered token positions.
   w=Path(d)/'mock';w.mkdir();plan=read(D/'plan.json')
   plans={row['id']:row for row in plan['rows']}
-  pos=dict(rows=[],position_misses=[],length_misses=[])
+  pos=dict(rows=[],position_misses=[],length_misses=[],span_misses=[])
+  old={r['id']:r for r in read(V1/'positions.json')['rows']}
   for pair in p:
    i,m=pair['id'],pair['neutral'];plans[m]=deepcopy(plans[i]);plans[m]['id']=m
-   spans=[[20+t,21+t] for t in range(len(pair['edits']))]
+   spans=old[i]['ranges'][0]
    for start,_ in spans:plans[m]['prefix'][start]=999 if plans[i]['prefix'][start]!=999 else 998
-   pos['rows'].append(dict(id=i,neutral=m,prefix=[len(plans[i]['prefix'])]*2,protected=['a'*64]*2,ranges=[spans,spans],widths=[[1]*len(pair['edits'])]*2,exact=True))
+   pos['rows'].append(dict(id=i,neutral=m,prefix=[len(plans[i]['prefix'])]*2,protected=[old[i]['protected'][0]]*2,ranges=[spans,spans],widths=[old[i]['widths'][0]]*2,exact=True))
   plan['rows']=[plans[x['id']] for x in b]
   for name,data in zip(FILES,[e,None,p,plan,pos,receipt(TIP,e,pos)],strict=True):
    if data is None:(w/name).write_text(''.join(enc(x)+'\n' for x in b))
    else:publish(w/name,data)
   (w/'MANIFEST.sha256').write_bytes(manifest(w))
   need(replay(w,TIP)=='WAIT_TEXT_REVIEW','POSITIVE')
+  tie=deepcopy(e);tie['4/11']['matched'][1]=False
+  blocked=dict(pos,span_misses=['4/11'])
+  for name,data in [('edits.json',tie),('positions.json',blocked),('report.json',receipt(TIP,tie,blocked))]:
+   (w/name).write_text(enc(data))
+  (w/'MANIFEST.sha256').write_bytes(manifest(w))
+  need(replay(w,TIP)=='NEEDS_EDIT','SPAN_GATE')
+  print('PASS: span miss blocks advancement with length and combined position both exact')
+  for name,data in [('edits.json',e),('positions.json',pos),('report.json',receipt(TIP,e,pos))]:
+   (w/name).write_text(enc(data))
   swap=deepcopy(plan);swap['rows'][1]['prefix']=swap['rows'][0]['prefix']
   (w/'plan.json').write_text(enc(swap))
   (w/'MANIFEST.sha256').write_bytes(manifest(w))
@@ -69,6 +101,22 @@ def main():
   (w/'plan.json').write_text(enc(swap));(w/'MANIFEST.sha256').write_bytes(manifest(w))
   refuse('TOKEN_LEAK',lambda:replay(w,TIP))
   (w/'plan.json').write_text(enc(plan))
+  # Synthetic variant on a rejected pair: do not trust a stale flag.
+  neg=deepcopy(pos);r=neg['rows'][0];r['exact']=False;r['protected'][1]='b'*64
+  neg['position_misses']=[r['id']]
+  (w/'positions.json').write_text(enc(neg));(w/'report.json').write_text(enc(receipt(TIP,e,neg)))
+  (w/'MANIFEST.sha256').write_bytes(manifest(w))
+  need(replay(w,TIP)=='NEEDS_EDIT','GATE')
+  swap=deepcopy(plan);swap['rows'][1]['prefix'][6]+=1
+  (w/'plan.json').write_text(enc(swap));(w/'MANIFEST.sha256').write_bytes(manifest(w))
+  refuse('PROTECTED_GAP',lambda:replay(w,TIP))
+  (w/'plan.json').write_text(enc(plan))
+  wrong=deepcopy(pos);wrong['rows'][0]['ranges'][0][0][0]-=1
+  wrong['rows'][0]['widths'][0][0]+=1
+  (w/'positions.json').write_text(enc(wrong));(w/'MANIFEST.sha256').write_bytes(manifest(w))
+  refuse('ORIGINAL_OFFSETS',lambda:replay(w,TIP))
+  (w/'positions.json').write_text(enc(pos))
+  (w/'report.json').write_text(enc(receipt(TIP,e,pos)))
   info=read(w/'report.json');info['status']='READY';(w/'report.json').write_text(enc(info))
   (w/'MANIFEST.sha256').write_bytes(manifest(w))
   refuse('REPORT',lambda:replay(w,TIP))

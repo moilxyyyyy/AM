@@ -37,7 +37,7 @@ def recover(edits,blind,pairs):
  bank=scene_bank()
  need(set(edits)==set(bank) and len(edits)==51,'EDITS')
  for k,w in edits.items():
-  need(set(w)=={'index','text','delta'} and v.natural(w['index']) and w['index']<len(bank[k]) and bank[k][w['index']]==w['text'] and len(w['delta'])==2 and all(type(x)==int for x in w['delta']),'SCENE')
+  need(set(w)=={'index','text','delta','matched'} and v.natural(w['index']) and w['index']<len(bank[k]) and bank[k][w['index']]==w['text'] and type(w['matched'])==list and len(w['matched'])==2 and all(type(u)==bool for u in w['matched']) and len(w['delta'])==2 and all(type(x)==int for x in w['delta']),'SCENE')
  ev={(int(x[0]),int(x[1])):set(map(int,x[2].split(','))) for x in list(csv.reader((R/'topicdiag/items.tsv').read_text().splitlines(),delimiter='\t'))[1:]}
  expected=[];changes={}
  for p,k in zip(pairs,kb,strict=True):
@@ -67,6 +67,29 @@ def recover(edits,blind,pairs):
  return changes
 def fmt(tok,t):
  return tok.apply_chat_template([{'role':'user','content':t}],tokenize=False,add_generation_prompt=True,enable_thinking=False)
+def scan(tok,head,word,tail):
+ z=tok(head+word+tail,add_special_tokens=False,return_offsets_mapping=True)
+ a=len(head);b=a+len(word);offset=z['offset_mapping'];ids=z['input_ids']
+ active=[i for i,(x,y) in enumerate(offset) if y>a and x<b]
+ need(active and active==list(range(active[0],active[-1]+1)),'OFFSETS')
+ left=active[0];right=active[-1]+1
+ before=[tuple(x) for x in offset[:left]]
+ after=[(x-len(word),y-len(word)) for x,y in offset[right:]]
+ return (len(ids),left,right,ids[:left],ids[right:],before,after),ids[left:right]
+
+def select_independent(tok,ctx,old,pool):
+ references=[scan(tok,l,old,r) for l,r in ctx]
+ best=None
+ for rank,text in enumerate(pool):
+  ok=[];delta=[]
+  for (l,r),(before,ids) in zip(ctx,references,strict=True):
+   after,inside=scan(tok,l,text,r)
+   ok.append(after==before and ids!=inside)
+   delta.append(after[0]-before[0])
+  by=(ok.count(False),max(abs(x) for x in delta),abs(delta[0])+abs(delta[1]),rank)
+  if best is None or by<best[0]:best=(by,dict(index=rank,delta=delta,text=text,matched=ok))
+  if by[0]==0:break
+ return best[1]
 def check_local(edits,blind,pairs,plan,tok):
  need(tok.is_fast,'FAST_TOKENIZER')
  changes=recover(edits,blind,pairs)
@@ -116,13 +139,7 @@ def check_local(edits,blind,pairs,plan,tok):
  # Re-enumerate deterministically without the producer or isolated text lengths.
  for k,ctx in contexts.items():
   need(len(ctx)==2,'BOTH')
-  size=lambda x:len(tok(x,add_special_tokens=False)['input_ids'])
-  old=[size(h+next(piece for items in changes.values() for key,piece,_ in items if key==k)+t) for h,t in ctx]
-  best=None
-  for rank,w in enumerate(bank[k]):
-   d=[size(h+w+t)-count for (h,t),count in zip(ctx,old)]
-   key=max(map(abs,d)),sum(map(abs,d)),rank
-   if best is None or key<best[0]:best=key,d
-   if key[0]==0:break
-  need((edits[k]['index'],edits[k]['delta'])==(best[0][2],best[1]),'NOT_FIRST')
- return dict(rows=out,position_misses=miss,length_misses=[k for k in sorted(edits) if any(edits[k]['delta'])])
+  raw=next(piece for items in changes.values() for key,piece,_ in items if key==k)
+  need(edits[k]==select_independent(tok,ctx,raw,bank[k]),'NOT_FIRST')
+ return dict(rows=out,position_misses=miss,length_misses=sorted(k for k in edits if any(edits[k]['delta'])),
+             span_misses=sorted(k for k in edits if not all(edits[k]['matched'])))

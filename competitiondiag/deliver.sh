@@ -3,12 +3,12 @@
 set -Eeuo pipefail
 trap 'printf "STOP line=%s rc=%s cmd=%s\n" "$LINENO" "$?" "$BASH_COMMAND" >&2' ERR
 : "${A:?}" "${R:?}" "${W:?}" "${PREP:?}" "${TASK_SHA:?}"
-[[ "$A" = /data/lxy/agent_memory && "$R" = /data/lxy/agent_memory_competition01_prep && "$W" = "$A/.local_runs/memory_competition_01_prep" ]]
+[[ "$A" = /data/lxy/agent_memory && "$R" = /data/lxy/agent_memory_competition01_prep2 && "$W" = "$A/.local_runs/memory_competition_01_prep2" ]]
 cd "$R"
 test "$(git rev-parse HEAD)" = "$PREP"
 test "$(cat "$W/started")" = "$PREP"
 test "$(cat "$W/verified")" = "$PREP"
-test "$(sha256sum competitiondiag/CURSOR_TASK.md | cut -d' ' -f1)" = "$TASK_SHA"
+test "$(sha256sum competitiondiag/CURSOR_TASK_V2.md | cut -d' ' -f1)" = "$TASK_SHA"
 test -z "$(git status --porcelain)"
 case "$(git remote get-url github)" in
  https://github.com/moilxyyyyy/AM|https://github.com/moilxyyyyy/AM.git|git@github.com:moilxyyyyy/AM.git) ;;
@@ -19,12 +19,12 @@ source "$A/gmem_research/.venv/bin/activate"
 unset PYTHONOPTIMIZE
 export PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 PYTHONPATH="$R/gmem_research/src"
-D=experiment_artifacts/memory_competition_01_prep
-BR=refs/heads/research/memory-competition-01-panel
+D=experiment_artifacts/memory_competition_01_prep2
+BR=refs/heads/research/memory-competition-01-panel2
 test ! -e "$D"
 test ! -L "$D"
 check_remote() {
- git fetch github refs/heads/research/memory-competition-01-prep
+ git fetch github refs/heads/research/memory-competition-01-prep2
  test "$(git rev-parse FETCH_HEAD)" = "$PREP"
  local refs
  refs=$(git ls-remote --heads github "$BR")
@@ -54,4 +54,4 @@ git push github "HEAD:$BR"
 git fetch github "$BR"
 test "$(git rev-parse FETCH_HEAD)" = "$TIP"
 verify_tree FETCH_HEAD
-printf 'MEMORY_COMPETITION_01_PREP_WAIT_ADVISOR PREP=%s TIP=%s FETCH_HEAD=%s forwards=0 semantic=NOT_ASSESSED next_allowed=REVIEW_ONLY\n' "$PREP" "$TIP" "$(git rev-parse FETCH_HEAD)"
+printf 'MEMORY_COMPETITION_01_PREP2_WAIT_ADVISOR PREP=%s TIP=%s FETCH_HEAD=%s forwards=0 semantic=NOT_ASSESSED next_allowed=REVIEW_ONLY\n' "$PREP" "$TIP" "$(git rev-parse FETCH_HEAD)"

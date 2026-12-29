@@ -10,7 +10,7 @@ from audit import read,lines,need,digest,stamp
 A=R/'experiment_artifacts'
 P=A/'memory_topic_recognition_01/free'
 D=A/'memory_boundary_01'
-TIP='04e2f22675d1adb784c47ae6cfb630dd35f437d4'
+TIP='e90973a8fd9aa5514cb1e62261c4b2e7e10f3ed1'
 # Original N indices, inclusive. Ranges correspond to queried target 0 and 1.
 MAP={4:((11,11),(12,12)),7:((8,10),(6,7)),12:((10,10),(8,9)),14:((6,7),(8,8)),
 20:((4,4),(6,8)),23:((16,16),(18,20)),25:((12,14),(10,11)),33:((10,12),(8,9)),
@@ -24,7 +24,7 @@ def job(text):
  return dict(id=hashlib.sha256((text+'\n1').encode()).hexdigest()[:24],content=text,n=1)
 def bank():
  f=H/'scenes.txt'
- need(digest(f)=='08262ca54538a32aab8712152ec6b491ecbeecd4b2d6cb99400d59d3c4373a25','BANK')
+ need(digest(f)=='f5cdb2d574ccf01d3294c35abf57788425672fcc0e97f757f9f6d2f3e11a3e3c','BANK')
  out={}
  for line in f.read_text().splitlines():
   if not line or line.startswith('#'):continue
@@ -35,7 +35,14 @@ def bank():
   out[key]=words
  need(set(out)=={f'{s}/{q}' for s,ranges in MAP.items() for a,b in ranges for q in range(a,b+1)},'COVER')
  return out
+V1=A/'memory_competition_01_prep'
+def prior_panel():
+ m=V1/'MANIFEST.sha256'
+ need(digest(m)=='1245566864871783a4e7aba172e8054949a71fc818ae8b4c47c3dc0b34737439','V1_MANIFEST')
+ for l in m.read_text().splitlines():need(digest(V1/l[66:])==l[:64],'V1_FILE')
+ need(read(V1/'report.json')['status']=='NEEDS_EDIT','V1_STATUS')
 def parents():
+ prior_panel()
  for f,h in [(P/'panel/blind.jsonl','6683575342825f8a8afeca830c76caf7e8273612701fa9647e49691e5c5f51f9'),
  (P/'panel/key.jsonl','f5020c11f5c5ffbac74f98fb2864f4145b5de845daf5f16b1e00143f22bd0f0e'),
  (R/'topicdiag/items.tsv','d3a199abbbc1cafd809fe344af5e6a0e45f366084c8e3a55a0a94a3baa543a90'),
@@ -66,14 +73,32 @@ def parents():
  return groups
 def render(tok,text):
  return tok.apply_chat_template([dict(role='user',content=text)],tokenize=False,enable_thinking=False,add_generation_prompt=True)
-def choose(pool,contexts,ids):
- # Accept only a common, individually exact edit in both complete rendered prompts.
+def profile(tok,left,part,right):
+ # Keep exact token numbers, IDs and character offsets in a coordinate frame
+ # where the edited substring has zero characters. Do not hide edge merges.
+ a=len(left);b=a+len(part)
+ z=tok(left+part+right,add_special_tokens=False,return_offsets_mapping=True)
+ outside=[];affected=[]
+ for j,(t,(lo,hi)) in enumerate(zip(z['input_ids'],z['offset_mapping'],strict=True)):
+  if lo<b and hi>a:affected.append((j,t))
+  else:
+   shift=len(part) if lo>=b else 0
+   outside.append((j,t,lo-shift,hi-shift))
+ need(affected,'NO_TOUCH')
+ return len(z['input_ids']),[q for q,t in affected],outside,[t for q,t in affected]
+
+def choose(pool,contexts,tok):
+ # An equal-length failure is not terminal. Both placements must pass.
  best=None
  for n,w in enumerate(pool):
-  changes=[len(ids(left+w+right))-orig for left,right,orig in contexts]
-  rank=(max(map(abs,changes)),sum(map(abs,changes)),n)
-  if best is None or rank<best[0]:best=(rank,dict(index=n,text=w,delta=changes))
-  if not rank[0]:break
+  changes=[];accepted=[]
+  for left,right,ref in contexts:
+   candidate=profile(tok,left,w,right)
+   changes.append(candidate[0]-ref[0])
+   accepted.append(candidate[:3]==ref[:3] and candidate[3]!=ref[3])
+  rank=(2-sum(accepted),max(map(abs,changes)),sum(map(abs,changes)),n)
+  if best is None or rank<best[0]:best=(rank,dict(index=n,text=w,delta=changes,matched=accepted))
+  if all(accepted):break
  return best[1]
 def assemble(groups,selected):
  blind=[];pairs=[]
@@ -89,7 +114,7 @@ def assemble(groups,selected):
  return blind,pairs
 def build(tok):
  groups=parents();bk=bank();edits={}
- ids=lambda t:tok.encode(t,add_special_tokens=False)
+ need(tok.is_fast,'FAST_TOKENIZER')
  for two in groups.values():
   for k,b,c,_ in two:need(canvas(tok,b,False)==c,'CONTROL')
   for name,old in two[0][3].items():
@@ -98,8 +123,8 @@ def build(tok):
     full=render(tok,b['content'])
     need(full.count(old)==1,'RENDER_SPAN')
     left,right=full.split(old)
-    ctx.append((left,right,len(ids(full))))
-   edits[name]=choose(bk[name],ctx,ids)
+    ctx.append((left,right,profile(tok,left,old,right)))
+   edits[name]=choose(bk[name],ctx,tok)
  blind,pairs=assemble(groups,edits)
  plan=dict(arm='TRI',eos=tok.eos_token_id,special=sorted(set(tok.all_special_ids)),rows=[canvas(tok,b,False) for b in blind])
  return edits,blind,pairs,plan
