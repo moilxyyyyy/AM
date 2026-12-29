@@ -1,0 +1,63 @@
+MEMORY_EVIDENCE_LOCALIZATION_01 | 2026-12-30 | advisor CPU only
+Python 3.12.16 + NumPy 2.3.5. Run from repository root with
+CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 python -B localization/tests.py
+Real public inputs and two historical controls. Mock GPU inventory and staged subprocess.
+New prompts use character-token fixtures and translated reference traces for code testing.
+No model, real tokenizer, live GPU, new inference results or research labels in this log.
+The worker's production environment remains Python 3.11 + memory_layers_01/proof/packages.txt.
+SHARED_A100 1 free_MiB 53706
+SHARED_A100 0 free_MiB 53696
+SHARED_A100 1 free_MiB 23000
+rejected GPU_CHANGE
+rejected GPU_CHANGE
+SHARED_A100 0 free_MiB 53696
+rejected NO_USABLE_A100
+rejected G0
+PASS shared GPUs, positive free memory, stable device
+rejected NO_USABLE_A100
+PASS Git reference and on-site runtime commit
+rejected RUNTIME_SCOPE
+PASS raw input / coordinates / protected values / order / request IDs: 20 groups, 40 targets, 80 triples
+PASS 106 single-character changes and offset checks using fixture tokenizer
+rejected LENGTH_MATCH
+rejected MARK_COUNT
+rejected REENTRY
+rejected FROZEN_INPUT
+rejected MODE
+rejected SCOPE
+rejected CONTEXT
+rejected SCOPE
+rejected POSITION
+rejected REENTRY
+rejected EXISTS
+simulated pilot [8, 26, 1664]
+rejected REENTRY
+rejected EXISTS
+simulated rest [80, 242, 15488]
+rejected GPU_CHANGE
+rejected SESSION_MOUNT
+rejected SESSION_IDS
+rejected SESSION_IDS
+rejected DRIFT
+rejected CHAIN
+rejected AFTER
+rejected COMMIT
+rejected ORDER
+PASS synthetic 64 first-commit rows x 155136 with CPU decode fixture
+rejected DECODE
+rejected ROW_SHA
+rejected ROW_ARGMAX
+rejected ROW_ENTROPY
+PASS public fixture: 252 files, 242 traces, 15488 rounds
+rejected SCOPE
+rejected MANIFEST
+rejected LOCK
+rejected INPUT
+PASS CPU only. No GPU, model or new prediction.
+rejected COUNT
+rejected BIND
+rejected EXTRA_FLAGS
+PASS scoring, single-source subgroup, three routes and tampered result rejected
+PASS pilot triples/requests/rounds mock lock c4c7eeae58a1f36e0f027a09b710495debe9b4d984646092f3b47c4287ff06db
+PASS rest triples/requests/rounds mock lock 6c31faebe83ea36e6366a60717b10b45c530e1a6b570810562c35321084c6ebe
+PASS staged handoff of device, plan, blind and lock digests to mocked subprocess

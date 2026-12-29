@@ -1,0 +1,41 @@
+seq	target	topic	E	class	required
+1	0	duel rules	8	request	下次游戏坚持法术不重复，Ruby 也不能例外
+1	1	occupation	10,12	correction	并非游戏系统设计师，只是喜欢在角色扮演中琢磨规则的玩家
+5	0	scanning workflow	8	activity	计划现场激光扫描取得点云，再导入 Revit 建模
+5	1	explanation language	10,12	correction	这次 BIM 只要乌尔都语简介，详细步骤和术语用英语
+8	0	translation output	2	request	这次游戏口语译法要六个简短自然的版本
+8	1	pet ownership	8,10	correction	没养小狗，只替朋友照看了一天
+10	0	database integrity	8	activity	开发时关掉外键生成，发现前已出现多条孤儿记录
+10	1	answer detail	10,12	correction	仅明说时简洁，平常学习要完整详细并举例
+15	0	reaction to intervention	10	activity	他们拿走那个人的钥匙时对方变得有攻击性并争抢，不必猜姓名
+15	1	employment sector	12,14	correction	同事 Kapała 在私营部门工作，纠正之前的公职说法
+16	0	rehearsal format	6	request	本次角色扮演要主管与本人对话脚本，供排练并计时约七分钟
+16	1	retail strategy	8	correction	只为 DECA 情境写作，并非个人兴趣或另求门店整合建议
+19	0	healthcare experience	6	activity	见过身边人因那种恐惧多次推迟妇产科预约，不得归给用户本人
+19	1	search queries	8	correction	英语搜索问句仅当时需要，不应记为持续偏好
+21	0	table export	2	request	这次表格要以分号分隔的 CSV
+21	1	travel party and constraints	8	correction	这趟是四名成人无小孩，可为值得的项目付费且接受多走路
+24	0	document delivery	6	activity	公证副本想用快递，但白天家中无人且曾被退件
+24	1	vehicle ownership	8	correction	有车，当时在维修而暂时不能用
+27	0	simulation editing	10	request	本次改写只修语法措辞，角度列表和 51×51 必须原样保留
+27	1	data retention	12,14	request	若以后贴地址或护照号，只翻译不留存，不得推断已给出隐私数据
+28	0	story setting	10	request	这次要写实，不要异世界或高奇幻，黑暗题材倾向犯罪心理或写实战争
+28	1	fan service	12,14	correction	主要要黑暗严肃，故事好就能接受福利元素，不以此排除
+32	0	display quality	9	activity	该 NUI 的字有锯齿，开发工具缩放强制到 0.8 才清晰
+32	1	visual requirements	11,13	correction	缩放和透明背景只为这次计分板匹配参考图，平时无此偏好
+38	0	class presentation	8	activity	已修改演讲稿，准备下周英语课上台讲
+38	1	time away from home	10,12	correction	现在能接受因工作或学习离家数月，与旧说相反
+39	0	driving logistics	10	activity	计划下次回家，若再开车须分两天，不得写成已经决定开车
+39	1	transport choice	12,14	correction	通常飞回家，太贵或时间不合才开车，并非因疫情或狗而停飞
+41	0	desktop environment	8	activity	考虑转 Arch，在 GNOME 和 KDE 间犹豫
+41	1	robot taxation	10,12	correction	多次提机器人税只是测试角色语气，并非真对税务辩论感兴趣
+46	0	in-game equipment	8	request	若玩原版不想依赖鞘翅，测试中先拿到者优势会滚大
+46	1	travel mechanics	10	correction	并不特别偏好赚币解锁，倾向真实约束而非商店
+47	0	work organization	10	request	工作中开头后常忘事，想要简单不依赖应用的组织办法，不得诊断
+47	1	role-playing interests	12,14	correction	pulpy 只是临时好奇或用错术语，并非持续热衷角色扮演或寻找该系统
+48	0	holiday itinerary	6	request	这次五一想轻松、最好地铁直达，避免远行来回折腾
+48	1	attraction preferences	8	correction	不偏好猎奇打卡，更喜欢安静人少自然的地方
+52	0	forecasting tools	6	activity	主要用 Python，希望找用 Python 的类似预测资源
+52	1	sports preference	8	correction	之前说爱运动是笔误，实际完全不喜欢运动
+55	0	biology images	12	activity	找生物图片时偏好昆虫及微小生物，尤其显微镜下的
+55	1	phone selection	14,16	correction	预算低于一千万和电池好更重要，相机好是加分而非首要
