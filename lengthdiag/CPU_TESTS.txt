@@ -1,0 +1,22 @@
+CPU only. Real parent replay and mutations. Synthetic logits and six-stage public export fixture. No GPU execution.
+test_block (__main__.Test.test_block) ... ok
+test_flow (__main__.Test.test_flow) ... ok
+test_panel (__main__.Test.test_panel) ... ok
+test_parent_and_replay (__main__.Test.test_parent_and_replay) ... ok
+test_policy_probe_and_float (__main__.Test.test_policy_probe_and_float) ... ok
+test_real_choice_float (__main__.Test.test_real_choice_float) ... ok
+test_real_mutate (__main__.Test.test_real_mutate) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 14.294s
+
+OK
+length-plan {'length-TRI': [0, 0]} 4ae5dfcacf212ffceae0ba3a2fe3720745eac1efb9bc7f706648a9f5975c21be
+length-pilot {'length-TRI': [8, 1536]} 0d65437bc868ec37b1d2f8333c92d26a6de0629af129a2f49dffc51628f035df
+length-rest {'length-TRI': [48, 9216]} 43bbfd1ec619b5a34e3b781ee668156771a572b78c75b127da79621d7d96b28f
+evidence-plan {'length-TRI': [48, 9216], 'evidence-TRI': [0, 0], 'evidence-AR': [0, 0]} caed032321a584d91f0df571be8cb7348c76e553ff00834352ff468e4d6a7e87
+evidence-pilot {'length-TRI': [48, 9216], 'evidence-TRI': [40, 40], 'evidence-AR': [40, 40]} 6be3972e0659c0ffee11997e85dc7d4ade8e98ee7559d3a0b9fb23bc2f5b2ba3
+evidence-rest {'length-TRI': [48, 9216], 'evidence-TRI': [304, 304], 'evidence-AR': [304, 304]} 82abd8c41fe0a1ffefa3739f4c9000348d4e5d0f9149ad6e30edaa48dea0074e
+evidence-rest {'length-TRI': [48, 9216], 'evidence-TRI': [304, 304], 'evidence-AR': [304, 304]} 82abd8c41fe0a1ffefa3739f4c9000348d4e5d0f9149ad6e30edaa48dea0074e
+evidence-rest {'length-TRI': [48, 9216], 'evidence-TRI': [304, 304], 'evidence-AR': [304, 304]} 82abd8c41fe0a1ffefa3739f4c9000348d4e5d0f9149ad6e30edaa48dea0074e
+evidence-rest {'length-TRI': [48, 9216], 'evidence-TRI': [304, 304], 'evidence-AR': [304, 304]} 82abd8c41fe0a1ffefa3739f4c9000348d4e5d0f9149ad6e30edaa48dea0074e
