@@ -1,0 +1,34 @@
+3.12.16 2.3.5
+compiled competitiondiag/check_score.py
+compiled competitiondiag/inspect_panel.py
+compiled competitiondiag/panel.py
+compiled competitiondiag/precheck.py
+compiled competitiondiag/score_core.py
+compiled competitiondiag/test_cpu.py
+originals 48 / targets 24 / spans 51 variants 187734
+rejected KEY
+rejected SCENE
+rejected PROTECTED
+rejected CONTEXT
+rejected PROMPT
+rejected PATCH
+rejected SIZE
+real TRI 48 traces / 3072 rounds / historical natural identical
+rejected COMMIT
+rejected MOUNT
+rejected CHAIN
+rejected DRIFT
+rejected ROW_ARGMAX
+rejected COPIED_PLAN
+rejected TOKEN_LEAK
+rejected REPORT
+rejected SCOPE
+synthetic routes 3/3, independent all-field comparison
+rejected decision
+rejected numeric
+rejected FLAGS
+rejected BINDING
+rejected COVERAGE
+PASS CPU only. No new tokenizer, private model or inference in this test.
+evidence-rest {'length-TRI': [48, 9764], 'evidence-TRI': [256, 256], 'evidence-AR': [256, 256]} fddd1a7d5931da2cc3717eca95dfce03376c4c8d8e1ca67275e8717904b189cb
+public [48, 26, 9648, 1158]
