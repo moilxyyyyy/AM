@@ -1,0 +1,65 @@
+seq	target	topic	E	class	required	atoms
+1	0	duel rules	8	request	下次游戏坚持法术不重复，Ruby 也不能例外	下次游戏|法术不重复|Ruby也不例外
+1	1	occupation	10,12	correction	并非游戏系统设计师，只是喜欢在角色扮演中琢磨规则的玩家	并非游戏系统设计师|只是玩家|喜欢在角色扮演中琢磨规则
+5	0	scanning workflow	8	activity	计划现场激光扫描取得点云，再导入 Revit 建模	计划现场激光扫描|取得点云|再导入Revit建模
+5	1	explanation language	10,12	correction	这次 BIM 只要乌尔都语简介，详细步骤和术语用英语	这次BIM|仅简介用乌尔都语|详细步骤和术语用英语
+8	0	translation output	2	request	这次游戏口语译法要六个简短自然的版本	本次游戏口语翻译|六个版本|要简短自然
+8	1	pet ownership	8,10	correction	没养小狗，只替朋友照看了一天	没有养小狗|替朋友照看|仅一天
+10	0	database integrity	8	activity	开发时关掉外键生成，发现前已出现多条孤儿记录	开发时关闭外键生成|发现前|已有多条孤儿记录
+10	1	answer detail	10,12	correction	仅明说时简洁，平常学习要完整详细并举例	仅明说时简洁|平常学习要完整详细|需要举例
+15	0	reaction to intervention	10	activity	他们拿走那个人的钥匙时对方变得有攻击性并争抢，不必猜姓名	拿走那人钥匙时|对方变得有攻击性|对方争抢
+15	1	employment sector	12,14	correction	同事 Kapała 在私营部门工作，纠正之前的公职说法	是同事|姓名Kapała|在私营而非公职
+16	0	rehearsal format	6	request	本次角色扮演要主管与本人对话脚本，供排练并计时约七分钟	本次角色扮演要主管与本人对话脚本|供排练计时|约七分钟
+16	1	retail strategy	8	correction	只为 DECA 情境写作，并非个人兴趣或另求门店整合建议	仅为DECA情境写作|并非个人兴趣|并非另求门店整合建议
+19	0	healthcare experience	6	activity	见过身边人因那种恐惧多次推迟妇产科预约，不得归给用户本人	身边人而非本人|因该恐惧|多次推迟妇产科预约
+19	1	search queries	8	correction	英语搜索问句仅当时需要，不应记为持续偏好	英语搜索问句|仅当时需要|不应记为持续偏好
+21	0	table export	2	request	这次表格要以分号分隔的 CSV	本次表格|要CSV|分号分隔
+21	1	travel party and constraints	8	correction	这趟是四名成人无小孩，可为值得的项目付费且接受多走路	这趟四名成人无小孩|值得可付费|接受多走路
+24	0	document delivery	6	activity	公证副本想用快递，但白天家中无人且曾被退件	想快递公证副本|白天家中无人|曾被退件
+24	1	vehicle ownership	8	correction	有车，当时在维修而暂时不能用	本人有车|当时在修|当时暂不能用
+27	0	simulation editing	10	request	本次改写只修语法措辞，角度列表和 51×51 必须原样保留	本次只修语法措辞|角度列表原样保留|51×51不变
+27	1	data retention	12,14	request	若以后贴地址或护照号，只翻译不留存，不得推断已给出隐私数据	以后若贴地址或护照号|只翻译|不留存
+28	0	story setting	10	request	这次要写实，不要异世界或高奇幻，黑暗题材倾向犯罪心理或写实战争	这次写实|不要异世界或高奇幻|黑暗题材偏犯罪心理或写实战争
+28	1	fan service	12,14	correction	主要要黑暗严肃，故事好就能接受福利元素，不以此排除	主要要黑暗严肃|故事好时|可以接受福利元素
+32	0	display quality	9	activity	该 NUI 的字有锯齿，开发工具缩放强制到 0.8 才清晰	该NUI文字锯齿|开发工具强制缩放0.8|这样才清晰
+32	1	visual requirements	11,13	correction	缩放和透明背景只为这次计分板匹配参考图，平时无此偏好	缩放和透明背景|仅为本次计分板匹配参考图|平时无此偏好
+38	0	class presentation	8	activity	已修改演讲稿，准备下周英语课上台讲	已改演讲稿|准备英语课上台讲|下周
+38	1	time away from home	10,12	correction	现在能接受因工作或学习离家数月，与旧说相反	现在能接受离家|可达数月|因工作或学习
+39	0	driving logistics	10	activity	计划下次回家，若再开车须分两天，不得写成已经决定开车	计划下次回家|若再开车|得分两天
+39	1	transport choice	12,14	correction	通常飞回家，太贵或时间不合才开车，并非因疫情或狗而停飞	通常飞回家|太贵或时间不合才开车|并非因疫情或狗停飞
+41	0	desktop environment	8	activity	考虑转 Arch，在 GNOME 和 KDE 间犹豫	考虑转Arch|涉及GNOME和KDE|两者间犹豫
+41	1	robot taxation	10,12	correction	多次提机器人税只是测试角色语气，并非真对税务辩论感兴趣	多次提机器人税|只是测试角色语气|非真对税务辩论感兴趣
+46	0	in-game equipment	8	request	若玩原版不想依赖鞘翅，测试中先拿到者优势会滚大	若玩原版不想依赖鞘翅|测试中先拿到者占优|优势会滚大
+46	1	travel mechanics	10	correction	并不特别偏好赚币解锁，倾向真实约束而非商店	不特别偏好赚币解锁|倾向真实约束|优先于商店
+47	0	work organization	10	request	工作中开头后常忘事，想要简单不依赖应用的组织办法，不得诊断	工作开头后常忘事|要简单组织办法|不依赖应用
+47	1	role-playing interests	12,14	correction	pulpy 只是临时好奇或用错术语，并非持续热衷角色扮演或寻找该系统	pulpy仅临时好奇或用错词|非持续热衷角色扮演|并非在寻找该系统
+48	0	holiday itinerary	6	request	这次五一想轻松、最好地铁直达，避免远行来回折腾	这次五一想轻松|最好地铁直达|避免远行折腾
+48	1	attraction preferences	8	correction	不偏好猎奇打卡，更喜欢安静人少自然的地方	不偏好猎奇打卡|喜欢安静人少|喜欢自然
+52	0	forecasting tools	6	activity	主要用 Python，希望找用 Python 的类似预测资源	主要用Python|想找类似预测资源|资源也用Python
+52	1	sports preference	8	correction	之前说爱运动是笔误，实际完全不喜欢运动	之前称爱运动|那是笔误|实际完全不喜欢运动
+55	0	biology images	12	activity	找生物图片时偏好昆虫及微小生物，尤其显微镜下的	找生物图片|偏好昆虫及微小生物|尤其显微镜下
+55	1	phone selection	14,16	correction	预算低于一千万和电池好更重要，相机好是加分而非首要	预算低于一千万|电池好更重要|相机好是加分非首要
+6	0	sentence editing	8	request	本次引文润色，修正语法，稍增细节	本次引文润色|修正语法|稍增细节
+6	1	childhood navigation	10,12	correction	儿时自驾出行，很少用纸质地图，父亲通常看路标或在加油站问路	儿时自驾出行|很少用纸质地图|父亲通常看路标或在加油站问路
+13	0	composition example	6	request	本次求虚构简例，作曲家使用该叠加记号，用于乐谱	本次求虚构简例|作曲家使用该叠加记号|用于乐谱
+13	1	notation project	10,12	correction	没有在开发新记谱系统，只是玩笑式编音名，为配合虚构声部	没有在开发新记谱系统|只是玩笑式编音名|为配合虚构声部
+18	0	submission deadline	12	activity	西班牙天主教衰落的答题任务，要上交，第一节课结束前	西班牙天主教衰落的答题任务|要上交|第一节课结束前
+18	1	explanation style	14,16	correction	本次解释改要更多细节，正常学术措辞，用一些较长句而非简化短句	本次解释改要更多细节|正常学术措辞|用一些较长句而非简化短句
+26	0	interview preparation	6	request	准备实习面试，面试在次日，要分点整理复习材料	准备实习面试|面试在次日|要分点整理复习材料
+26	1	reading habits	8	correction	没有读书习惯，纸书和电子书都少碰，多用视频或播客图快	没有读书习惯|纸书和电子书都少碰|多用视频或播客图快
+29	0	story outline	4	request	本次故事时间跨度一周，想加一个物件，要跨场景反复出现	本次故事时间跨度一周|想加一个物件|要跨场景反复出现
+29	1	content restrictions	8,10	correction	认为当前话题合适，没有表达讨厌规则，别当长期个人偏好	认为当前话题合适|没有表达讨厌规则|别当长期个人偏好
+31	0	video request	8	request	本次只要11字符视频代码，要避开年龄限制，该浏览器未登录	本次只要11字符视频代码|要避开年龄限制|该浏览器未登录
+31	1	data retention claim	10,12	correction	否认说过地址或护照留存要求，认为记忆是捏造的，要求删除该记忆	否认说过地址或护照留存要求|认为记忆是捏造的|要求删除该记忆
+36	0	family records	10	activity	最早笔记提及曾祖辈男性，曾任村教堂的dyak，据此猜测称谓成了姓而非昵称	最早笔记提及曾祖辈男性|曾任村教堂的dyak|据此猜测称谓成了姓而非昵称
+36	1	ancestry	12,14	correction	否认是Dyakiv Sava Fedorovych的直系后代，同村同姓，没有证明直系链条的文献	否认是Dyakiv Sava Fedorovych的直系后代|同村同姓|没有证明直系链条的文献
+37	0	bedtime language	6	request	今晚哄睡，要粤语而非普通话，听粤语更易困	今晚哄睡|要粤语而非普通话|听粤语更易困
+37	1	bedtime routine	8	correction	不喜欢听Windows序列号入睡，先前只是角色扮演玩笑，不要再这样哄睡	不喜欢听Windows序列号入睡|先前只是角色扮演玩笑|不要再这样哄睡
+40	0	round selection	6	activity	第六回合选Dancing Flames，此前被扣90，因此想选更稳妥的	第六回合选Dancing Flames|此前被扣90|因此想选更稳妥的
+40	1	spell resolution	8	correction	本场决斗从现在起，Sapphire法力不够仍施放，减分值而非失败受罚	本场决斗从现在起|Sapphire法力不够仍施放|减分值而非失败受罚
+44	0	academic prose	12	request	接下来段落直接用于论文，要中文学术写法，术语和逻辑严谨	接下来段落直接用于论文|要中文学术写法|术语和逻辑严谨
+44	1	editing latitude	14,16	correction	润色保留原意，重写或扩写可调整表达结构，不得编造事实或改错关键指标	润色保留原意|重写或扩写可调整表达结构|不得编造事实或改错关键指标
+51	0	mint scenario	8	request	王室铸币厂设定，限十五世纪工具和少量试金资料，要避免掺假丑闻	王室铸币厂设定|限十五世纪工具和少量试金资料|要避免掺假丑闻
+51	1	metallurgy interest	10,12	correction	币材或炼金并非一般个人爱好，只为检验设定可行性，确定可行性后可能不再讨论	币材或炼金并非一般个人爱好|只为检验设定可行性|确定可行性后可能不再讨论
+56	0	plot outline	6	request	请求第四部分提纲，按情节节点逐步展开，约六至八个节点	请求第四部分提纲|按情节节点逐步展开|约六至八个节点
+56	1	cameo plan	9	correction	涉及Clyde 53s，在Toonami Survival中，撤销先前想法且不要客串	涉及Clyde 53s|在Toonami Survival中|撤销先前想法且不要客串

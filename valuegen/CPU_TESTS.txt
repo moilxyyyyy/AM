@@ -1,0 +1,74 @@
+MEMORY_VALUE_GENERATION_01   2026-12-30   CPU only
+Python 3.12.16 / numpy 2.3.5 / Git 2.56.1. No model, live tokenizer or device.
+Command   CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 python -B valuegen/tests.py
+Exit 0. Isolated temporary directories. Fixture controls use real prior A prefixes.
+B/V and new A use synthetic chunks. Their fixture lengths and indices have no scientific meaning.
+Only the long synthetic PLAN_MATCH console line is omitted below.
+
+SHARED_A100 1 free_MiB 53706
+SHARED_A100 0 free_MiB 53696
+SHARED_A100 1 free_MiB 23000
+rejected GPU_CHANGE
+rejected GPU_CHANGE
+SHARED_A100 0 free_MiB 53696
+rejected NO_USABLE_A100
+rejected G0
+PASS shared GPUs, positive free memory, stable device
+rejected NO_USABLE_A100
+PASS Git reference and on-site runtime commit
+rejected RUNTIME_SCOPE
+PASS timeline on 240 historical records, 139 fragments, 6/102/126 EOS proposals
+PASS historical 240 votes rebound from raw tokens. 15 empty6 / 7 off / 18 hit
+PASS length tie -> shorter, first variant per length
+PASS exact O/N, topics, order, IDs and 80 prior controls. 32 groups, 64 targets, 128 triples
+PASS global length selection, protected prefix/suffix and offsets with fixture tokenizer [41, 9]
+rejected OUTSIDE_EDIT
+rejected CHOICE
+rejected LENGTH_MATCH
+rejected EDIT_PATTERN
+rejected REENTRY
+rejected FROZEN_INPUT
+rejected MODE
+rejected SCOPE
+rejected CONTEXT
+rejected CHOICE_ORDER
+rejected SCOPE
+rejected POSITION
+rejected REENTRY
+rejected EXISTS
+simulated pilot [8, 24, 1536]
+rejected REENTRY
+rejected EXISTS
+simulated rest [128, 384, 24576]
+rejected GPU_CHANGE
+rejected SESSION_MOUNT
+rejected SESSION_IDS
+rejected SESSION_IDS
+rejected DRIFT
+rejected CHAIN
+rejected AFTER
+rejected COMMIT
+rejected ORDER
+PASS synthetic 64 first-commit rows x 155136 with CPU decode fixture
+rejected DECODE
+rejected ROW_SHA
+rejected ROW_ARGMAX
+rejected ROW_ENTROPY
+PASS public fixture: 394 files, 384 traces, 24576 rounds
+rejected SCOPE
+rejected MANIFEST
+rejected LOCK
+rejected INPUT
+PASS CPU only. No GPU, model or new prediction.
+rejected COUNT
+rejected BIND
+rejected EXTRA_FLAGS
+rejected EXTRACT
+rejected ATOMS
+rejected PLAIN
+rejected EXTRACT
+PASS two scorers, 4 routes, 3 old strata and altered tally rejected
+PASS heterogeneous dual reconstruction, 384 sealed-shape synthetic votes
+PASS pilot triples/requests/rounds mock lock c4c7eeae58a1f36e0f027a09b710495debe9b4d984646092f3b47c4287ff06db
+PASS rest triples/requests/rounds mock lock 6c31faebe83ea36e6366a60717b10b45c530e1a6b570810562c35321084c6ebe
+PASS staged handoff of device, plan, blind and lock digests to mocked subprocess
