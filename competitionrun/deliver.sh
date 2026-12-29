@@ -2,11 +2,12 @@
 # Publish only verified TRI records, after the operator has reviewed the allow-list.
 set -Eeuo pipefail
 trap 'printf "STOP line=%s rc=%s cmd=%s\n" "$LINENO" "$?" "$BASH_COMMAND" >&2' ERR
-: "${A:?}" "${R:?}" "${W:?}" "${DOC:?}" "${TASK_SHA:?}"
+: "${A:?}" "${R:?}" "${W:?}" "${REF:?}" "${TASK_SHA:?}"
 [[ "$A" = /data/lxy/agent_memory && "$R" = /data/lxy/agent_memory_competition01 && "$W" = "$A/.local_runs/memory_competition_01" ]]
 cd "$R"
+DOC=$(cat "$W/code")
 test "$(git rev-parse HEAD)" = "$DOC"
-test "$(cat "$W/code")" = "$DOC"
+git merge-base --is-ancestor "$REF" "$DOC"
 sha256sum --quiet -c "$W/verified"
 test "$(sha256sum competitionrun/TASK.md | cut -d' ' -f1)" = "$TASK_SHA"
 test -z "$(git diff --name-only)"
@@ -25,13 +26,14 @@ BR=refs/heads/research/memory-competition-01
 test -d "$D"
 test ! -L "$D"
 check_remote() {
- git fetch github refs/heads/research/memory-competition-01-run
- test "$(git rev-parse FETCH_HEAD)" = "$DOC"
+ git fetch github refs/heads/research/memory-competition-01-shared
+ test "$(git rev-parse FETCH_HEAD)" = "$REF"
  local refs
  refs=$(git ls-remote --heads github "$BR")
  test -z "$refs"
 }
 check_remote
+python -B -c 'import sys;sys.path.insert(0,"competitionrun");import stage_comp;stage_comp.revision(*sys.argv[1:])' "$REF" "$DOC"
 python -B competitionrun/audit_run.py "$D" "$DOC"
 test ! -e "$W/logs/delivery.started"
 ( set -C; echo "$DOC" > "$W/logs/delivery.started" )

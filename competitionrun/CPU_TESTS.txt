@@ -1,6 +1,15 @@
-rejected OCCUPIED
-rejected FREE
+SHARED_A100 1 free_MiB 53706
+SHARED_A100 0 free_MiB 53696
+SHARED_A100 1 free_MiB 23000
+rejected GPU_CHANGE
+rejected GPU_CHANGE
+SHARED_A100 0 free_MiB 53696
+rejected NO_USABLE_A100
 rejected G0
+PASS shared GPUs, positive free memory, stable device
+rejected NO_USABLE_A100
+PASS Git reference and on-site runtime commit
+rejected RUNTIME_SCOPE
 evidence-rest {'length-TRI': [48, 9764], 'evidence-TRI': [256, 256], 'evidence-AR': [256, 256]} fddd1a7d5931da2cc3717eca95dfce03376c4c8d8e1ca67275e8717904b189cb
 PASS frozen PREP3, both placements, 48 historical control traces
 rejected REENTRY

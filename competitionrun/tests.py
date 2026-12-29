@@ -66,18 +66,66 @@ def row_fixture(path,c):
     refuse('ROW_ARGMAX',lambda:audit.row_test(path/'1.f32',h,9,'0x0.0p+0',{0,1,5,6},155136))
     refuse('ROW_ENTROPY',lambda:audit.row_test(path/'1.f32',h,8,'0x1.0p+0',{0,1,5,6},155136))
 
+def runtime_test():
+    # Real Git checkout paths, no mutation of the research repository.
+    with tempfile.TemporaryDirectory() as root:
+        def git(*args):
+            return subprocess.check_output(['git','-c','user.name=CPU Test','-c','user.email=test@example.invalid',*args],cwd=root,text=True).strip()
+        def commit():
+            git('add','-f','.')
+            git('commit','-q','-m','test')
+            return git('rev-parse','HEAD')
+        git('init','-q')
+        path=Path(root)
+        (path/'panel').write_text('constant')
+        base=commit()
+        folder=path/'competitionrun'
+        folder.mkdir()
+        for name in ar.CODE:(folder/name).write_text('old')
+        old=commit()
+        (folder/'stage_comp.py').write_text('shared')
+        ref=commit()
+        from unittest.mock import patch
+        with patch.object(dispatch,'PREVIOUS',old),patch.object(dispatch,'BASE',base):
+            dispatch.revision(ref,ref,git)
+            (folder/'execute.sh').write_text('adapted')
+            patch_id=commit()
+            dispatch.revision(ref,patch_id,git)
+            print('PASS Git reference and on-site runtime commit')
+            (path/'panel').write_text('modified')
+            bad=commit()
+            refuse('RUNTIME_SCOPE',lambda:dispatch.revision(ref,bad,git))
+
 def main():
     assert __debug__ and os.environ.get('CUDA_VISIBLE_DEVICES','')==''
     for f in HERE.glob('*.sh'):subprocess.run(['bash','-n',str(f)],check=True)
     for f in HERE.glob('*.py'):compile(f.read_bytes(),str(f),'exec')
     from unittest.mock import patch
     uid='GPU-12345678-0000-1111-2222-333344445555'
-    smi=uid+', NVIDIA A100-SXM4-80GB, 78432'
-    with patch('stage_comp.subprocess.check_output',side_effect=[smi,'',smi,'1234',smi.replace('78432','1024')]):
-        assert dispatch.gpu_device('1')==uid
-        refuse('OCCUPIED',lambda:dispatch.gpu_device('1'))
-        refuse('FREE',lambda:dispatch.gpu_device('1'))
-        refuse('G0',lambda:dispatch.gpu_device('0,1'))
+    other='GPU-98765432-0000-1111-2222-333344445555'
+    # Reproduce both reported cards. No process or utilization query is allowed.
+    mem={'0':53696,'1':53706}
+    def smi(args,**kw):
+        assert args[:2]==['nvidia-smi','-i']
+        assert args[3:]==['--query-gpu=uuid,name,memory.free','--format=csv,noheader,nounits']
+        n=args[2]
+        return (uid if n=='1' else other)+', NVIDIA A100-SXM4-80GB, '+str(mem[n])
+    with patch('stage_comp.subprocess.check_output',side_effect=smi):
+        assert dispatch.select_gpu('0,1')==('1',uid)
+        assert dispatch.select_gpu('0')==('0',other)
+        prior=dict(device=1,gpu_hash=hashlib.sha256(uid.encode()).hexdigest())
+        mem['1']=23000
+        assert dispatch.select_gpu('0,1',prior)==('1',uid)
+        refuse('GPU_CHANGE',lambda:dispatch.select_gpu('0,1',dict(prior,gpu_hash='a'*64)))
+        refuse('GPU_CHANGE',lambda:dispatch.select_gpu('0',prior))
+        mem['1']=0
+        assert dispatch.select_gpu('0,1')==('0',other)
+        refuse('NO_USABLE_A100',lambda:dispatch.select_gpu('1'))
+        refuse('G0',lambda:dispatch.select_gpu('0,a'))
+    print('PASS shared GPUs, positive free memory, stable device')
+    with patch('stage_comp.subprocess.check_output',return_value=uid+', NVIDIA V100, 32000'):
+        refuse('NO_USABLE_A100',lambda:dispatch.select_gpu('1'))
+    runtime_test()
     plan=ar.source()
     ids=[c['id'] for c in plan['rows']]
     origin={k:p['id'] for p in read(PANEL/'pairs.json') for k in (p['neutral'],p['id'])}

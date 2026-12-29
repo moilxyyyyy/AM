@@ -2,12 +2,15 @@
 # One fresh run only. The operator separately invokes deliver.sh after inspection.
 set -Eeuo pipefail
 trap 'printf "STOP line=%s rc=%s command=%s\n" "$LINENO" "$?" "$BASH_COMMAND" >&2' ERR
-: "${DOC:?}" "${TASK_SHA:?}" "${G0:?}" "${A:?}" "${W:?}" "${R:?}"
+: "${REF:?}" "${TASK_SHA:?}" "${G0:?}" "${A:?}" "${W:?}" "${R:?}"
 umask 077
 [[ "$A" = /data/lxy/agent_memory && "$R" = /data/lxy/agent_memory_competition01 && "$W" = "$A/.local_runs/memory_competition_01" ]]
 cd "$R"
 test "$(pwd -P)" = "$R"
-test "$(git rev-list --parents -n 1 HEAD)" = "$DOC 9176be466e5aba012090168f70ceec3b8770e26f"
+DOC=$(git rev-parse HEAD)
+export DOC REF G0
+printf 'REF=%s DOC=%s GPU candidates=%s\n' "$REF" "$DOC" "$G0"
+git diff --stat "$REF" "$DOC"
 test -z "$(git status --porcelain)"
 test "$(sha256sum competitionrun/TASK.md | cut -d' ' -f1)" = "$TASK_SHA"
 D=experiment_artifacts/memory_competition_01
@@ -17,8 +20,8 @@ case "$(git remote get-url github)" in
  *) exit 2 ;;
 esac
 test "$(git remote get-url --push github)" = "$(git remote get-url github)"
-git fetch github refs/heads/research/memory-competition-01-run
-test "$(git rev-parse FETCH_HEAD)" = "$DOC"
+git fetch github refs/heads/research/memory-competition-01-shared
+test "$(git rev-parse FETCH_HEAD)" = "$REF"
 refs=$(git ls-remote --heads github refs/heads/research/memory-competition-01)
 test -z "$refs"
 source "$A/gmem_research/.venv/bin/activate"
@@ -29,7 +32,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 WANDB_DISABLED=true SWANLAB_MODE
 python -VV
 df -h "$A/.local_runs"
 python -B -c 'from gmem.models.adapters import Backend; from gmem.ab_b13.train import state_digest; from gmem.experiment.h_explore_eval_generate import _choose; from peft import PeftModel'
-python -B -c 'import sys,os;sys.path.insert(0,"competitionrun");import stage_comp;stage_comp.gpu_device(os.environ["G0"])'
+python -B -c 'import sys,os;sys.path.insert(0,"competitionrun");import stage_comp;stage_comp.checkout(os.environ["DOC"])'
 for step in plan pilot rest export; do
     date -u +%FT%TZ
     python -B -u competitionrun/stage_comp.py "$step"

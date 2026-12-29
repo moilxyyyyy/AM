@@ -1,8 +1,8 @@
-# MEMORY_COMPETITION_01 · 正式配对实验任务书
+# MEMORY_COMPETITION_01 · 正式配对实验任务书（共享 GPU 版）
 
-2026-12-30　TRI 单适配器　冻结面板第三版　仅一次正式运行
+2026-12-30　TRI 单适配器　冻结面板第三版　允许共享 A100 和现场工程适配
 
-**顾问裁决为材料通过。** 下列授权仅在用户将配套启动词交给执行端后生效。现场完整阅读本文件，只执行第 4–6 节。不再启动独立材料预检。历史任务书中的执行命令不适用于本次。不得训练、切换模型、改题、补跑、代判或启动后续实验。
+**面板已通过，收到配套启动词即执行第 4–6 节。** 取消旧版独占条件和固定显存下限。已有其他计算进程、利用率高或看不到其他 PID 均不构成等待理由。不再启动独立材料预检。历史任务书中的执行命令不适用于本次。不得训练、切换模型、改题、补跑、代判或启动后续实验。
 
 ## 1　研究问题和边界
 
@@ -23,17 +23,17 @@
 
 ## 2　冻结依赖与分工
 
-- 唯一 BASE 为 `9176be466e5aba012090168f70ceec3b8770e26f`。启动词给出 DOC 和 TASK_SHA。DOC 只允许在 BASE 上新增 competitionrun 下的八个文件。原 competitiondiag、basediag、topicdiag、boundarydiag、gmem_research 和全部旧工件保持原样。
+- 面板 BASE 为 `9176be466e5aba012090168f70ceec3b8770e26f`。共享版 REF 的父提交为旧入口 `09535e7f9be420102bbeaeacd263ae23d4108eaf`，旧启动词停用。启动词给出 REF、TASK_SHA。DOC 是实际执行时的提交，由程序读取，可等于 REF 或包含现场工程修正。原 competitiondiag、basediag、topicdiag、boundarydiag、gmem_research 和全部旧工件保持原样。
 - [第三版准备任务书](../competitiondiag/CURSOR_TASK_V3.md) 位于 PREP `e95dd57c2af888bfcea770049bde74026cfbb633`，摘要 `844444c86b425bc9729d3be5e7c4c76c6b8608d78b7c728f2474f775ae7efe12`。输入仅用 BASE 的 experiment_artifacts/memory_competition_01_prep3。MANIFEST.sha256 本身的 SHA-256 为 `773b0cd32c98ee37f798056860d8d18bb64952709beced8007f7a589988fded5`。不得重新生成或重排面板。
 - [原方案](../competitiondiag/CURSOR_TASK.md) 第 1–4 节的假设、逐题必要命题、证据坐标、解码及评分继续冻结。材料以本次批准的第三版为准。后续真实执行的范围、入口和分阶段门禁以本文为准。读 ab_maskfix_b13/infer/inputs.jsonl、topicdiag/items.tsv、memory_topic_recognition_01/free/panel 和 TRI、memory_boundary_01 进行审计。数据路径以 experiment_artifacts 为根，代码路径以仓库为根。
-- 顾问负责编写及回读代码、CPU 回归、材料批准、后续独立回放、判读、统计与研究裁决。Cursor 负责服务器环境核对、指定命令、在场监控、保存私有证据、范围检查、发布和回读。现场不打开生成文本做语义判断。不得改文件、评分或命令来消除异常。
+- 顾问负责编写及回读代码、CPU 回归、材料批准、后续独立回放、判读、统计与研究裁决。Cursor 负责服务器环境核对、指定命令、在场监控、保存私有证据、范围检查、发布和回读。现场不打开生成文本做语义判断。可直接调整现场命令、启动和设备适配代码，按第 4 节记录。研究问题、输入和科学验收保留。
 - [blind_tri.py](blind_tri.py) 只从固定 blind.jsonl 和 plan.json 取模型输入，另读上一步锁的原始字节以核摘要。它不读键、旧轨迹、样例答案、标签或统计。父进程负责审计，文件分工不等于操作系统隔离。
 
 ## 3　运行规则与计数
 
 12 来源各 2 目标，每题 front 和 near，original 与 neutral 同一位置成对，按原盲表顺序处理 96 个唯一 ID。两条件均从 96 个全新 MASK 开始，严禁重用旧输出或第 48 轮状态。一次只处理一个请求。
 
-使用同一张空闲 A100、现有离线 iLLaDA-8B-Instruct 和 `$A/.local_runs/fixv3_mix_value_only_01/train/TRI/adapter`。按 [既有挂载逻辑](../topicdiag/worker.py) 核验有效层 224，进出张量摘要必须为 `da4ac33c402382b8cfcf77fcbfc82e05a2857581657b5f69d968139827a03510`。使用原 Backend、eval、inference_mode、[run_one](../basediag/run_local.py) 和原 _choose。整幅前向，词表 155136，EOS 2，MASK 5，禁用 0、1、5、6。64 轮按熵升序、位置破同分，前 32 轮各写两位，其余各写一位。不加 floor、early、探针或额外采样。保留所有词元和首 EOS 前未清理文本。无 EOS 时长度记 96 且结构不合格。
+使用同一张可共享 A100、现有离线 iLLaDA-8B-Instruct 和 `$A/.local_runs/fixv3_mix_value_only_01/train/TRI/adapter`。按 [既有挂载逻辑](../topicdiag/worker.py) 核验有效层 224，进出张量摘要必须为 `da4ac33c402382b8cfcf77fcbfc82e05a2857581657b5f69d968139827a03510`。使用原 Backend、eval、inference_mode、[run_one](../basediag/run_local.py) 和原 _choose。整幅前向，词表 155136，EOS 2，MASK 5，禁用 0、1、5、6。64 轮按熵升序、位置破同分，前 32 轮各写两位，其余各写一位。不加 floor、early、探针或额外采样。保留所有词元和首 EOS 前未清理文本。无 EOS 时长度记 96 且结构不合格。
 
 | 阶段 | 增量配对 | 增量请求 | 增量前向及私有行 | 累计前向 |
 |---|---:|---:|---:|---:|
@@ -50,13 +50,17 @@
 
 ## 4　现场启动
 
-先在服务器确认同任务未启动、无已有结果分支、无同名工作树或运行目录。用 nvidia-smi 核实共享使用情况，选择一张可用 A100 的实际数字编号 G0，空闲至少 24576 MiB 且无计算进程。磁盘至少留 10 GiB 另加工作树空间。禁止抢占、清卡、杀进程或更改 Git 配置。只允许本会话必要的 SSH 设置。须在可持续的 Bash 会话运行并保存外层日志，持续监控到结束，不能因输出安静重复发起。启动词中的 DOC、TASK_SHA 与现场 G0 先在同一 Bash 导出。
+先确认同任务未启动、无已有结果分支。沿用服务器已分配给本任务的 A100。G0 为允许使用的 nvidia-smi 数字编号，单卡如 `1`，两卡均可用时设 `0,1`。不得扩大调度器分配范围。pilot 之前查询每张候选卡的实时剩余显存，挑选正剩余量最大的单卡，平手按候选顺序。rest 继续使用同一物理卡。全程不检查或等待其他进程退出，不以利用率、PID 可见性或 24 GiB 为门槛。
+
+剩余显存大于零即尝试，不保证装得下模型。共享时显存可能变化，速度可能下降。禁止清卡、杀其他任务或改动他人进程。保留磁盘空间 10 GiB 另加工作树。用持久 Bash 会话持续监控，不能因安静重复发起。记录实时显存与阶段时间，日志只留本机。先在同一 Bash 导出 REF、TASK_SHA 与 G0。
+
+### 取得参考代码
 
 ```bash
 set -Eeuo pipefail
 umask 077
-: "${DOC:?}" "${TASK_SHA:?}" "${G0:?}"
-export DOC TASK_SHA G0 A=/data/lxy/agent_memory
+: "${REF:?}" "${TASK_SHA:?}" "${G0:?}"
+export REF TASK_SHA G0 A=/data/lxy/agent_memory
 export R=/data/lxy/agent_memory_competition01
 export W="$A/.local_runs/memory_competition_01"
 cd "$A"
@@ -70,22 +74,32 @@ test -r "$A/gmem_research/.venv/bin/activate"
 for f in "$R" "$W"; do test ! -e "$f"; test ! -L "$f"; done
 refs=$(git ls-remote --heads github refs/heads/research/memory-competition-01)
 test -z "$refs"
-git fetch github refs/heads/research/memory-competition-01-run
-test "$(git rev-parse FETCH_HEAD)" = "$DOC"
-test "$(git rev-list --parents -n 1 "$DOC")" = "$DOC 9176be466e5aba012090168f70ceec3b8770e26f"
-git worktree add --detach "$R" "$DOC"
+git fetch github refs/heads/research/memory-competition-01-shared
+test "$(git rev-parse FETCH_HEAD)" = "$REF"
+test "$(git rev-list --parents -n 1 "$REF")" = "$REF 09535e7f9be420102bbeaeacd263ae23d4108eaf"
+git worktree add --detach "$R" "$REF"
 cd "$R"
 test "$(sha256sum competitionrun/TASK.md | cut -d' ' -f1)" = "$TASK_SHA"
+```
+
+### 按现场需要适配并运行
+
+正常情况直接执行下方命令。遇到路径、环境激活、设备标识、资源查询、日志、发布等兼容性问题，Cursor 已获授权自主解决，无需等待顾问另发版本。可改外层命令或使用本机会话配置。若需改仓库代码，在上述独立工作树中按需修改 competitionrun 下 execute.sh、deliver.sh、stage_comp.py、blind_tri.py 的工程部分。先做相关语法及最小针对性验证，检查差异没有凭据、私有数据或无关内容，用 git add 指定实际修改的文件并 git commit 提交，之后直接执行。可有多个线性工程提交，不覆盖 REF。入口自动取 HEAD 作为 DOC 并记录实际代码摘要。若无需改动，DOC 等于 REF。不得修改研究面板、入模内容、模型与适配器、解码算法、样本次序、轮次数、评分、漂移标准或私有行核验来掩盖错误。
+
+若是上一次本任务在零前向时留下的工作树，可核验远端、内容和 HEAD 后直接复用已对齐的新工作树，跳过创建步骤。若旧版路径已占用，请先确认归属，保留现有工作并调整新路径，不删除任何既有工件。
+
+```bash
+cd "$R"
 LOG=$(mktemp "$A/.local_runs/competition-console.XXXXXXXX")
 printf 'LOG=%s\n' "$LOG"
 bash competitionrun/execute.sh 2>&1 | tee "$LOG"
 ```
 
-Python 3.11 和 memory_layers_01/proof/packages.txt 六包锁由入口检查。plan 期间可见 GPU 为空，只有生成子进程按选定 UUID 暴露一张卡。只读检查 W/logs、阶段状态与文件数，不调用子入口，不单独重跑任何阶段。CPU_TESTS.txt 仅为顾问侧冻结回归记录，无需复跑。
+Python 3.11 和 memory_layers_01/proof/packages.txt 六包锁由入口检查。plan 期间可见 GPU 为空，只有生成子进程按选定 UUID 暴露一张卡。检查 W/logs、阶段状态与文件数。避免重复执行已有前向的阶段。CPU_TESTS.txt 仅为顾问侧冻结回归记录，无需复跑。
 
 ## 5　交付与暂停
 
-仅在上一命令返回 0，出现 VERIFIED_LOCAL、W/verified、三锁且数量均正确后继续。检查白名单和隐私范围。仅允许新增 experiment_artifacts/memory_competition_01 下 105 个文件。
+仅在上一命令返回 0，出现 VERIFIED_LOCAL、W/verified、三锁且数量均正确后继续。检查白名单和隐私范围。相对实际执行提交 DOC，结果提交 TIP 仅新增 experiment_artifacts/memory_competition_01 下 105 个文件。
 
 | 文件 | 数量 |
 |---|---:|
@@ -102,12 +116,13 @@ cd "$R"
 bash competitionrun/deliver.sh 2>&1 | tee -a "$LOG"
 ```
 
-[deliver.sh](deliver.sh) 先公开回放，提交唯一子 TIP，只向空缺的新分支 research/memory-competition-01 非强制推送。要求提交范围、git archive、远端 FETCH_HEAD、归档字节与公开回放一致。不动运行准备分支或任何历史分支，不推 main 或 Gitee。
+[deliver.sh](deliver.sh) 先公开回放，以实际 DOC 为唯一父提交创建 TIP，只向空缺的新分支 research/memory-competition-01 非强制推送。要求提交范围、git archive、远端 FETCH_HEAD、归档字节与公开回放一致。若有现场工程提交，它们随结果分支发布，须在回执中列出。不得混入密钥和无关改动。不动运行准备分支或任何历史分支，不推 main 或 Gitee。
 
 ## 6　异常与短回执
 
-- 任一非零、摘要不符、对照漂移、已有交付或目录冲突立即停。保留命令、进程、退出码、阶段、原件、日志与现场，报告最短必要错误。断线只查现有进程、锁与远端，禁止重入、补跑、续跑、清理、改脚本或放宽门槛。推送后异常只读查远端，不再次推送。
-- 成功只回传 DOC、TIP、FETCH_HEAD、父链、分支与固定链接、任务书及清单和三锁摘要、各阶段起止与退出码、增量与累计请求和前向、设备型号及编号和峰值、原始对照一致数、私有行数、公开文件数、R/W/LOG、偏离。禁止输出猜测的准确率、挑样例或自行判读。
+- 零前向的启动问题可自行修复并继续，无需再次授权。确认没有存活同任务、没有生成过任何前向，且没有在途或已有交付后，可把本次失败的 W 连同日志原样改名留档，按需修正并提交工程改动，重新从第 4 节的运行命令开始。禁止误用其他任务目录。无卡有正剩余显存时可重新查询，有可用显存就尝试。
+- 若现场确有 OOM、设备不可用等错误，按实际错误处理，不通过降低精度、缩短输入等方式改变实验。若已开始前向或无法确认进度，保留运行目录及日志，不覆盖结果，不重放已完成的样本。断线后先查存活进程。仅发布或网络问题可在核实本地 TIP、远端状态和归档一致性后，单独完成尚未完成的交付，不重复推理或重复提交。若输入摘要、挂载、历史对照或科学验收冲突，暂停并报告最短错误证据。
+- 成功只回传 REF、实际 DOC、现场适配提交与原因（如有）、TIP、FETCH_HEAD、父链、分支与固定链接、任务书及清单和三锁摘要、各阶段起止与退出码、增量与累计请求和前向、设备型号及编号和峰值、原始对照一致数、私有行数、公开文件数、R/W/LOG、偏离。禁止输出猜测的准确率、挑样例或自行判读。
 - 最终状态为 MEMORY_COMPETITION_01_WAIT_INDEPENDENT_REVIEW，附 forwards=6144、semantic=NOT_ASSESSED、natural_single=NOT_ESTIMABLE、next_allowed=INDEPENDENT_REVIEW_ONLY。禁止下发后续工作。
 
 ## 7　顾问下一轮独立复审，现场不执行

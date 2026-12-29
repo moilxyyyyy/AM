@@ -9,27 +9,58 @@ ASSETS=Path('/data/lxy/agent_memory')
 WORK=ASSETS/'.local_runs/memory_competition_01'
 RESULT=ROOT/'experiment_artifacts/memory_competition_01'
 
+PREVIOUS='09535e7f9be420102bbeaeacd263ae23d4108eaf'
+RUNTIME={'competitionrun/'+name for name in ('execute.sh','deliver.sh','stage_comp.py','blind_tri.py')}
+
+def revision(ref,pin,git=prep.git):
+    """Accept an audited local runtime patch on top of the published reference."""
+    need(all(re.fullmatch('[a-f0-9]{40}',x) for x in (ref,pin)),'REV_ID')
+    need(git('rev-parse','HEAD')==pin and git('rev-list','--parents','-n','1',ref)==ref+' '+PREVIOUS,'REF')
+    if ref!=pin:
+        need(git('merge-base',ref,pin)==ref and not git('rev-list','--merges',ref+'..'+pin),'ANCESTRY')
+        paths=set(git('log','--format=','--no-renames','--name-only',ref+'..'+pin).split())
+        need(paths<=RUNTIME,'RUNTIME_SCOPE')
+    need(set(git('diff','--name-status',BASE,pin).splitlines())==
+         {'A\tcompetitionrun/'+k for k in ar.CODE},'CHECKOUT')
+
 def checkout(pin):
-    git=prep.git
     need(ROOT==Path('/data/lxy/agent_memory_competition01')==Path.cwd() and
          not sys.flags.optimize and sys.version_info[:2]==(3,11) and
          os.environ['CUDA_VISIBLE_DEVICES']=='' and os.environ['HF_HUB_OFFLINE']=='1' and
          os.environ['TRANSFORMERS_OFFLINE']=='1' and WORK.resolve()==WORK,'ENV')
-    need(git('rev-list','--parents','-n','1','HEAD')==pin+' '+BASE and
-         not git('status','--porcelain') and
-         set(git('diff','--name-status',BASE,pin).splitlines())==
-         {'A\tcompetitionrun/'+k for k in ar.CODE},'CHECKOUT')
+    revision(os.environ['REF'],pin)
+    need(not prep.git('status','--porcelain'),'DIRTY')
     need(os.environ['TASK_SHA']==digest(HERE/'TASK.md'),'TASK')
     prep.packages()
 
-def gpu_device(index):
-    need(re.fullmatch('0|[1-9][0-9]*',index),'G0')
-    def query(q):
-        return subprocess.check_output(['nvidia-smi','-i',index,q,'--format=csv,noheader,nounits'],text=True).strip()
-    uid,name,free=map(str.strip,query('--query-gpu=uuid,name,memory.free').split(','))
-    need(re.fullmatch(r'GPU-[a-fA-F0-9-]{36}',uid) and 'A100' in name and int(free)>=24576,'FREE')
-    need(not query('--query-compute-apps=pid'),'OCCUPIED')
-    return uid
+def select_gpu(spec,previous=None):
+    """Use one authorized A100. Query memory only, never processes or utilization."""
+    allowed=spec.split(',')
+    need(all(re.fullmatch(r'0|[1-9][0-9]*',v) for v in allowed),'G0')
+    if previous is not None:
+        index=str(previous['device'])
+        need(index in allowed,'GPU_CHANGE')
+        allowed=[index]
+    options=[]
+    for index in dict.fromkeys(allowed):
+        try:
+            raw=subprocess.check_output(['nvidia-smi','-i',index,
+                '--query-gpu=uuid,name,memory.free','--format=csv,noheader,nounits'],text=True)
+            uid,name,free=map(str.strip,raw.strip().split(','))
+            free=int(free)
+        except (subprocess.CalledProcessError,ValueError):
+            print('GPU_QUERY_FAILED',index,flush=True)
+            continue
+        if not re.fullmatch(r'GPU-[a-fA-F0-9-]{36}',uid) or 'A100' not in name:
+            continue
+        if previous is not None:
+            need(previous['gpu_hash']==hashlib.sha256(uid.encode()).hexdigest(),'GPU_CHANGE')
+        if free>0:
+            options.append((free,index,uid))
+    need(options,'NO_USABLE_A100')
+    free,index,uid=max(options,key=lambda x:x[0])
+    print('SHARED_A100',index,'free_MiB',free,flush=True)
+    return index,uid
 
 def begin(w,step,pin):
     if step=='plan':
@@ -89,19 +120,17 @@ def main(step):
         if step=='rest':
             # Re-check local pilot rows before authorizing any further forward.
             verify(d,'pilot',pin,tok=tok,rows=rows)
-        uid=gpu_device(os.environ['G0'])
+        previous=read(d/'pilot.json') if step=='rest' else None
+        index,uid=select_gpu(os.environ['G0'],previous)
         fingerprint=hashlib.sha256(uid.encode()).hexdigest()
-        if step=='rest':
-            rec=read(d/'pilot.json')
-            need(rec['gpu_hash']==fingerprint and rec['device']==int(os.environ['G0']),'GPU_CHANGE')
         checkout(pin)
         with (w/'logs'/(step+'.log')).open('x') as f:
             subprocess.run([sys.executable,'-B','-u',str(HERE/'blind_tri.py'),step,str(w),str(ASSETS)],
                 stdout=f,stderr=subprocess.STDOUT,check=True,env=dict(os.environ,
-                CUDA_VISIBLE_DEVICES=uid,BLIND_SHA=digest(PANEL/'blind.jsonl'),
+                CUDA_VISIBLE_DEVICES=uid,G0=index,BLIND_SHA=digest(PANEL/'blind.jsonl'),
                 PLAN_SHA=digest(PANEL/'plan.json'),PRIOR_LOCK=digest(d/(prev+'.lock'))))
         rec=read(d/(step+'.json'))
-        need(rec['gpu_hash']==fingerprint and rec['device']==int(os.environ['G0']),'DEVICE')
+        need(rec['gpu_hash']==fingerprint and rec['device']==int(index),'DEVICE')
     checkout(pin)
     counts=verify(d,step,pin,tok=tok,rows=rows,seal=True)
     need(verify(d,step,pin)==counts,'PUBLIC')
