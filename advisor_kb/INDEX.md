@@ -1,9 +1,10 @@
 # 研究顾问知识库｜按问题取证
 
-KB-20261230-04 · 2026-12-30 · **MEMORY_VALUE_GENERATION_01 已完成，FORMAT_HOLD**。优先研究正文开头形成机制，仅讨论方案。日常接续用[固定启动词](START.txt)，同一提交完整读取[精简交接及第 6 节七项约定](HANDOFF.md)和[断点](CHECKPOINT.json)，没有新问题时到此为止。
+KB-20261230-05 · 2026-12-30 · **MEMORY_OPENING_01 第一阶段已冻结，待用户转交并回执**。第二阶段未批准。日常接续用[固定启动词](START.txt)，同一提交完整读取[精简交接及第 6 节七项约定](HANDOFF.md)和[断点](CHECKPOINT.json)，没有新问题时到此为止。
 
 | 当前要解决的问题 | 先读 | 何时打开原文 |
 |---|---|---|
+| 正文开头第一阶段 | [正式任务书](https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/TASK.md) · [CPU 记录](https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/CPU_TESTS.txt) | 收到回执后核版本和公开工件，再独立复算。 |
 | 上轮结论、证据边界、下一步 | [当前状态](CURRENT_STATE.md) | 质疑数字或因果解释时看[独立终审](https://github.com/moilxyyyyy/AM/blob/de68dd70fb038bdaff7189141a04ec22f507ccd1/gmem_research/audits/memory_value_generation_01/advisor/REVIEW.md)对应章节 |
 | 是否重复旧实验 | [研究沿革](RESEARCH_HISTORY.md) | 设计开头与 EOS 实验前查[固定版本索引](EXPERIMENT_INDEX.md)中长度、边界两行 |
 | 定位数据、实现、首封、正式结果 | [实验索引](EXPERIMENT_INDEX.md) | 按精确 SHA 读取目标文件与直接依赖，勿默认 main |

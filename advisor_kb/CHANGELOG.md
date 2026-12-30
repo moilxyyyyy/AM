@@ -1,5 +1,11 @@
 # 知识库变更
 
+## KB-20261230-05 · 2026-12-30 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/b26fccac194a58a7b6dbe48c5c80504f000eba07)后，仅正文开头第一阶段获批。[正式任务书](https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/TASK.md) · [CPU 记录](https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/CPU_TESTS.txt)。准备分支已回读，等待用户转交，尚无现场结果。第二阶段须复审后另决。
+- 同步恢复点、实验入口及证据边界。上一轮正式断点信息保留在 previous_study，第 6 节七项执行约定保持原字节。
+
+
 ## KB-20261230-04 · 2026-12-30 北京时间
 
 - 在[上一版本](https://github.com/moilxyyyyy/AM/commit/b1d336328469e04119759bee9642f9bc3efa17f4)基础上，同步已选方向与[已有轨迹的可行性检查](CURRENT_STATE.md)。长期研究顾问继续讨论正文开头形成机制。时点、阈值和预算未冻结，未批准推理、训练、算力或 Cursor 派发。

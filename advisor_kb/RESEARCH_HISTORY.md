@@ -26,4 +26,4 @@
 
 固定 TRI 去掉三字段输出要求后，V 的纯正文采用 0/48。B 原来 8 条切题在 V 下全部消失。[独立终审](https://github.com/moilxyyyyy/AM/blob/de68dd70fb038bdaff7189141a04ec22f507ccd1/gmem_research/audits/memory_value_generation_01/advisor/REVIEW.md)裁决 FORMAT_HOLD。不能据此断言结构负担没有作用。见[当前状态](CURRENT_STATE.md)。
 
-已查长度与边界干预，优先讨论正文开头形成机制，尚未批准新实验。若发现生成稳定但答了另一题，再查竞争与定位。若重新讨论联合生成、辨认与生成差距，先核单位、可答机会和信息条件，避免把轮换当作新来源。
+已查长度与边界干预，[正文开头第一阶段](https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/TASK.md)已冻结，尚无现场回执。第二阶段未批准。若发现生成稳定但答了另一题，再查竞争与定位。若重新讨论联合生成、辨认与生成差距，先核单位、可答机会和信息条件，避免把轮换当作新来源。

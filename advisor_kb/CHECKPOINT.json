@@ -1,52 +1,23 @@
 {
-  "record": "KB-20261230-04",
+  "record": "KB-20261230-05",
   "as_of": "2026-12-30 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "b1d336328469e04119759bee9642f9bc3efa17f4",
+  "previous_knowledge_commit": "b26fccac194a58a7b6dbe48c5c80504f000eba07",
   "project": "DLM as Generative Memory",
-  "study": "MEMORY_VALUE_GENERATION_01",
-  "review_status": "COMPLETE",
-  "verdict": "FORMAT_HOLD",
-  "resume": "已确定优先研究正文开头形成机制。仅讨论设计，时点与预算未冻结，新实验、训练、算力与 Cursor 派发未批准。",
-  "superseded": [
-    "旧交接第 0、7 节及其待复审描述",
-    "执行器 WAIT_INDEPENDENT_REVIEW / NOT_ASSESSED",
-    "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
-  ],
+  "resume": "第一阶段冻结并回读，用户转交 Cursor，等待现场回执。不得重复派发或自动进入第二阶段。",
   "repository": "https://github.com/moilxyyyyy/AM",
-  "refs": {
-    "audit/memory-value-generation-advisor-01": "de68dd70fb038bdaff7189141a04ec22f507ccd1",
-    "research/memory-value-generation-01": "1a18080625491e6a42a904ce0aba30a87c94e59b",
-    "research/memory-value-generation-01-ready": "89ea948940b7bf9cb4a3aeadbd1cdc50774944ef",
-    "audit/memory-evidence-localization-advisor-01": "99d1eb86fff1d24acb65f8b29212562e17652791"
-  },
-  "first_seal": "afedc9f8b3373591908028493c3c9a9e15209451",
-  "report": "https://github.com/moilxyyyyy/AM/blob/de68dd70fb038bdaff7189141a04ec22f507ccd1/gmem_research/audits/memory_value_generation_01/advisor/REVIEW.md",
-  "labels_sha256": "8eadce4e2f4f2cbd537a47b245f94c91bc584b1a8c4b429d7a393decb22a7bc2",
-  "unique_bindings": 384,
-  "audit_summary_from_report": {
-    "files": 394,
-    "triples": 128,
-    "rounds": 24576,
-    "old_A": 80,
-    "dual_statistics": "PASS",
-    "primary": "new V minus B",
-    "strict_delta_pp": 0,
-    "coverage_delta_pp": -6.94,
-    "on_topic_delta_pp": -16.67,
-    "fragment_delta_pp": 25
-  },
-  "stage": "RESEARCH_DISCUSSION",
+  "stage": "PHASE1_READY",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "如何在外部候选匹配稀少时区分前部写入迟滞、推迟原定位置和后期 EOS 占位？审议最小对照、有效来源、预算与止损。",
-  "new_experiment_authorized": false,
+  "next_question": "现场交付后独立复审保留 D 时的首位作用、位置推迟与后期近远 EOS 对照，再讨论下一步。",
+  "new_experiment_authorized": true,
   "do_not_repeat": [
-    "模型推理",
+    "旧轮推理和复审",
+    "重复前向",
+    "第二阶段",
     "训练",
-    "Cursor 派发",
-    "384 条独立复审",
-    "覆盖原判"
+    "自行派发 Cursor",
+    "覆盖历史结果"
   ],
   "limits": [
     "旧长度轮语义原件缺失",
@@ -56,6 +27,64 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "ff01a62a23d89d46cfcccd992f8dfe544c81cff4ae92b305c5f82cf5fde54710",
-  "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867"
+  "handoff_sha256": "ca965fd78c5572ac09a14410f61807a71aa618753b8658db394674a476f73bba",
+  "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
+  "previous_study": {
+    "study": "MEMORY_VALUE_GENERATION_01",
+    "review_status": "COMPLETE",
+    "verdict": "FORMAT_HOLD",
+    "refs": {
+      "audit/memory-value-generation-advisor-01": "de68dd70fb038bdaff7189141a04ec22f507ccd1",
+      "research/memory-value-generation-01": "1a18080625491e6a42a904ce0aba30a87c94e59b",
+      "research/memory-value-generation-01-ready": "89ea948940b7bf9cb4a3aeadbd1cdc50774944ef",
+      "audit/memory-evidence-localization-advisor-01": "99d1eb86fff1d24acb65f8b29212562e17652791"
+    },
+    "first_seal": "afedc9f8b3373591908028493c3c9a9e15209451",
+    "report": "https://github.com/moilxyyyyy/AM/blob/de68dd70fb038bdaff7189141a04ec22f507ccd1/gmem_research/audits/memory_value_generation_01/advisor/REVIEW.md",
+    "labels_sha256": "8eadce4e2f4f2cbd537a47b245f94c91bc584b1a8c4b429d7a393decb22a7bc2",
+    "unique_bindings": 384,
+    "audit_summary_from_report": {
+      "files": 394,
+      "triples": 128,
+      "rounds": 24576,
+      "old_A": 80,
+      "dual_statistics": "PASS",
+      "primary": "new V minus B",
+      "strict_delta_pp": 0,
+      "coverage_delta_pp": -6.94,
+      "on_topic_delta_pp": -16.67,
+      "fragment_delta_pp": 25
+    },
+    "superseded": [
+      "旧交接第 0、7 节及其待复审描述",
+      "执行器 WAIT_INDEPENDENT_REVIEW / NOT_ASSESSED",
+      "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
+    ]
+  },
+  "study": "MEMORY_OPENING_01",
+  "review_status": "NOT_STARTED",
+  "verdict": "PENDING",
+  "authorization_scope": "仅 MEMORY_OPENING_01 第一阶段 210 次只读前向，由用户转交。无额外前向或训练。",
+  "phase2_authorized": false,
+  "refs": {
+    "base": "de68dd70fb038bdaff7189141a04ec22f507ccd1",
+    "research/memory-opening-01-ready": "ad29a0254d213cb3fb7db5155273f53711d8f5a0"
+  },
+  "task": "https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/TASK.md",
+  "task_sha256": "bd6a0c9b4d07a52f900097f9a2157b8ffc8f81ac2a0a6fbdbc1260dce384b9f7",
+  "doc": null,
+  "tip": null,
+  "result_branch": "research/memory-opening-01",
+  "planned": {
+    "requests": 48,
+    "triggered": 27,
+    "trigger_sources": 10,
+    "forwards": [
+      48,
+      24,
+      138
+    ],
+    "total": 210,
+    "private_rows": 4224
+  }
 }
