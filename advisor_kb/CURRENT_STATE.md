@@ -1,13 +1,12 @@
-# 当前研究状态 · KB-20261230-05
+# 当前研究状态 · KB-20261230-06
 
-## MEMORY_OPENING_01 · PHASE1_READY
+## MEMORY_OPENING_01 · 第一阶段 COMPLETE · REVIEW_FOR_DISCUSSION_ONLY
 
-[正式任务书](https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/TASK.md) · [CPU 记录](https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/CPU_TESTS.txt)。REF `ad29a0254d213cb3fb7db5155273f53711d8f5a0`，唯一父为上一轮终审。仅新增 opening 下八个文件，已回读并复跑 CPU 检查，15 个重算锁及清单的变异副本均在预期守卫被拒。未运行真实模型、分词器或 GPU。等待用户转交和现场回执，未收到 DOC、TIP 或结果。
+[第一阶段终审](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/REVIEW.md) · [逐条对照](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/requests.csv) · [统计](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/statistics.json) · [运行清单](https://github.com/moilxyyyyy/AM/blob/5122eb86ad5c5dc4e021fb0895b70029aa123f00/experiment_artifacts/memory_opening_01/MANIFEST.sha256)。无现场代码差异。按冻结协议复审 210 个画布和 4224 个自由位行，129 个自然等价状态与历史精确吻合。双路复算 1421 个结果项一致，六个真实副本变异被拒。私有行及实际设备未独立核实。结论只适用于这批开发请求的局部预测。
 
-- 仅授权第一阶段，三批依次 48、24、138 次只读前向。先验全部自然 X，触发者各增加 D、F、FD、L、near、far。禁止完整生成、训练、其他面板和第二阶段。原始历史输出不再判读。
-- 第 40 轮首位连续三轮同一非 EOS、非 7257 首选，自然计划写入位置 24 的 EOS。第 52 轮分别把位置 13 或 24 的 EOS 恢复 MASK。完整条件、后期位置 0 读数、同源等权和阈值以正式任务书为准。
-- 主要量为位置 1–7 的 G(FD)−G(D)。核对 10 来源等权、留一和词元集中性，单独查推迟位置与后期近远差。20/27 同为 6087。指标过线仅进入讨论。局部效应不能直接推断事实收益。
-- 收到回执先核现场 DOC 差异、TIP、清单、三锁与原始画布，独立复算后再比对顾问脚本。真实冲突保留首错。已前向不重跑，交付失败只修交付。
+- G 是位置 1–7 的 EOS 分数减最佳允许非 EOS 分数的均值，N 是非 EOS 首选位数。10 来源等权。保留原定位置 24 EOS 的首位效应为 −4.0193，来源留一 −4.1911 至 −3.8843，N 增 2.15。27 条 G 全降，16 条 N 增、11 条已满。剔除任一首词组后仍为负。主要门槛通过。
+- 已写首位时补回位置 24 的 G 差 −0.0073。近撤 13 对远撤 24 的 G 差 −0.2238，10 来源均降但未达 −0.5。后期 EOS 位置作用较小，不排除多位置累积。
+- 建议讨论提前对自然，保留全部 48 请求、12 来源，重点看切题、事实、限定和新增错误。原拟提前与延迟路径 22/27 在第 42 轮开始前输入相同，未汇合仅 6 和 26 两来源。此为已有排序推演，未运行完整生成。第二阶段未批准，不重复第一阶段。
 
 ## 上一轮 MEMORY_VALUE_GENERATION_01 · COMPLETE · FORMAT_HOLD
 

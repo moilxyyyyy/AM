@@ -1,17 +1,18 @@
 {
-  "record": "KB-20261230-05",
+  "record": "KB-20261230-06",
   "as_of": "2026-12-30 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "b26fccac194a58a7b6dbe48c5c80504f000eba07",
+  "previous_knowledge_commit": "5e3589afa0fe5aa0637f40fe37992c7fdcf71bbe",
   "project": "DLM as Generative Memory",
-  "resume": "第一阶段冻结并回读，用户转交 Cursor，等待现场回执。不得重复派发或自动进入第二阶段。",
+  "resume": "第一阶段终审完成。仅讨论下一阶段，未获执行授权。",
   "repository": "https://github.com/moilxyyyyy/AM",
-  "stage": "PHASE1_READY",
+  "stage": "RESEARCH_DISCUSSION",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "现场交付后独立复审保留 D 时的首位作用、位置推迟与后期近远 EOS 对照，再讨论下一步。",
-  "new_experiment_authorized": true,
+  "next_question": "提前首位相对自然生成能否改善切题与严格事实？延后一轮仅 5 条未汇合，应否只作辅助？",
+  "new_experiment_authorized": false,
   "do_not_repeat": [
+    "第一阶段只读前向与整套复审",
     "旧轮推理和复审",
     "重复前向",
     "第二阶段",
@@ -27,7 +28,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "ca965fd78c5572ac09a14410f61807a71aa618753b8658db394674a476f73bba",
+  "handoff_sha256": "055bb58b3e3b9db5066f34b29d4eb46bbc6eb80d356cc662e4ee2edf132dafe7",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -62,18 +63,20 @@
     ]
   },
   "study": "MEMORY_OPENING_01",
-  "review_status": "NOT_STARTED",
-  "verdict": "PENDING",
-  "authorization_scope": "仅 MEMORY_OPENING_01 第一阶段 210 次只读前向，由用户转交。无额外前向或训练。",
+  "review_status": "COMPLETE",
+  "verdict": "REVIEW_FOR_DISCUSSION_ONLY",
+  "authorization_scope": "第一阶段已结束。第二阶段、训练、新算力和派发均未批准。",
   "phase2_authorized": false,
   "refs": {
     "base": "de68dd70fb038bdaff7189141a04ec22f507ccd1",
-    "research/memory-opening-01-ready": "ad29a0254d213cb3fb7db5155273f53711d8f5a0"
+    "research/memory-opening-01-ready": "ad29a0254d213cb3fb7db5155273f53711d8f5a0",
+    "research/memory-opening-01": "5122eb86ad5c5dc4e021fb0895b70029aa123f00",
+    "audit/memory-opening-advisor-01": "c4aa2379eaf2d29984d837bc6a082798b7a9c259"
   },
   "task": "https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/TASK.md",
   "task_sha256": "bd6a0c9b4d07a52f900097f9a2157b8ffc8f81ac2a0a6fbdbc1260dce384b9f7",
-  "doc": null,
-  "tip": null,
+  "doc": "ad29a0254d213cb3fb7db5155273f53711d8f5a0",
+  "tip": "5122eb86ad5c5dc4e021fb0895b70029aa123f00",
   "result_branch": "research/memory-opening-01",
   "planned": {
     "requests": 48,
@@ -86,5 +89,19 @@
     ],
     "total": 210,
     "private_rows": 4224
+  },
+  "report": "https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/REVIEW.md",
+  "audit_summary": {
+    "requests": 48,
+    "triggers": 27,
+    "sources": 10,
+    "states": 210,
+    "rows": 4224,
+    "dual": "PASS",
+    "primary_g": -4.01931,
+    "primary_n": 2.15,
+    "spatial_g": -0.22381,
+    "merge42": 22,
+    "phase2_authorized": false
   }
 }

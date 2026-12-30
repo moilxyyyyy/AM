@@ -1,22 +1,20 @@
 # DLM 生成式记忆｜长期研究顾问交接
 
-KB-20261230-05 · 2026-12-30 · MEMORY_OPENING_01 · NOT_STARTED · PENDING · PHASE1_READY
+KB-20261230-06 · 2026-12-30 · MEMORY_OPENING_01 · COMPLETE · REVIEW_FOR_DISCUSSION_ONLY · RESEARCH_DISCUSSION
 
 ## 1　现在从哪里继续
 
-**正文开头形成机制第一阶段已冻结并回读。等待用户转交 Cursor 和现场回执。** [正式任务书](https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/TASK.md) · [CPU 记录](https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/CPU_TESTS.txt)。尚未收到运行结果，不推定已执行。只限第一阶段 210 次只读前向，禁止第二阶段、完整生成、训练和额外预检前向。用户负责转交，不自行派发或重复启动。
+**第一阶段只读探针独立复审已完成。首位局部效应过线，后期近远效应幅度未过线。建议讨论第二阶段，尚未获批。** 不重跑、不续写、不派发。[第一阶段终审](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/REVIEW.md) · [逐条对照](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/requests.csv) · [统计](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/statistics.json)。REF=DOC ad29a0254d，TIP 5122eb86ad，审计 c4aa2379ea。三者和知识库提交须分清。
 
-准备分支 research/memory-opening-01-ready，REF `ad29a0254d213cb3fb7db5155273f53711d8f5a0`。任务书 SHA-256 `bd6a0c9b4d07a52f900097f9a2157b8ffc8f81ac2a0a6fbdbc1260dce384b9f7`。结果分支 research/memory-opening-01 待现场新建。实际 DOC、TIP 待核。后续先查本任务版本、锁、清单和远端，推理与交付分开恢复。
+## 2　证据与边界
 
-## 2　本轮问题与上一轮边界
+48 个新 V 请求中 27 条触发、10 来源。三锁、210 状态、4224 行公开证据和双路统计通过。第 40 轮保留位置 24 的 EOS 时写首位，位置 1–7 的 G 差 −4.0193，10 来源均降，N 差 +2.15。已有首位再补 EOS 的 G 差 −0.0073。第 52 轮近撤减远撤 −0.2238，未达 −0.5。20/27 首词为 6087，剔除任一词元组或来源仍为负。未独立核实私有数值、真实分词器或 GPU。局部预测不证明正文、切题或事实收益。
 
-固定 TRI，新面板 V 全部 48 条。第 40 轮稳定候选 27 条、10 个来源。比较保留原定位置 24 EOS 时的首位写入效应，另在第 52 轮比较遮回位置 13 和 24。三批 48、24、138，合计 4224 个自由位行。只判局部预测，不判正文或事实收益。详见[当前状态](CURRENT_STATE.md)。
+上一轮 MEMORY_VALUE_GENERATION_01 的 FORMAT_HOLD 不变，384 条已封存。新 V 47/48 为空、唯一非空仍为数组且错题。暂停扩大本版纯正文指令，不重开复审。
 
-MEMORY_VALUE_GENERATION_01 独立复审 COMPLETE、FORMAT_HOLD。384 条已封存，双路统计通过。新 V 47/48 为空，唯一非空是数组且答错题。纯正文采用 0，B/V 严格均 0。暂停扩大本版纯正文指令，不重开复审，不外推结构负担或架构优劣。旧 WAIT、DRAFT 均不覆盖终审。
+## 3　下一个问题
 
-## 3　收到回执后
-
-长期顾问独立核 BASE→REF→DOC→TIP、210 个状态、三锁、清单与 4224 行，按任务书第 6 节另路复算并报告集中性与反例。私有数值及 GPU 现场未独立复验。即使数值过线，也须先复审，再由用户另决第二阶段。
+提前首位能否跨来源写出切题、有事实且保留限定的正文？建议以提前对自然为主。由已有排序推得，提前与延后一轮在第 42 轮开始前有 22/27 同画布，另 5 条只在来源 6、26，延后一轮最多作辅助。未批准第二阶段、训练、新算力或派发。
 
 ## 4　按需取证
 

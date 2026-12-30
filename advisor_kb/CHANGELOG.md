@@ -1,5 +1,9 @@
 # 知识库变更
 
+## KB-20261230-06 · 2026-12-30 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/5e3589afa0fe5aa0637f40fe37992c7fdcf71bbe)后第一阶段已交付、回读并完成独立复审。[第一阶段终审](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/REVIEW.md) · [逐条对照](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/requests.csv) · [统计](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/statistics.json)。长期顾问进入研究讨论，第二阶段仍未批准。历史判读与交接第 6 节不变。
+
 ## KB-20261230-05 · 2026-12-30 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/b26fccac194a58a7b6dbe48c5c80504f000eba07)后，仅正文开头第一阶段获批。[正式任务书](https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/TASK.md) · [CPU 记录](https://github.com/moilxyyyyy/AM/blob/ad29a0254d213cb3fb7db5155273f53711d8f5a0/opening/CPU_TESTS.txt)。准备分支已回读，等待用户转交，尚无现场结果。第二阶段须复审后另决。
