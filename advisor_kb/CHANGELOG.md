@@ -1,5 +1,9 @@
 # 知识库变更
 
+## KB-20261230-09 · 2026-12-30 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/409991ffe4e75bac6ce322f9e97862a3c050fa27)后已同意优先讨论指定主题控制。补记[原面板换序筛查、有效来源与备选对照](CURRENT_STATE.md)。不改终审，不立项，不派发。交接第 6 节原字节不变。
+
 ## KB-20261230-08 · 2026-12-30 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/5f6b1c71a8aa54586cda05525b178c0b87a0da2f)后，第二阶段完成交付及独立复审。[第二阶段终审](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/REVIEW.md) · [首封](https://github.com/moilxyyyyy/AM/commit/63b28108adb80d5b20e4b8c6d5c5515bede963b6) · [逐臂统计](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/result.json) · [轨迹](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/trajectory.csv)。按冻结首关停止扩大调度，进入研究讨论。第 6 节七项约定未改。

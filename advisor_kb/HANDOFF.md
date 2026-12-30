@@ -1,10 +1,10 @@
 # DLM 生成式记忆｜长期研究顾问交接
 
-KB-20261230-08 · 2026-12-30 · MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION · RESEARCH_DISCUSSION
+KB-20261230-09 · 2026-12-30 · MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION · RESEARCH_DISCUSSION
 
 ## 1　现在从哪里继续
 
-**第二阶段已终审，停止扩大提前写入调度。** [第二阶段终审](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/REVIEW.md) · [首封](https://github.com/moilxyyyyy/AM/commit/63b28108adb80d5b20e4b8c6d5c5515bede963b6) · [逐臂统计](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/result.json) · [轨迹](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/trajectory.csv)。REF=DOC 8abf9df769，TIP c2e185026a，首封 63b28108ad，终审 b2b61d0d55。等待讨论下一方向。禁止重跑、扩样、训练、使用新算力或自行派发 Cursor。
+**第二阶段已终审，停止扩大提前写入调度。** [第二阶段终审](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/REVIEW.md) · [首封](https://github.com/moilxyyyyy/AM/commit/63b28108adb80d5b20e4b8c6d5c5515bede963b6) · [逐臂统计](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/result.json) · [轨迹](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/trajectory.csv)。REF=DOC 8abf9df769，TIP c2e185026a，首封 63b28108ad，终审 b2b61d0d55。已选定下一讨论方向，未立项。禁止重跑、扩样、训练、使用新算力或自行派发 Cursor。
 
 ## 2　证据与边界
 
@@ -12,7 +12,7 @@ KB-20261230-08 · 2026-12-30 · MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION 
 
 ## 3　下一个问题
 
-16 条触发只留一个词元，位置 1 在第 62–64 轮写入 EOS。第一阶段局部效应成立，终局未得到完整事实。E 新增 10 条有命题的答文都涉及目标 1，含 3 条错题。3 条实质命中在旧 A/B 同题同位置均已部分命中相同要点。12 来源中目标 1 均为后出现的纠正，目标 0 为较早的请求或活动。不能分离时序与类型。建议先讨论保留双题真证据、交叉改变指定主题与独立证据块顺序，检查能否双向随题切换。未批准新实验。
+16 条触发只留一个词元，位置 1 在第 62–64 轮写入 EOS。第一阶段局部效应成立，终局未得到完整事实。E 新增 10 条有命题的答文都涉及目标 1，含 3 条错题。3 条实质命中在旧 A/B 同题同位置均已部分命中相同要点。12 来源中目标 1 均为后出现的纠正，目标 0 为较早的请求或活动。不能分离时序与类型。已同意优先研究指定主题对事实选择的控制能力。现有面板不足以归因。见[换序筛查与讨论稿](CURRENT_STATE.md)。尚未冻结或批准新实验、构造新材料、使用算力或派发。
 
 ## 4　按需取证
 

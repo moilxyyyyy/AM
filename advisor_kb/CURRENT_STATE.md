@@ -1,4 +1,29 @@
-# 当前研究状态 · KB-20261230-08
+# 当前研究状态 · KB-20261230-09
+
+## 指定主题能否控制事实选择 · 讨论中，未冻结
+
+2026-12-30。已选定研究方向，尚未授权新实验。以下是历史资料筛查和方案建议。最近完成的研究及正式裁决仍是下文第二阶段 STOP_EXPANSION。
+
+### 历史对照
+
+- [主题辨认](https://github.com/moilxyyyyy/AM/blob/8e82d25c7f94e4447ce9d9dbcfb5adeb9184629d/topicdiag/CURSOR_TASK_Topic_Control_Fact_Recognition_v1.0.md)用 12 个局部窗口，24 题轮换。按[题表](https://github.com/moilxyyyyy/AM/blob/8e82d25c7f94e4447ce9d9dbcfb5adeb9184629d/topicdiag/items.tsv)和原定重点纠正标签，纠正目标 5 个编号 0、7 个编号 1，全部较晚。给候选和自由生成不同。
+- [竞争终审](https://github.com/moilxyyyyy/AM/blob/fe49278f2743925058734e397ae5872beecc7f44/gmem_research/audits/memory_competition_01/advisor/MEMORY_COMPETITION_01_REVIEW.md)中 20 个目标在同题与真实异题辨认均至少 3/4。其中 16 个在原始、提前和替换中始终未严格写对。移除对手后，原先 10 次答另一题均未转严格。按[原始侧](https://github.com/moilxyyyyy/AM/blob/fe49278f2743925058734e397ae5872beecc7f44/gmem_research/audits/memory_competition_01/advisor/pairs.csv)配对，两题都唯一切题仅 near 的来源 4、23，均未双严格。
+- [定位终审](https://github.com/moilxyyyyy/AM/blob/99d1eb86fff1d24acb65f8b29212562e17652791/gmem_research/audits/memory_evidence_localization_01/advisor/REVIEW.md)保留两题。等格式 C→L 切题 24→30/80，严格 2→2。重配[票据](https://github.com/moilxyyyyy/AM/blob/99d1eb86fff1d24acb65f8b29212562e17652791/gmem_research/audits/memory_evidence_localization_01/advisor/votes.csv)，40 个来源×提示位置中两题均切题 1→4，双严格均零。L 换题还改变标记，不能单独归因题面。
+- [完整面板](https://github.com/moilxyyyyy/AM/blob/de68dd70fb038bdaff7189141a04ec22f507ccd1/valuegen/evidence.tsv)32 来源里 31 个含较晚纠正，例外 27 是两项请求。按[旧 B 票据](https://github.com/moilxyyyyy/AM/blob/de68dd70fb038bdaff7189141a04ec22f507ccd1/gmem_research/audits/memory_value_generation_01/advisor/votes.csv)同来源同位置换题，64 对里 15 对两边有命题、来自 9 个来源，双切题 0。第二阶段 E 有命题的双答仅 6 front、13 front、26 near，均偏向第 1 号题。不同面板、角色和格式不能直接合并。
+
+### 无损换序初筛
+
+按[原 N](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/experiment_artifacts/ab_maskfix_b13/infer/inputs.jsonl)与固定证据表，N 从 0 起。保留首证据之前的前缀。块一从早题首个证据轮到晚题首轮之前，块二从晚题首轮至末尾，用户和助手一起移动。只核原文、角色与语义依赖，未生成换序输入、未做新分词或前向。要求交换后逐位角色序列不变是本次保守筛法。其他切法须重查。
+
+- 新 12 中 6、13、44、51、56 的角色序列会变。18 引用上一答，29 接上文提问，40 规则改变适用时点。26 的复习指代、36 的家系与村名、37 的重复指令有交叉风险。仅 31 暂留，须再核视频请求与后续回顾。三组 E 双有命题者无一稳妥。
+- 旧 20 中角色可保留 5、16、19、21、24、27、38、41、46、48、52、55。5 的答复语言、21 的出行撤回、46 的赚币建议、48 的追问语境有风险，27 单列同类型。合计 19/32 过角色筛，8 个异类型候选仍需复核。候选 16、19、24、31、38、41、52、55 在旧 B 仅 24、41 两题前缀等长。仅 24、52、55 有双命题，交集仅 24。严禁据结果反选材料。
+- 原 12 个局部窗口以同法只有 4 保留角色，连续用户轮、浆果线索及应答关联使其不宜直接并入。其他 12 个保留来源无冻结双题表，49 按原单题处理。均不能直接计为有效来源。
+
+### 讨论建议
+
+优先评估另建成对诊断材料是否可行。两主题均有新事实，固定同一自然解码和题面位置。每来源交叉两种指定主题、两种独立块顺序、三种旧记忆状态（都无冲突、只与甲冲突、只与乙冲突）。旧记忆改动只解释为旧值冲突效应，不能推广到显式纠正措辞。8 格可比较纠正归属，12 格可分别测被问项及对手的冲突效应，不估两者同时冲突。
+
+每个背景换题两次都写中各自唯一主题且有完整事实点才计成功。残片保留在分母，另记同一事实固着、反向、严格和错误。先检查能否观察两边有命题，不能按输出挑来源。预算讨论为每来源 12×64，8 来源 6144，含首批 30 来源上限 23040。只适合大效应诊断，未批、未启动，不自动追加样本。
 
 ## MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION
 

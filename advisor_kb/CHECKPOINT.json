@@ -1,15 +1,15 @@
 {
-  "record": "KB-20261230-08",
+  "record": "KB-20261230-09",
   "as_of": "2026-12-30 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "5f6b1c71a8aa54586cda05525b178c0b87a0da2f",
+  "previous_knowledge_commit": "409991ffe4e75bac6ce322f9e97862a3c050fa27",
   "project": "DLM as Generative Memory",
-  "resume": "第二阶段终审完成，停止扩大调度，讨论主题选择与证据时序、纠正类型。",
+  "resume": "第二阶段终审不变。已选定研究指定主题控制，完成历史资料与换序可行性讨论，尚未立项。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "stage": "RESEARCH_DISCUSSION",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "两题真证据都在时，能否区分指定主题、时间顺序与纠正类型对所写事实的影响？",
+  "next_question": "是否值得另建能独立改变证据顺序和旧值冲突的配对材料，先检查双向切换可观测性？",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -30,7 +30,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "d09c711f27d31757151efa2557cb8353cc64cb64eb26011156a0d99f8b384810",
+  "handoff_sha256": "ca8a1c24a1378004b96975c1305387a71f8af13db84c6e0790a01661f076c5d1",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -193,5 +193,23 @@
       0,
       2
     ]
+  },
+  "discussion_only": {
+    "priority": "指定主题对事实选择的控制",
+    "source": "CURRENT_STATE.md",
+    "full_context_sources": 32,
+    "role_preserving_suffix_swaps": 19,
+    "possible_conflict_pairs": [
+      16,
+      19,
+      24,
+      31,
+      38,
+      41,
+      52,
+      55
+    ],
+    "tokenizer_rechecked": false,
+    "protocol_frozen": false
   }
 }
