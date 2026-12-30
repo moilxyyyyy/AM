@@ -1,16 +1,16 @@
 {
-  "record": "KB-20261230-07",
+  "record": "KB-20261230-08",
   "as_of": "2026-12-30 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "21a965bf6a5dac083572b89847a108800e396a90",
+  "previous_knowledge_commit": "5f6b1c71a8aa54586cda05525b178c0b87a0da2f",
   "project": "DLM as Generative Memory",
-  "resume": "第二阶段冻结、CPU 验证和准备分支回读已完成，等待用户转交。尚无结果。",
+  "resume": "第二阶段终审完成，停止扩大调度，讨论主题选择与证据时序、纠正类型。",
   "repository": "https://github.com/moilxyyyyy/AM",
-  "stage": "PHASE2_READY",
+  "stage": "RESEARCH_DISCUSSION",
   "pending_review": false,
-  "assigned_to": "用户转交 Cursor，交付后由长期研究顾问独立复审",
-  "next_question": "提前写入 E 对历史自然 N 是否跨来源提高严格正确率，同时增加切题实质内容与要点覆盖，且不增加错误？",
-  "new_experiment_authorized": true,
+  "assigned_to": "长期研究顾问",
+  "next_question": "两题真证据都在时，能否区分指定主题、时间顺序与纠正类型对所写事实的影响？",
+  "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
     "旧轮推理和复审",
@@ -19,7 +19,8 @@
     "自行派发 Cursor",
     "覆盖历史结果",
     "重算历史 N 或已缓存、已汇合状态",
-    "额外前向与扩样"
+    "额外前向与扩样",
+    "第二阶段前向、语义首封和整套复审"
   ],
   "limits": [
     "旧长度轮语义原件缺失",
@@ -29,7 +30,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "3678f08ef74a5d3ba3c3f00ed9e8593809b8341b0986e7c92e8cb5e275226a3f",
+  "handoff_sha256": "d09c711f27d31757151efa2557cb8353cc64cb64eb26011156a0d99f8b384810",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -63,8 +64,8 @@
       "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
     ]
   },
-  "authorization_scope": "仅限用户转交后按冻结任务书执行第二阶段一次。顾问不派发、不使用 GPU。无训练、扩样或下一轮授权。",
-  "phase2_authorized": true,
+  "authorization_scope": "第二阶段已执行且复审完成。无重跑、新实验、训练、额外算力或派发授权。",
+  "phase2_authorized": false,
   "phase1": {
     "study": "MEMORY_OPENING_01",
     "review_status": "COMPLETE",
@@ -108,16 +109,18 @@
     }
   },
   "study": "MEMORY_OPENING_02",
-  "review_status": "NOT_STARTED",
-  "verdict": "PENDING",
+  "review_status": "COMPLETE",
+  "verdict": "STOP_EXPANSION",
   "refs": {
     "base": "c4aa2379eaf2d29984d837bc6a082798b7a9c259",
-    "research/memory-opening-02-ready": "8abf9df76989565b57a5e8838ce1207c711eb568"
+    "research/memory-opening-02-ready": "8abf9df76989565b57a5e8838ce1207c711eb568",
+    "research/memory-opening-02": "c2e185026aff9b9686341c63755854f8d9394bda",
+    "audit/memory-opening-advisor-02": "b2b61d0d55b67db91dffba2acde8c81ffe6aa413"
   },
   "task": "https://github.com/moilxyyyyy/AM/blob/8abf9df76989565b57a5e8838ce1207c711eb568/continuation/TASK.md",
   "task_sha256": "0d2208eb5ef9b66e864c984ec693938fcc70eefd0271483d2c1c7fb9637a4467",
-  "doc": null,
-  "tip": null,
+  "doc": "8abf9df76989565b57a5e8838ce1207c711eb568",
+  "tip": "c2e185026aff9b9686341c63755854f8d9394bda",
   "result_branch": "research/memory-opening-02",
   "planned": {
     "requests": 48,
@@ -135,5 +138,60 @@
     "rest_max": 553,
     "total_max": 664,
     "private_rows_max": 7682
+  },
+  "first_seal": "63b28108adb80d5b20e4b8c6d5c5515bede963b6",
+  "report": "https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/REVIEW.md",
+  "labels_sha256": "a5390c5732074f14ee3c5e071413d3c34e27ece7b7ae23e283eb64cf5f5295df",
+  "audit_summary": {
+    "primary": "E - N",
+    "requests": 48,
+    "sources": 12,
+    "bindings": 144,
+    "new_votes": 27,
+    "forwards": [
+      89,
+      509
+    ],
+    "private_rows": [
+      1035,
+      5888
+    ],
+    "fresh_T": 0,
+    "merge42": 22,
+    "merge43": 3,
+    "fallback": 2,
+    "dual_match": 5416,
+    "strict_NE": [
+      0,
+      0
+    ],
+    "useful_NE": [
+      0,
+      3
+    ],
+    "positive_useful_sources": [
+      6,
+      13
+    ],
+    "units_NE": [
+      0,
+      4
+    ],
+    "wrong_topic_NE": [
+      1,
+      4
+    ],
+    "fragment_NE": [
+      47,
+      37
+    ],
+    "invented_NE": [
+      0,
+      1
+    ],
+    "scope_NE": [
+      0,
+      2
+    ]
   }
 }

@@ -1,12 +1,14 @@
-# 当前研究状态 · KB-20261230-07
+# 当前研究状态 · KB-20261230-08
 
-## MEMORY_OPENING_02 · PHASE2_READY · PENDING
+## MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION
 
-**第二阶段已获批并冻结，待用户转交 Cursor，尚无现场结果或语义裁决。** [第二阶段任务书](https://github.com/moilxyyyyy/AM/blob/8abf9df76989565b57a5e8838ce1207c711eb568/continuation/TASK.md) · [CPU 记录](https://github.com/moilxyyyyy/AM/blob/8abf9df76989565b57a5e8838ce1207c711eb568/continuation/CPU_TESTS.txt)。准备分支 `research/memory-opening-02-ready`，REF `8abf9df76989565b57a5e8838ce1207c711eb568`，TASK_SHA `0d2208eb5ef9b66e864c984ec693938fcc70eefd0271483d2c1c7fb9637a4467`。唯一父为[第一阶段终审](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/REVIEW.md)。交付到 `research/memory-opening-02`。用户负责转交，顾问不派发、不使用 GPU。
+**第二阶段已终审，停止扩大提前写入调度。** [第二阶段终审](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/REVIEW.md) · [首封](https://github.com/moilxyyyyy/AM/commit/63b28108adb80d5b20e4b8c6d5c5515bede963b6) · [逐臂统计](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/result.json) · [轨迹](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/trajectory.csv)。REF=DOC 8abf9df769，TIP c2e185026a，首封 63b28108ad，终审 b2b61d0d55。等待讨论下一方向。禁止重跑、扩样、训练、使用新算力或自行派发 Cursor。
 
-唯一主要比较为提前写入 E 对历史自然 N，严格正确率差按全 48 对、12 来源等权计算。T 延后一轮仅作诊断。沿用 27 条触发，22 条在第 42 轮前汇合，其余仅来源 6、26。N 不重跑，未触发 21 条原样保留。E 新增 598 次，T 最多新增 66 次，含首批合计不超过 664 次。禁止重跑第一阶段、额外前向、训练或扩样。
+[结果清单](https://github.com/moilxyyyyy/AM/blob/c2e185026aff9b9686341c63755854f8d9394bda/experiment_artifacts/memory_opening_02/MANIFEST.sha256) · [重放与双路复算](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/README.md)
 
-收到回执或检查结果分支时先核 REF、实际 DOC、TIP、差异、两锁五文件与逐步复用。按任务书第 6–7 节独立回放、隐藏臂别判读、首封回读后双路复算。未见结果不推断进度。只增加非空或长度即停止扩大。全部过线最多建议新来源复现，仍须另批。
+唯一主要比较 E−N，全 48 对，12 来源等权。严格 0→0，实质切题 0→3（来源 6 和 13），覆盖 0→4/144。未达 6 条和 4 来源。纯正文 0→10，残片 47→37，错题 1→4，新增虚构 1、范围错 2，有重叠。维持 FORMAT_HOLD。公开两锁五文件通过。598 次新输入均属 E，6923 行，25 条活跃 T 在第 42/43 轮分别汇合 22/3 条，2 条回退。T 无独立时点对照。27 份新增票先封后算，144 个绑定，两路 5416 项一致。单顾问，非双盲。未独立核实服务器私有行、started 原件、模型、解码和设备。
+
+16 条触发只留一个词元，位置 1 在第 62–64 轮写入 EOS。第一阶段局部效应成立，终局未得到完整事实。E 新增 10 条有命题的答文都涉及目标 1，含 3 条错题。3 条实质命中在旧 A/B 同题同位置均已部分命中相同要点。12 来源中目标 1 均为后出现的纠正，目标 0 为较早的请求或活动。不能分离时序与类型。建议先讨论保留双题真证据、交叉改变指定主题与独立证据块顺序，检查能否双向随题切换。未批准新实验。
 
 ## MEMORY_OPENING_01 · 第一阶段 COMPLETE · REVIEW_FOR_DISCUSSION_ONLY
 
@@ -14,7 +16,7 @@
 
 - G 是位置 1–7 的 EOS 分数减最佳允许非 EOS 分数的均值，N 是非 EOS 首选位数。10 来源等权。保留原定位置 24 EOS 的首位效应为 −4.0193，来源留一 −4.1911 至 −3.8843，N 增 2.15。27 条 G 全降，16 条 N 增、11 条已满。剔除任一首词组后仍为负。主要门槛通过。
 - 已写首位时补回位置 24 的 G 差 −0.0073。近撤 13 对远撤 24 的 G 差 −0.2238，10 来源均降但未达 −0.5。后期 EOS 位置作用较小，不排除多位置累积。
-- 第一阶段建议提前对自然，保留全部 48 请求、12 来源，重点看切题、事实、限定和新增错误。原拟提前与延迟路径 22/27 在第 42 轮开始前输入相同，未汇合仅 6 和 26 两来源。此为已有排序推演，未运行完整生成。第二阶段现已获批，不重复第一阶段。
+- 第一阶段建议提前对自然，保留全部 48 请求、12 来源，重点看切题、事实、限定和新增错误。原拟提前与延迟路径 22/27 在第 42 轮开始前输入相同，未汇合仅 6 和 26 两来源。此为已有排序推演，未运行完整生成。后续终局结果见上。
 
 ## 上一轮 MEMORY_VALUE_GENERATION_01 · COMPLETE · FORMAT_HOLD
 

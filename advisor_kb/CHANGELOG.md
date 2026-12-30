@@ -1,5 +1,10 @@
 # 知识库变更
 
+## KB-20261230-08 · 2026-12-30 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/5f6b1c71a8aa54586cda05525b178c0b87a0da2f)后，第二阶段完成交付及独立复审。[第二阶段终审](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/REVIEW.md) · [首封](https://github.com/moilxyyyyy/AM/commit/63b28108adb80d5b20e4b8c6d5c5515bede963b6) · [逐臂统计](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/result.json) · [轨迹](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/trajectory.csv)。按冻结首关停止扩大调度，进入研究讨论。第 6 节七项约定未改。
+- 更新版本链、权限、语义与工程证据，记录主题选择、证据时序和类型混杂。没有新实验授权。
+
 ## KB-20261230-07 · 2026-12-30 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/21a965bf6a5dac083572b89847a108800e396a90)后第二阶段获批。[第二阶段任务书](https://github.com/moilxyyyyy/AM/blob/8abf9df76989565b57a5e8838ce1207c711eb568/continuation/TASK.md) · [CPU 记录](https://github.com/moilxyyyyy/AM/blob/8abf9df76989565b57a5e8838ce1207c711eb568/continuation/CPU_TESTS.txt)。准备分支已回读并再次通过 CPU 测试。用户转交执行，等待现场回执。未运行模型，未做第二阶段判读。
