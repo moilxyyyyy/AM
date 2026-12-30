@@ -1,0 +1,13 @@
+roles, including separate reference 27 in short [16, 19, 24, 31, 38, 41, 52, 55, 27]
+roles, reserve [2, 9, 11, 17, 22, 34, 53, 54, 57]
+reserve any two user starts (role only) 140 / 208
+11 AB 19 12 1300 085b476a504b88d93103a1aa757521d5ed1d1027cf8ea581e17b31a2b8258049
+17 BA 17 11 1335 6ae458eb4486615861664554c6766958b63856b65266ec23c63bd2bcd0c6ac94
+19 AB 17 13 1334 da265cd45714336c53a1bd4276f17ff7bec7b674fc28cbd05d66f6542e5a6a98
+24 BA 21 17 1323 a199dd7a101383518c1c0b6267cfca8887ebdf4acce592bc5308da69ac8c4fbe
+27 AB 21 15 1355 cce9eefa4369ac69744f806e942a32940819d6d76658b0d539cadb643e920c26
+38 BA 16 17 1284 61e61495e54247ac17011ed98719476f94aedd46c49866b088f2fecb377ce72a
+41 AB 20 14 1364 db6f60fc13543ff85919701cb804c7d677cae32e7a1e57ba8cfad9f5aa11d471
+55 BA 19 15 1342 229908a8a30755d79bc1ec396d88a43d12366eb5e1be869caf6e4f22f914956d
+8 groups / 16 topics / 96 strings / 48 topic pairs / 48 order pairs / 64 single-record contrasts
+56 rejected corruptions. Text only. Semantic review separate. Token lengths unknown. Forwards 0.
