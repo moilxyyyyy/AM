@@ -1,0 +1,52 @@
+MEMORY_OPENING_02 | CPU only | 2026-12-30
+3.12.16 2.3.5
+python3 -IB continuation/tests.py
+test_T_cannot_drive_decision (__main__.Tests.test_T_cannot_drive_decision) ... ok
+test_before_forward (__main__.Tests.test_before_forward) ... ok
+test_cold_and_seal (__main__.Tests.test_cold_and_seal) ... ok
+test_decision_and_weights (__main__.Tests.test_decision_and_weights) ... ok
+test_ledger_and_entry (__main__.Tests.test_ledger_and_entry) ... ok
+test_resealed (__main__.Tests.test_resealed) ... ok
+test_two_extremes (__main__.Tests.test_two_extremes) ... ok
+test_votes (__main__.Tests.test_votes) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.864s
+
+OK
+REJECT 1 PAIR
+REJECT 2 COUNT
+REJECT 3 MOUNT
+REJECT 4 DEVICE
+REJECT 5 ARMS
+REJECT 6 STEP
+REJECT 7 STEP
+REJECT 8 STEP
+REJECT 9 STEP
+REJECT 10 STATE
+REJECT 11 MISSING
+REJECT 12 DUPLICATE
+REJECT 13 FREE
+REJECT 14 ORDER
+REJECT 15 WINNER
+REJECT 16 TERMINAL
+REJECT 17 ALIAS
+REJECT 18 DECODE
+CPU fixture merge False E/T/rows 598 66 7682
+CPU fixture merge True E/T/rows 598 0 6923
+bash -n continuation/site.sh OK
+Additional temporary offline Git rehearsal (file transport only, synthetic artifacts):
+CPU git revision scope and illegal patch rejection OK
+CPU staged file blocked before delivery OK
+CPU simulated delivery, local and fetched archive replay OK
+CPU duplicate delivery refused OK
+Real frozen inputs and phase I public ranks, synthetic new suffixes, votes, devices and local delivery. No actual GPU, model, tokenizer, private rows or result push.
+Frozen inputs for this check:
+0d2208eb5ef9b66e864c984ec693938fcc70eefd0271483d2c1c7fb9637a4467  continuation/TASK.md
+1eba40c789185adb9124863382d5e849a4f3d0b4d81eefd9c82c287ceaf5ac2a  continuation/source.py
+873f7ba84d8686ce54d6310cc4f8cc22146227e9a714e6dc9d53525973107da4  continuation/engine.py
+5bc8876e0e1614050d4a27fecd46eb800cc19c30fe77598a6141169cda0d72e5  continuation/verify.py
+851f039f43fcc1e15a8e983317be2a41b8d7a8f1bf52620b53dd23526c0f712a  continuation/site_run.py
+fbcf94e5f9642f3962747df31ec6b7cbee757462c0ff5b516dd60b8727331b5e  continuation/site.sh
+4903a2c6aa98aedf59ad94536534d780da1072b5d34347f5d17e5b3cb239da7e  continuation/score.py
+ce82a9257006074cd661c135cc858f07f730059f57b5529a581af19db0397d69  continuation/tests.py
