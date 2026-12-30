@@ -1,8 +1,8 @@
 {
-  "record": "KB-20261230-01",
+  "record": "KB-20261230-02",
   "as_of": "2026-12-30 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": null,
+  "previous_knowledge_commit": "cde14df7293ceb6fd10424069434072dcc2ebfac",
   "project": "DLM as Generative Memory",
   "study": "MEMORY_VALUE_GENERATION_01",
   "review_status": "COMPLETE",
@@ -54,5 +54,7 @@
     "单顾问，非双盲"
   ],
   "read_on_demand": "INDEX.md",
-  "maintenance": "MAINTENANCE.md"
+  "maintenance": "MAINTENANCE.md",
+  "handoff": "HANDOFF.md",
+  "handoff_sha256": "b1513658ece789dcf2f914f17ac431e4147027994e3386c3fa452e3f05f33ad5"
 }

@@ -2,6 +2,14 @@
 
 长期研究顾问是知识库维护者。在获授权的项目工作中主动落实，不等用户重复提醒。只维护 `advisor/research-knowledge` 的知识库文件。维护工作发生在实际会话内，不表示存在后台监控。实验、算力和实质方向仍由用户决定，专用顾问和 Cursor 向长期顾问回传，不竞写当前断点。
 
+## 固定入口与同步约定
+
+长期顾问保持 `advisor_kb/HANDOFF.md` 和 `advisor_kb/CHECKPOINT.json` 路径稳定。[固定启动词](START.txt) 不含日期、研究编号、裁决、记录号或提交值，日常进度变化无需更换。每次新会话先解析 `advisor/research-knowledge` 的 HEAD，再按同一个 SHA 读取这两份文件。无法确认最新版本须明示，不把缓存当作实时状态。
+
+- 每次恢复点有变化，先写短交接，更新首行记录号、日期、研究编号、复审状态、裁决和阶段。断点同步对应字段 record、as_of、study、review_status、verdict、stage 以及下一步和权限。没有裁决时明确待定，不提前写结果。
+- 以短交接最终 UTF-8 原字节的 SHA-256 更新断点 handoff_sha256。将两份文件与相关页、清单放在同一提交。不要分两次更新远端。更新后模拟无附件读取，以该提交重新取回两份文件，核对摘要与状态。不要用旧附件覆盖更新的正式记录。
+- 公开交接保留研究与操作边界，个人授权、未封存的判断、密钥和私有现场信息不入库。离线包用作故障恢复，平时不必上传。若入口迁移，保留旧入口的导航并验证已有启动词仍可用。
+
 ## 何时写入
 
 | 触发事件 | 同步内容 |
@@ -17,7 +25,7 @@
 ## 如何维护
 
 1. 读取目标分支当前 HEAD，按该 SHA 取断点及涉及的文件。把结论与来源的固定版本核对。不能拿默认分支的同名代码替代。冲突时保留各版本并说明，不覆盖未核验变化。
-2. 同步更新 INDEX 的状态行、CURRENT_STATE、CHECKPOINT 和 CHANGELOG。按影响范围补充 EXPERIMENT_INDEX、RESEARCH_HISTORY、COLLABORATION、ENGINEERING_GUIDE 或 REVIEW_PROTOCOL。记录日期、证据来源、责任、实际状态和下一动作。保持短页，旧版通过提交历史追溯。
+2. 同步更新 HANDOFF、INDEX 的状态行、CURRENT_STATE、CHECKPOINT 和 CHANGELOG。按影响范围补充 EXPERIMENT_INDEX、RESEARCH_HISTORY、COLLABORATION、ENGINEERING_GUIDE 或 REVIEW_PROTOCOL。记录日期、证据来源、责任、实际状态和下一动作。保持短页，旧版通过提交历史追溯。
 3. 使用新的记录号并写入上一知识库提交 SHA。单次提交不能可靠写入自身 SHA，实际提交写进回执和外部交接。不要把审计终稿 SHA 和知识库 SHA 混用。
 4. 校验 JSON、相对链接、关键固定提交、授权边界和无敏感信息。重算 SHA256SUMS，覆盖 README.md 和 advisor_kb 下除清单自身外的文件，按仓库相对路径排序。已取完整知识库时在仓库根目录运行 `sha256sum -c advisor_kb/SHA256SUMS`。
 5. 基于刚读取的 HEAD 提交，先核差异限定于知识库。仅快进，不强推。写前若远端移动，重新取回并对齐后再提交。写后按新 SHA 回读所有变更、核对分支指向、断点和摘要，结果不确定时先查远端，再决定是否补交。
