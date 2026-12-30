@@ -1,6 +1,6 @@
 # 研究顾问知识库｜按问题取证
 
-KB-20261230-02 · 2026-12-30 · **MEMORY_VALUE_GENERATION_01 已完成，FORMAT_HOLD**。等待下一研究方向。日常接续用[固定启动词](START.txt)，同一提交仅读[精简交接](HANDOFF.md)和[断点](CHECKPOINT.json)，没有新问题时到此为止。
+KB-20261230-03 · 2026-12-30 · **MEMORY_VALUE_GENERATION_01 已完成，FORMAT_HOLD**。等待下一研究方向。日常接续用[固定启动词](START.txt)，同一提交完整读取[精简交接及第 6 节七项约定](HANDOFF.md)和[断点](CHECKPOINT.json)，没有新问题时到此为止。
 
 | 当前要解决的问题 | 先读 | 何时打开原文 |
 |---|---|---|
