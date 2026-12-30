@@ -1,5 +1,9 @@
 # 知识库变更
 
+## KB-20261230-10 · 2026-12-30 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/3e6e07c04b1bb8eaa48e9eb5d76eece65d9de677)后完成[零前向材料核查](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)。原文按本次筛法 0/20，另查 27。仅有 8 组重述文本候选，真实词元未核，暂缓推理。不改终审及协作约定。
+
 ## KB-20261230-09 · 2026-12-30 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/409991ffe4e75bac6ce322f9e97862a3c050fa27)后已同意优先讨论指定主题控制。补记[原面板换序筛查、有效来源与备选对照](CURRENT_STATE.md)。不改终审，不立项，不派发。交接第 6 节原字节不变。

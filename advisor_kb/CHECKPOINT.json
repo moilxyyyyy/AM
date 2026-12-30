@@ -1,15 +1,15 @@
 {
-  "record": "KB-20261230-09",
+  "record": "KB-20261230-10",
   "as_of": "2026-12-30 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "409991ffe4e75bac6ce322f9e97862a3c050fa27",
+  "previous_knowledge_commit": "3e6e07c04b1bb8eaa48e9eb5d76eece65d9de677",
   "project": "DLM as Generative Memory",
-  "resume": "第二阶段终审不变。已选定研究指定主题控制，完成历史资料与换序可行性讨论，尚未立项。",
+  "resume": "第二阶段终审不变。已完成指定主题零前向材料核查。仅有八组重述文本候选，暂缓推理。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "stage": "RESEARCH_DISCUSSION",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "是否值得另建能独立改变证据顺序和旧值冲突的配对材料，先检查双向切换可观测性？",
+  "next_question": "在半合成范围内，八组能否同时通过同一事件归属、旧值冲突与题面泄漏复核，以及真实分词器和模板配平？",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -30,7 +30,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "ca8a1c24a1378004b96975c1305387a71f8af13db84c6e0790a01661f076c5d1",
+  "handoff_sha256": "8506f308c989ec515dc70eb6b6fb50b31866e79f467f68f3754871e3891f0bf1",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -210,6 +210,27 @@
       55
     ],
     "tokenizer_rechecked": false,
-    "protocol_frozen": false
+    "protocol_frozen": false,
+    "material_review": {
+      "audit": "0baf323315b4252998b01df3b3697bbb61062611",
+      "report": "https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md",
+      "cards": "https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/cards.tsv",
+      "direct_pass_under_proposed_cuts": 0,
+      "screened": 20,
+      "separate_reference": 27,
+      "rewritten_candidates": [
+        11,
+        17,
+        19,
+        24,
+        27,
+        38,
+        41,
+        55
+      ],
+      "text_cells": 96,
+      "forwards": 0,
+      "decision": "HOLD_INFERENCE"
+    }
   }
 }
