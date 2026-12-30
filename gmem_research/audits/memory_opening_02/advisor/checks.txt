@@ -1,0 +1,43 @@
+root 48 1200 15147.3
+pilot 72 1648 15147.3
+rest 210 4224 15147.3
+natural 129 ties 25
+pilot 89 1035 14975.9
+rest 509 5888 15147.3
+route {'X': 52, 'F': 27, 'D': 25, 'FD': 48, 'new_E': 598, 'shared': 550} unique fresh 598 rows 6923 bindings 144
+merge Counter({42: 22, 43: 3})
+p24 Counter({(41, 2): 23, (42, 2): 4})
+root 48 1200 15147.3
+pilot 72 1648 15147.3
+rest 210 4224 15147.3
+natural 129 ties 25
+REJECT request
+REJECT step
+REJECT state
+REJECT order
+REJECT positions
+REJECT surplus
+REJECT terminal
+REJECT terminal
+matched 5416 leaves STOP_EXPANSION
+single True R41_top1 Counter({506: 7, 83868: 3, 2203: 1, 1057: 1, 5049: 1, 24550: 1, 8854: 1, 40468: 1})
+single True R41_1to7 Counter({7: 16})
+single True P1_write Counter({64: 9, 62: 4, 63: 3})
+single True P1_last_nonEOS Counter({59: 6, 61: 4, 60: 3, 56: 2, 57: 1})
+single True next_content Counter({0: 16})
+single False R41_top1 Counter({587: 4, 506: 3, 769: 1, 23077: 1, 83868: 1, 24550: 1})
+single False R41_1to7 Counter({7: 10, 6: 1})
+single False P1_write Counter({41: 4, 63: 3, 60: 2, 53: 1, 45: 1})
+single False P1_last_nonEOS Counter({41: 4, 63: 3, 60: 2, 53: 1, 45: 1})
+single False next_content Counter({41: 4, 57: 3, 53: 1, 45: 1, 60: 1, 59: 1})
+later evidence 12 12
+both active pairs [(6, 'front', 'rival', 'target'), (6, 'near', 'none', 'none'), (13, 'front', 'rival', 'target'), (18, 'front', 'none', 'target'), (18, 'near', 'none', 'none'), (26, 'near', 'rival', 'target'), (31, 'front', 'none', 'none'), (31, 'near', 'none', 'none'), (51, 'front', 'none', 'none'), (51, 'near', 'none', 'none')]
+A Counter({('0', 'none'): 22, ('1', 'none'): 17, ('1', 'target'): 7, ('0', 'rival'): 2})
+prior partial A 6 front [True, True, False]
+prior partial A 13 front [True, False, False]
+prior partial A 13 near [True, False, False]
+B Counter({('0', 'none'): 19, ('1', 'none'): 16, ('1', 'target'): 8, ('0', 'rival'): 5})
+prior partial B 6 front [True, True, False]
+prior partial B 13 front [True, False, False]
+prior partial B 13 near [True, False, False]
+V Counter({('1', 'none'): 24, ('0', 'none'): 23, ('0', 'rival'): 1})
