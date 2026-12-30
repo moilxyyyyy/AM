@@ -1,0 +1,49 @@
+MEMORY_OPENING_01 | CPU only | 2026-12-30
+3.12.16 2.3.5
+python3 -IB opening/panel.py
+[(48, 1200), (24, 448), (138, 2576)]
+65f5d8d2853fb4c504c0ff17e5b76dda78937dd4901d4fa695ba17745208ef07
+python3 -IB opening/tests.py
+test_eligibility_and_guards (__main__.Tests.test_eligibility_and_guards) ... ok
+test_gate (__main__.Tests.test_gate) ... ok
+test_hardware_scope (__main__.Tests.test_hardware_scope) ... ok
+test_mutations_with_fresh_locks (__main__.Tests.test_mutations_with_fresh_locks) ... ok
+test_private_full_width_and_real_measure (__main__.Tests.test_private_full_width_and_real_measure) ... ok
+test_public_cold_cli_and_review (__main__.Tests.test_public_cold_cli_and_review) ... ok
+test_rebuild_and_budget (__main__.Tests.test_rebuild_and_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.329s
+
+OK
+REJECT 1 PAIR
+REJECT 2 STATE
+REJECT 3 STATE
+REJECT 4 HISTORY
+REJECT 5 FREE
+REJECT 6 ORDER
+REJECT 7 WINNER
+REJECT 8 ROW
+REJECT 9 SCORE
+REJECT 10 MOUNT
+REJECT 11 DEVICE
+REJECT 12 COUNT
+REJECT 13 COUNT
+REJECT 14 FORMAT
+REJECT 15 PAIR
+bash -n opening/site.sh OK
+Additional temporary offline Git rehearsal (file transport only, synthetic artifacts):
+CPU git revision scope and illegal patch rejection OK
+CPU staged file blocked before delivery OK
+CPU simulated delivery, local and fetched archive replay OK
+CPU duplicate delivery refused OK
+Historical public ranks and inputs: 48 new V, 210 bound states, 4224 free rows.
+Counterfactual scores, private rows, sessions and Git endpoints simulated. No real assets, production GPU, model calls, remote result push or phase II.
+Frozen inputs for this check:
+bd6a0c9b4d07a52f900097f9a2157b8ffc8f81ac2a0a6fbdbc1260dce384b9f7  opening/TASK.md
+dde66413960738b78ef5f98878a46277124a441c4ed4792e8e0909feaecc9265  opening/check.py
+d2e811dac02009d19ab269ff4d1f8b323b162ac14a11d565210ac58f065968eb  opening/panel.py
+52c60dd485f74e52ce241df037cb12b5c5cdb807f03f12aba9b8cbc3916ef68e  opening/review.py
+3e3953c6e5c77c8efa32c63d29386e1c20cf5486940febf170689b219d09c8fb  opening/runtime.py
+e1099c1dba40514f7a2fd784b15bf152153f30e05ef959bffa8a9c7f78b5470b  opening/site.sh
+f632c4f0eb30a69cd5b4f5b24935f8b9d3135a775944d6d766bfd5e827a2b3ea  opening/tests.py
