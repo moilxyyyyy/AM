@@ -1,0 +1,7 @@
+﻿pair,mode,base,compared,delta_pp
+VB,current,1,0,-1.25
+VB,historical,1,0,-1.25
+VA,current,2,0,-2.5
+VA,historical,2,0,-2.5
+BA,current,2,1,-1.25
+BA,historical,2,1,-1.25

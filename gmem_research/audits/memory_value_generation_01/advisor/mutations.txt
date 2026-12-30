@@ -1,0 +1,5 @@
+rank ORDER
+old DRIFT
+device GPU_CHANGE
+prefix EDIT_PATTERN
+commit COMMIT

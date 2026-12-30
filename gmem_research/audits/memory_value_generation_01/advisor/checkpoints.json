@@ -1,0 +1,18 @@
+{
+  "status": "DRAFT",
+  "TIP": "1a18080625491e6a42a904ce0aba30a87c94e59b",
+  "DOC": "89ea948940b7bf9cb4a3aeadbd1cdc50774944ef",
+  "manifest": "89680120bbeb3e80a85390a4f5250ca0f179f1f59d54f3c13b57dbcdb4555e52",
+  "reading": "71d91a67e80fa61ea23c8622eedec28f898dbb6ac42b9bded6c912b3e3989597",
+  "completed": 384,
+  "parts": {
+    "DRAFT-001-048.jsonl": "9871b0c6a5679f4efe30ba450af956325cbb8f9d50906c6bed185a2fe57b936e",
+    "DRAFT-049-096.jsonl": "ee8f301a3c99a099b2c136a99b9bc44571ef9e8ab3b6f90fc1ad9294a573f18d",
+    "DRAFT-097-144.jsonl": "7815a1e3b43ae7017a322dbb4dbae692114c0e3facf26808c699fcaa4cf106cc",
+    "DRAFT-145-192.jsonl": "4c197195d71ab04ea9abc923aa5480c63cb127cb52fe291a6ea57db5d22ed000",
+    "DRAFT-193-240.jsonl": "544640596e5ecb2e59410817ce8efc70625bb38039e0d211f8ac56ab381eda30",
+    "DRAFT-241-288.jsonl": "4cb90bbd94565abb51308ca190242f482906ccf729a0734b3a061ffa21aa6c3d",
+    "DRAFT-289-336.jsonl": "e8ff23fef39e0b0e27edc84c5569efe8be86ee139bff24fe1a93eacd5d910687",
+    "DRAFT-337-384.jsonl": "b9841736e31ce0c24d2de12a9b969e7921496cef70f8d2a8315d656e766d4c68"
+  }
+}
