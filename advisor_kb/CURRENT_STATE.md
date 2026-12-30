@@ -1,4 +1,12 @@
-# 当前研究状态 · KB-20261230-06
+# 当前研究状态 · KB-20261230-07
+
+## MEMORY_OPENING_02 · PHASE2_READY · PENDING
+
+**第二阶段已获批并冻结，待用户转交 Cursor，尚无现场结果或语义裁决。** [第二阶段任务书](https://github.com/moilxyyyyy/AM/blob/8abf9df76989565b57a5e8838ce1207c711eb568/continuation/TASK.md) · [CPU 记录](https://github.com/moilxyyyyy/AM/blob/8abf9df76989565b57a5e8838ce1207c711eb568/continuation/CPU_TESTS.txt)。准备分支 `research/memory-opening-02-ready`，REF `8abf9df76989565b57a5e8838ce1207c711eb568`，TASK_SHA `0d2208eb5ef9b66e864c984ec693938fcc70eefd0271483d2c1c7fb9637a4467`。唯一父为[第一阶段终审](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/REVIEW.md)。交付到 `research/memory-opening-02`。用户负责转交，顾问不派发、不使用 GPU。
+
+唯一主要比较为提前写入 E 对历史自然 N，严格正确率差按全 48 对、12 来源等权计算。T 延后一轮仅作诊断。沿用 27 条触发，22 条在第 42 轮前汇合，其余仅来源 6、26。N 不重跑，未触发 21 条原样保留。E 新增 598 次，T 最多新增 66 次，含首批合计不超过 664 次。禁止重跑第一阶段、额外前向、训练或扩样。
+
+收到回执或检查结果分支时先核 REF、实际 DOC、TIP、差异、两锁五文件与逐步复用。按任务书第 6–7 节独立回放、隐藏臂别判读、首封回读后双路复算。未见结果不推断进度。只增加非空或长度即停止扩大。全部过线最多建议新来源复现，仍须另批。
 
 ## MEMORY_OPENING_01 · 第一阶段 COMPLETE · REVIEW_FOR_DISCUSSION_ONLY
 
@@ -6,7 +14,7 @@
 
 - G 是位置 1–7 的 EOS 分数减最佳允许非 EOS 分数的均值，N 是非 EOS 首选位数。10 来源等权。保留原定位置 24 EOS 的首位效应为 −4.0193，来源留一 −4.1911 至 −3.8843，N 增 2.15。27 条 G 全降，16 条 N 增、11 条已满。剔除任一首词组后仍为负。主要门槛通过。
 - 已写首位时补回位置 24 的 G 差 −0.0073。近撤 13 对远撤 24 的 G 差 −0.2238，10 来源均降但未达 −0.5。后期 EOS 位置作用较小，不排除多位置累积。
-- 建议讨论提前对自然，保留全部 48 请求、12 来源，重点看切题、事实、限定和新增错误。原拟提前与延迟路径 22/27 在第 42 轮开始前输入相同，未汇合仅 6 和 26 两来源。此为已有排序推演，未运行完整生成。第二阶段未批准，不重复第一阶段。
+- 第一阶段建议提前对自然，保留全部 48 请求、12 来源，重点看切题、事实、限定和新增错误。原拟提前与延迟路径 22/27 在第 42 轮开始前输入相同，未汇合仅 6 和 26 两来源。此为已有排序推演，未运行完整生成。第二阶段现已获批，不重复第一阶段。
 
 ## 上一轮 MEMORY_VALUE_GENERATION_01 · COMPLETE · FORMAT_HOLD
 

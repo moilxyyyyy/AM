@@ -1,5 +1,10 @@
 # 知识库变更
 
+## KB-20261230-07 · 2026-12-30 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/21a965bf6a5dac083572b89847a108800e396a90)后第二阶段获批。[第二阶段任务书](https://github.com/moilxyyyyy/AM/blob/8abf9df76989565b57a5e8838ce1207c711eb568/continuation/TASK.md) · [CPU 记录](https://github.com/moilxyyyyy/AM/blob/8abf9df76989565b57a5e8838ce1207c711eb568/continuation/CPU_TESTS.txt)。准备分支已回读并再次通过 CPU 测试。用户转交执行，等待现场回执。未运行模型，未做第二阶段判读。
+- 固定 E 对 N，T 仅辅助。冻结复用、预算、语义首封和止损。第一阶段终审保留在 phase1，七项协作约定原字节不变。
+
 ## KB-20261230-06 · 2026-12-30 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/5e3589afa0fe5aa0637f40fe37992c7fdcf71bbe)后第一阶段已交付、回读并完成独立复审。[第一阶段终审](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/REVIEW.md) · [逐条对照](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/requests.csv) · [统计](https://github.com/moilxyyyyy/AM/blob/c4aa2379eaf2d29984d837bc6a082798b7a9c259/gmem_research/audits/memory_opening_01/advisor/statistics.json)。长期顾问进入研究讨论，第二阶段仍未批准。历史判读与交接第 6 节不变。
