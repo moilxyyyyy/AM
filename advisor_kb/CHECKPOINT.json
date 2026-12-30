@@ -1,0 +1,58 @@
+{
+  "record": "KB-20261230-01",
+  "as_of": "2026-12-30 Asia/Shanghai",
+  "knowledge_branch": "advisor/research-knowledge",
+  "previous_knowledge_commit": null,
+  "project": "DLM as Generative Memory",
+  "study": "MEMORY_VALUE_GENERATION_01",
+  "review_status": "COMPLETE",
+  "verdict": "FORMAT_HOLD",
+  "resume": "与用户讨论下一研究方向。新实验与算力未批准。",
+  "superseded": [
+    "旧交接第 0、7 节及其待复审描述",
+    "执行器 WAIT_INDEPENDENT_REVIEW / NOT_ASSESSED",
+    "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
+  ],
+  "repository": "https://github.com/moilxyyyyy/AM",
+  "refs": {
+    "audit/memory-value-generation-advisor-01": "de68dd70fb038bdaff7189141a04ec22f507ccd1",
+    "research/memory-value-generation-01": "1a18080625491e6a42a904ce0aba30a87c94e59b",
+    "research/memory-value-generation-01-ready": "89ea948940b7bf9cb4a3aeadbd1cdc50774944ef",
+    "audit/memory-evidence-localization-advisor-01": "99d1eb86fff1d24acb65f8b29212562e17652791"
+  },
+  "first_seal": "afedc9f8b3373591908028493c3c9a9e15209451",
+  "report": "https://github.com/moilxyyyyy/AM/blob/de68dd70fb038bdaff7189141a04ec22f507ccd1/gmem_research/audits/memory_value_generation_01/advisor/REVIEW.md",
+  "labels_sha256": "8eadce4e2f4f2cbd537a47b245f94c91bc584b1a8c4b429d7a393decb22a7bc2",
+  "unique_bindings": 384,
+  "audit_summary_from_report": {
+    "files": 394,
+    "triples": 128,
+    "rounds": 24576,
+    "old_A": 80,
+    "dual_statistics": "PASS",
+    "primary": "new V minus B",
+    "strict_delta_pp": 0,
+    "coverage_delta_pp": -6.94,
+    "on_topic_delta_pp": -16.67,
+    "fragment_delta_pp": 25
+  },
+  "stage": "RESEARCH_DISCUSSION",
+  "pending_review": false,
+  "assigned_to": "长期研究顾问",
+  "next_question": "如何区分前部写入迟滞、被挤出位置和后期 EOS 占位，避免重复旧干预？",
+  "new_experiment_authorized": false,
+  "do_not_repeat": [
+    "模型推理",
+    "训练",
+    "Cursor 派发",
+    "384 条独立复审",
+    "覆盖原判"
+  ],
+  "limits": [
+    "旧长度轮语义原件缺失",
+    "服务器私有数值、权重、分词器和 GPU 现场未独立复验",
+    "单顾问，非双盲"
+  ],
+  "read_on_demand": "INDEX.md",
+  "maintenance": "MAINTENANCE.md"
+}

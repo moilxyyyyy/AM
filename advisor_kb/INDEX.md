@@ -1,0 +1,15 @@
+# 研究顾问知识库｜按问题取证
+
+KB-20261230-01 · 2026-12-30 · **MEMORY_VALUE_GENERATION_01 已完成，FORMAT_HOLD**。等待下一研究方向。日常接续只读 [断点](CHECKPOINT.json)，没有新问题时到此为止。
+
+| 当前要解决的问题 | 先读 | 何时打开原文 |
+|---|---|---|
+| 上轮结论、证据边界、下一步 | [当前状态](CURRENT_STATE.md) | 质疑数字或因果解释时看[独立终审](https://github.com/moilxyyyyy/AM/blob/de68dd70fb038bdaff7189141a04ec22f507ccd1/gmem_research/audits/memory_value_generation_01/advisor/REVIEW.md)对应章节 |
+| 是否重复旧实验 | [研究沿革](RESEARCH_HISTORY.md) | 设计开头与 EOS 实验前查[固定版本索引](EXPERIMENT_INDEX.md)中长度、边界两行 |
+| 定位数据、实现、首封、正式结果 | [实验索引](EXPERIMENT_INDEX.md) | 按精确 SHA 读取目标文件与直接依赖，勿默认 main |
+| 如何分工、是否分流、交回什么 | [协作约定](COLLABORATION.md) | 专用对话交接见该页第 7 节 |
+| 测试、现场差异、交付故障 | [工程核验](ENGINEERING_GUIDE.md) | 核对对应入口、版本、保护区和首错 |
+| 封存顺序、复审恢复 | [独立复审](REVIEW_PROTOCOL.md) | 适用当轮协议。未封存时勿看带结果的历史资料 |
+| 何时更新、如何处理并发 | [维护规程](MAINTENANCE.md) | [变更记录](CHANGELOG.md)与[文件摘要](SHA256SUMS)用于验收 |
+
+知识分支 `advisor/research-knowledge` 负责导航。读取时先解析分支 HEAD，后续文件固定在同一提交。实验按各自的不可变提交定位。旧 WAIT、DRAFT 及缺少本地缓存不构成重做理由。这里包含既往结果，不是盲审材料。

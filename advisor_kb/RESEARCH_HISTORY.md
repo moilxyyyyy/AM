@@ -1,0 +1,29 @@
+# 研究沿革与不能跨越的证据边界
+
+## 1　我们在研究什么
+
+长期目标是验证掩码扩散模型能否借助多个非连续待填区之间的双向信息，整合旧记忆和新增对话，覆盖多条不同事实，保留纠正与限定，减少跨条重复和冲突。最终要比较同一扩散模型联合与逐条生成，再与自回归对照。当前单题表现尚弱，联合与逐条的难度和机会数不同，先分清识别、主题选择、正文生成、事实保真、结构可解析性。不能把跨家族差异解释为架构因果，也不预设扩散一定更好。
+
+## 如何使用历史结论
+
+以下保留历次复审摘要。固定提交与[实验索引](EXPERIMENT_INDEX.md)供定向追溯。历史判读沿用原记录，本次整理未重判。旧路线的 READY、WAIT、模拟测试与生产端统计不能直接覆盖后续独立裁决。
+
+| 路线与固定证据 | 当时结论及不可跨越的边界 |
+|---|---|
+| [分层诊断](https://github.com/moilxyyyyy/AM/tree/2ad5d1af0bcf71110359bfa645107ebcc0c6285b/basediag) | TRI 为微调扩散，BASE 在历史模型比较中指未挂适配器的扩散基座，AR 是微调自回归。双目标来源指定单题和输出两题覆盖机会不同。自然单条来源只有 1 个，不能估计自然单条能力。 |
+| [主题与事实辨认](https://github.com/moilxyyyyy/AM/tree/8e82d25c7f94e4447ce9d9dbcfb5adeb9184629d/topicdiag) | TRI 同题 96/96，真实异题干扰 77/96，缺证据弃答 50/96 未过 72 门槛。20 个稳定辨认目标里，后置自由写全只有 3 个。轮换不是独立来源，不能断言理解过关。 |
+| [长度与证据](https://github.com/moilxyyyyy/AM/tree/5a24d9a15c7cf039d26b7ba12486727beaa5fc9f/lengthdiag) | 前八位禁 EOS，残片 15→3，严格 6→8/48，合法且正确仍 6，增益仅来源 7。UNRESOLVED。TRI 缺证据 other+ 最高并列 9/48，INTERFACE_HOLD。不可按任意顺序破并列。 |
+| [边界时点](https://github.com/moilxyyyyy/AM/tree/04e2f22675d1adb784c47ae6cfb630dd35f437d4/boundarydiag) | 26 对分叉、22 对恒等。第 49 轮提前提交前部候选，合法 33→41，重判完整正确 5→6/48。只救回来源 7，HOLD。干预同时改变两个位置，无法分离纯 EOS 延迟。 |
+| [竞争正式结果](https://github.com/moilxyyyyy/AM/commit/3573a37096bc0557261f7fdc109b7005b3950eda) · [顾问复审](https://github.com/moilxyyyyy/AM/blob/fe49278f2743925058734e397ae5872beecc7f44/gmem_research/audits/memory_competition_01/advisor/MEMORY_COMPETITION_01_REVIEW.md) | 对真实异题作等长中性替换，严格 5→9/48，新增仅来源 4、7。10 个写成另一题的转为 6 部分、4 残片、0 严格。HOLD。前两轮材料退修，第三轮才放行。不要误读 prep、panel、run、shared 为正式结果。 |
+| [定位正式结果](https://github.com/moilxyyyyy/AM/commit/7516b15d6264944e0190979ad6245ce6cf5e1207) · [顾问复审](https://github.com/moilxyyyyy/AM/blob/99d1eb86fff1d24acb65f8b29212562e17652791/gmem_research/audits/memory_evidence_localization_01/advisor/REVIEW.md) | 20 来源 40 题。A 原始、C 全零、L 正确定位，严格均 2/80，切题 15/24/30，合法 26/36/38。L−C 一救一损，STOP_MARK。139 条残片的最终首 EOS 都在第 61–64 轮才写入，不能当作展示截断或因果证明。 |
+| [早期 MIXVAL](https://github.com/moilxyyyyy/AM/blob/0540cfcee46ace0f42913f5859aa005909ced312/gmem_research/runs/fixv3_mix_value_only_01/REPORT.md) · [独立审计](https://github.com/moilxyyyyy/AM/blob/df378b4b0ac05824304e609009273f422f5a1aeb/gmem_research/audits/mixval_independent_review_01/README.md) | 词面代理约 0.2254→0.1456。旧验收器有缺口，保留 INCOMPLETE 与 formal_route=null。先看独立审计，不以 READY 覆盖。 |
+
+竞争原判提交 `8ef92770a780ce2bb33fa9fa21b78f91351d981a`，定位原判提交 `b2c8f0ef3335d69a582b92548a4837d26c1f2d97`。定位审计在 audit/memory-evidence-localization-advisor-01，竞争审计在 audit/memory-competition-advisor-01。早期长度轮的 Length_Evidence_Audit.zip 或 labels.jsonl 原件（期望 SHA-256 `a47f216fca4a9e63df0a9536e09c1bb1d5fb37ac54cac465de20938def9dc855`）后续查找仍 MISSING。不能据 6 和 5 的汇总差推断具体哪题，也不重复派发寻找。它不妨碍本轮使用已在库的定位旧判。
+
+追根时参照原协议 DLM_Generative_Memory_Research_Plan_v3.2.md 和 CURSOR_TASK_DLM_Generative_Memory_v3.2.md。AlpsBench v4 T2-H 完整任务为 O + H₀ + N₀。历史探索训练 fit、H、I=1、F=1 共 309/385，inner_dev 57/69 组共 119 条，采用 S_assumed，未认证 S_cert。当前诊断有自己的输入边界。历史掩码修正见 ab_maskfix_12 和 ab_maskfix_b13，结构约束见 fixv3_dingo_joint_01，尾部干预见 fixv3_tail19_01、fixv3_fixed_pos19_01。结构合法不等于事实正确，跨槽词元变化不等于语义协同。除非关键证据冲突，不必重做这些旧项目。
+
+## 正文生成轮与后续决策
+
+固定 TRI 去掉三字段输出要求后，V 的纯正文采用 0/48。B 原来 8 条切题在 V 下全部消失。[独立终审](https://github.com/moilxyyyyy/AM/blob/de68dd70fb038bdaff7189141a04ec22f507ccd1/gmem_research/audits/memory_value_generation_01/advisor/REVIEW.md)裁决 FORMAT_HOLD。不能据此断言结构负担没有作用。见[当前状态](CURRENT_STATE.md)。
+
+后续若研究生成开头，先查长度与边界干预。若发现生成稳定但答了另一题，再查竞争与定位。若重新讨论联合生成、辨认与生成差距，先核单位、可答机会和信息条件，避免把轮换当作新来源。
