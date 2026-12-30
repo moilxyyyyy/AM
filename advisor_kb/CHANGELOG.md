@@ -1,5 +1,10 @@
 # 知识库变更
 
+## KB-20261230-04 · 2026-12-30 北京时间
+
+- 在[上一版本](https://github.com/moilxyyyyy/AM/commit/b1d336328469e04119759bee9642f9bc3efa17f4)基础上，同步已选方向与[已有轨迹的可行性检查](CURRENT_STATE.md)。长期研究顾问继续讨论正文开头形成机制。时点、阈值和预算未冻结，未批准推理、训练、算力或 Cursor 派发。
+- 保持 MEMORY_VALUE_GENERATION_01 的 COMPLETE、FORMAT_HOLD 与 RESEARCH_DISCUSSION，不重开复审。第 6 节七项协作约定不变。
+
 ## KB-20261230-03 · 2026-12-30 北京时间
 
 - 补全首轮[精简交接](HANDOFF.md)第 6 节的七项执行约定，包括独立分支、冻结交付、共享设备和失败恢复。公开版不复刻私人对话。用户发送的[启动词](START.txt)明确授权范围，文档本身不产生权限。
