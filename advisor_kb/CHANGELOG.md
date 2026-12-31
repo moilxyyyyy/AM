@@ -1,5 +1,9 @@
 # 知识库变更
 
+## KB-20270101-01 · 2027-01-01 北京时间
+
+长期研究顾问同步 NATIVE_H_REPAIR_01。309 个 H 来源的修订目标已封存，值得设计同源对照，训练先等真实分词。[首封](https://github.com/moilxyyyyy/AM/commit/ecec62bcfb4f1d3973b041e03179dc9c007a1c5c) · [终审](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/REVIEW.md) · [逐项](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/targets.csv) · [改写](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/edits.txt) · [对照](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/cases.csv)。建议先讨论并另批零前向真实分词、模板、EOS、容量、布局及掩码可比性预检。若通过，再议修订目标 INTACT 对原目标 INTACT，保持 57 个开发来源与 0B 口径。只完成材料修订与 CPU 验收。没有新实验、现场预检、训练、推理、算力或派发授权。第 6 节原字节不变。
+
 ## KB-20261231-07 · 2026-12-31 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/8aa41e39ed509320bd17fecbc372d2e87fbd6c4c)后完成 NATIVE_H_TARGETS_01。[判读首封](https://github.com/moilxyyyyy/AM/commit/a59cb6707a080dbb2d8cda748054f15811b83f51) · [终审](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/REVIEW.md) · [训练逐条](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/training_cases.csv) · [开发对照](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/development_cases.csv)。

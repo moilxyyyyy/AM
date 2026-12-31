@@ -1,10 +1,20 @@
-# 当前研究状态 · KB-20261231-07
+# 当前研究状态 · KB-20270101-01
+
+## NATIVE_H_REPAIR_01 · COMPLETE · HOLD_FOR_TOKENIZER
+
+**309 个 H 来源的修订目标已封存，值得设计同源对照，训练先等真实分词。** [首封](https://github.com/moilxyyyyy/AM/commit/ecec62bcfb4f1d3973b041e03179dc9c007a1c5c) · [终审](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/REVIEW.md) · [逐项](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/targets.csv) · [改写](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/edits.txt) · [对照](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/cases.csv)
+
+来源、输入与旧审计不变，273 条目标改变。252 个明确替换来源中写对、撤旧且保留的示范 135→252，兼有撤留义务的 109→199（共 199）。934 项中撤 276、保留 616，另 42 项未决留 6、撤原断言 36。按修订规则旧错残留 97→0，误删 36→0。原新增 620 项逐项处理。单顾问非盲，S_assumed，构造覆盖不能当模型准确率。两路还原 309 条字节相同，40 个变异按预期拒绝。
+
+共 1290→1180 项，答案总字节下降但 64 条变长。未重分词，不沿用旧答案边界或直接认定 228 步仍可比。保守剔除未决与既有风险的计分为 118→222，分母仍为 252。230 号分离机型和快充，234 号八项改称谓，145 号保留罚单。历史开发 44 个可判替换来源有 34 个仍含旧值。新旧训练目标同时改变内容、范围、时间和长度，仅可检验整套修订。
+
+建议先讨论并另批零前向真实分词、模板、EOS、容量、布局及掩码可比性预检。若通过，再议修订目标 INTACT 对原目标 INTACT，保持 57 个开发来源与 0B 口径。只完成材料修订与 CPU 验收。没有新实验、现场预检、训练、推理、算力或派发授权。
 
 ## NATIVE_H_TARGETS_01 · COMPLETE · REPAIR_SUPERVISION_FIRST
 
 H 训练目标零前向复核已完成，建议先修监督，再验证模型执行。[判读首封](https://github.com/moilxyyyyy/AM/commit/a59cb6707a080dbb2d8cda748054f15811b83f51) · [终审](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/REVIEW.md) · [训练逐条](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/training_cases.csv) · [开发对照](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/development_cases.csv)
 
-309 组中 252 组明确需替换，245 组表达纠正，93 组旧错仍在，其中 90 组新旧并存。155 组写对并撤旧，135 组还保全明确应留项，真正兼有撤与留的有效示范 109/199。旧 934 项中应撤 276、应留 616、未决 42，残留 97、误删 36。未逐字复审所有历史或认证每个新增。单顾问非盲，S_assumed。沿用 57 组开发原判。44 组需撤且有效，34 组残留，12 组误删。原开发目标明确旧项均处理正确的其中 20 组仍有 18 组模型残留。不能从观察分解监督与执行的因果份额。训练 230、270 删除后再写回旧错，88 正确改语言却丢失排查任务。训练 77 能撤无车，开发 24 仍新旧并列。阶段 0B 义务与上轮原判不变。双路复算、10 个错误变异及 13 项边界检查通过。建议讨论同源目标纠正、保留与冲突清单，暂不修标或训练，不直接拿 135 条缩样。只完成零前向审计。未批准新实验、训练、推理、算力、改标或派发。
+309 组中 252 组明确需替换，245 组表达纠正，93 组旧错仍在，其中 90 组新旧并存。155 组写对并撤旧，135 组还保全明确应留项，真正兼有撤与留的有效示范 109/199。旧 934 项中应撤 276、应留 616、未决 42，残留 97、误删 36。未逐字复审所有历史或认证每个新增。单顾问非盲，S_assumed。沿用 57 组开发原判。44 组需撤且有效，34 组残留，12 组误删。原开发目标明确旧项均处理正确的其中 20 组仍有 18 组模型残留。不能从观察分解监督与执行的因果份额。训练 230、270 删除后再写回旧错，88 正确改语言却丢失排查任务。训练 77 能撤无车，开发 24 仍新旧并列。阶段 0B 义务与上轮原判不变。双路复算、10 个错误变异及 13 项边界检查通过。后续修订见页首。
 
 ## NATIVE_H_INTACT_01 · COMPLETE · BASELINE_ONLY_HOLD_EXPANSION
 

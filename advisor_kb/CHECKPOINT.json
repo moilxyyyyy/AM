@@ -1,14 +1,14 @@
 {
-  "record": "KB-20261231-07",
-  "as_of": "2026-12-31 Asia/Shanghai",
+  "record": "KB-20270101-01",
+  "as_of": "2027-01-01 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "8aa41e39ed509320bd17fecbc372d2e87fbd6c4c",
+  "previous_knowledge_commit": "cb10d8fd30cb7fef23d21b361f9e124bb923c236",
   "project": "DLM as Generative Memory",
-  "resume": "H 训练目标零前向复核已完成，建议先修监督，再验证模型执行。",
+  "resume": "309 个 H 来源的修订目标已封存，值得设计同源对照，训练先等真实分词。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "建议讨论同源目标纠正、保留与冲突清单，暂不修标或训练，不直接拿 135 条缩样。",
+  "next_question": "建议先讨论并另批零前向真实分词、模板、EOS、容量、布局及掩码可比性预检。若通过，再议修订目标 INTACT 对原目标 INTACT，保持 57 个开发来源与 0B 口径。",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -23,7 +23,8 @@
     "阶段 0 现场分词、换种子筛选或整套复审",
     "阶段 0B 整套核查和 73 项材料首封",
     "INTACT 本轮训练、生成和已首封原判",
-    "309 条训练纠正核查与既有开发分型首封"
+    "309 条训练纠正核查与既有开发分型首封",
+    "已封存的 309 条 H 修订及整套审计"
   ],
   "limits": [
     "旧长度轮语义原件缺失",
@@ -33,7 +34,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "cbf01c4c1118ec872ee52bd8de984dfaaa583c6728bedc493cb4a3630f88ae65",
+  "handoff_sha256": "57a6dc3b088d1cb1f53e2d6c8aa397043e4416c24f782e593d42713979dc9811",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -67,7 +68,7 @@
       "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
     ]
   },
-  "authorization_scope": "只完成零前向审计。未批准新实验、训练、推理、算力、改标或派发。",
+  "authorization_scope": "只完成材料修订与 CPU 验收。没有新实验、现场预检、训练、推理、算力或派发授权。",
   "phase2_authorized": false,
   "phase1": {
     "study": "MEMORY_OPENING_01",
@@ -112,7 +113,7 @@
     }
   },
   "discussion_only": {
-    "priority": "讨论同源训练目标修订",
+    "priority": "修订版真实分词预检及同源训练对照可比性",
     "source": "CURRENT_STATE.md",
     "full_context_sources": 32,
     "role_preserving_suffix_swaps": 19,
@@ -258,7 +259,8 @@
     "research/native-h-intact-01-ready": "73ca2e10b3290a93e2d540d5941ddb2f49fa8593",
     "research/native-h-intact-01": "93cfdc0724497ca1cd52b8458c9534ac49c4f47b",
     "audit/native-h-intact-01-advisor": "4381f776a77d87377b9ccfb599ff002bb0201af1",
-    "audit/native-h-targets-01": "7a1ab6161572e1f5390588d8ba55bf56f7c0ff06"
+    "audit/native-h-targets-01": "7a1ab6161572e1f5390588d8ba55bf56f7c0ff06",
+    "audit/native-h-repair-01": "8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd"
   },
   "native_h_stage0": {
     "study": "NATIVE_H_STAGE0",
@@ -435,41 +437,97 @@
       }
     }
   },
-  "study": "NATIVE_H_TARGETS_01",
-  "verdict": "REPAIR_SUPERVISION_FIRST",
+  "native_h_targets_01": {
+    "study": "NATIVE_H_TARGETS_01",
+    "verdict": "REPAIR_SUPERVISION_FIRST",
+    "review_status": "COMPLETE",
+    "stage": "RESEARCH_DISCUSSION",
+    "tip": "7a1ab6161572e1f5390588d8ba55bf56f7c0ff06",
+    "ref": "4381f776a77d87377b9ccfb599ff002bb0201af1",
+    "first_seal": "a59cb6707a080dbb2d8cda748054f15811b83f51",
+    "audit": "7a1ab6161572e1f5390588d8ba55bf56f7c0ff06",
+    "report": "https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/REVIEW.md",
+    "result": {
+      "fit": 309,
+      "old": 934,
+      "remove": 276,
+      "keep": 616,
+      "uncertain": 42,
+      "stale": 97,
+      "lost": 36,
+      "replace_sources": 252,
+      "core": 245,
+      "stale_sources": 93,
+      "coexist": 90,
+      "local": 155,
+      "effective": 135,
+      "mixed_effective": 109,
+      "mixed_n": 199,
+      "dev": 57,
+      "dev_valid_replace": 44,
+      "dev_stale": 34,
+      "dev_lost": 12,
+      "dev_reference_old_pass": 20,
+      "dev_stale_in_pass": 18,
+      "forwards": 0,
+      "relabelled": false,
+      "dual": true,
+      "labels_sha256": "c6fe42f04b479fc7f565590af22c88b3c020c57762158dc4187e471bb9895d4c",
+      "manifest_sha256": "7f9ddb71186b088ac2afff6e670cbd8854298837dccf234bcf22eda13609bb24"
+    }
+  },
+  "study": "NATIVE_H_REPAIR_01",
   "review_status": "COMPLETE",
+  "verdict": "HOLD_FOR_TOKENIZER",
   "stage": "RESEARCH_DISCUSSION",
-  "tip": "7a1ab6161572e1f5390588d8ba55bf56f7c0ff06",
-  "ref": "4381f776a77d87377b9ccfb599ff002bb0201af1",
-  "first_seal": "a59cb6707a080dbb2d8cda748054f15811b83f51",
-  "audit": "7a1ab6161572e1f5390588d8ba55bf56f7c0ff06",
-  "report": "https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/REVIEW.md",
+  "tip": "8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd",
+  "audit": "8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd",
+  "ref": "7a1ab6161572e1f5390588d8ba55bf56f7c0ff06",
+  "first_seal": "ecec62bcfb4f1d3973b041e03179dc9c007a1c5c",
+  "report": "https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/REVIEW.md",
   "result": {
     "fit": 309,
+    "changed": 273,
     "old": 934,
     "remove": 276,
     "keep": 616,
     "uncertain": 42,
-    "stale": 97,
-    "lost": 36,
+    "retain_u": 6,
+    "retire_u": 36,
     "replace_sources": 252,
-    "core": 245,
-    "stale_sources": 93,
-    "coexist": 90,
-    "local": 155,
-    "effective": 135,
-    "mixed_effective": 109,
+    "effective": [
+      135,
+      252
+    ],
+    "mixed_effective": [
+      109,
+      199
+    ],
     "mixed_n": 199,
-    "dev": 57,
-    "dev_valid_replace": 44,
-    "dev_stale": 34,
-    "dev_lost": 12,
-    "dev_reference_old_pass": 20,
-    "dev_stale_in_pass": 18,
+    "stale": [
+      97,
+      0
+    ],
+    "lost": [
+      36,
+      0
+    ],
+    "items": [
+      1290,
+      1180
+    ],
+    "added": [
+      620,
+      558
+    ],
+    "longer_bytes": 64,
     "forwards": 0,
-    "relabelled": false,
+    "development_changed": false,
     "dual": true,
-    "labels_sha256": "c6fe42f04b479fc7f565590af22c88b3c020c57762158dc4187e471bb9895d4c",
-    "manifest_sha256": "7f9ddb71186b088ac2afff6e670cbd8854298837dccf234bcf22eda13609bb24"
+    "blind": false,
+    "tokenizer_rechecked": false,
+    "mutations": 40,
+    "full_sha256": "4a5b129d739d60053a36df9e47a8c578e0dde59bd9871514935b9a081bd9aebb",
+    "manifest_sha256": "b0b0af15aa9450d569ebce07c9db89b872f53b9ecc3edc805bf71a4a0b3d608d"
   }
 }
