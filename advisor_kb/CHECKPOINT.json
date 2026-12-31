@@ -1,15 +1,15 @@
 {
-  "record": "KB-20261230-10",
-  "as_of": "2026-12-30 Asia/Shanghai",
+  "record": "KB-20261231-01",
+  "as_of": "2026-12-31 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "3e6e07c04b1bb8eaa48e9eb5d76eece65d9de677",
+  "previous_knowledge_commit": "4f8ea9484354342ec15426073e3a1ea9067f572b",
   "project": "DLM as Generative Memory",
-  "resume": "第二阶段终审不变。已完成指定主题零前向材料核查。仅有八组重述文本候选，暂缓推理。",
+  "resume": "第二阶段终审不变。优先讨论 iLLaDA 官方方法在 H 上的基线。指定主题面板暂缓。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "stage": "RESEARCH_DISCUSSION",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "在半合成范围内，八组能否同时通过同一事件归属、旧值冲突与题面泄漏复核，以及真实分词器和模板配平？",
+  "next_question": "能否在保持原 309 个 fit H 来源的条件下忠实适配原生 SFT 和变长推理，如何控制切窗损失并比较 57 个开发来源？",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -30,7 +30,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "8506f308c989ec515dc70eb6b6fb50b31866e79f467f68f3754871e3891f0bf1",
+  "handoff_sha256": "709e2b5b5db7ad796a0059c459d8401dff28beb8099a2de96c9eb19a63ad1dec",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -195,7 +195,7 @@
     ]
   },
   "discussion_only": {
-    "priority": "指定主题对事实选择的控制",
+    "priority": "iLLaDA 官方方法 H 基线",
     "source": "CURRENT_STATE.md",
     "full_context_sources": 32,
     "role_preserving_suffix_swaps": 19,
@@ -231,6 +231,17 @@
       "text_cells": 96,
       "forwards": 0,
       "decision": "HOLD_INFERENCE"
+    },
+    "deferred_priority": "指定主题对事实选择的控制",
+    "baseline": {
+      "scope": "DISCUSSION_ONLY",
+      "paper": "2606.25331v1",
+      "upstream": "ML-GSAI/LLaDA@9182493720ed723ef8031210d85959364e51cbe0",
+      "history": "0540cfcee46ace0f42913f5859aa005909ced312",
+      "fit_H": 309,
+      "inner_dev_intact_H": 57,
+      "protocol_frozen": false,
+      "new_forwards": 0
     }
   }
 }

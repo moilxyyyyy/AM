@@ -1,6 +1,14 @@
-# 当前研究状态 · KB-20261230-10
+# 当前研究状态 · KB-20261231-01
 
-## 指定主题能否控制事实选择 · 讨论中，未冻结
+## iLLaDA 官方方法 H 基线 · 优先讨论，未冻结
+
+2026-12-31。仅决定优先级，未批准实验、训练、算力或 Cursor。维持 STOP_EXPANSION 和 FORMAT_HOLD。
+
+- [论文 §2.1–2.3、附录 A](https://arxiv.org/pdf/2606.25331) 的 SFT 将指令串联，单终止 EOS，8192 窗口有 30% 概率随机分两段，整段同位掩码恢复，交叉熵按掩码概率倒数加权。不要套用旧 LLaDA 的仅回答加噪。HF 实现传 labels 会移位。[生成](https://github.com/ML-GSAI/LLaDA/blob/9182493720ed723ef8031210d85959364e51cbe0/generate.py)及[评测入口](https://github.com/ML-GSAI/LLaDA/blob/9182493720ed723ef8031210d85959364e51cbe0/eval_illada.py)用 var_generate 逐块追加，步数按块计。
+- [资格表](https://github.com/moilxyyyyy/AM/blob/0540cfcee46ace0f42913f5859aa005909ced312/experiment_artifacts/ab_maskfix_12/source/qualification.jsonl)与[训练行](https://github.com/moilxyyyyy/AM/blob/0540cfcee46ace0f42913f5859aa005909ced312/experiment_artifacts/ab_maskfix_b13/freeze/train.jsonl)的 309 个 FULL 来源一致，完整状态 1290 项，S_assumed。开发 57 来源有 119 新增、102 保留、45 退休。[旧 FULL](https://github.com/moilxyyyyy/AM/blob/0540cfcee46ace0f42913f5859aa005909ced312/gmem_research/runs/v3_h_exploratory_01/evaluation/full_metrics.csv) V3 DF 同 UID，9 条合法，精确 New-F1 无正值。旧掩码缺陷、训练任务和生成器均有差异，不能当成受控对照。B13 FIX-J 另有真值计划。
+- 讨论建议仅 T2-H FULL。比较同一变长解码的原始 Instruct 与新 LoRA，不能归因于单独的 EOS 或掩码因素。先核验真实模板、分词后长度、窗口切断率、答案及终止符监督和预算。若为保全样本改用整条隔离训练，需单列变体。无新结果。
+
+## 指定主题能否控制事实选择 · 暂缓，未冻结
 
 2026-12-30。已选定研究方向，尚未授权新实验。以下是历史资料筛查和方案建议。最近完成的研究及正式裁决仍是下文第二阶段 STOP_EXPANSION。
 

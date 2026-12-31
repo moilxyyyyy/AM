@@ -1,5 +1,9 @@
 # 知识库变更
 
+## KB-20261231-01 · 2026-12-31 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/4f8ea9484354342ec15426073e3a1ea9067f572b)后优先讨论 iLLaDA 官方方法 H 基线。核对论文、代码和历史数据。指定主题材料暂缓。没有新任务冻结、训练或推理授权。原裁决和七项约定不变。
+
 ## KB-20261230-10 · 2026-12-30 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/3e6e07c04b1bb8eaa48e9eb5d76eece65d9de677)后完成[零前向材料核查](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)。原文按本次筛法 0/20，另查 27。仅有 8 组重述文本候选，真实词元未核，暂缓推理。不改终审及协作约定。
