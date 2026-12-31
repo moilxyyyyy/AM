@@ -1,0 +1,4 @@
+CPU only | historical 309 x 12, 228 updates, step/coverage bytes, actual published schedule, inverse-q and normalized weights PASS
+SYNTHETIC only | layout shift, paired noise, 639/640, HOLD, CE/directional derivative, cold public CLI PASS
+32 rejections: template roundtrip old-hash equal-length embedded-eos no-eos mask-id uid split field bool length prefix badsha capacity flagtype old-answer control gap runtime env extra last boundary order eos_mask q denominator region weights filesystem rehashed_summary_steps
+No actual revised token lengths. forwards=0
