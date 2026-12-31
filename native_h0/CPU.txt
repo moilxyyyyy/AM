@@ -1,0 +1,6 @@
+PASS source replay / v2 actions / numerical loss (FP32 vs scalar, 5 negative controls)
+PASS two interval checks + flat per-token oracle, 3708 exposures
+CPU_REPLAY_PASS 6a2d36a38848c4a822e6e1ca61fc6c2ee1543ae8ea8b4fcb9fb4199e517d1f97
+PASS mock tokenizer, split isolation, no-mask, single EOS, HOLD, regenerated manifest
+REJECT 21 ['COUNT uid', 'QUALIFY', 'EXP0_PARITY', 'SPAN', 'DEV', 'DELTA', 'ITEM', 'QUEUE', 'LENGTH', 'ANSWER_DECODE', 'CLEAN', 'REPLAY report.json', 'REPLAY report.json', 'REPLAY report.json', 'REPLAY report.json', 'UID', 'UID', 'CAP', 'SIZE', 'KEYS', 'FILES']
+NO MODEL / NO REAL TOKENIZER / FORWARDS=0

@@ -1,0 +1,20 @@
+{
+  "forwards": 0,
+  "kind": "SYNTHETIC_LMAX_MINUS_320",
+  "noise_sha": "9d0c69b5c49e06656ff60f0e837b1ffec2d635c44cab056d2d2abe66edf6c135",
+  "stats": {
+    "answer": 1182852,
+    "answer_masked": 590894,
+    "answer_masked_with_prompt": 266958,
+    "broken_reply_with_eos": 184,
+    "empty_segments": 1,
+    "eos": 3708,
+    "eos_masked": 1856,
+    "intact_answer_ge3": 251,
+    "intact_answer_masked": 255714,
+    "intact_no_answer_signal": 10,
+    "prompt": 14339064,
+    "prompt_masked": 7134603,
+    "segments": 2454
+  }
+}

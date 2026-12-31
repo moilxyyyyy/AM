@@ -1,0 +1,74 @@
+{
+  "fit": [
+    "experiment_artifacts/ab_maskfix_b13/freeze/fit_inputs.jsonl",
+    "2e526631202ccf60d36771559b5a35262cbc9c029fc072319a1c9943ea516314"
+  ],
+  "train": [
+    "experiment_artifacts/ab_maskfix_b13/freeze/train.jsonl",
+    "ad22563b1a01be2c10d9c88f49940f27d0f62bbf0258a97c463b00e596883289"
+  ],
+  "dev": [
+    "experiment_artifacts/ab_maskfix_b13/infer/inputs.jsonl",
+    "7f14f02efa1cc584ff6b7ae5f71b2a80baabd318a20a2c4b157735b4428268b0"
+  ],
+  "maps": [
+    "experiment_artifacts/ab_maskfix_b13/maps/infer.json",
+    "e747c648cdd65e5611f0244fb76911103e0a63984feb883ca0d9110329c53bba"
+  ],
+  "gold": [
+    "experiment_artifacts/ab_maskfix_b13/score/gold.jsonl",
+    "8a46a1d53d1916d67b9f6fae2339d0c3499eb80b0d29b3201b709efa0d28b79c"
+  ],
+  "q": [
+    "experiment_artifacts/ab_maskfix_12/source/qualification.jsonl",
+    "eb6896accb4790d4e061475dc7c52b7cb51c2051fa26e7926e3b54ef3cfe3873"
+  ],
+  "panel": [
+    "experiment_artifacts/ab_maskfix_12/freeze/eval_panel.json",
+    "26629924d8de6624098bd3f68adfdd9f0cfb720a9424952f12b328eeae776d2c"
+  ],
+  "exp": [
+    "experiment_artifacts/v3_h_exploratory_01/exp0/h_records.jsonl",
+    "aec8923884d303a15a48d007a9b5adc042c311f508687bd9cb5e49dade89c5c8"
+  ],
+  "fp": [
+    "gmem_research/runs/ab_maskfix_b13/env/model_fingerprints.json",
+    "2cedfb3b0cf14accecdb76912e422111a3247a1ac6657cf307dee6a2c2408dfb"
+  ],
+  "common": [
+    "gmem_research/prompts/v3/common.txt",
+    "8da2be973cd18f85b586bf4ed6012729871c58a7482c8dc60434d2243e29a771"
+  ],
+  "full": [
+    "gmem_research/prompts/v3/full.txt",
+    "d21ae5252ff433cad6074153b10c9e31523d0f6324c956bff2519f20cdcc655d"
+  ],
+  "metrics": [
+    "gmem_research/runs/v3_h_exploratory_01/evaluation/full_metrics.csv",
+    "519c4b6e3e266f3b3644496bae6cb1b4b92d9511eba041f79931bd07702eed0e"
+  ],
+  "ev": [
+    "valuegen/evidence.tsv",
+    "17d39cf1ce2f655db536e908564fc84f00f0d059b64ae549b5e327278755309f"
+  ],
+  "earlier": [
+    "experiment_artifacts/v3_h_exploratory_01/freeze/rows_value_label_time_scope.jsonl",
+    "292b9e79eff3289abe21a24e9e955dc0d56130e410c3c6e05e95df7443efe0fd"
+  ],
+  "ledger": [
+    "experiment_artifacts/v3_pilot42_reaudit_grok01/imported/inner-dev-H.json",
+    "5c715007c9667f8ee8091bcdb1053e70edc13c07142f4a6a66753c9c1e919e2e"
+  ],
+  "idx": [
+    "experiment_artifacts/v3_pilot42_reaudit_grok01/outbox/inner-dev-H/row_index.json",
+    "ba634d2e3772d336a019e2ce82a3049c6c9585e396b797dd9e6735e6e78011cf"
+  ],
+  "receipt": [
+    "gmem_research/runs/v3_pilot42_reaudit_grok01/review_receipts/inner-dev-H.json",
+    "33b96d66f6fe8ad74b71fcb8a323f11aa4e34e68174931b6a9d0a9ceedf7cfc7"
+  ],
+  "queue": [
+    "experiment_artifacts/v3_pilot42_reaudit_grok01/outbox/inner-dev-H/queue.jsonl",
+    "1be5e9a454ac7bba89472f15a55717ca4799537452096c086bd95e56661a1fdc"
+  ]
+}

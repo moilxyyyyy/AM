@@ -1,0 +1,387 @@
+{
+  "dev": {
+    "added": 119,
+    "duplicated_full": 0,
+    "full": 221,
+    "groups": 57,
+    "literal_null_label": 2,
+    "old": 147,
+    "retained": 102,
+    "retired": 45,
+    "row_digest": "3d4e5db845e96904635e766bad6236f03c8f026a71404db468910e4724c1e84d",
+    "same_value_label": 3
+  },
+  "fit": {
+    "added": 620,
+    "duplicated_full": 0,
+    "full": 1290,
+    "groups": 309,
+    "literal_null_label": 2,
+    "old": 934,
+    "retained": 670,
+    "retired": 264,
+    "row_digest": "91bac7373e23c7cf2a72fee09cbab7d7b5ae641109907fb618528bf88beba777",
+    "same_value_label": 13
+  },
+  "forwards": 0,
+  "real_tokenizer": false,
+  "scenario_Lmax_minus_0": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "intact": 125,
+        "segments": 211,
+        "updates": 22,
+        "windows": 171
+      },
+      {
+        "epoch": 2,
+        "intact": 116,
+        "segments": 232,
+        "updates": 22,
+        "windows": 171
+      },
+      {
+        "epoch": 3,
+        "intact": 124,
+        "segments": 216,
+        "updates": 22,
+        "windows": 171
+      },
+      {
+        "epoch": 4,
+        "intact": 121,
+        "segments": 222,
+        "updates": 22,
+        "windows": 171
+      },
+      {
+        "epoch": 5,
+        "intact": 117,
+        "segments": 229,
+        "updates": 22,
+        "windows": 171
+      },
+      {
+        "epoch": 6,
+        "intact": 121,
+        "segments": 221,
+        "updates": 22,
+        "windows": 171
+      },
+      {
+        "epoch": 7,
+        "intact": 120,
+        "segments": 222,
+        "updates": 22,
+        "windows": 171
+      },
+      {
+        "epoch": 8,
+        "intact": 120,
+        "segments": 223,
+        "updates": 22,
+        "windows": 171
+      },
+      {
+        "epoch": 9,
+        "intact": 126,
+        "segments": 213,
+        "updates": 22,
+        "windows": 171
+      },
+      {
+        "epoch": 10,
+        "intact": 115,
+        "segments": 226,
+        "updates": 22,
+        "windows": 171
+      },
+      {
+        "epoch": 11,
+        "intact": 120,
+        "segments": 219,
+        "updates": 22,
+        "windows": 171
+      },
+      {
+        "epoch": 12,
+        "intact": 120,
+        "segments": 221,
+        "updates": 22,
+        "windows": 171
+      }
+    ],
+    "gate": false,
+    "ge3": 236,
+    "hist": {
+      "0": 17,
+      "1": 23,
+      "10": 5,
+      "11": 3,
+      "12": 1,
+      "2": 33,
+      "3": 31,
+      "4": 41,
+      "5": 44,
+      "6": 41,
+      "7": 35,
+      "8": 22,
+      "9": 13
+    },
+    "intact": 1445,
+    "layout_sha": "83faca8342bf993af34e157acd2d95a64901ef0ee6c0f71e275ea965854899c1",
+    "tokens": 1392682,
+    "total": 3708,
+    "zero": 17
+  },
+  "scenario_Lmax_minus_320": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "intact": 134,
+        "segments": 195,
+        "updates": 20,
+        "windows": 158
+      },
+      {
+        "epoch": 2,
+        "intact": 135,
+        "segments": 214,
+        "updates": 20,
+        "windows": 158
+      },
+      {
+        "epoch": 3,
+        "intact": 134,
+        "segments": 201,
+        "updates": 20,
+        "windows": 158
+      },
+      {
+        "epoch": 4,
+        "intact": 133,
+        "segments": 204,
+        "updates": 20,
+        "windows": 158
+      },
+      {
+        "epoch": 5,
+        "intact": 129,
+        "segments": 215,
+        "updates": 20,
+        "windows": 158
+      },
+      {
+        "epoch": 6,
+        "intact": 133,
+        "segments": 202,
+        "updates": 20,
+        "windows": 158
+      },
+      {
+        "epoch": 7,
+        "intact": 135,
+        "segments": 206,
+        "updates": 20,
+        "windows": 158
+      },
+      {
+        "epoch": 8,
+        "intact": 130,
+        "segments": 206,
+        "updates": 20,
+        "windows": 158
+      },
+      {
+        "epoch": 9,
+        "intact": 139,
+        "segments": 197,
+        "updates": 20,
+        "windows": 158
+      },
+      {
+        "epoch": 10,
+        "intact": 131,
+        "segments": 208,
+        "updates": 20,
+        "windows": 158
+      },
+      {
+        "epoch": 11,
+        "intact": 133,
+        "segments": 202,
+        "updates": 20,
+        "windows": 158
+      },
+      {
+        "epoch": 12,
+        "intact": 128,
+        "segments": 204,
+        "updates": 20,
+        "windows": 158
+      }
+    ],
+    "gate": false,
+    "ge3": 252,
+    "hist": {
+      "0": 10,
+      "1": 23,
+      "10": 5,
+      "11": 7,
+      "2": 24,
+      "3": 26,
+      "4": 35,
+      "5": 52,
+      "6": 39,
+      "7": 40,
+      "8": 28,
+      "9": 20
+    },
+    "intact": 1594,
+    "layout_sha": "164cfd801dc61fb77bb3d7a22e1c27aff758495a23cdc66e30cb0dd2c6ac7a17",
+    "tokens": 1293802,
+    "total": 3708,
+    "zero": 10
+  },
+  "scenario_Lmax_minus_480": {
+    "epochs": [
+      {
+        "epoch": 1,
+        "intact": 147,
+        "segments": 187,
+        "updates": 19,
+        "windows": 152
+      },
+      {
+        "epoch": 2,
+        "intact": 133,
+        "segments": 205,
+        "updates": 19,
+        "windows": 152
+      },
+      {
+        "epoch": 3,
+        "intact": 140,
+        "segments": 192,
+        "updates": 19,
+        "windows": 152
+      },
+      {
+        "epoch": 4,
+        "intact": 137,
+        "segments": 196,
+        "updates": 19,
+        "windows": 152
+      },
+      {
+        "epoch": 5,
+        "intact": 133,
+        "segments": 205,
+        "updates": 19,
+        "windows": 152
+      },
+      {
+        "epoch": 6,
+        "intact": 133,
+        "segments": 195,
+        "updates": 19,
+        "windows": 152
+      },
+      {
+        "epoch": 7,
+        "intact": 140,
+        "segments": 199,
+        "updates": 19,
+        "windows": 152
+      },
+      {
+        "epoch": 8,
+        "intact": 136,
+        "segments": 195,
+        "updates": 19,
+        "windows": 152
+      },
+      {
+        "epoch": 9,
+        "intact": 144,
+        "segments": 190,
+        "updates": 19,
+        "windows": 152
+      },
+      {
+        "epoch": 10,
+        "intact": 134,
+        "segments": 201,
+        "updates": 19,
+        "windows": 152
+      },
+      {
+        "epoch": 11,
+        "intact": 136,
+        "segments": 194,
+        "updates": 19,
+        "windows": 152
+      },
+      {
+        "epoch": 12,
+        "intact": 141,
+        "segments": 196,
+        "updates": 19,
+        "windows": 152
+      }
+    ],
+    "gate": false,
+    "ge3": 255,
+    "hist": {
+      "0": 7,
+      "1": 20,
+      "10": 9,
+      "11": 3,
+      "2": 27,
+      "3": 25,
+      "4": 38,
+      "5": 35,
+      "6": 46,
+      "7": 40,
+      "8": 32,
+      "9": 27
+    },
+    "intact": 1654,
+    "layout_sha": "a701bdb64f2c7921ed4baaaee1fbb7b3030e87604151a55cc225a1d896d02258",
+    "tokens": 1244362,
+    "total": 3708,
+    "zero": 7
+  },
+  "synthetic_loss": "PASS",
+  "v2": {
+    "ADD": {
+      "CONFLICT": 2,
+      "NO": 14,
+      "UNCLEAR": 12,
+      "YES": 91
+    },
+    "KEEP": {
+      "CONFLICT": 24,
+      "YES": 78
+    },
+    "REMOVE": {
+      "CONFLICT": 1,
+      "NO": 11,
+      "UNCLEAR": 3,
+      "YES": 30
+    },
+    "groups": {
+      "add_yes": 32,
+      "all_yes": 18,
+      "check_add": 27,
+      "flags": 19
+    },
+    "risk": {
+      "CONFLICT": 2,
+      "NO": 4,
+      "UNCLEAR": 7,
+      "YES": 6
+    }
+  }
+}
