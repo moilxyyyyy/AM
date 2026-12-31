@@ -1,0 +1,49 @@
+{
+  "train": {
+    "mixed": {
+      "effective": 109,
+      "local": 129,
+      "lost": 20,
+      "n": 199,
+      "stale": 70,
+      "whole": 62
+    },
+    "no_K": {
+      "effective": 26,
+      "local": 26,
+      "lost": 0,
+      "n": 53,
+      "stale": 23,
+      "whole": 18
+    },
+    "no_U": {
+      "effective": 125,
+      "local": 142,
+      "lost": 17,
+      "n": 233,
+      "stale": 87,
+      "whole": 74
+    },
+    "single": {
+      "effective": 132,
+      "local": 152,
+      "lost": 20,
+      "n": 236,
+      "stale": 82,
+      "whole": 76
+    }
+  },
+  "valid_dev": {
+    "K00": 49,
+    "K01": 24,
+    "K10": 1,
+    "K11": 2,
+    "R00": 4,
+    "R01": 22,
+    "R10": 8,
+    "R11": 14,
+    "both_clear": 20,
+    "both_clear_then_lost": 3,
+    "both_clear_then_stale": 18
+  }
+}
