@@ -1,12 +1,12 @@
 # DLM 生成式记忆｜长期研究顾问交接
 
-KB-20261231-02 · 2026-12-31 · NATIVE_H_STAGE0 · FIELD_PENDING · HOLD_TRAINING · CPU_ONLY_READY
+KB-20261231-03 · 2026-12-31 · NATIVE_H_STAGE0 · COMPLETE · HOLD_TRAINING · RESEARCH_DISCUSSION
 
 ## 1　现在从哪里继续
 
-**仅批准 iLLaDA 官方方法 H 基线的零前向准备。** [任务书](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/TASK.md) · [离线核查](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/REVIEW.md) · [动作表](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/actions.tsv)。准备分支 research/native-h-stage0-ready，REF 12d03a48ab7291ed61b4a4da43670de6797a72ab。待用户转交现场 CPU 分词，结果分支 research/native-h-stage0。未收到现场结果，不得启动训练、模型前向、GPU 任务或自行派发 Cursor。
+**原生 H 阶段 0 公开交付通过，切窗未过，暂停训练。** [任务书](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/TASK.md) · [现场](https://github.com/moilxyyyyy/AM/tree/e996a55cf39929fe58c1632a88636f4cac326b46/experiment_artifacts/native_h0) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/sources.csv)。REF=DOC 12d03a48ab，TIP e996a55cf3，终审 4201f27368。阶段 0 已闭环。INTACT 仅建议，未批准新实验、训练、推理、GPU 或自行派发 Cursor。
 
-309 组、57 开发组已核。历史容量三情景有 17/10/7 组十二轮均未完整，均非实测。v2 共 266 个动作，18 组全 YES，73 个动作需复核。先按 REF 回读现场记录并独立复算，若冲突保留 HOLD。不得为过门槛换种子。指定主题材料暂缓。
+现场 309 训练、57 开发，模板严格一致 366，容量冲突 0。独立复算完整 1692/3708，4 组零次，至少三次 265 组，未到 279。完整段正文监督至少三次 262 组，零次与上述 4 组重合。仅取消额外随机切分仍有 3 组全失。按公开长度复算，未在顾问端重分词。禁止换种子挑过门槛。
 
 ## 2　上一轮 MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION
 
@@ -16,7 +16,7 @@ KB-20261231-02 · 2026-12-31 · NATIVE_H_STAGE0 · FIELD_PENDING · HOLD_TRAININ
 
 ## 3　下一个问题
 
-在原 309 个 fit H 来源上，讨论用 iLLaDA 论文的全序列掩码、单终止符和官方变长生成，比较原始 Instruct 与继续训练的 LoRA。训练框架未公开，项目方案只能做方法级适配。优先核对训练切窗造成的提示与答案分离、答案监督占比和实际模板。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE，仅阶段 0 CPU 核查已授权。
+讨论整条隔离的 INTACT，保留全序列加噪、单 EOS 和 309 组 FULL，单列与论文切窗的差异。先议零前向预算、隔离与监督核验，复核开发 57 组的 73 个动作。训练与推理另决。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE。
 
 ## 4　按需取证
 

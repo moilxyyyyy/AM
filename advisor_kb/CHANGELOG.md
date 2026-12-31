@@ -1,5 +1,10 @@
 # 知识库变更
 
+## KB-20261231-03 · 2026-12-31 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/948ed322ddc8381cda2441a63b3e43013628c2f0)后完成 NATIVE_H_STAGE0 公开复算。[现场](https://github.com/moilxyyyyy/AM/tree/e996a55cf39929fe58c1632a88636f4cac326b46/experiment_artifacts/native_h0) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/sources.csv)。切窗与完整段监督未通过，HOLD_TRAINING。
+- 阶段 0 已闭环。INTACT 仅建议，未批准新实验、训练、推理、GPU 或自行派发 Cursor。 第 6 节七项不变。
+
 ## KB-20261231-02 · 2026-12-31 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/436b37b69f119bf2957e1009592f6216acae6727)后完成原生 H 基线零前向核查，[任务书](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/TASK.md) · [离线核查](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/REVIEW.md) · [动作表](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/actions.tsv)。等待用户转交，仅批准 CPU 分词。旧裁决移入断点 opening02，七项约定不变。

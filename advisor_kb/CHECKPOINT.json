@@ -1,14 +1,14 @@
 {
-  "record": "KB-20261231-02",
+  "record": "KB-20261231-03",
   "as_of": "2026-12-31 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "436b37b69f119bf2957e1009592f6216acae6727",
+  "previous_knowledge_commit": "948ed322ddc8381cda2441a63b3e43013628c2f0",
   "project": "DLM as Generative Memory",
-  "resume": "零前向离线核查完成，待用户转交 CPU 分词。无现场结果。",
+  "resume": "阶段 0 独立终审完成，切窗覆盖不足，维持 HOLD_TRAINING。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "真实词元下同段完整率和有效回答监督是否过门槛？复核争议动作。",
+  "next_question": "是否先核查 INTACT 整条隔离变体并复核 73 个开发动作？",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -19,7 +19,8 @@
     "覆盖历史结果",
     "重算历史 N 或已缓存、已汇合状态",
     "额外前向与扩样",
-    "第二阶段前向、语义首封和整套复审"
+    "第二阶段前向、语义首封和整套复审",
+    "阶段 0 现场分词、换种子筛选或整套复审"
   ],
   "limits": [
     "旧长度轮语义原件缺失",
@@ -29,7 +30,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "822c7a36559d22486ac4c9c17daa28bcb0403d87af1279e1695f068182adb129",
+  "handoff_sha256": "3db0514bf459b363f35ed72c3bd9b03d8c41c26efd97188549c8239d6ee9a8a7",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -63,7 +64,7 @@
       "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
     ]
   },
-  "authorization_scope": "仅阶段 0 CPU 核查。未授权训练、推理、GPU 或自行派发。",
+  "authorization_scope": "阶段 0 已闭环。INTACT 仅建议，未批准新实验、训练、推理、GPU 或自行派发 Cursor。",
   "phase2_authorized": false,
   "phase1": {
     "study": "MEMORY_OPENING_01",
@@ -147,7 +148,7 @@
     },
     "deferred_priority": "指定主题对事实选择的控制",
     "baseline": {
-      "scope": "CPU_PREPARATION_ONLY",
+      "scope": "STAGE0_COMPLETE_INTACT_DISCUSSION_ONLY",
       "paper": "2606.25331v1",
       "upstream": "ML-GSAI/LLaDA@9182493720ed723ef8031210d85959364e51cbe0",
       "history": "0540cfcee46ace0f42913f5859aa005909ced312",
@@ -247,23 +248,52 @@
     }
   },
   "study": "NATIVE_H_STAGE0",
-  "stage": "CPU_ONLY_READY",
+  "stage": "RESEARCH_DISCUSSION",
   "verdict": "HOLD_TRAINING",
-  "review_status": "FIELD_PENDING",
+  "review_status": "COMPLETE",
   "refs": {
-    "research/native-h-stage0-ready": "12d03a48ab7291ed61b4a4da43670de6797a72ab"
+    "research/native-h-stage0-ready": "12d03a48ab7291ed61b4a4da43670de6797a72ab",
+    "research/native-h-stage0": "e996a55cf39929fe58c1632a88636f4cac326b46",
+    "audit/native-h-stage0-advisor": "4201f273688cecb5f41367a7702ba711a3c3bbca"
   },
   "result_branch": "research/native-h-stage0",
   "task": "https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/TASK.md",
   "task_sha256": "28ce03e4be8e8e663b810205761e407dd421e5a613ff027349b1a5806d9434e1",
-  "report": "https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/REVIEW.md",
-  "tip": null,
-  "planned": {
+  "report": "https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/REVIEW.md",
+  "tip": "e996a55cf39929fe58c1632a88636f4cac326b46",
+  "offline_report": "https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/REVIEW.md",
+  "audit": "4201f273688cecb5f41367a7702ba711a3c3bbca",
+  "frozen_plan": {
     "fit": 309,
     "dev": 57,
     "epochs_simulated": 12,
     "training": 0,
     "forwards": 0,
     "tokenizer_verified": false
+  },
+  "field_review": {
+    "ref": "12d03a48ab7291ed61b4a4da43670de6797a72ab",
+    "doc": "12d03a48ab7291ed61b4a4da43670de6797a72ab",
+    "manifest_sha256": "5ca90b9f44bb5f61a902b671c3cab05fa867d77347a7e5f6d3c3ab7a2337ac43",
+    "public_replay": true,
+    "independent_retokenization": false,
+    "template_exact": 366,
+    "fit_tokens": 1206382,
+    "answer_tokens": 37416,
+    "dev_tokens": 223260,
+    "intact": 1692,
+    "total": 3708,
+    "zero": 4,
+    "ge3": 265,
+    "required_ge3": 279,
+    "intact_answer_ge3": 262,
+    "intact_no_answer_signal": 4,
+    "issues": [
+      "EXPOSURE",
+      "NO_INTACT_SUPERVISION"
+    ],
+    "gate": false,
+    "training": 0,
+    "forwards": 0
   }
 }
