@@ -14,8 +14,12 @@ def upstream(path):
 
 def inputs(model,docs):
     # Reuse frozen field tokenizer guards. Re-enable torch as field.py is CPU-only.
+    # field.py clears CUDA_VISIBLE_DEVICES on import; restore the launch selection.
+    visible=os.environ.get('CUDA_VISIBLE_DEVICES')
     sys.path.insert(0,str(ROOT/'native_h0'))
     import field
+    if visible is not None:
+        os.environ['CUDA_VISIBLE_DEVICES']=visible
     os.environ['USE_TORCH']='1'
     d=field.read()
     rs=field.check(d)
