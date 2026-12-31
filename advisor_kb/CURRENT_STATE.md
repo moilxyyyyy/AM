@@ -1,8 +1,15 @@
-# 当前研究状态 · KB-20261231-04
+# 当前研究状态 · KB-20261231-05
+
+## NATIVE_H_INTACT_01 · FIELD_PENDING
+
+[正式任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场入口](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/field_run.py) · [CPU](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/CPU.txt) · [冻结评价](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。仅用户转交后由现场按任务书执行。顾问未运行模型，不自行派发或追加实验。
+
+- 复用 0B 完整分批与评价，单卡 12 轮，228 次 AdamW，12 步预热至 5e-5 后余弦递减，7 投影 r16 alpha32 dropout 0.05。只看末步。两臂各 57 个开发提示，官方 var_generate 每块 32 位 32 步，上限 640，不增强思维终止。3708 训练顶层前向，生成最多 72,960 次，计时 6+16 小时。
+- 七文件回读，CPU 29 个变异和模拟白名单交付通过。本地无 torch，真实张量夹具、执行内核、显存、生成和效果待验。回执后先核工程再逐项首封。没有额外执行授权。
 
 ## INTACT 阶段 0B 终审 · READY_FOR_TRAINING_DESIGN
 
-[首封](https://github.com/moilxyyyyy/AM/commit/ed24e8bfe2911974844552ebf4659784e237d223) · [0B 终审](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/REVIEW.md) · [分批](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/steps.csv) · [评价冻结](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md) · [逐项判词](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/judgments.tsv)。阶段 0B 零前向核查已完成。未授权训练、推理、GPU、额外实验或自行派发 Cursor。
+[首封](https://github.com/moilxyyyyy/AM/commit/ed24e8bfe2911974844552ebf4659784e237d223) · [0B 终审](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/REVIEW.md) · [分批](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/steps.csv) · [评价冻结](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md) · [逐项判词](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/judgments.tsv)。历史核查。
 
 - 单条微批，独立双向注意力，位置重置，每条独立概率，同位 CE/p 除全步有效词元。不再除累积数。19 步每轮，12 轮 228 步，步内 12–20 条，58,959–67,877 位，无补齐。3708 次全完整，3674 次正文有监督，按 1/p 的位置权重正文约 3.09%。EOS 有 7 组仅 1–2 次被遮。双路复算及 27 个变异通过，未验实机、模型和 LoRA。
 - 57 组中 40 组 73 项首封，193 项沿用历史 YES。语义新增 104、保留 88、退休 53。9 项未决共用解释做两臂敏感性，另有 8 排除与 4 元数据。原三字段 119/102/45 并列。唯一主要比较拟用同一官方变长解码下 INTACT LoRA 减原始 Instruct 的安全写回新增覆盖，57 组来源等权。冻结评价，不用开发集选择检查点。

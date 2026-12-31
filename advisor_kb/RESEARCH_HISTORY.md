@@ -35,3 +35,7 @@
 ## INTACT 阶段 0B
 
 2026-12-31。[首封](https://github.com/moilxyyyyy/AM/commit/ed24e8bfe2911974844552ebf4659784e237d223) · [0B 终审](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/REVIEW.md) · [分批](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/steps.csv) · [评价冻结](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。单样本隔离解决结构切断，未改变全序列目标，不能认定改善效果或严格复刻。评价修正旧项冲突与部分任务材料归属，单顾问非盲，原表并列。训练另决。
+
+## INTACT 训练冻结
+
+2026-12-31。[正式任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场入口](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/field_run.py) · [CPU](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/CPU.txt) · [冻结评价](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。上游生成器锁定，训练为完整样本隔离 LoRA 方法适配。未取得现场结果，不推断有效性。

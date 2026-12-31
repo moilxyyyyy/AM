@@ -1,20 +1,20 @@
 {
-  "record": "KB-20261231-04",
+  "record": "KB-20261231-05",
   "as_of": "2026-12-31 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "bcd113a4c8fad32797138eda64495f364271a8e8",
+  "previous_knowledge_commit": "d2a8fe51a30f0ef68f98c53ae80849611a66b65f",
   "project": "DLM as Generative Memory",
-  "resume": "INTACT 可行性核查完成，只有评价和零前向计划已冻结。",
+  "resume": "正式训练与两臂生成已冻结，等待用户转交执行与回执。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "是否进入训练工程冻结，先定 LoRA、单卡预算与止损？",
+  "next_question": "核实结果分支与现场预算，先封判读再复算。",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
     "旧轮推理和复审",
     "重复前向",
-    "训练",
+    "顾问自行训练或现场重复训练",
     "自行派发 Cursor",
     "覆盖历史结果",
     "重算历史 N 或已缓存、已汇合状态",
@@ -31,7 +31,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "06a4915c2688c8308393d42d9c17cbdd5752f82e5bd07201cb0e5fd5a9aa8048",
+  "handoff_sha256": "fc695eadc573bb1596eeef0d6b286f1d1a2348f9387731f15ccf17b5fb8d30af",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -65,7 +65,7 @@
       "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
     ]
   },
-  "authorization_scope": "阶段 0B 零前向核查已完成。未授权训练、推理、GPU、额外实验或自行派发 Cursor。",
+  "authorization_scope": "仅用户转交后由现场按任务书执行。顾问未运行模型，不自行派发或追加实验。",
   "phase2_authorized": false,
   "phase1": {
     "study": "MEMORY_OPENING_01",
@@ -149,13 +149,13 @@
     },
     "deferred_priority": "指定主题对事实选择的控制",
     "baseline": {
-      "scope": "STAGE0B_COMPLETE_INTACT_TRAINING_NOT_AUTHORIZED",
+      "scope": "FROZEN_AWAITING_USER_HANDOFF",
       "paper": "2606.25331v1",
       "upstream": "ML-GSAI/LLaDA@9182493720ed723ef8031210d85959364e51cbe0",
       "history": "0540cfcee46ace0f42913f5859aa005909ced312",
       "fit_H": 309,
       "inner_dev_intact_H": 57,
-      "protocol_frozen": false,
+      "protocol_frozen": true,
       "new_forwards": 0
     }
   },
@@ -252,7 +252,8 @@
     "research/native-h-stage0-ready": "12d03a48ab7291ed61b4a4da43670de6797a72ab",
     "research/native-h-stage0": "e996a55cf39929fe58c1632a88636f4cac326b46",
     "audit/native-h-stage0-advisor": "4201f273688cecb5f41367a7702ba711a3c3bbca",
-    "audit/native-h-stage0b-intact": "b9b184592c96140bdf25a28bb28a53578c5c9f88"
+    "audit/native-h-stage0b-intact": "b9b184592c96140bdf25a28bb28a53578c5c9f88",
+    "research/native-h-intact-01-ready": "73ca2e10b3290a93e2d540d5941ddb2f49fa8593"
   },
   "native_h_stage0": {
     "study": "NATIVE_H_STAGE0",
@@ -300,41 +301,80 @@
       "forwards": 0
     }
   },
-  "study": "NATIVE_H_STAGE0B",
-  "verdict": "READY_FOR_TRAINING_DESIGN",
-  "stage": "RESEARCH_DISCUSSION",
-  "review_status": "COMPLETE",
-  "first_seal": "ed24e8bfe2911974844552ebf4659784e237d223",
-  "report": "https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/REVIEW.md",
-  "tip": "b9b184592c96140bdf25a28bb28a53578c5c9f88",
-  "audit": "b9b184592c96140bdf25a28bb28a53578c5c9f88",
   "evaluation": "https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md",
-  "intact": {
-    "manifest_sha256": "2f3820916d6c894097e9a29b081c1bbcc5fb35272a2140d403cff5efeb7073da",
-    "labels_sha256": "4f9b64ee7dff04f92dbf9124b61631c49aafb0bbecc30be043e4904bbbc80bb5",
+  "native_h_stage0b": {
+    "study": "NATIVE_H_STAGE0B",
+    "verdict": "READY_FOR_TRAINING_DESIGN",
+    "stage": "RESEARCH_DISCUSSION",
+    "review_status": "COMPLETE",
+    "first_seal": "ed24e8bfe2911974844552ebf4659784e237d223",
+    "report": "https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/REVIEW.md",
+    "tip": "b9b184592c96140bdf25a28bb28a53578c5c9f88",
+    "audit": "b9b184592c96140bdf25a28bb28a53578c5c9f88",
+    "intact": {
+      "manifest_sha256": "2f3820916d6c894097e9a29b081c1bbcc5fb35272a2140d403cff5efeb7073da",
+      "labels_sha256": "4f9b64ee7dff04f92dbf9124b61631c49aafb0bbecc30be043e4904bbbc80bb5",
+      "fit": 309,
+      "dev": 57,
+      "epochs_planned": 12,
+      "micros": 3708,
+      "updates_planned": 228,
+      "tokens": 14476584,
+      "complete": 3708,
+      "answer_signal": 3674,
+      "answer_masked": 224184,
+      "eos_masked": 1876,
+      "mutants_rejected": 27,
+      "reviewed": 73,
+      "inherited": 193,
+      "semantic": {
+        "ADD": 104,
+        "KEEP": 88,
+        "REMOVE": 53,
+        "U": 9,
+        "X": 8,
+        "M": 4
+      },
+      "evaluation_frozen": true,
+      "training": 0,
+      "forwards": 0
+    }
+  },
+  "study": "NATIVE_H_INTACT_01",
+  "verdict": "DESIGN_FROZEN",
+  "stage": "WAIT_FIELD",
+  "review_status": "FIELD_PENDING",
+  "task": "https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md",
+  "ref": "73ca2e10b3290a93e2d540d5941ddb2f49fa8593",
+  "task_sha256": "c6bd15483474863c4518e2dc336d2ff15b236f6d98d005c8a944226745e98ba3",
+  "tip": null,
+  "result_branch": "research/native-h-intact-01",
+  "plan": {
+    "parent": "b9b184592c96140bdf25a28bb28a53578c5c9f88",
+    "epochs": 12,
     "fit": 309,
+    "updates": 228,
+    "train_calls": 3708,
+    "train_tokens": 14476584,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "peak_lr": 5e-05,
+    "warmup": 12,
+    "checkpoint": 228,
+    "arms": [
+      "BASE",
+      "INTACT"
+    ],
     "dev": 57,
-    "epochs_planned": 12,
-    "micros": 3708,
-    "updates_planned": 228,
-    "tokens": 14476584,
-    "complete": 3708,
-    "answer_signal": 3674,
-    "answer_masked": 224184,
-    "eos_masked": 1876,
-    "mutants_rejected": 27,
-    "reviewed": 73,
-    "inherited": 193,
-    "semantic": {
-      "ADD": 104,
-      "KEEP": 88,
-      "REMOVE": 53,
-      "U": 9,
-      "X": 8,
-      "M": 4
-    },
-    "evaluation_frozen": true,
-    "training": 0,
-    "forwards": 0
+    "requests": 114,
+    "infer_max": 72960,
+    "block": 32,
+    "steps_per_block": 32,
+    "length": 640,
+    "train_hours_cap": 6,
+    "eval_hours_cap": 16,
+    "cpu_mutations": 29,
+    "torch_cpu_pending": true
   }
 }

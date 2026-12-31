@@ -1,12 +1,12 @@
 # DLM 生成式记忆｜长期研究顾问交接
 
-KB-20261231-04 · 2026-12-31 · NATIVE_H_STAGE0B · COMPLETE · READY_FOR_TRAINING_DESIGN · RESEARCH_DISCUSSION
+KB-20261231-05 · 2026-12-31 · NATIVE_H_INTACT_01 · FIELD_PENDING · DESIGN_FROZEN · WAIT_FIELD
 
 ## 1　现在从哪里继续
 
-**已采用 INTACT，值得讨论训练工程冻结。** [首封](https://github.com/moilxyyyyy/AM/commit/ed24e8bfe2911974844552ebf4659784e237d223) · [0B 终审](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/REVIEW.md) · [分批](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/steps.csv) · [评价冻结](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。独立分支 audit/native-h-stage0b-intact。阶段 0B 零前向核查已完成。未授权训练、推理、GPU、额外实验或自行派发 Cursor。
+**INTACT 训练与配对生成已冻结，尚无现场结果。** [正式任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场入口](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/field_run.py) · [CPU](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/CPU.txt) · [冻结评价](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。REF 73ca2e10b3290a93e2d540d5941ddb2f49fa8593，准备分支 research/native-h-intact-01-ready，结果分支 research/native-h-intact-01。仅用户转交后由现场按任务书执行。顾问未运行模型，不自行派发或追加实验。
 
-复用阶段 0 长度，309 条 FULL 单条隔离，十二轮 14,476,584 个有效词元，228 次计划更新，步内累积 12–20 条。完整 3708/3708，正文监督 3674 次，每来源至少 10 次。仅合成 CPU 验证。旧切窗仍 HOLD。73 项已首封，另 193 项沿用 v2 YES；57 组的语义义务为新增 104、保留 88、退休 53，9 项未决仅敏感性。
+0B 为零前向预演。309 条 FULL 单条隔离，12 轮 3708 微批，228 次更新，逐步累积 12–20 条。LoRA r16，FP32，峰值 5e-5。只评最终步，BASE 与 INTACT 各 57 请求，官方变长 32×32，640 上限。单卡训练 / 生成时限 6 / 16 小时。顾问 29 变异通过，无本机 torch。
 
 ## 2　上一轮 MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION
 
@@ -16,7 +16,7 @@ KB-20261231-04 · 2026-12-31 · NATIVE_H_STAGE0B · COMPLETE · READY_FOR_TRAINI
 
 ## 3　下一个问题
 
-讨论原始 Instruct 与 INTACT LoRA 在相同官方变长推理下的比较。唯一主效应为 57 组可安全写回新增覆盖的等权配对差。训练工程、LoRA 参数、实际内核验收和止损预算尚未冻结。不可用开发组挑检查点。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE。
+用户回执后先核结果尖端、父链、任务摘要、现场差异和逐次预算。避免先看分臂效果，分离 queue 与 bindings 的判读流程，逐条首封、双路复算。唯一主效应为 57 组可安全写回新增覆盖的等权配对差，沿用 0B 义务及争议项规则。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE。
 
 ## 4　按需取证
 

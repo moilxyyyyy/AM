@@ -1,5 +1,10 @@
 # 知识库变更
 
+## KB-20261231-05 · 2026-12-31 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/d2a8fe51a30f0ef68f98c53ae80849611a66b65f)后冻结 NATIVE_H_INTACT_01，[正式任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场入口](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/field_run.py) · [CPU](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/CPU.txt) · [冻结评价](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。
+- 仅用户转交后由现场按任务书执行。顾问未运行模型，不自行派发或追加实验。 第 6 节七项不变。
+
 ## KB-20261231-04 · 2026-12-31 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/bcd113a4c8fad32797138eda64495f364271a8e8)后采用 INTACT，[首封](https://github.com/moilxyyyyy/AM/commit/ed24e8bfe2911974844552ebf4659784e237d223) · [0B 终审](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/REVIEW.md) · [分批](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/steps.csv) · [评价冻结](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。
