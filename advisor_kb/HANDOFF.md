@@ -1,18 +1,22 @@
 # DLM 生成式记忆｜长期研究顾问交接
 
-KB-20261231-01 · 2026-12-31 · MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION · RESEARCH_DISCUSSION
+KB-20261231-02 · 2026-12-31 · NATIVE_H_STAGE0 · FIELD_PENDING · HOLD_TRAINING · CPU_ONLY_READY
 
 ## 1　现在从哪里继续
 
-**第二阶段已终审，停止扩大提前写入调度。** [第二阶段终审](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/REVIEW.md) · [首封](https://github.com/moilxyyyyy/AM/commit/63b28108adb80d5b20e4b8c6d5c5515bede963b6) · [逐臂统计](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/result.json) · [轨迹](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/trajectory.csv)。REF=DOC 8abf9df769，TIP c2e185026a，首封 63b28108ad，终审 b2b61d0d55。当前优先讨论 iLLaDA 官方方法的 H 基线，尚未冻结或立项。指定主题材料暂缓。禁止重跑、扩样、训练、使用新算力或自行派发 Cursor。
+**仅批准 iLLaDA 官方方法 H 基线的零前向准备。** [任务书](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/TASK.md) · [离线核查](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/REVIEW.md) · [动作表](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/actions.tsv)。准备分支 research/native-h-stage0-ready，REF 12d03a48ab7291ed61b4a4da43670de6797a72ab。待用户转交现场 CPU 分词，结果分支 research/native-h-stage0。未收到现场结果，不得启动训练、模型前向、GPU 任务或自行派发 Cursor。
 
-## 2　证据与边界
+309 组、57 开发组已核。历史容量三情景有 17/10/7 组十二轮均未完整，均非实测。v2 共 266 个动作，18 组全 YES，73 个动作需复核。先按 REF 回读现场记录并独立复算，若冲突保留 HOLD。不得为过门槛换种子。指定主题材料暂缓。
+
+## 2　上一轮 MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION
+
+**第二阶段已终审，停止扩大提前写入调度。** [第二阶段终审](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/REVIEW.md) · [首封](https://github.com/moilxyyyyy/AM/commit/63b28108adb80d5b20e4b8c6d5c5515bede963b6) · [逐臂统计](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/result.json) · [轨迹](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/trajectory.csv)。REF=DOC 8abf9df769，TIP c2e185026a，首封 63b28108ad，终审 b2b61d0d55。
 
 唯一主要比较 E−N，全 48 对，12 来源等权。严格 0→0，实质切题 0→3（来源 6 和 13），覆盖 0→4/144。未达 6 条和 4 来源。纯正文 0→10，残片 47→37，错题 1→4，新增虚构 1、范围错 2，有重叠。维持 FORMAT_HOLD。公开两锁五文件通过。598 次新输入均属 E，6923 行，25 条活跃 T 在第 42/43 轮分别汇合 22/3 条，2 条回退。T 无独立时点对照。27 份新增票先封后算，144 个绑定，两路 5416 项一致。单顾问，非双盲。未独立核实服务器私有行、started 原件、模型、解码和设备。
 
 ## 3　下一个问题
 
-在原 309 个 fit H 来源上，讨论用 iLLaDA 论文的全序列掩码、单终止符和官方变长生成，比较原始 Instruct 与继续训练的 LoRA。训练框架未公开，项目方案只能做方法级适配。优先核对训练切窗造成的提示与答案分离、答案监督占比和实际模板。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE，未授权新实验、算力或派发。
+在原 309 个 fit H 来源上，讨论用 iLLaDA 论文的全序列掩码、单终止符和官方变长生成，比较原始 Instruct 与继续训练的 LoRA。训练框架未公开，项目方案只能做方法级适配。优先核对训练切窗造成的提示与答案分离、答案监督占比和实际模板。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE，仅阶段 0 CPU 核查已授权。
 
 ## 4　按需取证
 

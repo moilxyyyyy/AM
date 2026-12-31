@@ -1,5 +1,9 @@
 # 知识库变更
 
+## KB-20261231-02 · 2026-12-31 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/436b37b69f119bf2957e1009592f6216acae6727)后完成原生 H 基线零前向核查，[任务书](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/TASK.md) · [离线核查](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/REVIEW.md) · [动作表](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/actions.tsv)。等待用户转交，仅批准 CPU 分词。旧裁决移入断点 opening02，七项约定不变。
+
 ## KB-20261231-01 · 2026-12-31 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/4f8ea9484354342ec15426073e3a1ea9067f572b)后优先讨论 iLLaDA 官方方法 H 基线。核对论文、代码和历史数据。指定主题材料暂缓。没有新任务冻结、训练或推理授权。原裁决和七项约定不变。

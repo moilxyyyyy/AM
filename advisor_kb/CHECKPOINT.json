@@ -1,15 +1,14 @@
 {
-  "record": "KB-20261231-01",
+  "record": "KB-20261231-02",
   "as_of": "2026-12-31 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "4f8ea9484354342ec15426073e3a1ea9067f572b",
+  "previous_knowledge_commit": "436b37b69f119bf2957e1009592f6216acae6727",
   "project": "DLM as Generative Memory",
-  "resume": "第二阶段终审不变。优先讨论 iLLaDA 官方方法在 H 上的基线。指定主题面板暂缓。",
+  "resume": "零前向离线核查完成，待用户转交 CPU 分词。无现场结果。",
   "repository": "https://github.com/moilxyyyyy/AM",
-  "stage": "RESEARCH_DISCUSSION",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "能否在保持原 309 个 fit H 来源的条件下忠实适配原生 SFT 和变长推理，如何控制切窗损失并比较 57 个开发来源？",
+  "next_question": "真实词元下同段完整率和有效回答监督是否过门槛？复核争议动作。",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -30,7 +29,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "709e2b5b5db7ad796a0059c459d8401dff28beb8099a2de96c9eb19a63ad1dec",
+  "handoff_sha256": "822c7a36559d22486ac4c9c17daa28bcb0403d87af1279e1695f068182adb129",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -64,7 +63,7 @@
       "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
     ]
   },
-  "authorization_scope": "第二阶段已执行且复审完成。无重跑、新实验、训练、额外算力或派发授权。",
+  "authorization_scope": "仅阶段 0 CPU 核查。未授权训练、推理、GPU 或自行派发。",
   "phase2_authorized": false,
   "phase1": {
     "study": "MEMORY_OPENING_01",
@@ -108,92 +107,6 @@
       "phase2_authorized": false
     }
   },
-  "study": "MEMORY_OPENING_02",
-  "review_status": "COMPLETE",
-  "verdict": "STOP_EXPANSION",
-  "refs": {
-    "base": "c4aa2379eaf2d29984d837bc6a082798b7a9c259",
-    "research/memory-opening-02-ready": "8abf9df76989565b57a5e8838ce1207c711eb568",
-    "research/memory-opening-02": "c2e185026aff9b9686341c63755854f8d9394bda",
-    "audit/memory-opening-advisor-02": "b2b61d0d55b67db91dffba2acde8c81ffe6aa413"
-  },
-  "task": "https://github.com/moilxyyyyy/AM/blob/8abf9df76989565b57a5e8838ce1207c711eb568/continuation/TASK.md",
-  "task_sha256": "0d2208eb5ef9b66e864c984ec693938fcc70eefd0271483d2c1c7fb9637a4467",
-  "doc": "8abf9df76989565b57a5e8838ce1207c711eb568",
-  "tip": "c2e185026aff9b9686341c63755854f8d9394bda",
-  "result_branch": "research/memory-opening-02",
-  "planned": {
-    "requests": 48,
-    "sources": 12,
-    "bindings": 144,
-    "triggered": 27,
-    "trigger_sources": 10,
-    "T_eligible": 25,
-    "merge42": 22,
-    "primary": "E - N strict",
-    "diagnostic": "T",
-    "fresh_E": 598,
-    "fresh_T_max": 66,
-    "pilot_max": 111,
-    "rest_max": 553,
-    "total_max": 664,
-    "private_rows_max": 7682
-  },
-  "first_seal": "63b28108adb80d5b20e4b8c6d5c5515bede963b6",
-  "report": "https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/REVIEW.md",
-  "labels_sha256": "a5390c5732074f14ee3c5e071413d3c34e27ece7b7ae23e283eb64cf5f5295df",
-  "audit_summary": {
-    "primary": "E - N",
-    "requests": 48,
-    "sources": 12,
-    "bindings": 144,
-    "new_votes": 27,
-    "forwards": [
-      89,
-      509
-    ],
-    "private_rows": [
-      1035,
-      5888
-    ],
-    "fresh_T": 0,
-    "merge42": 22,
-    "merge43": 3,
-    "fallback": 2,
-    "dual_match": 5416,
-    "strict_NE": [
-      0,
-      0
-    ],
-    "useful_NE": [
-      0,
-      3
-    ],
-    "positive_useful_sources": [
-      6,
-      13
-    ],
-    "units_NE": [
-      0,
-      4
-    ],
-    "wrong_topic_NE": [
-      1,
-      4
-    ],
-    "fragment_NE": [
-      47,
-      37
-    ],
-    "invented_NE": [
-      0,
-      1
-    ],
-    "scope_NE": [
-      0,
-      2
-    ]
-  },
   "discussion_only": {
     "priority": "iLLaDA 官方方法 H 基线",
     "source": "CURRENT_STATE.md",
@@ -234,7 +147,7 @@
     },
     "deferred_priority": "指定主题对事实选择的控制",
     "baseline": {
-      "scope": "DISCUSSION_ONLY",
+      "scope": "CPU_PREPARATION_ONLY",
       "paper": "2606.25331v1",
       "upstream": "ML-GSAI/LLaDA@9182493720ed723ef8031210d85959364e51cbe0",
       "history": "0540cfcee46ace0f42913f5859aa005909ced312",
@@ -243,5 +156,114 @@
       "protocol_frozen": false,
       "new_forwards": 0
     }
+  },
+  "opening02": {
+    "study": "MEMORY_OPENING_02",
+    "review_status": "COMPLETE",
+    "verdict": "STOP_EXPANSION",
+    "stage": "RESEARCH_DISCUSSION",
+    "refs": {
+      "base": "c4aa2379eaf2d29984d837bc6a082798b7a9c259",
+      "research/memory-opening-02-ready": "8abf9df76989565b57a5e8838ce1207c711eb568",
+      "research/memory-opening-02": "c2e185026aff9b9686341c63755854f8d9394bda",
+      "audit/memory-opening-advisor-02": "b2b61d0d55b67db91dffba2acde8c81ffe6aa413"
+    },
+    "task": "https://github.com/moilxyyyyy/AM/blob/8abf9df76989565b57a5e8838ce1207c711eb568/continuation/TASK.md",
+    "task_sha256": "0d2208eb5ef9b66e864c984ec693938fcc70eefd0271483d2c1c7fb9637a4467",
+    "doc": "8abf9df76989565b57a5e8838ce1207c711eb568",
+    "tip": "c2e185026aff9b9686341c63755854f8d9394bda",
+    "result_branch": "research/memory-opening-02",
+    "planned": {
+      "requests": 48,
+      "sources": 12,
+      "bindings": 144,
+      "triggered": 27,
+      "trigger_sources": 10,
+      "T_eligible": 25,
+      "merge42": 22,
+      "primary": "E - N strict",
+      "diagnostic": "T",
+      "fresh_E": 598,
+      "fresh_T_max": 66,
+      "pilot_max": 111,
+      "rest_max": 553,
+      "total_max": 664,
+      "private_rows_max": 7682
+    },
+    "first_seal": "63b28108adb80d5b20e4b8c6d5c5515bede963b6",
+    "report": "https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/REVIEW.md",
+    "labels_sha256": "a5390c5732074f14ee3c5e071413d3c34e27ece7b7ae23e283eb64cf5f5295df",
+    "audit_summary": {
+      "primary": "E - N",
+      "requests": 48,
+      "sources": 12,
+      "bindings": 144,
+      "new_votes": 27,
+      "forwards": [
+        89,
+        509
+      ],
+      "private_rows": [
+        1035,
+        5888
+      ],
+      "fresh_T": 0,
+      "merge42": 22,
+      "merge43": 3,
+      "fallback": 2,
+      "dual_match": 5416,
+      "strict_NE": [
+        0,
+        0
+      ],
+      "useful_NE": [
+        0,
+        3
+      ],
+      "positive_useful_sources": [
+        6,
+        13
+      ],
+      "units_NE": [
+        0,
+        4
+      ],
+      "wrong_topic_NE": [
+        1,
+        4
+      ],
+      "fragment_NE": [
+        47,
+        37
+      ],
+      "invented_NE": [
+        0,
+        1
+      ],
+      "scope_NE": [
+        0,
+        2
+      ]
+    }
+  },
+  "study": "NATIVE_H_STAGE0",
+  "stage": "CPU_ONLY_READY",
+  "verdict": "HOLD_TRAINING",
+  "review_status": "FIELD_PENDING",
+  "refs": {
+    "research/native-h-stage0-ready": "12d03a48ab7291ed61b4a4da43670de6797a72ab"
+  },
+  "result_branch": "research/native-h-stage0",
+  "task": "https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/TASK.md",
+  "task_sha256": "28ce03e4be8e8e663b810205761e407dd421e5a613ff027349b1a5806d9434e1",
+  "report": "https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/REVIEW.md",
+  "tip": null,
+  "planned": {
+    "fit": 309,
+    "dev": 57,
+    "epochs_simulated": 12,
+    "training": 0,
+    "forwards": 0,
+    "tokenizer_verified": false
   }
 }
