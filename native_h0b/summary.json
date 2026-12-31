@@ -1,0 +1,361 @@
+{
+  "all_complete": 309,
+  "batch": {
+    "answer": {
+      "max": 1448,
+      "median": 973.0,
+      "min": 503,
+      "p95": 1315,
+      "total": 224184
+    },
+    "eos": {
+      "max": 13,
+      "median": 8.0,
+      "min": 4,
+      "p95": 12,
+      "total": 1876
+    },
+    "micros": {
+      "max": 20,
+      "median": 16.0,
+      "min": 12,
+      "p95": 19,
+      "total": 3708
+    },
+    "signal": {
+      "max": 20,
+      "median": 16.0,
+      "min": 11,
+      "p95": 18,
+      "total": 3674
+    },
+    "tokens": {
+      "max": 67877,
+      "median": 63490.5,
+      "min": 58959,
+      "p95": 66454,
+      "total": 14476584
+    }
+  },
+  "digest": "e02ecf740e8d57d03be98b2abe5e5b57855766cfcfd044ae620996c72e660617",
+  "eos_hist": {
+    "1": 1,
+    "2": 6,
+    "3": 14,
+    "4": 28,
+    "5": 71,
+    "6": 69,
+    "7": 53,
+    "8": 41,
+    "9": 20,
+    "10": 5,
+    "11": 1
+  },
+  "eos_zero": [],
+  "epochs": [
+    {
+      "all_answer": 4,
+      "answer": 19130,
+      "both": 155,
+      "empty": 0,
+      "eos": 155,
+      "epoch": 1,
+      "exposures": 309,
+      "prompt": 616601,
+      "signal": 308
+    },
+    {
+      "all_answer": 3,
+      "answer": 18415,
+      "both": 156,
+      "empty": 0,
+      "eos": 156,
+      "epoch": 2,
+      "exposures": 309,
+      "prompt": 573623,
+      "signal": 306
+    },
+    {
+      "all_answer": 7,
+      "answer": 18268,
+      "both": 159,
+      "empty": 0,
+      "eos": 159,
+      "epoch": 3,
+      "exposures": 309,
+      "prompt": 582091,
+      "signal": 307
+    },
+    {
+      "all_answer": 1,
+      "answer": 18321,
+      "both": 148,
+      "empty": 0,
+      "eos": 148,
+      "epoch": 4,
+      "exposures": 309,
+      "prompt": 572475,
+      "signal": 306
+    },
+    {
+      "all_answer": 4,
+      "answer": 19305,
+      "both": 175,
+      "empty": 0,
+      "eos": 175,
+      "epoch": 5,
+      "exposures": 309,
+      "prompt": 598664,
+      "signal": 302
+    },
+    {
+      "all_answer": 0,
+      "answer": 19094,
+      "both": 160,
+      "empty": 0,
+      "eos": 160,
+      "epoch": 6,
+      "exposures": 309,
+      "prompt": 595047,
+      "signal": 308
+    },
+    {
+      "all_answer": 2,
+      "answer": 18521,
+      "both": 149,
+      "empty": 0,
+      "eos": 149,
+      "epoch": 7,
+      "exposures": 309,
+      "prompt": 568112,
+      "signal": 305
+    },
+    {
+      "all_answer": 3,
+      "answer": 18998,
+      "both": 151,
+      "empty": 0,
+      "eos": 151,
+      "epoch": 8,
+      "exposures": 309,
+      "prompt": 598451,
+      "signal": 308
+    },
+    {
+      "all_answer": 2,
+      "answer": 18395,
+      "both": 159,
+      "empty": 0,
+      "eos": 159,
+      "epoch": 9,
+      "exposures": 309,
+      "prompt": 571854,
+      "signal": 305
+    },
+    {
+      "all_answer": 2,
+      "answer": 18698,
+      "both": 154,
+      "empty": 0,
+      "eos": 154,
+      "epoch": 10,
+      "exposures": 309,
+      "prompt": 580001,
+      "signal": 306
+    },
+    {
+      "all_answer": 4,
+      "answer": 17308,
+      "both": 159,
+      "empty": 0,
+      "eos": 159,
+      "epoch": 11,
+      "exposures": 309,
+      "prompt": 555931,
+      "signal": 305
+    },
+    {
+      "all_answer": 4,
+      "answer": 19731,
+      "both": 151,
+      "empty": 0,
+      "eos": 151,
+      "epoch": 12,
+      "exposures": 309,
+      "prompt": 606804,
+      "signal": 308
+    }
+  ],
+  "evaluation": {
+    "counts": {
+      "ADD_A": 2,
+      "ADD_M": 4,
+      "ADD_P": 17,
+      "ADD_U": 3,
+      "ADD_X": 8,
+      "ADD_legacy": 85,
+      "KEEP_A": 1,
+      "KEEP_D": 23,
+      "KEEP_legacy": 78,
+      "REMOVE_K": 9,
+      "REMOVE_U": 6,
+      "REMOVE_legacy": 30
+    },
+    "legacy18": [
+      1,
+      2,
+      4,
+      16,
+      17,
+      19,
+      20,
+      23,
+      24,
+      27,
+      36,
+      37,
+      41,
+      46,
+      49,
+      50,
+      53,
+      54
+    ],
+    "no_add": [],
+    "semantic": {
+      "ADD": 104,
+      "EXCLUDE": 8,
+      "KEEP": 88,
+      "META": 4,
+      "REMOVE": 53,
+      "UNCERTAIN": 9
+    },
+    "with_action": {
+      "ADD": 57,
+      "EXCLUDE": 7,
+      "KEEP": 43,
+      "META": 4,
+      "REMOVE": 49,
+      "UNCERTAIN": 7
+    }
+  },
+  "former_zero": {
+    "159": {
+      "all_answer": 0,
+      "answer": 190,
+      "both": 7,
+      "empty": 0,
+      "eos": 7,
+      "exposures": 12,
+      "line": 159,
+      "p": 6841,
+      "prompt": 49099,
+      "signal": 12,
+      "y": 27
+    },
+    "218": {
+      "all_answer": 0,
+      "answer": 575,
+      "both": 8,
+      "empty": 0,
+      "eos": 8,
+      "exposures": 12,
+      "line": 218,
+      "p": 6751,
+      "prompt": 40464,
+      "signal": 12,
+      "y": 94
+    },
+    "269": {
+      "all_answer": 1,
+      "answer": 908,
+      "both": 8,
+      "empty": 0,
+      "eos": 8,
+      "exposures": 12,
+      "line": 269,
+      "p": 6566,
+      "prompt": 45630,
+      "signal": 12,
+      "y": 133
+    },
+    "59": {
+      "all_answer": 0,
+      "answer": 1019,
+      "both": 9,
+      "empty": 0,
+      "eos": 9,
+      "exposures": 12,
+      "line": 59,
+      "p": 7068,
+      "prompt": 48693,
+      "signal": 12,
+      "y": 149
+    }
+  },
+  "inverse_probability_mass_ppm": [
+    968814,
+    30924,
+    261
+  ],
+  "over_nominal": 34,
+  "padded": 0,
+  "short_answer": [
+    {
+      "max_y": 64,
+      "n": 22,
+      "signal_min": 10,
+      "zero_eos": 0
+    },
+    {
+      "max_y": 128,
+      "n": 193,
+      "signal_min": 10,
+      "zero_eos": 0
+    },
+    {
+      "max_y": 330,
+      "n": 309,
+      "signal_min": 10,
+      "zero_eos": 0
+    }
+  ],
+  "signal_hist": {
+    "10": 2,
+    "11": 30,
+    "12": 277
+  },
+  "squared_lengths": 64471795392,
+  "tail": {
+    "micros": {
+      "max": 18,
+      "median": 16.0,
+      "min": 14,
+      "p95": 18,
+      "total": 194
+    },
+    "tokens": {
+      "max": 64979,
+      "median": 62966.0,
+      "min": 60158,
+      "p95": 64979,
+      "total": 754637
+    }
+  },
+  "token_opportunities": {
+    "answer": 448992,
+    "eos": 3708,
+    "prompt": 14023884
+  },
+  "totals": {
+    "all_answer": 36,
+    "answer": 224184,
+    "both": 1876,
+    "empty": 0,
+    "eos": 1876,
+    "exposures": 3708,
+    "prompt": 7019654,
+    "signal": 3674
+  },
+  "updates": 228
+}

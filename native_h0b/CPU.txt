@@ -1,0 +1,12 @@
+RULES.md: OK
+judgments.tsv: OK
+bind.py: OK
+BIND_OK 266 73 309
+summary.json df087aa7bfd6e5991ddd54785d6803b4d279d739f104c5c303882969cc6d0772
+steps.csv 2dcddfc935c6dd5391212028499c606fb233907e48111ceb372f4192545aaad0
+coverage.csv 491918fc7315938253ef5279ba4ae4ddb5fa259efe11fb2c7666c2412542e241
+panel.csv 8cf95b506d107f6020e5bf69b320ecb23badec1fbc456d9b10226d1fe4b044bb
+REPLAY_OK 3708 266 e02ecf740e8d57d03be98b2abe5e5b57855766cfcfd044ae620996c72e660617
+PASS CPU algebra, isolation, position, CE/p, directional differences, empty mask
+REJECT 27 cross causal pad-key pad-query position-carry offset padding write clean-eos target-shift inv-p per-sample-mean include-pad masked-mean divide-GAS-again drop-prompt drop-body drop-eos step-size swap same-length-role drop-tail source-count panel-vote row_key vote evidence
+SCORE_FIXTURE_OK 57 groups
