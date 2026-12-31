@@ -1,8 +1,14 @@
 # DLM 生成式记忆｜长期研究顾问交接
 
-KB-20261231-06 · 2026-12-31 · NATIVE_H_INTACT_01 · COMPLETE · BASELINE_ONLY_HOLD_EXPANSION · RESEARCH_DISCUSSION
+KB-20261231-07 · 2026-12-31 · NATIVE_H_TARGETS_01 · COMPLETE · REPAIR_SUPERVISION_FIRST · RESEARCH_DISCUSSION
 
 ## 1　现在从哪里继续
+
+**H 训练目标零前向复核已完成，建议先修监督，再验证模型执行。** [判读首封](https://github.com/moilxyyyyy/AM/commit/a59cb6707a080dbb2d8cda748054f15811b83f51) · [终审](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/REVIEW.md) · [训练逐条](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/training_cases.csv) · [开发对照](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/development_cases.csv)
+
+309 组中 252 组明确需替换，245 组表达纠正，93 组旧错仍在，其中 90 组新旧并存。155 组写对并撤旧，135 组还保全明确应留项，真正兼有撤与留的有效示范 109/199。旧 934 项中应撤 276、应留 616、未决 42，残留 97、误删 36。未逐字复审所有历史或认证每个新增。单顾问非盲，S_assumed。沿用 57 组开发原判。44 组需撤且有效，34 组残留，12 组误删。原开发目标明确旧项均处理正确的其中 20 组仍有 18 组模型残留。不能从观察分解监督与执行的因果份额。
+
+## 2　上一轮 NATIVE_H_INTACT_01
 
 **INTACT 基线已终审，保留基线，建议暂停扩训。** [任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场](https://github.com/moilxyyyyy/AM/tree/93cfdc0724497ca1cd52b8458c9534ac49c4f47b/experiment_artifacts/native_h1) · [首封](https://github.com/moilxyyyyy/AM/commit/53dfda4f733d199c1bf04eb15a8bd238b12cba60) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/sources.csv)
 
@@ -10,15 +16,9 @@ KB-20261231-06 · 2026-12-31 · NATIVE_H_INTACT_01 · COMPLETE · BASELINE_ONLY_
 
 REF 73ca2e10b3 → DOC 186e6d6258 → TIP 93cfdc0724，首封 53dfda4f73，终审 4381f776a7。启动修复符合范围。309 条训练 12 轮 228 步，只评末步，3708 + 41568 次顶层前向，共 6 小时 32 分 46 秒。五文件、公开训练布局、末步绑定、预算、114 条首封与双路复算通过。现场设备、私有权重及数值未独立复验。
 
-## 2　上一轮 MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION
-
-**第二阶段已终审，停止扩大提前写入调度。** [第二阶段终审](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/REVIEW.md) · [首封](https://github.com/moilxyyyyy/AM/commit/63b28108adb80d5b20e4b8c6d5c5515bede963b6) · [逐臂统计](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/result.json) · [轨迹](https://github.com/moilxyyyyy/AM/blob/b2b61d0d55b67db91dffba2acde8c81ffe6aa413/gmem_research/audits/memory_opening_02/advisor/trajectory.csv)。REF=DOC 8abf9df769，TIP c2e185026a，首封 63b28108ad，终审 b2b61d0d55。
-
-唯一主要比较 E−N，全 48 对，12 来源等权。严格 0→0，实质切题 0→3（来源 6 和 13），覆盖 0→4/144。未达 6 条和 4 来源。纯正文 0→10，残片 47→37，错题 1→4，新增虚构 1、范围错 2，有重叠。维持 FORMAT_HOLD。公开两锁五文件通过。598 次新输入均属 E，6923 行，25 条活跃 T 在第 42/43 轮分别汇合 22/3 条，2 条回退。T 无独立时点对照。27 份新增票先封后算，144 个绑定，两路 5416 项一致。单顾问，非双盲。未独立核实服务器私有行、started 原件、模型、解码和设备。
-
 ## 3　下一个问题
 
-建议先讨论零前向核查训练目标中的明确纠正、旧值残留与应保留项，区分示范问题和模型未执行。未开展该核查。本轮已结束。无新实验、训练、推理、算力或派发授权。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE。
+建议讨论同源目标纠正、保留与冲突清单，暂不修标或训练，不直接拿 135 条缩样。只完成零前向审计。未批准新实验、训练、推理、算力、改标或派发。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE。
 
 ## 4　按需取证
 

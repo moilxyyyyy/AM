@@ -1,5 +1,10 @@
 # 知识库变更
 
+## KB-20261231-07 · 2026-12-31 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/8aa41e39ed509320bd17fecbc372d2e87fbd6c4c)后完成 NATIVE_H_TARGETS_01。[判读首封](https://github.com/moilxyyyyy/AM/commit/a59cb6707a080dbb2d8cda748054f15811b83f51) · [终审](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/REVIEW.md) · [训练逐条](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/training_cases.csv) · [开发对照](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/development_cases.csv)。
+- H 训练目标零前向复核已完成，建议先修监督，再验证模型执行。只完成零前向审计。未批准新实验、训练、推理、算力、改标或派发。第 6 节七项保持不变。
+
 ## KB-20261231-06 · 2026-12-31 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/44829e8138bacf4f93b75f37eb1a797f8ea12208)后接收 NATIVE_H_INTACT_01 结果。[任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场](https://github.com/moilxyyyyy/AM/tree/93cfdc0724497ca1cd52b8458c9534ac49c4f47b/experiment_artifacts/native_h1) · [首封](https://github.com/moilxyyyyy/AM/commit/53dfda4f733d199c1bf04eb15a8bd238b12cba60) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/sources.csv)。

@@ -1,14 +1,14 @@
 {
-  "record": "KB-20261231-06",
+  "record": "KB-20261231-07",
   "as_of": "2026-12-31 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "44829e8138bacf4f93b75f37eb1a797f8ea12208",
+  "previous_knowledge_commit": "8aa41e39ed509320bd17fecbc372d2e87fbd6c4c",
   "project": "DLM as Generative Memory",
-  "resume": "INTACT 基线已终审，保留基线，建议暂停扩训。",
+  "resume": "H 训练目标零前向复核已完成，建议先修监督，再验证模型执行。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "建议先讨论零前向核查训练目标中的明确纠正、旧值残留与应保留项，区分示范问题和模型未执行。未开展该核查。",
+  "next_question": "建议讨论同源目标纠正、保留与冲突清单，暂不修标或训练，不直接拿 135 条缩样。",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -22,7 +22,8 @@
     "第二阶段前向、语义首封和整套复审",
     "阶段 0 现场分词、换种子筛选或整套复审",
     "阶段 0B 整套核查和 73 项材料首封",
-    "INTACT 本轮训练、生成和已首封原判"
+    "INTACT 本轮训练、生成和已首封原判",
+    "309 条训练纠正核查与既有开发分型首封"
   ],
   "limits": [
     "旧长度轮语义原件缺失",
@@ -32,7 +33,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "95bb0b36e6e194d5e4943bd5dea606b0e718b2153d69d3122712d6525c13c17a",
+  "handoff_sha256": "cbf01c4c1118ec872ee52bd8de984dfaaa583c6728bedc493cb4a3630f88ae65",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -66,7 +67,7 @@
       "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
     ]
   },
-  "authorization_scope": "本轮已结束。无新实验、训练、推理、算力或派发授权。",
+  "authorization_scope": "只完成零前向审计。未批准新实验、训练、推理、算力、改标或派发。",
   "phase2_authorized": false,
   "phase1": {
     "study": "MEMORY_OPENING_01",
@@ -111,7 +112,7 @@
     }
   },
   "discussion_only": {
-    "priority": "讨论训练示范与旧项替换",
+    "priority": "讨论同源训练目标修订",
     "source": "CURRENT_STATE.md",
     "full_context_sources": 32,
     "role_preserving_suffix_swaps": 19,
@@ -256,7 +257,8 @@
     "audit/native-h-stage0b-intact": "b9b184592c96140bdf25a28bb28a53578c5c9f88",
     "research/native-h-intact-01-ready": "73ca2e10b3290a93e2d540d5941ddb2f49fa8593",
     "research/native-h-intact-01": "93cfdc0724497ca1cd52b8458c9534ac49c4f47b",
-    "audit/native-h-intact-01-advisor": "4381f776a77d87377b9ccfb599ff002bb0201af1"
+    "audit/native-h-intact-01-advisor": "4381f776a77d87377b9ccfb599ff002bb0201af1",
+    "audit/native-h-targets-01": "7a1ab6161572e1f5390588d8ba55bf56f7c0ff06"
   },
   "native_h_stage0": {
     "study": "NATIVE_H_STAGE0",
@@ -343,92 +345,131 @@
       "forwards": 0
     }
   },
-  "study": "NATIVE_H_INTACT_01",
-  "verdict": "BASELINE_ONLY_HOLD_EXPANSION",
-  "stage": "RESEARCH_DISCUSSION",
-  "review_status": "COMPLETE",
-  "task": "https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md",
-  "ref": "73ca2e10b3290a93e2d540d5941ddb2f49fa8593",
-  "task_sha256": "c6bd15483474863c4518e2dc336d2ff15b236f6d98d005c8a944226745e98ba3",
-  "tip": "93cfdc0724497ca1cd52b8458c9534ac49c4f47b",
-  "result_branch": "research/native-h-intact-01",
-  "plan": {
-    "parent": "b9b184592c96140bdf25a28bb28a53578c5c9f88",
-    "epochs": 12,
-    "fit": 309,
-    "updates": 228,
-    "train_calls": 3708,
-    "train_tokens": 14476584,
-    "rank": 16,
-    "alpha": 32,
-    "dropout": 0.05,
-    "peak_lr": 5e-05,
-    "warmup": 12,
-    "checkpoint": 228,
-    "arms": [
-      "BASE",
-      "INTACT"
-    ],
-    "dev": 57,
-    "requests": 114,
-    "infer_max": 72960,
-    "block": 32,
-    "steps_per_block": 32,
-    "length": 640,
-    "train_hours_cap": 6,
-    "eval_hours_cap": 16,
-    "cpu_mutations": 29,
-    "torch_cpu_pending": false
-  },
-  "doc": "186e6d625861687acb2ebf8beb2a4f66d5c5cd5b",
-  "first_seal": "53dfda4f733d199c1bf04eb15a8bd238b12cba60",
-  "audit": "4381f776a77d87377b9ccfb599ff002bb0201af1",
-  "report": "https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/REVIEW.md",
-  "result": {
-    "manifest_sha256": "4b2fc1847e4634e12348edfbf1dd53a1cb29d372cc355094e0ce440d34e8c868",
-    "labels_sha256": "c546f583f788e411c12af1fd5f4575878db329439234061093a0eafe49a868a2",
-    "adapter": "33c3f53f9ac89f80a94cf2bd72decb810ed79804f1b1b2b5c7c334d78252b3a1",
-    "public_replay": true,
-    "private_reverified": false,
-    "train_calls": 3708,
-    "eval_calls": 41568,
-    "eval_positions": 169941856,
-    "seconds": [
-      6814,
-      16752
-    ],
-    "decisions": 114,
-    "dual_replay": true,
-    "primary": "INTACT-BASE",
-    "sources": 57,
-    "delta": "5/114",
-    "interval": [
-      "1/114",
-      "11/114"
-    ],
-    "wins_ties_losses": [
-      4,
-      53,
-      0
-    ],
-    "intact": {
-      "valid": 49,
-      "complete": 1,
-      "positive": [
-        8,
-        51,
-        53,
-        56
+  "native_h_intact_01": {
+    "study": "NATIVE_H_INTACT_01",
+    "verdict": "BASELINE_ONLY_HOLD_EXPANSION",
+    "stage": "RESEARCH_DISCUSSION",
+    "review_status": "COMPLETE",
+    "task": "https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md",
+    "ref": "73ca2e10b3290a93e2d540d5941ddb2f49fa8593",
+    "task_sha256": "c6bd15483474863c4518e2dc336d2ff15b236f6d98d005c8a944226745e98ba3",
+    "tip": "93cfdc0724497ca1cd52b8458c9534ac49c4f47b",
+    "result_branch": "research/native-h-intact-01",
+    "plan": {
+      "parent": "b9b184592c96140bdf25a28bb28a53578c5c9f88",
+      "epochs": 12,
+      "fit": 309,
+      "updates": 228,
+      "train_calls": 3708,
+      "train_tokens": 14476584,
+      "rank": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "peak_lr": 5e-05,
+      "warmup": 12,
+      "checkpoint": 228,
+      "arms": [
+        "BASE",
+        "INTACT"
       ],
-      "ADD": 6,
-      "KEEP": 50,
-      "REMOVE": 12,
-      "unsafe": 41
+      "dev": 57,
+      "requests": 114,
+      "infer_max": 72960,
+      "block": 32,
+      "steps_per_block": 32,
+      "length": 640,
+      "train_hours_cap": 6,
+      "eval_hours_cap": 16,
+      "cpu_mutations": 29,
+      "torch_cpu_pending": false
     },
-    "base": {
-      "valid": 0,
-      "capped": 52,
-      "complete": 0
+    "doc": "186e6d625861687acb2ebf8beb2a4f66d5c5cd5b",
+    "first_seal": "53dfda4f733d199c1bf04eb15a8bd238b12cba60",
+    "audit": "4381f776a77d87377b9ccfb599ff002bb0201af1",
+    "report": "https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/REVIEW.md",
+    "result": {
+      "manifest_sha256": "4b2fc1847e4634e12348edfbf1dd53a1cb29d372cc355094e0ce440d34e8c868",
+      "labels_sha256": "c546f583f788e411c12af1fd5f4575878db329439234061093a0eafe49a868a2",
+      "adapter": "33c3f53f9ac89f80a94cf2bd72decb810ed79804f1b1b2b5c7c334d78252b3a1",
+      "public_replay": true,
+      "private_reverified": false,
+      "train_calls": 3708,
+      "eval_calls": 41568,
+      "eval_positions": 169941856,
+      "seconds": [
+        6814,
+        16752
+      ],
+      "decisions": 114,
+      "dual_replay": true,
+      "primary": "INTACT-BASE",
+      "sources": 57,
+      "delta": "5/114",
+      "interval": [
+        "1/114",
+        "11/114"
+      ],
+      "wins_ties_losses": [
+        4,
+        53,
+        0
+      ],
+      "intact": {
+        "valid": 49,
+        "complete": 1,
+        "positive": [
+          8,
+          51,
+          53,
+          56
+        ],
+        "ADD": 6,
+        "KEEP": 50,
+        "REMOVE": 12,
+        "unsafe": 41
+      },
+      "base": {
+        "valid": 0,
+        "capped": 52,
+        "complete": 0
+      }
     }
+  },
+  "study": "NATIVE_H_TARGETS_01",
+  "verdict": "REPAIR_SUPERVISION_FIRST",
+  "review_status": "COMPLETE",
+  "stage": "RESEARCH_DISCUSSION",
+  "tip": "7a1ab6161572e1f5390588d8ba55bf56f7c0ff06",
+  "ref": "4381f776a77d87377b9ccfb599ff002bb0201af1",
+  "first_seal": "a59cb6707a080dbb2d8cda748054f15811b83f51",
+  "audit": "7a1ab6161572e1f5390588d8ba55bf56f7c0ff06",
+  "report": "https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/REVIEW.md",
+  "result": {
+    "fit": 309,
+    "old": 934,
+    "remove": 276,
+    "keep": 616,
+    "uncertain": 42,
+    "stale": 97,
+    "lost": 36,
+    "replace_sources": 252,
+    "core": 245,
+    "stale_sources": 93,
+    "coexist": 90,
+    "local": 155,
+    "effective": 135,
+    "mixed_effective": 109,
+    "mixed_n": 199,
+    "dev": 57,
+    "dev_valid_replace": 44,
+    "dev_stale": 34,
+    "dev_lost": 12,
+    "dev_reference_old_pass": 20,
+    "dev_stale_in_pass": 18,
+    "forwards": 0,
+    "relabelled": false,
+    "dual": true,
+    "labels_sha256": "c6fe42f04b479fc7f565590af22c88b3c020c57762158dc4187e471bb9895d4c",
+    "manifest_sha256": "7f9ddb71186b088ac2afff6e670cbd8854298837dccf234bcf22eda13609bb24"
   }
 }

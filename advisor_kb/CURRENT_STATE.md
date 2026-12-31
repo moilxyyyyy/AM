@@ -1,4 +1,10 @@
-# 当前研究状态 · KB-20261231-06
+# 当前研究状态 · KB-20261231-07
+
+## NATIVE_H_TARGETS_01 · COMPLETE · REPAIR_SUPERVISION_FIRST
+
+H 训练目标零前向复核已完成，建议先修监督，再验证模型执行。[判读首封](https://github.com/moilxyyyyy/AM/commit/a59cb6707a080dbb2d8cda748054f15811b83f51) · [终审](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/REVIEW.md) · [训练逐条](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/training_cases.csv) · [开发对照](https://github.com/moilxyyyyy/AM/blob/7a1ab6161572e1f5390588d8ba55bf56f7c0ff06/gmem_research/audits/native_h_targets_01/development_cases.csv)
+
+309 组中 252 组明确需替换，245 组表达纠正，93 组旧错仍在，其中 90 组新旧并存。155 组写对并撤旧，135 组还保全明确应留项，真正兼有撤与留的有效示范 109/199。旧 934 项中应撤 276、应留 616、未决 42，残留 97、误删 36。未逐字复审所有历史或认证每个新增。单顾问非盲，S_assumed。沿用 57 组开发原判。44 组需撤且有效，34 组残留，12 组误删。原开发目标明确旧项均处理正确的其中 20 组仍有 18 组模型残留。不能从观察分解监督与执行的因果份额。训练 230、270 删除后再写回旧错，88 正确改语言却丢失排查任务。训练 77 能撤无车，开发 24 仍新旧并列。阶段 0B 义务与上轮原判不变。双路复算、10 个错误变异及 13 项边界检查通过。建议讨论同源目标纠正、保留与冲突清单，暂不修标或训练，不直接拿 135 条缩样。只完成零前向审计。未批准新实验、训练、推理、算力、改标或派发。
 
 ## NATIVE_H_INTACT_01 · COMPLETE · BASELINE_ONLY_HOLD_EXPANSION
 
