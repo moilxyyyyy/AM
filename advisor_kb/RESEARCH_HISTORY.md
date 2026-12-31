@@ -55,3 +55,7 @@
 来源、输入与旧审计不变，273 条目标改变。252 个明确替换来源中写对、撤旧且保留的示范 135→252，兼有撤留义务的 109→199（共 199）。934 项中撤 276、保留 616，另 42 项未决留 6、撤原断言 36。按修订规则旧错残留 97→0，误删 36→0。原新增 620 项逐项处理。单顾问非盲，S_assumed，构造覆盖不能当模型准确率。两路还原 309 条字节相同，40 个变异按预期拒绝。
 
 共 1290→1180 项，答案总字节下降但 64 条变长。未重分词，不沿用旧答案边界或直接认定 228 步仍可比。保守剔除未决与既有风险的计分为 118→222，分母仍为 252。230 号分离机型和快充，234 号八项改称谓，145 号保留罚单。历史开发 44 个可判替换来源有 34 个仍含旧值。新旧训练目标同时改变内容、范围、时间和长度，仅可检验整套修订。
+
+## 修订目标可比性预检
+
+2027-01-01。309 对 H 修订目标的零前向预检已冻结，待用户转交，现场结果未知。[正式任务书](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md) · [CPU 验收](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/CPU.txt) · [入口](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/preflight.py) · [布局核算](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/layout.py)。dynamic 沿用原动态分批和每轮连续随机流。fixed 固定旧成员，按新长度和连续流复算。paired 另配对旧 q、提示、共同正文位置和 EOS 掩码，仅对增量独立抽取。均按每步实际总词元归一。三份静态核算不产生三组训练。保留 57 个开发来源原判，无开发分词。

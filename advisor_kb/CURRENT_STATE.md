@@ -1,4 +1,16 @@
-# 当前研究状态 · KB-20270101-01
+# 当前研究状态 · KB-20270101-02
+
+## NATIVE_H_REPAIR_PREFLIGHT · FIELD_PENDING · DESIGN_FROZEN · WAIT_FIELD
+
+**309 对 H 修订目标的零前向预检已冻结，待用户转交，现场结果未知。** [正式任务书](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md) · [CPU 验收](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/CPU.txt) · [入口](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/preflight.py) · [布局核算](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/layout.py)
+
+本地重放原 INTACT 228 步、3708 条完整曝光，旧 0B 分批及覆盖表字节一致。32 个错误副本被拒绝。已回读冻结文件并隔离重测。新版真实词元数、步数与曝光均待现场核实，不能引用合成夹具代替。
+
+REF `a9dabd078fa666bbc56b40b3e37ba01a745e50c5`，TASK_SHA `5f8ffe97908f50de84be764361620c9a9799243106843a9be5bd3e497f1085ba`。
+
+dynamic 沿用原动态分批和每轮连续随机流。fixed 固定旧成员，按新长度和连续流复算。paired 另配对旧 q、提示、共同正文位置和 EOS 掩码，仅对增量独立抽取。均按每步实际总词元归一。三份静态核算不产生三组训练。保留 57 个开发来源原判，无开发分词。
+
+收到回执后解析 research/native-h-repair-preflight，先核 REF、DOC、TIP 及交付清单，独立复算逐行长度、模板、EOS、容量、批次成员、噪声漂移、损失分母和可比性。只允许用户转交后现场按任务书做 CPU 离线真实分词与静态核算。前向、训练、推理、读权重、GPU 及自行派发均未批准。
 
 ## NATIVE_H_REPAIR_01 · COMPLETE · HOLD_FOR_TOKENIZER
 
@@ -8,7 +20,7 @@
 
 共 1290→1180 项，答案总字节下降但 64 条变长。未重分词，不沿用旧答案边界或直接认定 228 步仍可比。保守剔除未决与既有风险的计分为 118→222，分母仍为 252。230 号分离机型和快充，234 号八项改称谓，145 号保留罚单。历史开发 44 个可判替换来源有 34 个仍含旧值。新旧训练目标同时改变内容、范围、时间和长度，仅可检验整套修订。
 
-建议先讨论并另批零前向真实分词、模板、EOS、容量、布局及掩码可比性预检。若通过，再议修订目标 INTACT 对原目标 INTACT，保持 57 个开发来源与 0B 口径。只完成材料修订与 CPU 验收。没有新实验、现场预检、训练、推理、算力或派发授权。
+零前向预检状态见页首。
 
 ## NATIVE_H_TARGETS_01 · COMPLETE · REPAIR_SUPERVISION_FIRST
 

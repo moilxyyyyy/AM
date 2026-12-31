@@ -1,5 +1,9 @@
 # 知识库变更
 
+## KB-20270101-02 · 2027-01-01 北京时间
+
+长期研究顾问冻结 NATIVE_H_REPAIR_PREFLIGHT。[正式任务书](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md) · [CPU 验收](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/CPU.txt) · [入口](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/preflight.py) · [布局核算](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/layout.py)。本地重放原 INTACT 228 步、3708 条完整曝光，旧 0B 分批及覆盖表字节一致。32 个错误副本被拒绝。已回读冻结文件并隔离重测。新版真实词元数、步数与曝光均待现场核实，不能引用合成夹具代替。只允许用户转交后现场按任务书做 CPU 离线真实分词与静态核算。前向、训练、推理、读权重、GPU 及自行派发均未批准。协作约定未变。
+
 ## KB-20270101-01 · 2027-01-01 北京时间
 
 长期研究顾问同步 NATIVE_H_REPAIR_01。309 个 H 来源的修订目标已封存，值得设计同源对照，训练先等真实分词。[首封](https://github.com/moilxyyyyy/AM/commit/ecec62bcfb4f1d3973b041e03179dc9c007a1c5c) · [终审](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/REVIEW.md) · [逐项](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/targets.csv) · [改写](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/edits.txt) · [对照](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/cases.csv)。建议先讨论并另批零前向真实分词、模板、EOS、容量、布局及掩码可比性预检。若通过，再议修订目标 INTACT 对原目标 INTACT，保持 57 个开发来源与 0B 口径。只完成材料修订与 CPU 验收。没有新实验、现场预检、训练、推理、算力或派发授权。第 6 节原字节不变。

@@ -1,14 +1,18 @@
 # DLM 生成式记忆｜长期研究顾问交接
 
-KB-20270101-01 · 2027-01-01 · NATIVE_H_REPAIR_01 · COMPLETE · HOLD_FOR_TOKENIZER · RESEARCH_DISCUSSION
+KB-20270101-02 · 2027-01-01 · NATIVE_H_REPAIR_PREFLIGHT · FIELD_PENDING · DESIGN_FROZEN · WAIT_FIELD
 
 ## 1　现在从哪里继续
 
+**309 对 H 修订目标的零前向预检已冻结，待用户转交，现场结果未知。** [正式任务书](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md) · [CPU 验收](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/CPU.txt) · [入口](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/preflight.py) · [布局核算](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/layout.py)
+
+本地重放原 INTACT 228 步、3708 条完整曝光，旧 0B 分批及覆盖表字节一致。32 个错误副本被拒绝。已回读冻结文件并隔离重测。新版真实词元数、步数与曝光均待现场核实，不能引用合成夹具代替。
+
+REF `a9dabd078fa666bbc56b40b3e37ba01a745e50c5`，TASK_SHA `5f8ffe97908f50de84be764361620c9a9799243106843a9be5bd3e497f1085ba`。
+
+## 2　修订与旧基线
+
 **309 个 H 来源的修订目标已封存，值得设计同源对照，训练先等真实分词。** [首封](https://github.com/moilxyyyyy/AM/commit/ecec62bcfb4f1d3973b041e03179dc9c007a1c5c) · [终审](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/REVIEW.md) · [逐项](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/targets.csv) · [改写](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/edits.txt) · [对照](https://github.com/moilxyyyyy/AM/blob/8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd/native_h_repair/cases.csv)
-
-来源、输入与旧审计不变，273 条目标改变。252 个明确替换来源中写对、撤旧且保留的示范 135→252，兼有撤留义务的 109→199（共 199）。934 项中撤 276、保留 616，另 42 项未决留 6、撤原断言 36。按修订规则旧错残留 97→0，误删 36→0。原新增 620 项逐项处理。单顾问非盲，S_assumed，构造覆盖不能当模型准确率。两路还原 309 条字节相同，40 个变异按预期拒绝。
-
-## 2　历史基线 NATIVE_H_INTACT_01
 
 **INTACT 基线已终审，保留基线，建议暂停扩训。** [任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场](https://github.com/moilxyyyyy/AM/tree/93cfdc0724497ca1cd52b8458c9534ac49c4f47b/experiment_artifacts/native_h1) · [首封](https://github.com/moilxyyyyy/AM/commit/53dfda4f733d199c1bf04eb15a8bd238b12cba60) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/sources.csv)
 
@@ -18,7 +22,7 @@ REF 73ca2e10b3 → DOC 186e6d6258 → TIP 93cfdc0724，首封 53dfda4f73，终�
 
 ## 3　下一个问题
 
-建议先讨论并另批零前向真实分词、模板、EOS、容量、布局及掩码可比性预检。若通过，再议修订目标 INTACT 对原目标 INTACT，保持 57 个开发来源与 0B 口径。只完成材料修订与 CPU 验收。没有新实验、现场预检、训练、推理、算力或派发授权。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE。
+收到回执后解析 research/native-h-repair-preflight，先核 REF、DOC、TIP 及交付清单，独立复算逐行长度、模板、EOS、容量、批次成员、噪声漂移、损失分母和可比性。只允许用户转交后现场按任务书做 CPU 离线真实分词与静态核算。前向、训练、推理、读权重、GPU 及自行派发均未批准。见[现状](CURRENT_STATE.md)。指定主题材料仍为 HOLD_INFERENCE。
 
 ## 4　按需取证
 
