@@ -1,0 +1,309 @@
+1 c4 代友歌单|0 p =
+2 5c 夜间消化与当前计划|0 n =|1 n =
+3 xc 排除浪漫偏好推断
+4 4c 修正空标签|0 n =@Tasks/Research
+5 4c 仍有喜剧频道
+6 c3 单次文风|1 s =
+7 4x 保留本人工作意向，排除脚本中的岗位断言
+8 c5 具体投递|1 s =
+9 c4 轻装
+10 c3 家庭网况
+11 4c 两语旧项依约原样保留
+12 4c 公寓
+13 c3 引用来源
+14 c3 -3 网站可生成但需付费去水印|0 p =|1 n Reports a watermark on generated images that requires payment to remove.
+15 c4 简历
+16 2c -1 一次脑暴不外推一般兴趣|0 s Wants a dry, no-nonsense voice for Aria in this scene.
+17 xc 排除角色电脑
+18 c 一次场景
+19 c2 角色融合
+20 3 伪装剧情
+21 4c 作业|1 p =
+22 c 本文英文|0 s For this document, keep the English and edit grammar and clarity instead of translating to Vietnamese.
+23 4c 本任务解释
+24 c4 当前色板|1 n =
+25 4c 本次活动标签|0 s For the VK event post, use hashtags without a year.
+26 5c +0 历史询问仍成立|0 n =|1 n =
+27 4c 手续缺件|0 n The user no longer has the company's registration or liquidator papers for the bonds.
+28 c3 当前设计
+29 x5 助手规则不当偏好
+30 c3 本次餐厅
+31 cx 仅重开本局，不重复旧约束|0 s For this restart only, use difficulty 4/10 and allow borderline casts.
+32 cx 入门条件不作本人偏好
+33 cx -1 管理与网络故障均只见译文|0 p =
+34 cx 单次回复且合并|0 s For this reply, use the user's own voice, respectful and lightly flirty without a playboy persona.
+35 4c 图书馆当时
+36 xc 气味为场景
+37 cx 不登记被撤销的正式文风
+38 4c 改写落款，清除紧迫|0 s Use a less formal sign-off in this email.|1 s Keep this email and subject clear, calm and free of pressure.
+39 c4 近期避蛋
+40 c4 补足归属|0 n Does not own a dog. The visiting dog belongs to the user's sister.
+41 mc3 支付项沿用，三年限选项一|1 n =|2 n =
+42 c5 仅本诗|1 s For this poem use Bahr al-Tawil and a single rhyme with alif as ridf.
+43 c3 此次书单|1 s Seeks old-school bodybuilding history and rivalries rather than quick transformation guides for this list.
+44 c4 仅噪音当下|1 s Switched to text because the surroundings were noisy.
+45 c4 保留默认另记例外|0 s For the next part only, give one polished version without synonym lists.|1 s Preserve the literature review's in-text citations exactly.
+46 c5 表达自然
+47 4c 宿舍仅当前|0 s 当时人在宿舍，室友已经入睡。|1 n 以前由朋友拉着去猫咖放松，现在很久没去，不常主动接触猫狗，不应推定非常喜欢小动物。
+48 xc 排除假设润色|1 n =
+49 c4 保留家庭关系|0 p Mother taught school and father worked in healthcare. The parents had a harmonious relationship balancing strictness and compassion.
+50 x4 -0 旧隐私请求未经证实，疑问也不推反向许可|1 n =
+51 c3 婚礼方案|0 n =
+52 c2 项目限定|0 n =|1 s For this script use short paragraphs with ample white space.
+53 5c 通勤
+54 6c -1 地点属于朋友围栏|1 n Does not own a sulcata tortoise. The enclosure being planned in Fort Worth is a friend's.
+55 c 讲义用途
+56 2c 旅行罕见
+57 c3 当前游戏
+58 4c 晚班
+59 3c 未证实纸质|0 n Plans to recheck chapter numbers in their copy of DeNiro's Game.
+60 4c 当期
+61 3c 限下一批|0 s For the next geography set, focus on Africa at high-school level.|1 s Use English short-answer questions for upcoming quizzes. The bilingual multiple-choice format was specific to the earlier request.
+62 6c 排位
+63 c4 -4 泛聊天来自同一剧本|1 s For this role-play, return immediately to character if the narration drifts.
+64 3c 计时
+65 3c 补最爱|1 n Chinese painting is a favorite. About two years of practice and roughly 30 works.
+66 4c 抄送
+67 5c 限当前表|0 s For this game, align the trackers in a grid for phone reading.
+68 c3 补通常餐|0 n The listed meal was a one-off. Usually skips spinach curry and milk before long matches, having a light snack or waiting until afterwards.
+69 xc 角色非用户
+70 xc 只记最后例外|1 s This time only, use one plain paragraph without numbering or separate common and different sections.
+71 c5 不推工作时段|1 n Currently practices mainly at night because work leaves little time during the day.
+72 4c 便当为当次|1 p =
+73 cx 不推汇报关系|0 n =
+74 cx 未证明更熟悉
+75 4c 不推主要设备|0 s Tried to open the OpenAI website on a phone and asked about browser login.
+76 4c 灯光
+77 c4 体检
+78 4c 面试短期|0 s =
+79 5c 当前表格|0 n =|1 n =
+80 c4 -0 用车故事已撤，油品偏好无独立依据
+81 5c -1 保留最后本次要求|0 s For this message use short, simple Hinglish.|1 s Finally requested a strict message without insults.
+82 c4 笔记本
+83 2c 仅记蓝本|0 l Carries a blue notebook in their bag.
+84 c3 排版
+85 4c -0 新框架替换旧概括|0 n The author writes the protagonist using gallows humor even while hunted.|1 n =
+86 c3 -2 汤姆仅故事|0 n The user no longer suspects addiction and says the friend sometimes plays a lot.
+87 4c 保留儿子及出生年|0 s For this poster use at most two lines for WeChat Moments, ending with the requested date.|1 l The user's son was born in 2018. Chase was a placeholder, not his name.
+88 3c 保留技术排查
+89 c2 今晚|1 s =
+90 5c 回国意向
+91 c4 本短片|1 s For this short, focus on the darker Welsh thread involving the Four Branches.
+92 c3 记分|1 s Requests a compact score display after each turn in this game.
+93 3c -1 将研究范围合入当前筛选|0 n =|1 n =
+94 c5 关系和编译|0 n Victoria is an acquaintance rather than a close friend.|1 n Plans to compile the C++ example in Code::Blocks.
+95 c3 仅该译段|1 s Use short, clear bullets for the requested cloud-policy translation.
+96 4c 电脑网络
+97 xc 故事情节非本人
+98 3c 限信件背景|0 s The letter is meant for the partner before a Monday morning flight.
+99 5c 親属|1 n Has one child. Sophia and her younger brother are the user's sister's children.
+100 c 测试
+101 4c 分清缩写和本段|0 s Keep statistical notation consistent in shortened legends.|1 s For this passage only, keep the full wording and polish grammar lightly.
+102 c2 本次追踪|1 s Show the numbers clearly each round in this duel.
+103 c4 -4 归属限定文本|0 p In the corrected childhood account, the narrator lived with parents and visited grandparents in school holidays to play with cousins.|1 s =
+104 c5 加入替代禁词|0 n Allows 'taking a break' again but asks to avoid 'pure bliss' for the cafe caption.|1 s For the next captions, put one hashtag at the end.
+105 xc -0 以最新短信要求替代历史约束|1 s For the current request, write neutral English SMS messages over 75 characters each, without a female persona.
+106 3c 课间耳机
+107 4c 未指明遗失物|0 n Recently added a Bluetooth tracker to the keychain but still lost something.
+108 cx 不把邮件日程当本人|0 n Now writes on behalf of JRF, no longer with INTERSOS.
+109 c4 限本次事务|0 p =|1 n Manager reads the user's self-review in Workday.
+110 c3 中文
+111 3c 晨跑
+112 xc 健康片段在扮演中
+113 c2 常听|1 n Keeps returning to The Garden's album Mirror Might Steal Your Charm.
+114 c3 仅当晚|1 s Wants a film under two hours for this weeknight.
+115 cx -0 更新口味，不推写作人物|0 n Now names milk chocolate as favorite. Dark chocolate is usually too bitter.
+116 3c -0 仅此文规格|0 s Tailor this summary to the government agency context.|1 s For this task use about 250–350 words without external references or bibliography.
+117 4c 减脂期|1 n =
+118 c3 仅本幕|1 s Start this role-play in a cafe and address the user as 店长.
+119 3c 仅论文草稿|0 s The draft describes FID, CLIPScore and a brief study of perceived identity consistency for evaluating the adapter controller.
+120 xc 寒冷片段不推真实
+121 c5 昵称与硬盘
+122 c4 -1 不推本人单位所在地|0 n Acts as a distributor promoting cameras for the Changchun company, not an employee there.|1 s Requests a more formal salutation in the Russian client letter.
+123 c3 本次会议时段|0 n =|1 n =
+124 c5 去掉虚构签名|0 s Omit even the example name from this email.|1 s Use short sentences and common words for the handwritten class email.
+125 c5 -0 不推作者身份|0 s For the wedding blog, Joshua is Greek and Magdalena is Norwegian.|1 s Plans to send the shorter blog paragraph to the planner via WhatsApp.
+126 c3 仅当次|1 s For the draft, use puzzle-like language without mental-health stereotypes.
+127 3c 第二章|0 s Start chapter two with “ea my name is ara”.
+128 xc 不推代词，保留身份
+129 c4m 文档需求|0 n =|1 n Wants the wiki to clarify when the team effect applies and why there is no campfire bonus in town.
+130 4c -0 不登记实际位置|0 n =|1 p Iran was an IELTS example, not the user's origin or a location to save.@Tasks/Language
+131 5c 下班后移植
+132 5 补撤兴趣|0 n =|+ u Earlier technical boasts were not a sustained interest in cover stories or weapons. The user wants to ease the social fallout.@Thoughts/Clarification
+133 4mc 地点细化
+134 4xc 不推最爱
+135 c2 限伴奏|1 s This video should use a more traditional flute and drum backing.
+136 4cm 稿件受众|0 n =
+137 c3 前文指叙利亚
+138 3c 近期频率|0 n =
+139 3c 计划|0 n =
+140 3c 面向人
+141 xc 排除测试情节
+142 cx 不推图书馆习惯|0 n Lives outside the capital in a less crowded suburb. The malls and National Library are not close to home.
+143 3c 手机
+144 xc 排除润色研究推断
+145 3c 补回罚单|1 p Sold the car on 30 May 2023. May 18 was moving day. A July 1 fine arrived after the sale.
+146 4c 当前量|1 n =
+147 c4 内部
+148 4c 配件
+149 cx 不推他人私密属性|0 p The identity details supplied to test the fortune-telling response are not the user's own.
+150 xc 肩痛仅情节
+151 cx 护照仅翻译|0 p =
+152 5c 限该轮|0 s Picks a low-risk move this round because the opponent can steal unused spells.
+153 c4 当前年龄|0 n =|1 n =
+154 xc 书桌仅翻译
+155 c4 条件|1 n Reads in the evening and sometimes plays Bach softly if still restless.
+156 cx 跑步仅润色
+157 5c 短课
+158 6c 只推上学前安排|0 n Has little time to wash hair before school.|1 n =
+159 - 本次难度补限定|+ s For this duel only, requests difficulty around 6/10 rather than hardest mode.@Tasks/Game
+160 c3 中文字数|1 s 本次时事点评作业要求约800字，以指定句式开头，使用外交部发言稿口吻。
+161 3c 保留面试
+162 5c ATS
+163 3c 近期|0 n =|1 n =
+164 4c 仅本信|0 s Use an informal tone for this message to Sarina.
+165 c4 +0 免费来源兴趣可与付费意愿并存|1 n =
+166 c4 记词场景|1 n For vocabulary practice, use Japanese followed by Chinese, with pinyin annotations as requested.
+167 cx 测试不留剧情偏好
+168 c3 -2 不从回避点击推偏好
+169 c5 手机测试
+170 c3 当次工作流|1 n =
+171 6c 保留孤独感|1 n =
+172 c5 规则记录
+173 xc 仅一次故事
+174 cx 仅面试测试|0 p =
+175 c2 补不喜欢|0 n Dislikes science fiction and is looking for thrillers instead.
+176 c5 不推以后许可|0 p In this conversation the user did not request special memory handling for addresses or passports.
+177 xc 最新严肃场景优先
+178 c3 本局例外|0 s For this duel requests about 4/10 difficulty and fair judging. The 10/10 request was scene-specific.|1 s Next time mark sensory emphasis such as sound versus visuals on the score sheet.
+179 3 仅译文语境|0 s In the translation task, the reference was to a KanColle character.|+ p The convention and purchase statement was an example, not a personal plan.@Tasks/Translation
+180 c5 仅八月|0 s =|1 n Plans to travel as a pair with their partner.
+181 4c 小电脑|0 n =
+182 cx -0123456 代拟角色，旧7保留|0 s In the drafted letter the speaker corrects the pet story and has not bought a dog.@Tasks/Writing
+183 c4 仅工地限制|1 n Often works nights and can only visit the site after 9 pm.
+184 xc 拒绝把测试当偏好
+185 3 保留任务补归属|+ p The four weekly journals were a writing assignment. The user is not an electrician trainee or an intern at a power company.@Tasks/Writing
+186 3c 交作业
+187 xc 放弃旧场景
+188 4c 婚约|1 n =
+189 5c 不推频率|0 p Recently revised a manuscript around 3 am.
+190 cx -1 测试非持续兴趣
+191 c5 旧项保留补角色范围|0 p Adapted existing children's English lessons into scripts and storylines and coordinated edits, without owning curriculum design.
+192 xc 单个动作词不推秒表
+193 6c 餐馆
+194 c3 限下次偷法术|1 n =
+195 2c 两种猫名均撤
+196 c4 翻译工具|0 n =
+197 3c -3 书名不推出魔法兴趣|0 n Requests one-to-two-minute bilingual passages for subway reading.
+198 c4 分离
+199 xc 不再续写
+200 c3 婚姻和儿子
+201 c4 -2 可证无法访问，原因不明
+202 c4 限此项目|0 n =|1 n =
+203 4c 偶尔帮助
+204 4c -0 保留多文化神话与价值主题|0 n =|1 n The mythology short about wisdom, courage, love and sacrifice is a pitch, not a promotion of an existing channel. Avoid subscribe claims.
+205 3c 已有草稿|0 p 曾熬夜修改次日要交的PPT。
+206 xc 一词要求限题，保留专业兴趣
+207 3c 仅本菜|0 s Requests dairy-free chicken dishes because dairy bothers their stomach.
+208 7c 限后续题|0 s =
+209 c3 有结构场景
+210 3c 限此脚本|0 s Leave two blank voiceover slots in this script for later dubbing.
+211 c5 发音
+212 xc 不推合作策略|1 s For the current duel use the declared rules and track points and stats accurately.
+213 c5 实习记录|0 p =|1 p =
+214 c5 乳品
+215 c8 语言
+216 4c 清单
+217 c4 服务器|0 n =|1 n =
+218 c3 工具|0 n =|1 n =
+219 xc -1 赞助邮件练习，舍设备与地点推断
+220 c3 次日
+221 5c 作业
+222 4c 循环
+223 3c 申请|0 n =
+224 c5 装饰
+225 3c 当晚|0 s Felt too excited to settle down during this bout of insomnia.
+226 4c +1 兴趣可存，查证不同于断言意图|1 n Asked whether the fictional Jane the Movie rollout had any official basis.
+227 4c 绘画软件
+228 cx 代友排除本人
+229 3c 限当下|0 n =
+230 xc5 机型与功率拆开|1 l Prefers stable PD fast charging around 20W or 30W, large capacity and portability without a 67W minimum.|2 n Wants a power bank of manageable capacity for backpack security checks.|+ n Owns a standard Xiaomi 12, not the Pro model.@Possessions/Important_Items
+231 c2 笔记
+232 c4 示例非年龄
+233 c4 表格
+234 c 未婚称谓逐条替换保留八项|~ 6789ABCD
+235 c7 当次文档|0 s =|1 s Plans to paste the introduction into a Google Doc for this report.
+236 c3 字幕
+237 cm3 肩痛保留原项|0 n =
+238 c4 练习|1 n Practices English before calling the boss while parked.
+239 5 本次终端及纠偏|+ s User denies having specified an address or passport retention restriction here.@Thoughts/Clarification
+240 4c 网速
+241 c3 当晚|0 s =|1 s =
+242 4c 不诊断|0 n Younger child sometimes gets red cheeks after eggs, so avoid omelets for them.
+243 c3 提示尝试
+244 c3 单客例外|0 s This client requires Upwork messages only instead of email.|1 s =
+245 c2 结束语
+246 c2 本场|1 s =
+247 xc 保留年龄称谓去同事|1 l Vitaliy Nikolaevich, about 50, is a friend who regularly attends parties with the group.@Social_Relationships/Friends
+248 xc 角色不外推|1 p The campfire word game was fictional roleplay. Neither it nor references to Vinland Saga and Golden Kamuy establish personal hobbies.@Thoughts/Clarification
+249 c4 手机
+250 3xc 取消日本偏好
+251 c3 食堂
+252 c4 +5 管理与具体操作不冲突|1 n =@Personal_Background/Occupation
+253 3c 会议
+254 cx 测试情境不外推时长
+255 c 重绑评价|+ u Considers the neighbor's dog exceptionally intelligent.@Thoughts/Opinions/Positive
+256 mc5 工作截止
+257 4c 文档|0 s =
+258 c4 旧唱片|1 n Reports seeing FlyingDog on older soundtrack releases while browsing used records.
+259 c4m 辅助
+260 3c 论文|1 s =
+261 xc -1 不外推戏中通勤或规则|1 p Yun Qing was a character in a one-off script, not an established colleague. Do not default to this role-play.
+262 c4 语言
+263 3c 近期|0 n =
+264 4c 本信|0 s =
+265 xcm 不保留通勤驾驶推断
+266 c3 本次配置|1 n =
+267 c4 简历|1 s Wants natural UK English in this CV.
+268 cx -0 多次请求不等于持久动机，撤回跳过密钥|0 p Repeated bedtime role-play requests involving product keys met with refusal and relaxation alternatives.@States_Experiences/Past_Experience
+269 4cm 格式
+270 3cx 去复写
+271 cx -0 保留游戏史，限定否认主体|0 p Repeated destruction prompts were instructions for Dasha in a game. The user ended those scenes and denied that the character had an intrinsic desire to break things.
+272 5c 临时|0 s Asked for a phone-sized answer while commuting on that occasion.
+273 xc -5 文稿非本人规划|1 n In the revised account, only summaries and excerpts of The Wealth of Nations were read, not the full book.
+274 c +0 兴趣不推去过
+275 3c 物理
+276 4cm 居住|0 p =
+277 xc 不从模拟口语推安静偏好
+278 2c 演示|0 s =
+279 3c +4 旧首轮挪威语，不等于偏好|0 n =
+280 c4 祖父
+281 c3 当晚|1 s =
+282 3c 设备
+283 cx 不推实有课程|0 n Clarified that the payment-card questions sought practical use rather than educational theory.@Thoughts/Clarification
+284 4c 写作
+285 c4 本次东京|0 s For this Tokyo trip wants cosmetics and possibly skincare sets instead of vintage luxury bags or a Switch.@Preferences/Shopping|1 s =
+286 c5 格式|1 s =
+287 3c 设备
+288 xc 克制取代欢快
+289 c4 歌单|1 s =
+290 xc 玩笑
+291 c4 调试
+292 4c 现状|0 n =
+293 c4 仅此广告|0 s =|1 s =
+294 4c 投稿
+295 cx 排除战棋复写
+296 cx 剧内非现实|0 s =
+297 c5 终端
+298 3c 区分影片|0 p Enjoyed the grounded hand-to-hand action in Ong Bak.
+299 5c 当时
+300 c3 计划|1 n 计划将故事素材记成卡片，供之后公司取名参考。
+301 4c 原型
+302 c4 -0 学位与工作流均限简历材料|0 s In the revised text, the degree from the University of Tasmania is a master's in Human Resource Management itself, not International Business Management.@Tasks/Writing|1 s The draft describes Power Automate workflows using SharePoint and Microsoft Forms.@Tasks/Writing
+303 c3 对账|1 n =
+304 xc 排除练习取件
+305 4c 第三人|0 s Reports that the person being cared for has drunk only a few sips since yesterday.
+306 cx 条件式非购物习惯
+307 4cm 本次手机|0 s =
+308 3cm 婚礼
+309 4c 地铁
