@@ -1,0 +1,44 @@
+{
+  "adapter": "33c3f53f9ac89f80a94cf2bd72decb810ed79804f1b1b2b5c7c334d78252b3a1",
+  "blocks": 1299,
+  "epochs_mean_step_loss": [
+    2.102226,
+    1.803884,
+    1.772338,
+    1.664906,
+    1.813341,
+    1.681875,
+    1.643148,
+    1.72142,
+    1.692883,
+    1.664931,
+    1.556442,
+    1.81928
+  ],
+  "eval": 41568,
+  "grad_norm_range": [
+    0.439528,
+    16.175207
+  ],
+  "norm_above_one": 100,
+  "seconds": [
+    6814,
+    16752
+  ],
+  "snapshots": 13,
+  "starts": "7b4bc2b66811182f1b8ffb4ea20f24f394f53f96a83e10b7ae9b138ed315a77c",
+  "steps": 228,
+  "tokens": 169941856,
+  "train": {
+    "all_answer": 36,
+    "answer": 224184,
+    "both": 1876,
+    "empty": 0,
+    "eos": 1876,
+    "exposures": 3708,
+    "micros": 3708,
+    "prompt": 7019654,
+    "signal": 3674,
+    "tokens": 14476584
+  }
+}
