@@ -1,0 +1,3 @@
+PASS synthetic two-block counter, EOS trim and journal
+PASS 228 steps / 3708 exposures / 114 synthetic bindings / cold public replay / LoRA finite difference + AdamW algebra
+REJECT 29 ref step-cap time budget starts generator boost rate denom gas omitted adapter arm uid prompt length tokens stop queue key same-length eos mask base-param duplicate-param rank tail order foreign-code
