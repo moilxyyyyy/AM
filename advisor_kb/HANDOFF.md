@@ -1,12 +1,12 @@
 # DLM 生成式记忆｜长期研究顾问交接
 
-KB-20261231-03 · 2026-12-31 · NATIVE_H_STAGE0 · COMPLETE · HOLD_TRAINING · RESEARCH_DISCUSSION
+KB-20261231-04 · 2026-12-31 · NATIVE_H_STAGE0B · COMPLETE · READY_FOR_TRAINING_DESIGN · RESEARCH_DISCUSSION
 
 ## 1　现在从哪里继续
 
-**原生 H 阶段 0 公开交付通过，切窗未过，暂停训练。** [任务书](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/TASK.md) · [现场](https://github.com/moilxyyyyy/AM/tree/e996a55cf39929fe58c1632a88636f4cac326b46/experiment_artifacts/native_h0) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/sources.csv)。REF=DOC 12d03a48ab，TIP e996a55cf3，终审 4201f27368。阶段 0 已闭环。INTACT 仅建议，未批准新实验、训练、推理、GPU 或自行派发 Cursor。
+**已采用 INTACT，值得讨论训练工程冻结。** [首封](https://github.com/moilxyyyyy/AM/commit/ed24e8bfe2911974844552ebf4659784e237d223) · [0B 终审](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/REVIEW.md) · [分批](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/steps.csv) · [评价冻结](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。独立分支 audit/native-h-stage0b-intact。阶段 0B 零前向核查已完成。未授权训练、推理、GPU、额外实验或自行派发 Cursor。
 
-现场 309 训练、57 开发，模板严格一致 366，容量冲突 0。独立复算完整 1692/3708，4 组零次，至少三次 265 组，未到 279。完整段正文监督至少三次 262 组，零次与上述 4 组重合。仅取消额外随机切分仍有 3 组全失。按公开长度复算，未在顾问端重分词。禁止换种子挑过门槛。
+复用阶段 0 长度，309 条 FULL 单条隔离，十二轮 14,476,584 个有效词元，228 次计划更新，步内累积 12–20 条。完整 3708/3708，正文监督 3674 次，每来源至少 10 次。仅合成 CPU 验证。旧切窗仍 HOLD。73 项已首封，另 193 项沿用 v2 YES；57 组的语义义务为新增 104、保留 88、退休 53，9 项未决仅敏感性。
 
 ## 2　上一轮 MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION
 
@@ -16,7 +16,7 @@ KB-20261231-03 · 2026-12-31 · NATIVE_H_STAGE0 · COMPLETE · HOLD_TRAINING · 
 
 ## 3　下一个问题
 
-讨论整条隔离的 INTACT，保留全序列加噪、单 EOS 和 309 组 FULL，单列与论文切窗的差异。先议零前向预算、隔离与监督核验，复核开发 57 组的 73 个动作。训练与推理另决。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE。
+讨论原始 Instruct 与 INTACT LoRA 在相同官方变长推理下的比较。唯一主效应为 57 组可安全写回新增覆盖的等权配对差。训练工程、LoRA 参数、实际内核验收和止损预算尚未冻结。不可用开发组挑检查点。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE。
 
 ## 4　按需取证
 

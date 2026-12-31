@@ -1,14 +1,21 @@
-# 当前研究状态 · KB-20261231-03
+# 当前研究状态 · KB-20261231-04
+
+## INTACT 阶段 0B 终审 · READY_FOR_TRAINING_DESIGN
+
+[首封](https://github.com/moilxyyyyy/AM/commit/ed24e8bfe2911974844552ebf4659784e237d223) · [0B 终审](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/REVIEW.md) · [分批](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/steps.csv) · [评价冻结](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md) · [逐项判词](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/judgments.tsv)。阶段 0B 零前向核查已完成。未授权训练、推理、GPU、额外实验或自行派发 Cursor。
+
+- 单条微批，独立双向注意力，位置重置，每条独立概率，同位 CE/p 除全步有效词元。不再除累积数。19 步每轮，12 轮 228 步，步内 12–20 条，58,959–67,877 位，无补齐。3708 次全完整，3674 次正文有监督，按 1/p 的位置权重正文约 3.09%。EOS 有 7 组仅 1–2 次被遮。双路复算及 27 个变异通过，未验实机、模型和 LoRA。
+- 57 组中 40 组 73 项首封，193 项沿用历史 YES。语义新增 104、保留 88、退休 53。9 项未决共用解释做两臂敏感性，另有 8 排除与 4 元数据。原三字段 119/102/45 并列。唯一主要比较拟用同一官方变长解码下 INTACT LoRA 减原始 Instruct 的安全写回新增覆盖，57 组来源等权。冻结评价，不用开发集选择检查点。
 
 ## iLLaDA 官方方法 H 基线 · 阶段 0 终审 · HOLD_TRAINING
 
-2026-12-31。[任务书](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/TASK.md) · [离线核查](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/REVIEW.md) · [动作表](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/actions.tsv)。[现场](https://github.com/moilxyyyyy/AM/tree/e996a55cf39929fe58c1632a88636f4cac326b46/experiment_artifacts/native_h0) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/sources.csv)。阶段 0 已闭环。INTACT 仅建议，未批准新实验、训练、推理、GPU 或自行派发 Cursor。维持 STOP_EXPANSION 和 FORMAT_HOLD。
+2026-12-31。[任务书](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/TASK.md) · [离线核查](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/REVIEW.md) · [动作表](https://github.com/moilxyyyyy/AM/blob/12d03a48ab7291ed61b4a4da43670de6797a72ab/native_h0/actions.tsv)。[现场](https://github.com/moilxyyyyy/AM/tree/e996a55cf39929fe58c1632a88636f4cac326b46/experiment_artifacts/native_h0) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/sources.csv)。原切窗继续 HOLD_TRAINING。维持 STOP_EXPANSION 和 FORMAT_HOLD。
 
 - 309 组 FULL 共 1,206,382 位，正文 37,416，末端 EOS 309。开发 57 组 223,260 位。366 条现场模板严格一致，最长 7613，容量通过。按公开长度独立重放报告全字节一致，未重跑私有分词器。完整 1692/3708，零次 4 组，至少三次 265 组，门槛 279。至少三次完整且有正文监督 262 组，零次 4 组重合。正文被遮位 97,569/220,502 在完整段。
-- 旧 v2 的 119 个新增动作中 91 个 YES，另标 6 个 YES 复核。连同 24 个保留冲突和 15 个退休非 YES，共 73 个动作待审。不改金标。
+- 旧 v2 的待审 73 项由上方 0B 复核，历史金标不变。
 - [论文 §2.1–2.3、附录 A](https://arxiv.org/pdf/2606.25331) 的 SFT 将指令串联，单终止 EOS，8192 窗口有 30% 概率随机分两段，整段同位掩码恢复，交叉熵按掩码概率倒数加权。不要套用旧 LLaDA 的仅回答加噪。HF 实现传 labels 会移位。[生成](https://github.com/ML-GSAI/LLaDA/blob/9182493720ed723ef8031210d85959364e51cbe0/generate.py)及[评测入口](https://github.com/ML-GSAI/LLaDA/blob/9182493720ed723ef8031210d85959364e51cbe0/eval_illada.py)用 var_generate 逐块追加，步数按块计。
 - [资格表](https://github.com/moilxyyyyy/AM/blob/0540cfcee46ace0f42913f5859aa005909ced312/experiment_artifacts/ab_maskfix_12/source/qualification.jsonl)与[训练行](https://github.com/moilxyyyyy/AM/blob/0540cfcee46ace0f42913f5859aa005909ced312/experiment_artifacts/ab_maskfix_b13/freeze/train.jsonl)的 309 个 FULL 来源一致，完整状态 1290 项，S_assumed。开发 57 来源有 119 新增、102 保留、45 退休。[旧 FULL](https://github.com/moilxyyyyy/AM/blob/0540cfcee46ace0f42913f5859aa005909ced312/gmem_research/runs/v3_h_exploratory_01/evaluation/full_metrics.csv) V3 DF 同 UID，9 条合法，精确 New-F1 无正值。旧掩码缺陷、训练任务和生成器均有差异，不能当成受控对照。B13 FIX-J 另有真值计划。
-- 原窗口造成 1763 次损失，额外二切再损失 253 次。只去二切仍有 3 组零完整。建议另议 INTACT 整条隔离、位置重置、全序列加噪与同位 CE/p。重新核算逻辑批、有效词元、监督和隔离。该变体改变跨样本可见性和概率共享。后续若获批，比较相同官方变长解码的原始 Instruct 与新 LoRA。
+- 原窗口造成 1763 次损失，额外二切再损失 253 次。只去二切仍有 3 组零完整。已转向 INTACT。
 
 ## 指定主题能否控制事实选择 · 暂缓，未冻结
 

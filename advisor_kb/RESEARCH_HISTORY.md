@@ -31,3 +31,7 @@
 ## 原生 H 方法基线阶段 0
 
 2026-12-31。[现场](https://github.com/moilxyyyyy/AM/tree/e996a55cf39929fe58c1632a88636f4cac326b46/experiment_artifacts/native_h0) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/sources.csv)。零模型前向。全序列切窗使长度至少 6144 的 24 组仅 34/288 次完整。即使不计二次切分仍有 3 组十二轮全跨窗。309 组单条均放得下。维持 HOLD_TRAINING，建议单列整条隔离变体，未验证训练效果。
+
+## INTACT 阶段 0B
+
+2026-12-31。[首封](https://github.com/moilxyyyyy/AM/commit/ed24e8bfe2911974844552ebf4659784e237d223) · [0B 终审](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/REVIEW.md) · [分批](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/steps.csv) · [评价冻结](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。单样本隔离解决结构切断，未改变全序列目标，不能认定改善效果或严格复刻。评价修正旧项冲突与部分任务材料归属，单顾问非盲，原表并列。训练另决。

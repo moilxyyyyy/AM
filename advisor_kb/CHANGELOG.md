@@ -1,5 +1,10 @@
 # 知识库变更
 
+## KB-20261231-04 · 2026-12-31 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/bcd113a4c8fad32797138eda64495f364271a8e8)后采用 INTACT，[首封](https://github.com/moilxyyyyy/AM/commit/ed24e8bfe2911974844552ebf4659784e237d223) · [0B 终审](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/REVIEW.md) · [分批](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/steps.csv) · [评价冻结](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。
+- 阶段 0B 零前向核查已完成。未授权训练、推理、GPU、额外实验或自行派发 Cursor。 第 6 节七项不变。
+
 ## KB-20261231-03 · 2026-12-31 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/948ed322ddc8381cda2441a63b3e43013628c2f0)后完成 NATIVE_H_STAGE0 公开复算。[现场](https://github.com/moilxyyyyy/AM/tree/e996a55cf39929fe58c1632a88636f4cac326b46/experiment_artifacts/native_h0) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4201f273688cecb5f41367a7702ba711a3c3bbca/gmem_research/audits/native_h0/advisor/sources.csv)。切窗与完整段监督未通过，HOLD_TRAINING。
