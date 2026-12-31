@@ -1,5 +1,10 @@
 # 知识库变更
 
+## KB-20261231-06 · 2026-12-31 北京时间
+
+- [上版](https://github.com/moilxyyyyy/AM/commit/44829e8138bacf4f93b75f37eb1a797f8ea12208)后接收 NATIVE_H_INTACT_01 结果。[任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场](https://github.com/moilxyyyyy/AM/tree/93cfdc0724497ca1cd52b8458c9534ac49c4f47b/experiment_artifacts/native_h1) · [首封](https://github.com/moilxyyyyy/AM/commit/53dfda4f733d199c1bf04eb15a8bd238b12cba60) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/sources.csv)。
+- INTACT 基线已终审，保留基线，建议暂停扩训。本轮已结束。无新实验、训练、推理、算力或派发授权。第 6 节七项保持原字节。
+
 ## KB-20261231-05 · 2026-12-31 北京时间
 
 - [上版](https://github.com/moilxyyyyy/AM/commit/d2a8fe51a30f0ef68f98c53ae80849611a66b65f)后冻结 NATIVE_H_INTACT_01，[正式任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场入口](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/field_run.py) · [CPU](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/CPU.txt) · [冻结评价](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。

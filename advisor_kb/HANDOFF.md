@@ -1,12 +1,14 @@
 # DLM 生成式记忆｜长期研究顾问交接
 
-KB-20261231-05 · 2026-12-31 · NATIVE_H_INTACT_01 · FIELD_PENDING · DESIGN_FROZEN · WAIT_FIELD
+KB-20261231-06 · 2026-12-31 · NATIVE_H_INTACT_01 · COMPLETE · BASELINE_ONLY_HOLD_EXPANSION · RESEARCH_DISCUSSION
 
 ## 1　现在从哪里继续
 
-**INTACT 训练与配对生成已冻结，尚无现场结果。** [正式任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场入口](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/field_run.py) · [CPU](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/CPU.txt) · [冻结评价](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。REF 73ca2e10b3290a93e2d540d5941ddb2f49fa8593，准备分支 research/native-h-intact-01-ready，结果分支 research/native-h-intact-01。仅用户转交后由现场按任务书执行。顾问未运行模型，不自行派发或追加实验。
+**INTACT 基线已终审，保留基线，建议暂停扩训。** [任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场](https://github.com/moilxyyyyy/AM/tree/93cfdc0724497ca1cd52b8458c9534ac49c4f47b/experiment_artifacts/native_h1) · [首封](https://github.com/moilxyyyyy/AM/commit/53dfda4f733d199c1bf04eb15a8bd238b12cba60) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/sources.csv)
 
-0B 为零前向预演。309 条 FULL 单条隔离，12 轮 3708 微批，228 次更新，逐步累积 12–20 条。LoRA r16，FP32，峰值 5e-5。只评最终步，BASE 与 INTACT 各 57 请求，官方变长 32×32，640 上限。单卡训练 / 生成时限 6 / 16 小时。顾问 29 变异通过，无本机 torch。
+唯一主比较 INTACT−BASE，57 组等权安全新增覆盖 4.39% 对 0，差 +4.39 个百分点，4 胜 53 平 0 负，描述区间 +0.88 至 +9.65，512 种共同解释不变。有效列表 49 对 0，完全成功 1 对 0。INTACT 语义新增 6/104、保留 50/88、退休 12/53，41/57 有风险。BASE 全部以思考标记开头，52 条触顶。共同有效为零，不能隔离格式以外的事实选择增益。单顾问、非双盲、单种子、内层开发。
+
+REF 73ca2e10b3 → DOC 186e6d6258 → TIP 93cfdc0724，首封 53dfda4f73，终审 4381f776a7。启动修复符合范围。309 条训练 12 轮 228 步，只评末步，3708 + 41568 次顶层前向，共 6 小时 32 分 46 秒。五文件、公开训练布局、末步绑定、预算、114 条首封与双路复算通过。现场设备、私有权重及数值未独立复验。
 
 ## 2　上一轮 MEMORY_OPENING_02 · COMPLETE · STOP_EXPANSION
 
@@ -16,7 +18,7 @@ KB-20261231-05 · 2026-12-31 · NATIVE_H_INTACT_01 · FIELD_PENDING · DESIGN_FR
 
 ## 3　下一个问题
 
-用户回执后先核结果尖端、父链、任务摘要、现场差异和逐次预算。避免先看分臂效果，分离 queue 与 bindings 的判读流程，逐条首封、双路复算。唯一主效应为 57 组可安全写回新增覆盖的等权配对差，沿用 0B 义务及争议项规则。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE。
+建议先讨论零前向核查训练目标中的明确纠正、旧值残留与应保留项，区分示范问题和模型未执行。未开展该核查。本轮已结束。无新实验、训练、推理、算力或派发授权。见[现状](CURRENT_STATE.md)。保留[指定主题材料](https://github.com/moilxyyyyy/AM/blob/0baf323315b4252998b01df3b3697bbb61062611/topic_material/REVIEW.md)的 HOLD_INFERENCE。
 
 ## 4　按需取证
 

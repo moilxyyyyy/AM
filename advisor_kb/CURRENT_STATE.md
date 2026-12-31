@@ -1,11 +1,14 @@
-# 当前研究状态 · KB-20261231-05
+# 当前研究状态 · KB-20261231-06
 
-## NATIVE_H_INTACT_01 · FIELD_PENDING
+## NATIVE_H_INTACT_01 · COMPLETE · BASELINE_ONLY_HOLD_EXPANSION
 
-[正式任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场入口](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/field_run.py) · [CPU](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/CPU.txt) · [冻结评价](https://github.com/moilxyyyyy/AM/blob/b9b184592c96140bdf25a28bb28a53578c5c9f88/native_h0b/EVALUATION.md)。仅用户转交后由现场按任务书执行。顾问未运行模型，不自行派发或追加实验。
+**INTACT 基线已终审，保留基线，建议暂停扩训。** [任务书](https://github.com/moilxyyyyy/AM/blob/73ca2e10b3290a93e2d540d5941ddb2f49fa8593/native_h1/TASK.md) · [现场](https://github.com/moilxyyyyy/AM/tree/93cfdc0724497ca1cd52b8458c9534ac49c4f47b/experiment_artifacts/native_h1) · [首封](https://github.com/moilxyyyyy/AM/commit/53dfda4f733d199c1bf04eb15a8bd238b12cba60) · [独立终审](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/4381f776a77d87377b9ccfb599ff002bb0201af1/gmem_research/audits/native_h1/advisor/sources.csv)
 
-- 复用 0B 完整分批与评价，单卡 12 轮，228 次 AdamW，12 步预热至 5e-5 后余弦递减，7 投影 r16 alpha32 dropout 0.05。只看末步。两臂各 57 个开发提示，官方 var_generate 每块 32 位 32 步，上限 640，不增强思维终止。3708 训练顶层前向，生成最多 72,960 次，计时 6+16 小时。
-- 七文件回读，CPU 29 个变异和模拟白名单交付通过。本地无 torch，真实张量夹具、执行内核、显存、生成和效果待验。回执后先核工程再逐项首封。没有额外执行授权。
+REF 73ca2e10b3 → DOC 186e6d6258 → TIP 93cfdc0724，首封 53dfda4f73，终审 4381f776a7。启动修复符合范围。309 条训练 12 轮 228 步，只评末步，3708 + 41568 次顶层前向，共 6 小时 32 分 46 秒。五文件、公开训练布局、末步绑定、预算、114 条首封与双路复算通过。现场设备、私有权重及数值未独立复验。
+
+唯一主比较 INTACT−BASE，57 组等权安全新增覆盖 4.39% 对 0，差 +4.39 个百分点，4 胜 53 平 0 负，描述区间 +0.88 至 +9.65，512 种共同解释不变。有效列表 49 对 0，完全成功 1 对 0。INTACT 语义新增 6/104、保留 50/88、退休 12/53，41/57 有风险。BASE 全部以思考标记开头，52 条触顶。共同有效为零，不能隔离格式以外的事实选择增益。单顾问、非双盲、单种子、内层开发。
+
+需退休且有效的 44 组仍有 34 组保留旧错，其中 28 组逐字含整张旧表。45 号严格新增命中巴萨偏好却同列相反项。57 号明确代译仍留本人摄影意向。51 号撤回个人冶金兴趣成功却漏防传闻约束。仅 53 号完整成功。建议先讨论零前向核查训练目标中的明确纠正、旧值残留与应保留项，区分示范问题和模型未执行。未开展该核查。本轮已结束。无新实验、训练、推理、算力或派发授权。
 
 ## INTACT 阶段 0B 终审 · READY_FOR_TRAINING_DESIGN
 
