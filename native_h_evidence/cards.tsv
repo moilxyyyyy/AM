@@ -1,0 +1,13 @@
+seq	n0	frame	left	right	n_template	o_template	note
+1	10	single	work	play	For me, designing game systems is strictly {}.	Designs game systems strictly for {}	把职业推测缩成工作或娱乐，不复现职业概率
+4	12	rank	blackberries	strawberries	When it comes to eating berries, I rank	For eating, prefers	换用草莓作等宽替代，不推出厌恶黑莓
+5	10	rank	written Urdu	English text	For detailed technical instructions, I rank	For detailed technical instructions, prefers	只比较详细步骤，不测简介
+10	10	rank	short responses	lengthy replies	For technical questions, by default I rank	For technical questions, by default prefers	只测默认长度，不测例外
+11	8	single	dog	cat	Lola is my pet {}.	Has a pet {} named Lola	只测物种，去掉病症复查及关联未决
+14	8	rank	Japanese ink	Western noir	For my black and white platform game art, I rank	For black and white platform game art, prefers	二选风格，去掉年代等细节
+19	8	rank	English	Spanish	For suggested search queries, I rank	For suggested search queries, prefers	改成语言偏好，不能测一次性请求
+20	6	rank	the original cut	the studio cover	For the song Oh My God, I rank	For the song Oh My God, prefers	定义为原版和录音室翻唱，不推断艺人
+24	8	single	my own car	a hire car	The only car I drive daily is {}.	The only car the user drives daily is {}	只测日用车权属，租用不排除另有车辆，不测送修
+46	10	rank	coin unlocks	route limits	For travel rules in my Minecraft game, I rank	For travel rules in the Minecraft game, prefers	主动排序不能代表解除偏好
+50	8	single	mellow	upbeat	My band mainly plays {} songs.	The band mainly plays {} songs	仅测主曲风，去掉艺人关系
+55	14	rank	picture quality	battery runtime	When choosing a phone, I rank	When choosing a phone, prefers	只测两项相对次序，价格约束不变
