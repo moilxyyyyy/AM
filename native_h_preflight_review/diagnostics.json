@@ -1,0 +1,192 @@
+{
+  "answer_slack": 333,
+  "comparison_sha256": "b9da7bff049c27e74e91dc6315a7c6119630880a6b8485fe2e1a8e685d44f72d",
+  "diagnostic": {
+    "dynamic": {
+      "changed_micros": 12,
+      "control_EOS_flipped_sources": 36,
+      "controls_all_12_draws_equal": 0,
+      "eos_min": 1,
+      "flip_counts": {
+        "all": {
+          "answer": 202787,
+          "body_flips": 194381,
+          "common_body": 392388,
+          "eos": 1854,
+          "eos_flips": 1850,
+          "extension_mask": 6523,
+          "prompt": 7015205,
+          "prompt_flips": 6993799,
+          "removed_mask": 28547,
+          "same_draws": 1
+        },
+        "controls": {
+          "answer": 27922,
+          "body_flips": 27157,
+          "common_body": 54828,
+          "eos": 223,
+          "eos_flips": 224,
+          "extension_mask": 0,
+          "prompt": 808054,
+          "prompt_flips": 786291,
+          "removed_mask": 0,
+          "same_draws": 0
+        }
+      },
+      "max_abs_token_change": 5088,
+      "signal_min": 11
+    },
+    "fixed": {
+      "changed_micros": 0,
+      "control_EOS_flipped_sources": 36,
+      "controls_all_12_draws_equal": 0,
+      "eos_min": 1,
+      "flip_counts": {
+        "all": {
+          "answer": 202787,
+          "body_flips": 194381,
+          "common_body": 392388,
+          "eos": 1854,
+          "eos_flips": 1850,
+          "extension_mask": 6523,
+          "prompt": 7015205,
+          "prompt_flips": 6993799,
+          "removed_mask": 28547,
+          "same_draws": 1
+        },
+        "controls": {
+          "answer": 27922,
+          "body_flips": 27157,
+          "common_body": 54828,
+          "eos": 223,
+          "eos_flips": 224,
+          "extension_mask": 0,
+          "prompt": 808054,
+          "prompt_flips": 786291,
+          "removed_mask": 0,
+          "same_draws": 0
+        }
+      },
+      "max_abs_token_change": 470,
+      "signal_min": 11
+    },
+    "old": {
+      "changed_micros": 0,
+      "control_EOS_flipped_sources": 0,
+      "controls_all_12_draws_equal": 36,
+      "eos_min": 1,
+      "flip_counts": {
+        "all": {
+          "answer": 224184,
+          "body_flips": 0,
+          "common_body": 448992,
+          "eos": 1876,
+          "eos_flips": 0,
+          "extension_mask": 0,
+          "prompt": 7019654,
+          "prompt_flips": 0,
+          "removed_mask": 0,
+          "same_draws": 3708
+        },
+        "controls": {
+          "answer": 26163,
+          "body_flips": 0,
+          "common_body": 54828,
+          "eos": 201,
+          "eos_flips": 0,
+          "extension_mask": 0,
+          "prompt": 746107,
+          "prompt_flips": 0,
+          "removed_mask": 0,
+          "same_draws": 432
+        }
+      },
+      "max_abs_token_change": 0,
+      "signal_min": 10
+    },
+    "paired": {
+      "changed_micros": 0,
+      "control_EOS_flipped_sources": 0,
+      "controls_all_12_draws_equal": 36,
+      "eos_min": 1,
+      "flip_counts": {
+        "all": {
+          "answer": 202717,
+          "body_flips": 0,
+          "common_body": 392388,
+          "eos": 1876,
+          "eos_flips": 0,
+          "extension_mask": 7080,
+          "prompt": 7019654,
+          "prompt_flips": 0,
+          "removed_mask": 28547,
+          "same_draws": 636
+        },
+        "controls": {
+          "answer": 26163,
+          "body_flips": 0,
+          "common_body": 54828,
+          "eos": 201,
+          "eos_flips": 0,
+          "extension_mask": 0,
+          "prompt": 746107,
+          "prompt_flips": 0,
+          "removed_mask": 0,
+          "same_draws": 432
+        }
+      },
+      "max_abs_token_change": 470,
+      "signal_min": 10
+    }
+  },
+  "extension": 1138,
+  "largest_drop": 261,
+  "largest_gain": 234,
+  "min_window_slack": 96,
+  "same_length_changed": 17,
+  "shifts_epoch_line_old_new": [
+    [
+      1,
+      100,
+      3,
+      4
+    ],
+    [
+      1,
+      51,
+      9,
+      10
+    ],
+    [
+      4,
+      228,
+      5,
+      6
+    ],
+    [
+      5,
+      129,
+      2,
+      3
+    ],
+    [
+      7,
+      125,
+      6,
+      7
+    ],
+    [
+      9,
+      128,
+      12,
+      13
+    ],
+    [
+      9,
+      14,
+      13,
+      14
+    ]
+  ],
+  "shortfall": -4717
+}
