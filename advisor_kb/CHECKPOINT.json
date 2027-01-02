@@ -1,14 +1,14 @@
 {
-  "record": "KB-20270101-02",
-  "as_of": "2027-01-01 Asia/Shanghai",
+  "record": "KB-20270102-01",
+  "as_of": "2027-01-02 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "7188ee880b8a73ce53ad968f13fb5b2cf5c3ac87",
+  "previous_knowledge_commit": "9c34b17cfcee9c9532060ba22c26ef193455d1d4",
   "project": "DLM as Generative Memory",
-  "resume": "309 对 H 修订目标的零前向预检已冻结，待用户转交，现场结果未知。",
+  "resume": "修订目标预检通过，建议有条件复用历史 INTACT，只设计一条 paired 修订臂。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "收到回执后解析 research/native-h-repair-preflight，先核 REF、DOC、TIP 及交付清单，独立复算逐行长度、模板、EOS、容量、批次成员、噪声漂移、损失分母和可比性。",
+  "next_question": "建议讨论并另批单臂方案冻结。复用前核历史基座、初始化、末步绑定、原评价、57 组提示与官方解码；不匹配则停审，不自动重跑。",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -25,7 +25,8 @@
     "INTACT 本轮训练、生成和已首封原判",
     "309 条训练纠正核查与既有开发分型首封",
     "已封存的 309 条 H 修订及整套审计",
-    "修订预检的冻结与 CPU 准备，已完成分词时不得因交付故障重分词"
+    "修订预检的冻结与 CPU 准备，已完成分词时不得因交付故障重分词",
+    "修订预检现场分词及双路复审，勿以重跑原 BASE 替代历史绑定"
   ],
   "limits": [
     "旧长度轮语义原件缺失",
@@ -35,7 +36,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "7e9d15a32f826bfbae95c10d73af23af6287363a8006772916a2ad70f6f6638c",
+  "handoff_sha256": "f45448c85a48f838fcd7441838598c4eee3ba85255fecb5338704261ad39704a",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -69,7 +70,7 @@
       "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
     ]
   },
-  "authorization_scope": "只允许用户转交后现场按任务书做 CPU 离线真实分词与静态核算。前向、训练、推理、读权重、GPU 及自行派发均未批准。",
+  "authorization_scope": "仅完成零前向预检复审。未批准新实验、训练、推理、GPU 或派发。",
   "phase2_authorized": false,
   "phase1": {
     "study": "MEMORY_OPENING_01",
@@ -114,7 +115,7 @@
     }
   },
   "discussion_only": {
-    "priority": "核查新版分词回执与旧 INTACT 可比性",
+    "priority": "有条件复用原 INTACT，单臂 paired 修订对照设计",
     "source": "CURRENT_STATE.md",
     "full_context_sources": 32,
     "role_preserving_suffix_swaps": 19,
@@ -262,7 +263,9 @@
     "audit/native-h-intact-01-advisor": "4381f776a77d87377b9ccfb599ff002bb0201af1",
     "audit/native-h-targets-01": "7a1ab6161572e1f5390588d8ba55bf56f7c0ff06",
     "audit/native-h-repair-01": "8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd",
-    "research/native-h-repair-preflight-ready": "a9dabd078fa666bbc56b40b3e37ba01a745e50c5"
+    "research/native-h-repair-preflight-ready": "a9dabd078fa666bbc56b40b3e37ba01a745e50c5",
+    "research/native-h-repair-preflight": "1346b7379b3f457358f2a5d224b412265e1e25a2",
+    "audit/native-h-repair-preflight": "070e4aee41c74fe9bfad4e6be7c8790af6008a62"
   },
   "native_h_stage0": {
     "study": "NATIVE_H_STAGE0",
@@ -535,11 +538,11 @@
     }
   },
   "study": "NATIVE_H_REPAIR_PREFLIGHT",
-  "review_status": "FIELD_PENDING",
-  "verdict": "DESIGN_FROZEN",
-  "stage": "WAIT_FIELD",
+  "review_status": "COMPLETE",
+  "verdict": "READY_FOR_PAIRED_DESIGN",
+  "stage": "RESEARCH_DISCUSSION",
   "ref": "a9dabd078fa666bbc56b40b3e37ba01a745e50c5",
-  "tip": null,
+  "tip": "1346b7379b3f457358f2a5d224b412265e1e25a2",
   "task": "https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md",
   "task_sha256": "5f8ffe97908f50de84be764361620c9a9799243106843a9be5bd3e497f1085ba",
   "result_branch": "research/native-h-repair-preflight",
@@ -560,5 +563,47 @@
     "tokenizer_rechecked": false,
     "training_authorized": false,
     "inference_authorized": false
+  },
+  "doc": "a9dabd078fa666bbc56b40b3e37ba01a745e50c5",
+  "audit": "070e4aee41c74fe9bfad4e6be7c8790af6008a62",
+  "report": "https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/REVIEW.md",
+  "result": {
+    "fit_pairs": 309,
+    "field_tokenized": true,
+    "advisor_retokenized": false,
+    "dual": true,
+    "forwards": 0,
+    "dev": 0,
+    "old_answer": 37416,
+    "new_answer": 33837,
+    "prompt": 1168657,
+    "max_answer_eos": 307,
+    "new_epoch_tokens": 1202803,
+    "updates": 228,
+    "micros": 3708,
+    "primary_preflight": "dynamic",
+    "dynamic_moved": 7,
+    "dynamic_q_same": 14,
+    "dynamic_eos_flips": 1850,
+    "dynamic_control_body_flips": 27157,
+    "control_body_positions": 54828,
+    "paired_full_controls": 432,
+    "paired_same_B": 0,
+    "paired_masked": [
+      7019654,
+      202717,
+      1876
+    ],
+    "paired_signal": 3670,
+    "paired_normalized_ppm": [
+      971663,
+      28075,
+      262
+    ],
+    "recommended_next": "paired",
+    "training_authorized": false,
+    "inference_authorized": false,
+    "manifest_sha256": "ad4d4b2c326da1611691693c1713510f61d6ad99d8fc5018680ce6fff658e51a",
+    "audit_manifest_sha256": "f60cfdd6a512468c176ccd89910b86dc14b8647d66692422bf56cbba0673d79a"
   }
 }

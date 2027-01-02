@@ -1,5 +1,9 @@
 # 知识库变更
 
+## KB-20270102-01 · 2027-01-02 北京时间
+
+长期研究顾问完成预检回读与双路复算。[任务书](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md) · [现场](https://github.com/moilxyyyyy/AM/tree/1346b7379b3f457358f2a5d224b412265e1e25a2/experiment_artifacts/native_h_preflight) · [终审](https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/REVIEW.md) · [独立复算](https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/independent.py) · [未改来源诊断](https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/diagnostics.json)。修订目标预检通过，建议有条件复用历史 INTACT，只设计一条 paired 修订臂。仅完成零前向预检复审。未批准新实验、训练、推理、GPU 或派发。第 6 节原字节保留。
+
 ## KB-20270101-02 · 2027-01-01 北京时间
 
 长期研究顾问冻结 NATIVE_H_REPAIR_PREFLIGHT。[正式任务书](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md) · [CPU 验收](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/CPU.txt) · [入口](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/preflight.py) · [布局核算](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/layout.py)。本地重放原 INTACT 228 步、3708 条完整曝光，旧 0B 分批及覆盖表字节一致。32 个错误副本被拒绝。已回读冻结文件并隔离重测。新版真实词元数、步数与曝光均待现场核实，不能引用合成夹具代替。只允许用户转交后现场按任务书做 CPU 离线真实分词与静态核算。前向、训练、推理、读权重、GPU 及自行派发均未批准。协作约定未变。

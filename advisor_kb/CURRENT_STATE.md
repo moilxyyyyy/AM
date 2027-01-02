@@ -1,16 +1,14 @@
-# 当前研究状态 · KB-20270101-02
+# 当前研究状态 · KB-20270102-01
 
-## NATIVE_H_REPAIR_PREFLIGHT · FIELD_PENDING · DESIGN_FROZEN · WAIT_FIELD
+## NATIVE_H_REPAIR_PREFLIGHT · COMPLETE · READY_FOR_PAIRED_DESIGN · RESEARCH_DISCUSSION
 
-**309 对 H 修订目标的零前向预检已冻结，待用户转交，现场结果未知。** [正式任务书](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md) · [CPU 验收](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/CPU.txt) · [入口](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/preflight.py) · [布局核算](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/layout.py)
+**修订目标预检通过，建议有条件复用历史 INTACT，只设计一条 paired 修订臂。** [任务书](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md) · [现场](https://github.com/moilxyyyyy/AM/tree/1346b7379b3f457358f2a5d224b412265e1e25a2/experiment_artifacts/native_h_preflight) · [终审](https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/REVIEW.md) · [独立复算](https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/independent.py) · [未改来源诊断](https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/diagnostics.json)
 
-本地重放原 INTACT 228 步、3708 条完整曝光，旧 0B 分批及覆盖表字节一致。32 个错误副本被拒绝。已回读冻结文件并隔离重测。新版真实词元数、步数与曝光均待现场核实，不能引用合成夹具代替。
+309 对均通过，正文 37416→33837，最长含 EOS 307。每轮 1202803 词元，12 轮共 3708 微批、228 步。主要核算 dynamic 仅 7 个来源换步，但与 fixed 一样，提示掩码全同仅 14/3708，EOS 翻转 1850。36 条未改目标的正文仍有 27157/54828 个位置翻转。paired 保留原批次、q、提示、共同正文相对位置和 EOS 的掩码，未改 432 次全部复现。所有 228 步 B 均变。
 
-REF `a9dabd078fa666bbc56b40b3e37ba01a745e50c5`，TASK_SHA `5f8ffe97908f50de84be764361620c9a9799243106843a9be5bd3e497f1085ba`。
+paired 正文被遮 202717，3670 次有信号，每来源至少 10 次。归一正文系数份额 30945→28075 ppm，非实际损失。旧输出只适合作单种子历史对照。相同位置不保证同事实，LoRA dropout 及内核未严格配对。目标为整套修订的开发收益。事前 dynamic 主核算不变，paired 是下一阶段建议。独立核对 912 步与 1236 行覆盖，汇总字节一致。私有词元未独立重分词。
 
-dynamic 沿用原动态分批和每轮连续随机流。fixed 固定旧成员，按新长度和连续流复算。paired 另配对旧 q、提示、共同正文位置和 EOS 掩码，仅对增量独立抽取。均按每步实际总词元归一。三份静态核算不产生三组训练。保留 57 个开发来源原判，无开发分词。
-
-收到回执后解析 research/native-h-repair-preflight，先核 REF、DOC、TIP 及交付清单，独立复算逐行长度、模板、EOS、容量、批次成员、噪声漂移、损失分母和可比性。只允许用户转交后现场按任务书做 CPU 离线真实分词与静态核算。前向、训练、推理、读权重、GPU 及自行派发均未批准。
+建议讨论并另批单臂方案冻结。复用前核历史基座、初始化、末步绑定、原评价、57 组提示与官方解码；不匹配则停审，不自动重跑。仅完成零前向预检复审。未批准新实验、训练、推理、GPU 或派发。
 
 ## NATIVE_H_REPAIR_01 · COMPLETE · HOLD_FOR_TOKENIZER
 
