@@ -1,5 +1,9 @@
 # 知识库变更
 
+## KB-20270102-02 · 2027-01-02 北京时间
+
+长期研究顾问冻结 NATIVE_H_PAIRED_01。[正式任务书](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/TASK.md) · [CPU 验收](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/CPU.txt) · [运行入口](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/runner.py) · [历史与掩码](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/paired.py)。唯一主要比较为修订目标 PAIRED 减历史原 INTACT。固定历史 57 组输出和首封，0B 主分合计 5/2，均值 5/114。只训练 309 个 H 原来源的修订版。3708 微批、228 步，配对 q、提示、共同正文相对位置和 EOS，按新 B 归一。只评第 228 步的 57 请求。训练 6 小时、生成 8 小时，最多 40188 次顶层前向。仅在用户转交后由 Cursor 按任务书执行一次新臂训练及末步生成。顾问不自行派发、不运行模型，不追加算力、旧臂、种子或其他实验。第 6 节原字节不变。
+
 ## KB-20270102-01 · 2027-01-02 北京时间
 
 长期研究顾问完成预检回读与双路复算。[任务书](https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md) · [现场](https://github.com/moilxyyyyy/AM/tree/1346b7379b3f457358f2a5d224b412265e1e25a2/experiment_artifacts/native_h_preflight) · [终审](https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/REVIEW.md) · [独立复算](https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/independent.py) · [未改来源诊断](https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/diagnostics.json)。修订目标预检通过，建议有条件复用历史 INTACT，只设计一条 paired 修订臂。仅完成零前向预检复审。未批准新实验、训练、推理、GPU 或派发。第 6 节原字节保留。

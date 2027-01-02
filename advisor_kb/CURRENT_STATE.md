@@ -1,4 +1,16 @@
-# 当前研究状态 · KB-20270102-01
+# 当前研究状态 · KB-20270102-02
+
+## NATIVE_H_PAIRED_01 · FIELD_PENDING · DESIGN_FROZEN · WAIT_FIELD
+
+**paired 修订目标单臂方案已冻结并回读，待用户转交，现场状态未知。** [正式任务书](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/TASK.md) · [CPU 验收](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/CPU.txt) · [运行入口](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/runner.py) · [历史与掩码](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/paired.py)
+
+唯一主要比较为修订目标 PAIRED 减历史原 INTACT。固定历史 57 组输出和首封，0B 主分合计 5/2，均值 5/114。只训练 309 个 H 原来源的修订版。3708 微批、228 步，配对 q、提示、共同正文相对位置和 EOS，按新 B 归一。只评第 228 步的 57 请求。训练 6 小时、生成 8 小时，最多 40188 次顶层前向。
+
+REF `ae8d89b348b17ea161d12c4279efa7578bc01372`，TASK_SHA `a6d3620122ee66028da1582273d65738aff4dac2fd4816889a583640e341064e`。
+
+历史 118 文件已锁，57 输出与判读绑定、独立噪声、计数、合成损失和 54 个变异验证通过。首个真实前向前须核旧基座和初始 LoRA 张量摘要，不从旧末步续训。真实 PyTorch、分词复建、GPU 及新模型效果待现场。单种子、非盲，位置配对不代表事实或 dropout 完全相同。复用失败停审，不能自行重跑对照。
+
+收到回执后解析 research/native-h-paired-01，核 REF、实际 DOC、TIP、5 文件和预算。先核历史复用及真实配对，再对打散新队列逐条首封、回读，最后与旧判双路复算。仅在用户转交后由 Cursor 按任务书执行一次新臂训练及末步生成。顾问不自行派发、不运行模型，不追加算力、旧臂、种子或其他实验。
 
 ## NATIVE_H_REPAIR_PREFLIGHT · COMPLETE · READY_FOR_PAIRED_DESIGN · RESEARCH_DISCUSSION
 
@@ -8,7 +20,7 @@
 
 paired 正文被遮 202717，3670 次有信号，每来源至少 10 次。归一正文系数份额 30945→28075 ppm，非实际损失。旧输出只适合作单种子历史对照。相同位置不保证同事实，LoRA dropout 及内核未严格配对。目标为整套修订的开发收益。事前 dynamic 主核算不变，paired 是下一阶段建议。独立核对 912 步与 1236 行覆盖，汇总字节一致。私有词元未独立重分词。
 
-建议讨论并另批单臂方案冻结。复用前核历史基座、初始化、末步绑定、原评价、57 组提示与官方解码；不匹配则停审，不自动重跑。仅完成零前向预检复审。未批准新实验、训练、推理、GPU 或派发。
+配对冻结状态见页首。
 
 ## NATIVE_H_REPAIR_01 · COMPLETE · HOLD_FOR_TOKENIZER
 

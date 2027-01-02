@@ -1,14 +1,14 @@
 {
-  "record": "KB-20270102-01",
+  "record": "KB-20270102-02",
   "as_of": "2027-01-02 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "9c34b17cfcee9c9532060ba22c26ef193455d1d4",
+  "previous_knowledge_commit": "4ef93af15a94c59bfdca5f081dba852cf3ce6f00",
   "project": "DLM as Generative Memory",
-  "resume": "修订目标预检通过，建议有条件复用历史 INTACT，只设计一条 paired 修订臂。",
+  "resume": "paired 修订目标单臂方案已冻结并回读，待用户转交，现场状态未知。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "建议讨论并另批单臂方案冻结。复用前核历史基座、初始化、末步绑定、原评价、57 组提示与官方解码；不匹配则停审，不自动重跑。",
+  "next_question": "收到回执后解析 research/native-h-paired-01，核 REF、实际 DOC、TIP、5 文件和预算。先核历史复用及真实配对，再对打散新队列逐条首封、回读，最后与旧判双路复算。",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -26,7 +26,8 @@
     "309 条训练纠正核查与既有开发分型首封",
     "已封存的 309 条 H 修订及整套审计",
     "修订预检的冻结与 CPU 准备，已完成分词时不得因交付故障重分词",
-    "修订预检现场分词及双路复审，勿以重跑原 BASE 替代历史绑定"
+    "修订预检现场分词及双路复审，勿以重跑原 BASE 替代历史绑定",
+    "paired 方案冻结，历史 INTACT 与 BASE 训练生成，任何有 started 或进度不明的真实调用"
   ],
   "limits": [
     "旧长度轮语义原件缺失",
@@ -36,7 +37,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "f45448c85a48f838fcd7441838598c4eee3ba85255fecb5338704261ad39704a",
+  "handoff_sha256": "e3e1c1877e6a1f561328cfeba024882e9a1706e1c76fe71287233a08d0fd9e63",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -70,7 +71,7 @@
       "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
     ]
   },
-  "authorization_scope": "仅完成零前向预检复审。未批准新实验、训练、推理、GPU 或派发。",
+  "authorization_scope": "仅在用户转交后由 Cursor 按任务书执行一次新臂训练及末步生成。顾问不自行派发、不运行模型，不追加算力、旧臂、种子或其他实验。",
   "phase2_authorized": false,
   "phase1": {
     "study": "MEMORY_OPENING_01",
@@ -115,7 +116,7 @@
     }
   },
   "discussion_only": {
-    "priority": "有条件复用原 INTACT，单臂 paired 修订对照设计",
+    "priority": "等待 paired 单臂结果并独立复审",
     "source": "CURRENT_STATE.md",
     "full_context_sources": 32,
     "role_preserving_suffix_swaps": 19,
@@ -265,7 +266,8 @@
     "audit/native-h-repair-01": "8e38e33c58ebf4bccfa09dc515da5fdfe8d96ccd",
     "research/native-h-repair-preflight-ready": "a9dabd078fa666bbc56b40b3e37ba01a745e50c5",
     "research/native-h-repair-preflight": "1346b7379b3f457358f2a5d224b412265e1e25a2",
-    "audit/native-h-repair-preflight": "070e4aee41c74fe9bfad4e6be7c8790af6008a62"
+    "audit/native-h-repair-preflight": "070e4aee41c74fe9bfad4e6be7c8790af6008a62",
+    "research/native-h-paired-01-ready": "ae8d89b348b17ea161d12c4279efa7578bc01372"
   },
   "native_h_stage0": {
     "study": "NATIVE_H_STAGE0",
@@ -537,73 +539,104 @@
       "manifest_sha256": "b0b0af15aa9450d569ebce07c9db89b872f53b9ecc3edc805bf71a4a0b3d608d"
     }
   },
-  "study": "NATIVE_H_REPAIR_PREFLIGHT",
-  "review_status": "COMPLETE",
-  "verdict": "READY_FOR_PAIRED_DESIGN",
-  "stage": "RESEARCH_DISCUSSION",
-  "ref": "a9dabd078fa666bbc56b40b3e37ba01a745e50c5",
-  "tip": "1346b7379b3f457358f2a5d224b412265e1e25a2",
-  "task": "https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md",
-  "task_sha256": "5f8ffe97908f50de84be764361620c9a9799243106843a9be5bd3e497f1085ba",
-  "result_branch": "research/native-h-repair-preflight",
-  "plan": {
-    "fit_pairs": 309,
-    "unchanged": 36,
-    "changed": 273,
-    "dev": 0,
-    "forwards": 0,
-    "epochs_simulated": 12,
-    "original_updates": 228,
-    "primary": "dynamic",
-    "diagnostics": [
-      "fixed",
-      "paired"
-    ],
-    "cpu_negative": 32,
-    "tokenizer_rechecked": false,
-    "training_authorized": false,
-    "inference_authorized": false
+  "native_h_repair_preflight": {
+    "study": "NATIVE_H_REPAIR_PREFLIGHT",
+    "verdict": "READY_FOR_PAIRED_DESIGN",
+    "review_status": "COMPLETE",
+    "stage": "RESEARCH_DISCUSSION",
+    "tip": "1346b7379b3f457358f2a5d224b412265e1e25a2",
+    "ref": "a9dabd078fa666bbc56b40b3e37ba01a745e50c5",
+    "task": "https://github.com/moilxyyyyy/AM/blob/a9dabd078fa666bbc56b40b3e37ba01a745e50c5/native_h_preflight/TASK.md",
+    "task_sha256": "5f8ffe97908f50de84be764361620c9a9799243106843a9be5bd3e497f1085ba",
+    "result_branch": "research/native-h-repair-preflight",
+    "plan": {
+      "fit_pairs": 309,
+      "unchanged": 36,
+      "changed": 273,
+      "dev": 0,
+      "forwards": 0,
+      "epochs_simulated": 12,
+      "original_updates": 228,
+      "primary": "dynamic",
+      "diagnostics": [
+        "fixed",
+        "paired"
+      ],
+      "cpu_negative": 32,
+      "tokenizer_rechecked": false,
+      "training_authorized": false,
+      "inference_authorized": false
+    },
+    "doc": "a9dabd078fa666bbc56b40b3e37ba01a745e50c5",
+    "audit": "070e4aee41c74fe9bfad4e6be7c8790af6008a62",
+    "report": "https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/REVIEW.md",
+    "result": {
+      "fit_pairs": 309,
+      "field_tokenized": true,
+      "advisor_retokenized": false,
+      "dual": true,
+      "forwards": 0,
+      "dev": 0,
+      "old_answer": 37416,
+      "new_answer": 33837,
+      "prompt": 1168657,
+      "max_answer_eos": 307,
+      "new_epoch_tokens": 1202803,
+      "updates": 228,
+      "micros": 3708,
+      "primary_preflight": "dynamic",
+      "dynamic_moved": 7,
+      "dynamic_q_same": 14,
+      "dynamic_eos_flips": 1850,
+      "dynamic_control_body_flips": 27157,
+      "control_body_positions": 54828,
+      "paired_full_controls": 432,
+      "paired_same_B": 0,
+      "paired_masked": [
+        7019654,
+        202717,
+        1876
+      ],
+      "paired_signal": 3670,
+      "paired_normalized_ppm": [
+        971663,
+        28075,
+        262
+      ],
+      "recommended_next": "paired",
+      "training_authorized": false,
+      "inference_authorized": false,
+      "manifest_sha256": "ad4d4b2c326da1611691693c1713510f61d6ad99d8fc5018680ce6fff658e51a",
+      "audit_manifest_sha256": "f60cfdd6a512468c176ccd89910b86dc14b8647d66692422bf56cbba0673d79a"
+    }
   },
-  "doc": "a9dabd078fa666bbc56b40b3e37ba01a745e50c5",
-  "audit": "070e4aee41c74fe9bfad4e6be7c8790af6008a62",
-  "report": "https://github.com/moilxyyyyy/AM/blob/070e4aee41c74fe9bfad4e6be7c8790af6008a62/native_h_preflight_review/REVIEW.md",
-  "result": {
-    "fit_pairs": 309,
-    "field_tokenized": true,
-    "advisor_retokenized": false,
-    "dual": true,
-    "forwards": 0,
-    "dev": 0,
-    "old_answer": 37416,
-    "new_answer": 33837,
-    "prompt": 1168657,
-    "max_answer_eos": 307,
-    "new_epoch_tokens": 1202803,
+  "study": "NATIVE_H_PAIRED_01",
+  "review_status": "FIELD_PENDING",
+  "verdict": "DESIGN_FROZEN",
+  "stage": "WAIT_FIELD",
+  "ref": "ae8d89b348b17ea161d12c4279efa7578bc01372",
+  "tip": null,
+  "task": "https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/TASK.md",
+  "task_sha256": "a6d3620122ee66028da1582273d65738aff4dac2fd4816889a583640e341064e",
+  "result_branch": "research/native-h-paired-01",
+  "plan": {
+    "fit": 309,
+    "epochs": 12,
+    "dev": 57,
     "updates": 228,
-    "micros": 3708,
-    "primary_preflight": "dynamic",
-    "dynamic_moved": 7,
-    "dynamic_q_same": 14,
-    "dynamic_eos_flips": 1850,
-    "dynamic_control_body_flips": 27157,
-    "control_body_positions": 54828,
-    "paired_full_controls": 432,
-    "paired_same_B": 0,
-    "paired_masked": [
-      7019654,
-      202717,
-      1876
-    ],
-    "paired_signal": 3670,
-    "paired_normalized_ppm": [
-      971663,
-      28075,
-      262
-    ],
-    "recommended_next": "paired",
-    "training_authorized": false,
-    "inference_authorized": false,
-    "manifest_sha256": "ad4d4b2c326da1611691693c1713510f61d6ad99d8fc5018680ce6fff658e51a",
-    "audit_manifest_sha256": "f60cfdd6a512468c176ccd89910b86dc14b8647d66692422bf56cbba0673d79a"
+    "train_tokens": 14433636,
+    "train_calls": 3708,
+    "eval_calls_max": 36480,
+    "eval_positions_max": 150801920,
+    "max_calls": 40188,
+    "train_cap_s": 21600,
+    "eval_cap_s": 28800,
+    "only_comparison": "PAIRED - historical INTACT",
+    "historical_mean": "5/114",
+    "new_arms": 1,
+    "mask_sha256": "d4279121b95883fb34396bec7c4589087ebeab0dc158a7789f7c7bdd4378c0b3",
+    "code_sha256": "98345ea69903f29e9c22d383ae61887ccc736577c111a3eaf3706dfa2276b744",
+    "cpu_negative": 54,
+    "advisor_model_calls": 0
   }
 }
