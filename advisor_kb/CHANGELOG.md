@@ -1,5 +1,13 @@
 # 知识库变更
 
+## KB-20270102-07 · 2027-01-02 北京时间
+
+**B13 FIX 与原 INTACT 交叉预检已终审，静态复用条件通过，建议进入方案冻结。未批准推理。** [任务书](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/TASK.md) · [交付](https://github.com/moilxyyyyy/AM/blob/8d4134db9a65cb986c3fed7bb809714e82fb1ee3/experiment_artifacts/native_cross_00/report.json) · [终审](https://github.com/moilxyyyyy/AM/blob/9393804748f643b02f320a2f0a42dcdb9e3d8d83/native_cross_review/REVIEW.md) · [独立复算](https://github.com/moilxyyyyy/AM/blob/9393804748f643b02f320a2f0a42dcdb9e3d8d83/native_cross_review/audit.py) · [设计建议](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/PLAN.md)
+
+两个终点各 448 键。现场报告 57 对真实前缀一致，公开绑定、历史 INTACT 官方变长 57 条及 0B 评分已复算，安全新增 5/114。新 FIX 统一摘要 1d02be31cce1 已锁，未独立观察私有权重或运行时挂载。历史 DF、FIX-J 均不能代替 FIX FULL。零前向，不重复现场核查。
+
+建议一次冻结完整 2×2，唯一主要比较为官方变长下 INTACT 减 FIX。补 FIX-V、FIX-F、INTACT-F 共 171 请求，最多 43776 次顶层前向、183180288 输入位置，14 卡时仅为建议。若后续获批，先核活动挂载和统一摘要。现场零前向预检与复审完成。未授权新实验、训练、推理、GPU 或派发 Cursor。
+
 ## KB-20270102-06 · 2027-01-02 北京时间
 
 **优先核查 B13 FIX 与原 INTACT 的训练配方和解码交叉对照。公开静态核查完成，等待用户转交现场零前向检查。** [现场任务](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/TASK.md) · [研究设计](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/PLAN.md) · [主核查](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/check.py) · [独立复算](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/replay.py) · [变异](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/test_cpu.py)
