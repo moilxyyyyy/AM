@@ -77,3 +77,13 @@
 REF=DOC ae8d89b348 → TIP 0aa8b1b784 → 首封 6b9d39d204 → 终审 0d42a332a6。公开验收、历史复用、独立掩码和分母重建、首封回读与双路复算通过。3708+4704 次前向，6816+2446 秒。现场私有数值、权重及设备未独立复验。单顾问、非盲、单种子、内层开发、S_assumed。正文归一份额下降，位置配对不保证语义和 dropout 一致，不能证明等效或单因归责。
 
 建议先讨论零前向核查同型示范覆盖与局部更新，聚焦持续残留、连带误删及真正替换。按需查历史差分和定位工作，避免重复干预。仅复审既有交付。未授权新实验、训练、推理、GPU 或派发 Cursor。
+
+## 2027-01-02 · 同型示范与局部更新
+
+**同型示范与局部更新零前向核查完成。保留修订材料，暂停扩训，优先辨别更正能否改变写入内容并保全旁支。** [首封](https://github.com/moilxyyyyy/AM/commit/feacf626eb77855145b8a9376b4768dca043b3de) · [终审](https://github.com/moilxyyyyy/AM/blob/da1cb6adc68c456db918009c8486e68eba21a4ad/native_h_local/REVIEW.md) · [训练](https://github.com/moilxyyyyy/AM/blob/da1cb6adc68c456db918009c8486e68eba21a4ad/native_h_local/training.csv) · [开发](https://github.com/moilxyyyyy/AM/blob/da1cb6adc68c456db918009c8486e68eba21a4ad/native_h_local/development.csv) · [匹配](https://github.com/moilxyyyyy/AM/blob/da1cb6adc68c456db918009c8486e68eba21a4ad/native_h_local/matches.csv) · [旧值](https://github.com/moilxyyyyy/AM/blob/da1cb6adc68c456db918009c8486e68eba21a4ad/native_h_local/copy.csv)
+
+核 309 个 H、252 个明确替换与固定 44 组。按同操作、同撤旧数、同有无保留义务，有示范 40/44，持续残留 25/28，转好 1/2，重新残留 3/3。再对齐旧表撤留位置和附加条数则持续残留 15/28。操作匹配不能认证语义充分。
+
+28 组持续残留中明确并存 17→9，缺纠正核心 5→13。7 组从并存变为无核心，全部只写旧表已有值。重新残留 14、33、44 也只写旧值并丢应留项。新版有效撤净 10 组，6 组未补全、2 组核心正确却丢旁支、2 组可用（16、45）。零前向，首封回读和双路复算通过。非盲事后描述，不推断模型内部机制。原 57 组主分差仍为零。
+
+建议先讨论同旧表、对称确认与推翻的材料可识别性，分开看证据跟随、旧值冲突和无关保留。先查历史差分、定位及竞争干预，不重复已做条件。仅已完成既有材料的零前向核查。未授权新实验、训练、推理、GPU 或派发 Cursor。

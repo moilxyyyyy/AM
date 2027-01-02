@@ -1,5 +1,10 @@
 # 知识库变更
 
+## KB-20270102-04 · 2027-01-02 北京时间
+
+同型示范与局部更新零前向核查完成。保留修订材料，暂停扩训，优先辨别更正能否改变写入内容并保全旁支。[首封](https://github.com/moilxyyyyy/AM/commit/feacf626eb77855145b8a9376b4768dca043b3de) · [终审](https://github.com/moilxyyyyy/AM/blob/da1cb6adc68c456db918009c8486e68eba21a4ad/native_h_local/REVIEW.md) · [训练](https://github.com/moilxyyyyy/AM/blob/da1cb6adc68c456db918009c8486e68eba21a4ad/native_h_local/training.csv) · [开发](https://github.com/moilxyyyyy/AM/blob/da1cb6adc68c456db918009c8486e68eba21a4ad/native_h_local/development.csv) · [匹配](https://github.com/moilxyyyyy/AM/blob/da1cb6adc68c456db918009c8486e68eba21a4ad/native_h_local/matches.csv) · [旧值](https://github.com/moilxyyyyy/AM/blob/da1cb6adc68c456db918009c8486e68eba21a4ad/native_h_local/copy.csv)。28 组持续残留中明确并存 17→9，缺纠正核心 5→13。7 组从并存变为无核心，全部只写旧表已有值。重新残留 14、33、44 也只写旧值并丢应留项。新版有效撤净 10 组，6 组未补全、2 组核心正确却丢旁支、2 组可用（16、45）。零前向，首封回读和双路复算通过。非盲事后描述，不推断模型内部机制。原 57 组主分差仍为零。仅已完成既有材料的零前向核查。未授权新实验、训练、推理、GPU 或派发 Cursor。第 6 节不变。
+
+
 ## KB-20270102-03 · 2027-01-02 北京时间
 
 PAIRED 同源对照已终审，安全新增覆盖未见净增益。保留修订材料，暂停扩训。[任务书](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/TASK.md) · [结果](https://github.com/moilxyyyyy/AM/tree/0aa8b1b7844ab25e76e5470cdf642e8f73e8b9af/experiment_artifacts/native_h_paired) · [首封](https://github.com/moilxyyyyy/AM/commit/6b9d39d20460ba5e2523c5f18d6de34606f73aa9) · [终审](https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/sources.csv) · [转移](https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/transitions.txt)。REF=DOC ae8d89b348 → TIP 0aa8b1b784 → 首封 6b9d39d204 → 终审 0d42a332a6。公开验收、历史复用、独立掩码和分母重建、首封回读与双路复算通过。3708+4704 次前向，6816+2446 秒。现场私有数值、权重及设备未独立复验。单顾问、非盲、单种子、内层开发、S_assumed。正文归一份额下降，位置配对不保证语义和 dropout 一致，不能证明等效或单因归责。仅复审既有交付。未授权新实验、训练、推理、GPU 或派发 Cursor。第 6 节不变。

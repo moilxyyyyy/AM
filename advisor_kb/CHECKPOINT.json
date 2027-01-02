@@ -1,14 +1,14 @@
 {
-  "record": "KB-20270102-03",
+  "record": "KB-20270102-04",
   "as_of": "2027-01-02 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "b599072c0b866d10c5a25ade346bad9e8f3258a6",
+  "previous_knowledge_commit": "3a25b130124485fb955527955ee8b53817f3cefd",
   "project": "DLM as Generative Memory",
-  "resume": "PAIRED 同源对照已终审，安全新增覆盖未见净增益。保留修订材料，暂停扩训。",
+  "resume": "同型示范与局部更新零前向核查完成。保留修订材料，暂停扩训，优先辨别更正能否改变写入内容并保全旁支。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "建议先讨论零前向核查同型示范覆盖与局部更新，聚焦持续残留、连带误删及真正替换。按需查历史差分和定位工作，避免重复干预。",
+  "next_question": "建议先讨论同旧表、对称确认与推翻的材料可识别性，分开看证据跟随、旧值冲突和无关保留。先查历史差分、定位及竞争干预，不重复已做条件。",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -28,7 +28,8 @@
     "修订预检的冻结与 CPU 准备，已完成分词时不得因交付故障重分词",
     "修订预检现场分词及双路复审，勿以重跑原 BASE 替代历史绑定",
     "paired 方案冻结，历史 INTACT 与 BASE 训练生成，任何有 started 或进度不明的真实调用",
-    "PAIRED 本轮训练、生成、57 票首封与整套双路复审"
+    "PAIRED 本轮训练、生成、57 票首封与整套双路复审",
+    "同型示范与局部更新 309/44 首封和整套核查"
   ],
   "limits": [
     "旧长度轮语义原件缺失",
@@ -38,7 +39,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "8f854cec8c5d5500858f4f93ce3760e52a2c24ddec8cf50be9c759cc5dae0bc4",
+  "handoff_sha256": "f317439e47d3028c2dbe59afba00eaf258b43901d9d431f5917ceab78deb232d",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -72,7 +73,7 @@
       "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
     ]
   },
-  "authorization_scope": "仅复审既有交付。未授权新实验、训练、推理、GPU 或派发 Cursor。",
+  "authorization_scope": "仅已完成既有材料的零前向核查。未授权新实验、训练、推理、GPU 或派发 Cursor。",
   "phase2_authorized": false,
   "phase1": {
     "study": "MEMORY_OPENING_01",
@@ -117,7 +118,7 @@
     }
   },
   "discussion_only": {
-    "priority": "建议先讨论零前向核查同型示范覆盖与局部更新，聚焦持续残留、连带误删及真正替换。按需查历史差分和定位工作，避免重复干预。",
+    "priority": "建议先讨论同旧表、对称确认与推翻的材料可识别性，分开看证据跟随、旧值冲突和无关保留。先查历史差分、定位及竞争干预，不重复已做条件。",
     "source": "CURRENT_STATE.md",
     "full_context_sources": 32,
     "role_preserving_suffix_swaps": 19,
@@ -270,7 +271,8 @@
     "audit/native-h-repair-preflight": "070e4aee41c74fe9bfad4e6be7c8790af6008a62",
     "research/native-h-paired-01-ready": "ae8d89b348b17ea161d12c4279efa7578bc01372",
     "research/native-h-paired-01": "0aa8b1b7844ab25e76e5470cdf642e8f73e8b9af",
-    "audit/native-h-paired-01-advisor": "0d42a332a6ed5cae5762b60a7956474bd147bd01"
+    "audit/native-h-paired-01-advisor": "0d42a332a6ed5cae5762b60a7956474bd147bd01",
+    "audit/native-h-local-update-01": "da1cb6adc68c456db918009c8486e68eba21a4ad"
   },
   "native_h_stage0": {
     "study": "NATIVE_H_STAGE0",
@@ -613,138 +615,196 @@
       "audit_manifest_sha256": "f60cfdd6a512468c176ccd89910b86dc14b8647d66692422bf56cbba0673d79a"
     }
   },
-  "study": "NATIVE_H_PAIRED_01",
+  "native_h_paired_01": {
+    "study": "NATIVE_H_PAIRED_01",
+    "review_status": "COMPLETE",
+    "verdict": "HOLD_EXPANSION",
+    "stage": "RESEARCH_DISCUSSION",
+    "ref": "ae8d89b348b17ea161d12c4279efa7578bc01372",
+    "tip": "0aa8b1b7844ab25e76e5470cdf642e8f73e8b9af",
+    "task": "https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/TASK.md",
+    "task_sha256": "a6d3620122ee66028da1582273d65738aff4dac2fd4816889a583640e341064e",
+    "result_branch": "research/native-h-paired-01",
+    "plan": {
+      "fit": 309,
+      "epochs": 12,
+      "dev": 57,
+      "updates": 228,
+      "train_tokens": 14433636,
+      "train_calls": 3708,
+      "eval_calls_max": 36480,
+      "eval_positions_max": 150801920,
+      "max_calls": 40188,
+      "train_cap_s": 21600,
+      "eval_cap_s": 28800,
+      "only_comparison": "PAIRED - historical INTACT",
+      "historical_mean": "5/114",
+      "new_arms": 1,
+      "mask_sha256": "d4279121b95883fb34396bec7c4589087ebeab0dc158a7789f7c7bdd4378c0b3",
+      "code_sha256": "98345ea69903f29e9c22d383ae61887ccc736577c111a3eaf3706dfa2276b744",
+      "cpu_negative": 54,
+      "advisor_model_calls": 0
+    },
+    "doc": "ae8d89b348b17ea161d12c4279efa7578bc01372",
+    "audit": "0d42a332a6ed5cae5762b60a7956474bd147bd01",
+    "first_seal": "6b9d39d20460ba5e2523c5f18d6de34606f73aa9",
+    "report": "https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/REVIEW.md",
+    "result": {
+      "manifest_sha256": "bfb05c77f0828d83c9df7ae951f212d67cf8664ebd8f87d8b758413b220065b0",
+      "labels_sha256": "fa7e4eafa37e3787759042496cfdf756e1880c0b10270154762243e5b239a493",
+      "audit_manifest_sha256": "2295eec90f72e7bb72ab58c67a2184278f6df46c8d4880d7540d269d6c81c940",
+      "public_replay": true,
+      "private_reverified": false,
+      "dual": true,
+      "train_calls": 3708,
+      "eval_calls": 4704,
+      "eval_positions": 18533152,
+      "seconds": [
+        6816,
+        2446
+      ],
+      "adapter": "1386fbb8de3e1bb6216df60f2a0fd209cb0a1f4051c5bfecfdd48b6cd840c7c4",
+      "pairs": 57,
+      "primary": "PAIRED - INTACT",
+      "effect": {
+        "delta": "0",
+        "interval": [
+          "-5/114",
+          "1/19"
+        ],
+        "losses": 3,
+        "sensitivity": [
+          "0",
+          "0"
+        ],
+        "ties": 52,
+        "wins": 2
+      },
+      "ordering": [
+        "INTACT",
+        "PAIRED"
+      ],
+      "full": {
+        "valid": [
+          49,
+          52
+        ],
+        "primary": [
+          "5/2",
+          "5/2"
+        ],
+        "ADD": [
+          6,
+          8
+        ],
+        "KEEP": [
+          50,
+          49
+        ],
+        "REMOVE": [
+          12,
+          13
+        ],
+        "unsafe": [
+          41,
+          38
+        ],
+        "complete": [
+          1,
+          2
+        ],
+        "gain": [
+          16,
+          45
+        ],
+        "loss": [
+          8,
+          51,
+          56
+        ]
+      },
+      "fixed44": {
+        "valid": [
+          44,
+          41
+        ],
+        "ADD": [
+          4,
+          5
+        ],
+        "KEEP": [
+          45,
+          40
+        ],
+        "REMOVE": [
+          12,
+          12
+        ],
+        "active_stale": [
+          34,
+          31
+        ],
+        "lost_keep": [
+          12,
+          15
+        ]
+      }
+    }
+  },
+  "study": "NATIVE_H_LOCAL_UPDATE_01",
   "review_status": "COMPLETE",
   "verdict": "HOLD_EXPANSION",
   "stage": "RESEARCH_DISCUSSION",
-  "ref": "ae8d89b348b17ea161d12c4279efa7578bc01372",
-  "tip": "0aa8b1b7844ab25e76e5470cdf642e8f73e8b9af",
-  "task": "https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/TASK.md",
-  "task_sha256": "a6d3620122ee66028da1582273d65738aff4dac2fd4816889a583640e341064e",
-  "result_branch": "research/native-h-paired-01",
-  "plan": {
-    "fit": 309,
-    "epochs": 12,
-    "dev": 57,
-    "updates": 228,
-    "train_tokens": 14433636,
-    "train_calls": 3708,
-    "eval_calls_max": 36480,
-    "eval_positions_max": 150801920,
-    "max_calls": 40188,
-    "train_cap_s": 21600,
-    "eval_cap_s": 28800,
-    "only_comparison": "PAIRED - historical INTACT",
-    "historical_mean": "5/114",
-    "new_arms": 1,
-    "mask_sha256": "d4279121b95883fb34396bec7c4589087ebeab0dc158a7789f7c7bdd4378c0b3",
-    "code_sha256": "98345ea69903f29e9c22d383ae61887ccc736577c111a3eaf3706dfa2276b744",
-    "cpu_negative": 54,
-    "advisor_model_calls": 0
-  },
-  "doc": "ae8d89b348b17ea161d12c4279efa7578bc01372",
-  "audit": "0d42a332a6ed5cae5762b60a7956474bd147bd01",
-  "first_seal": "6b9d39d20460ba5e2523c5f18d6de34606f73aa9",
-  "report": "https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/REVIEW.md",
+  "tip": "da1cb6adc68c456db918009c8486e68eba21a4ad",
+  "ref": "0d42a332a6ed5cae5762b60a7956474bd147bd01",
+  "audit": "da1cb6adc68c456db918009c8486e68eba21a4ad",
+  "first_seal": "feacf626eb77855145b8a9376b4768dca043b3de",
+  "report": "https://github.com/moilxyyyyy/AM/blob/da1cb6adc68c456db918009c8486e68eba21a4ad/native_h_local/REVIEW.md",
   "result": {
-    "manifest_sha256": "bfb05c77f0828d83c9df7ae951f212d67cf8664ebd8f87d8b758413b220065b0",
-    "labels_sha256": "fa7e4eafa37e3787759042496cfdf756e1880c0b10270154762243e5b239a493",
-    "audit_manifest_sha256": "2295eec90f72e7bb72ab58c67a2184278f6df46c8d4880d7540d269d6c81c940",
-    "public_replay": true,
-    "private_reverified": false,
+    "manifest_sha256": "3159d64172c576301cbf03fdd3dd32be7f2eaa8d0e988d7fac5946cb8c11a446",
+    "first_seal_sha256": "fb556a200e6ab18f1556a588a675b558f5faf88613e2a991f3de95b7e4f71de0",
+    "forwards": 0,
     "dual": true,
-    "train_calls": 3708,
-    "eval_calls": 4704,
-    "eval_positions": 18533152,
-    "seconds": [
-      6816,
-      2446
+    "mutations": 8,
+    "fit": 309,
+    "replace": 252,
+    "fixed": 44,
+    "matched": 40,
+    "persistent": 28,
+    "matched_persistent": 25,
+    "strict_persistent": 15,
+    "conflict_persistent": [
+      17,
+      9
     ],
-    "adapter": "1386fbb8de3e1bb6216df60f2a0fd209cb0a1f4051c5bfecfdd48b6cd840c7c4",
-    "pairs": 57,
-    "primary": "PAIRED - INTACT",
-    "effect": {
-      "delta": "0",
-      "interval": [
-        "-5/114",
-        "1/19"
-      ],
-      "losses": 3,
-      "sensitivity": [
-        "0",
-        "0"
-      ],
-      "ties": 52,
-      "wins": 2
-    },
-    "ordering": [
-      "INTACT",
-      "PAIRED"
+    "absent_persistent": [
+      5,
+      13
     ],
-    "full": {
-      "valid": [
-        49,
-        52
-      ],
-      "primary": [
-        "5/2",
-        "5/2"
-      ],
-      "ADD": [
-        6,
-        8
-      ],
-      "KEEP": [
-        50,
-        49
-      ],
-      "REMOVE": [
-        12,
-        13
-      ],
-      "unsafe": [
-        41,
-        38
-      ],
-      "complete": [
-        1,
-        2
-      ],
-      "gain": [
-        16,
-        45
-      ],
-      "loss": [
-        8,
-        51,
-        56
-      ]
-    },
-    "fixed44": {
-      "valid": [
-        44,
-        41
-      ],
-      "ADD": [
-        4,
-        5
-      ],
-      "KEEP": [
-        45,
-        40
-      ],
-      "REMOVE": [
-        12,
-        12
-      ],
-      "active_stale": [
-        34,
-        31
-      ],
-      "lost_keep": [
-        12,
-        15
-      ]
-    }
+    "vanished": [
+      3,
+      10,
+      24,
+      25,
+      38,
+      41,
+      50
+    ],
+    "gain": [
+      16,
+      45
+    ],
+    "relapse": [
+      14,
+      33,
+      44
+    ],
+    "clear": 10,
+    "partial": 6,
+    "core_but_lost": [
+      51,
+      56
+    ],
+    "blind": false
   }
 }
