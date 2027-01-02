@@ -1,10 +1,14 @@
 # DLM 生成式记忆｜长期研究顾问交接
 
-KB-20270102-07 · 2027-01-02 · NATIVE_CROSS_00 · COMPLETE · READY_FOR_DESIGN · RESEARCH_DISCUSSION
+KB-20270102-08 · 2027-01-02 · NATIVE_CROSS_01 · WAIT_USER_HANDOFF · NOT_ASSESSED · DESIGN_FROZEN
 
 ## 1　现在从哪里继续
 
-**B13 FIX 与原 INTACT 交叉预检已终审，静态复用条件通过，建议进入方案冻结。未批准推理。** [任务书](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/TASK.md) · [交付](https://github.com/moilxyyyyy/AM/blob/8d4134db9a65cb986c3fed7bb809714e82fb1ee3/experiment_artifacts/native_cross_00/report.json) · [终审](https://github.com/moilxyyyyy/AM/blob/9393804748f643b02f320a2f0a42dcdb9e3d8d83/native_cross_review/REVIEW.md) · [独立复算](https://github.com/moilxyyyyy/AM/blob/9393804748f643b02f320a2f0a42dcdb9e3d8d83/native_cross_review/audit.py) · [设计建议](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/PLAN.md)
+**完整 2×2 训练配方与推理交叉对照已冻结，待用户转交。尚无新推理或效果裁决。** [正式任务书](https://github.com/moilxyyyyy/AM/blob/17a55c33b44a0e8e467560cb35f435acf7fbce36/native_cross_01/TASK.md) · [代码锁](https://github.com/moilxyyyyy/AM/blob/17a55c33b44a0e8e467560cb35f435acf7fbce36/native_cross_01/CODE.sha256) · [执行](https://github.com/moilxyyyyy/AM/blob/17a55c33b44a0e8e467560cb35f435acf7fbce36/native_cross_01/runner.py) · [复算合同](https://github.com/moilxyyyyy/AM/blob/17a55c33b44a0e8e467560cb35f435acf7fbce36/native_cross_01/protocol.py) · [评价](https://github.com/moilxyyyyy/AM/blob/17a55c33b44a0e8e467560cb35f435acf7fbce36/native_cross_01/contrasts.py)
+
+唯一主要比较为官方变长下原 INTACT 减 B13 FIX。固定同一 57 来源，原 INTACT-V 输出和首封只读复用。新增 FIX-V、FIX-F、INTACT-F 共 171 请求，硬限 43776 次顶层前向、183180288 输入位置、单共享 A100 80GB 分格 8/3/3 共 14 卡时。F 下配方差、各自 V−F 与交互只作辅助。
+
+**B13 FIX 与原 INTACT 交叉预检已终审，静态复用条件通过。** [任务书](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/TASK.md) · [交付](https://github.com/moilxyyyyy/AM/blob/8d4134db9a65cb986c3fed7bb809714e82fb1ee3/experiment_artifacts/native_cross_00/report.json) · [终审](https://github.com/moilxyyyyy/AM/blob/9393804748f643b02f320a2f0a42dcdb9e3d8d83/native_cross_review/REVIEW.md) · [独立复算](https://github.com/moilxyyyyy/AM/blob/9393804748f643b02f320a2f0a42dcdb9e3d8d83/native_cross_review/audit.py) · [设计建议](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/PLAN.md)
 
 两个终点各 448 键。现场报告 57 对真实前缀一致，公开绑定、历史 INTACT 官方变长 57 条及 0B 评分已复算，安全新增 5/114。新 FIX 统一摘要 1d02be31cce1 已锁，未独立观察私有权重或运行时挂载。历史 DF、FIX-J 均不能代替 FIX FULL。零前向，不重复现场核查。
 
@@ -26,7 +30,7 @@ REF 73ca2e10b3 → DOC 186e6d6258 → TIP 93cfdc0724，首封 53dfda4f73，终�
 
 ## 3　下一个问题
 
-建议一次冻结完整 2×2，唯一主要比较为官方变长下 INTACT 减 FIX。补 FIX-V、FIX-F、INTACT-F 共 171 请求，最多 43776 次顶层前向、183180288 输入位置，14 卡时仅为建议。若后续获批，先核活动挂载和统一摘要。现场零前向预检与复审完成。未授权新实验、训练、推理、GPU 或派发 Cursor。 确认与推翻材料暂缓。见[现状](CURRENT_STATE.md)。
+必须由用户转交后，Cursor 才能执行冻结的三格。顾问不启动推理或派发。不训练、不重抽、不扩样、不另做探针。若收到回执，先锁 research/native-cross-01 的实际 TIP 与父链，按任务书第 6 节独立验收。新 171 条先打散判读、首封并回读，再解绑定，沿用 D 原判双路复算。已有 started 或状态不明不重启，交付故障只修交付。 确认与推翻材料继续暂缓。见[现状](CURRENT_STATE.md)。
 
 ## 4　按需取证
 
