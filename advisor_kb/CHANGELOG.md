@@ -1,5 +1,15 @@
 # 知识库变更
 
+## KB-20270102-06 · 2027-01-02 北京时间
+
+**优先核查 B13 FIX 与原 INTACT 的训练配方和解码交叉对照。公开静态核查完成，等待用户转交现场零前向检查。** [现场任务](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/TASK.md) · [研究设计](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/PLAN.md) · [主核查](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/check.py) · [独立复算](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/replay.py) · [变异](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/test_cpu.py)
+
+两轮基座文件表一致，训练共享 309 条 FULL，开发 57 组。原 INTACT 官方变长格可复用，历史安全新增 5/114。旧 DF 有掩码缺陷，FIX-J 是真值计划填写，均不能充当 FIX 直接生成。拟先比较官方变长下两套训练配方，完整交叉还需两行固定画布。若另行批准总计新增 171 请求，最多 43776 次顶层前向及 183180288 输入位置。双路复算和 30 项变异通过。未验现场权重、真实分词或挂载，未启动模型。
+
+准备分支 research/native-cross-00-ready，REF 86fe2148675b0038f986a6387b85830f8573e8af，TASK_SHA 04756b8f6eb2bc5ccb7a9d47968b130d20159c9b94a7ae43bd4637ea6d94efe6。
+
+只查 research/native-cross-00 是否已有结果。待现场回执后，独立核 REF、单父 TIP、唯一报告、两套参数摘要、基座与 57 对前缀。无结果保持等待，遇 HOLD 先查首错。确认与推翻短材料暂缓。仅 CPU 零前向静态预检和用户转交。未授权训练、推理、GPU、新实验或顾问派发。
+
 ## KB-20270102-05 · 2027-01-02 北京时间
 
 **确认与推翻配对材料核查完成，暂缓推理。先解决原上下文相容性和单一模板捷径。** [首封](https://github.com/moilxyyyyy/AM/commit/ff352fc1ec2de7bd080495cfdb74ab4780fd775c) · [终审](https://github.com/moilxyyyyy/AM/blob/5cff0234fd9097a3e1e3f469575f18852d0d63fb/native_h_evidence/REVIEW.md) · [筛选](https://github.com/moilxyyyyy/AM/blob/5cff0234fd9097a3e1e3f469575f18852d0d63fb/native_h_evidence/screen.csv) · [排除](https://github.com/moilxyyyyy/AM/blob/5cff0234fd9097a3e1e3f469575f18852d0d63fb/native_h_evidence/direct.tsv) · [材料](https://github.com/moilxyyyyy/AM/blob/5cff0234fd9097a3e1e3f469575f18852d0d63fb/native_h_evidence/cards.tsv) · [逐格](https://github.com/moilxyyyyy/AM/blob/5cff0234fd9097a3e1e3f469575f18852d0d63fb/native_h_evidence/cells.csv)

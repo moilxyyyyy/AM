@@ -1,14 +1,14 @@
 {
-  "record": "KB-20270102-05",
+  "record": "KB-20270102-06",
   "as_of": "2027-01-02 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "f980873d321e430d12f07c5d630038f1a24be115",
+  "previous_knowledge_commit": "ed76d6a9b97085ef9fac2e0c78dbf6b1a809a044",
   "project": "DLM as Generative Memory",
-  "resume": "确认与推翻配对材料核查完成，暂缓推理。先解决原上下文相容性和单一模板捷径。",
+  "resume": "优先核查 B13 FIX 与原 INTACT 的训练配方和解码交叉对照。公开静态核查完成，等待用户转交现场零前向检查。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "建议讨论保留原 H 与安全 N 前缀能否双向成立，优先核 1、24，另备不共享排序模板的自然复述。建议至少 8 个完整来源，再核真实分词和容量。尚未冻结或放行。",
+  "next_question": "只查 research/native-cross-00 是否已有结果。待现场回执后，独立核 REF、单父 TIP、唯一报告、两套参数摘要、基座与 57 对前缀。无结果保持等待，遇 HOLD 先查首错。确认与推翻短材料暂缓。",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -30,7 +30,8 @@
     "paired 方案冻结，历史 INTACT 与 BASE 训练生成，任何有 started 或进度不明的真实调用",
     "PAIRED 本轮训练、生成、57 票首封与整套双路复审",
     "同型示范与局部更新 309/44 首封和整套核查",
-    "确认与推翻 57 组原位筛选和 80 格短材料静态核查。不可按格数扩充独立样本"
+    "确认与推翻 57 组原位筛选和 80 格短材料静态核查。不可按格数扩充独立样本",
+    "不得用原始 DF 或 FIX-J 冒充 FIX FULL，不重跑 INTACT 官方变长 57 条，不执行现场模型前向。"
   ],
   "limits": [
     "旧长度轮语义原件缺失",
@@ -40,7 +41,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "b8e452c63314ab6d489c19ee07dfd3e4c26549b590112ab693436423dd23c265",
+  "handoff_sha256": "e43a81fc25dbb7f0fc856d811da96f850dad6c72395dfe2ed04fb453af40bb11",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -74,7 +75,7 @@
       "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
     ]
   },
-  "authorization_scope": "仅已完成配对材料零前向审计。未授权新实验、训练、推理、GPU 或派发 Cursor。",
+  "authorization_scope": "仅 CPU 零前向静态预检和用户转交。未授权训练、推理、GPU、新实验或顾问派发。",
   "phase2_authorized": false,
   "phase1": {
     "study": "MEMORY_OPENING_01",
@@ -119,7 +120,7 @@
     }
   },
   "discussion_only": {
-    "priority": "建议讨论保留原 H 与安全 N 前缀能否双向成立，优先核 1、24，另备不共享排序模板的自然复述。建议至少 8 个完整来源，再核真实分词和容量。尚未冻结或放行。",
+    "priority": "只查 research/native-cross-00 是否已有结果。待现场回执后，独立核 REF、单父 TIP、唯一报告、两套参数摘要、基座与 57 对前缀。无结果保持等待，遇 HOLD 先查首错。确认与推翻短材料暂缓。",
     "source": "CURRENT_STATE.md",
     "full_context_sources": 32,
     "role_preserving_suffix_swaps": 19,
@@ -274,7 +275,8 @@
     "research/native-h-paired-01": "0aa8b1b7844ab25e76e5470cdf642e8f73e8b9af",
     "audit/native-h-paired-01-advisor": "0d42a332a6ed5cae5762b60a7956474bd147bd01",
     "audit/native-h-local-update-01": "da1cb6adc68c456db918009c8486e68eba21a4ad",
-    "audit/native-h-evidence-pairs-01": "5cff0234fd9097a3e1e3f469575f18852d0d63fb"
+    "audit/native-h-evidence-pairs-01": "5cff0234fd9097a3e1e3f469575f18852d0d63fb",
+    "research/native-cross-00-ready": "86fe2148675b0038f986a6387b85830f8573e8af"
   },
   "native_h_stage0": {
     "study": "NATIVE_H_STAGE0",
@@ -811,29 +813,55 @@
       "blind": false
     }
   },
-  "study": "NATIVE_H_EVIDENCE_PAIRS_01",
-  "review_status": "COMPLETE",
+  "native_h_evidence_pairs_01": {
+    "study": "NATIVE_H_EVIDENCE_PAIRS_01",
+    "review_status": "COMPLETE",
+    "verdict": "HOLD_INFERENCE",
+    "stage": "RESEARCH_DISCUSSION",
+    "ref": "da1cb6adc68c456db918009c8486e68eba21a4ad",
+    "tip": "5cff0234fd9097a3e1e3f469575f18852d0d63fb",
+    "audit": "5cff0234fd9097a3e1e3f469575f18852d0d63fb",
+    "first_seal": "ff352fc1ec2de7bd080495cfdb74ab4780fd775c",
+    "report": "https://github.com/moilxyyyyy/AM/blob/5cff0234fd9097a3e1e3f469575f18852d0d63fb/native_h_evidence/REVIEW.md",
+    "result": {
+      "dev": 57,
+      "one_remove_keep_clear": 30,
+      "last": 8,
+      "single_edit_pass": 0,
+      "rank_sources": 8,
+      "rank_cells": 64,
+      "single_sources": 4,
+      "single_cells": 16,
+      "rank_in_prior44": 6,
+      "single_in_prior44": 4,
+      "fully_qualified": 0,
+      "real_tokenizer_checked": false,
+      "forwards": 0,
+      "proposal_only": true
+    }
+  },
+  "study": "NATIVE_CROSS_00",
+  "review_status": "WAIT_FIELD_CHECK",
   "verdict": "HOLD_INFERENCE",
-  "stage": "RESEARCH_DISCUSSION",
-  "ref": "da1cb6adc68c456db918009c8486e68eba21a4ad",
-  "tip": "5cff0234fd9097a3e1e3f469575f18852d0d63fb",
-  "audit": "5cff0234fd9097a3e1e3f469575f18852d0d63fb",
-  "first_seal": "ff352fc1ec2de7bd080495cfdb74ab4780fd775c",
-  "report": "https://github.com/moilxyyyyy/AM/blob/5cff0234fd9097a3e1e3f469575f18852d0d63fb/native_h_evidence/REVIEW.md",
+  "stage": "CPU_PREFLIGHT",
+  "ref": "86fe2148675b0038f986a6387b85830f8573e8af",
+  "tip": null,
+  "audit": null,
+  "first_seal": null,
+  "report": "https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/PLAN.md",
+  "task": "https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/TASK.md",
+  "task_sha256": "04756b8f6eb2bc5ccb7a9d47968b130d20159c9b94a7ae43bd4637ea6d94efe6",
+  "result_branch": "research/native-cross-00",
   "result": {
+    "status": "PUBLIC_STATIC_ONLY",
+    "fit": 309,
     "dev": 57,
-    "one_remove_keep_clear": 30,
-    "last": 8,
-    "single_edit_pass": 0,
-    "rank_sources": 8,
-    "rank_cells": 64,
-    "single_sources": 4,
-    "single_cells": 16,
-    "rank_in_prior44": 6,
-    "single_in_prior44": 4,
-    "fully_qualified": 0,
-    "real_tokenizer_checked": false,
-    "forwards": 0,
-    "proposal_only": true
+    "cache": 57,
+    "budget_proposed_only": true,
+    "max_calls": 43776,
+    "max_positions": 183180288,
+    "negative_tests": 30,
+    "field_checked": false,
+    "forwards": 0
   }
 }

@@ -95,3 +95,13 @@ REF=DOC ae8d89b348 → TIP 0aa8b1b784 → 首封 6b9d39d204 → 终审 0d42a332a
 按 0B 语义筛 57 组，单撤、有留且旧项无未决 30，目标原在末尾 8，原文仅改一处可签收 0。另做人工排序 8 组 64 格、直陈 4 组 16 格。排序中按关系词和词序就能确定全部方向。组内提示、证据位置、参考答案均字节对齐，但提示仅为原长的中位 8.46%，未验真实词元。独立来源按任务分开计，不能合并推断。首封及两路静态复验通过。没有模型调用，历史主判不变。
 
 建议讨论保留原 H 与安全 N 前缀能否双向成立，优先核 1、24，另备不共享排序模板的自然复述。建议至少 8 个完整来源，再核真实分词和容量。尚未冻结或放行。仅已完成配对材料零前向审计。未授权新实验、训练、推理、GPU 或派发 Cursor。
+
+## 交叉对照可行性 · 2027-01-02
+
+**优先核查 B13 FIX 与原 INTACT 的训练配方和解码交叉对照。公开静态核查完成，等待用户转交现场零前向检查。** [现场任务](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/TASK.md) · [研究设计](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/PLAN.md) · [主核查](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/check.py) · [独立复算](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/replay.py) · [变异](https://github.com/moilxyyyyy/AM/blob/86fe2148675b0038f986a6387b85830f8573e8af/native_cross/test_cpu.py)
+
+两轮基座文件表一致，训练共享 309 条 FULL，开发 57 组。原 INTACT 官方变长格可复用，历史安全新增 5/114。旧 DF 有掩码缺陷，FIX-J 是真值计划填写，均不能充当 FIX 直接生成。拟先比较官方变长下两套训练配方，完整交叉还需两行固定画布。若另行批准总计新增 171 请求，最多 43776 次顶层前向及 183180288 输入位置。双路复算和 30 项变异通过。未验现场权重、真实分词或挂载，未启动模型。
+
+准备分支 research/native-cross-00-ready，REF 86fe2148675b0038f986a6387b85830f8573e8af，TASK_SHA 04756b8f6eb2bc5ccb7a9d47968b130d20159c9b94a7ae43bd4637ea6d94efe6。
+
+只查 research/native-cross-00 是否已有结果。待现场回执后，独立核 REF、单父 TIP、唯一报告、两套参数摘要、基座与 57 对前缀。无结果保持等待，遇 HOLD 先查首错。确认与推翻短材料暂缓。仅 CPU 零前向静态预检和用户转交。未授权训练、推理、GPU、新实验或顾问派发。
