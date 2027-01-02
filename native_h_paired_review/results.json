@@ -1,0 +1,835 @@
+{
+  "INTACT": {
+    "ADD": 6,
+    "ADD_den": 104,
+    "KEEP": 50,
+    "KEEP_den": 88,
+    "REMOVE": 12,
+    "REMOVE_den": 53,
+    "active_stale": 34,
+    "add_den_distribution": {
+      "1": 10,
+      "2": 47
+    },
+    "all_old": 32,
+    "calls": 5696,
+    "cap": 0,
+    "complete": 1,
+    "delta_f1": 0.034878863826232245,
+    "duplicate": 5,
+    "empty": 0,
+    "eos": 57,
+    "flags": {
+      "C": 35,
+      "F": 4,
+      "R": 2,
+      "S": 4,
+      "T": 5
+    },
+    "fragment": 6,
+    "fragment_items": 8,
+    "gates": {
+      "K": 4,
+      "KRS": 6,
+      "KS": 2,
+      "RS": 28,
+      "S": 5,
+      "pass": 4
+    },
+    "items": 153,
+    "label_only": 0,
+    "lost_keep": 12,
+    "malformed": 8,
+    "mask": 0,
+    "multi_new": 16,
+    "multi_old": 25,
+    "n": 57,
+    "new_f1": 0.011695906432748537,
+    "new_reordered": 8,
+    "old_after_new": 10,
+    "old_den": 130,
+    "old_prefix": 27,
+    "old_reordered": 4,
+    "partial": 44,
+    "positions": 22268224,
+    "positive": [
+      8,
+      51,
+      53,
+      56
+    ],
+    "primary": 0.043859649122807015,
+    "raw": 0.06140350877192982,
+    "raw_positive": [
+      2,
+      8,
+      12,
+      51,
+      53,
+      56
+    ],
+    "retained_den": 102,
+    "retained_num": 66,
+    "retire_required_valid": 44,
+    "stale_den": 45,
+    "stale_full_copy": 28,
+    "stale_no_partial": [
+      1,
+      5,
+      36,
+      46,
+      47,
+      54
+    ],
+    "stale_num": 39,
+    "stale_with_partial": 28,
+    "state_f1": 0.248122013292292,
+    "think": 0,
+    "think_end": 0,
+    "triple_exact": 0,
+    "unsafe": 41,
+    "usable": 4,
+    "valid": 49,
+    "valid_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      30,
+      31,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57
+    ],
+    "verbatim_old": 87,
+    "whole_old": 5
+  },
+  "INTACT_18": {
+    "ADD": 2,
+    "ADD_den": 34,
+    "KEEP": 10,
+    "KEEP_den": 18,
+    "REMOVE": 1,
+    "REMOVE_den": 17,
+    "active_stale": 12,
+    "add_den_distribution": {
+      "1": 2,
+      "2": 16
+    },
+    "all_old": 13,
+    "calls": 1728,
+    "cap": 0,
+    "complete": 1,
+    "delta_f1": 0.018518518518518517,
+    "duplicate": 0,
+    "empty": 0,
+    "eos": 18,
+    "flags": {
+      "C": 12
+    },
+    "fragment": 3,
+    "fragment_items": 3,
+    "gates": {
+      "K": 1,
+      "RS": 12,
+      "pass": 1
+    },
+    "items": 37,
+    "label_only": 0,
+    "lost_keep": 1,
+    "malformed": 4,
+    "mask": 0,
+    "multi_new": 3,
+    "multi_old": 8,
+    "n": 18,
+    "new_f1": 0.0,
+    "new_reordered": 1,
+    "old_after_new": 1,
+    "old_den": 25,
+    "old_prefix": 11,
+    "old_reordered": 2,
+    "partial": 11,
+    "positions": 5919904,
+    "positive": [
+      53
+    ],
+    "primary": 0.05555555555555555,
+    "raw": 0.08333333333333333,
+    "raw_positive": [
+      2,
+      53
+    ],
+    "retained_den": 18,
+    "retained_num": 17,
+    "retire_required_valid": 13,
+    "stale_den": 17,
+    "stale_full_copy": 12,
+    "stale_no_partial": [
+      1,
+      36,
+      46,
+      54
+    ],
+    "stale_num": 16,
+    "stale_with_partial": 8,
+    "state_f1": 0.18148148148148147,
+    "think": 0,
+    "think_end": 0,
+    "triple_exact": 0,
+    "unsafe": 12,
+    "usable": 1,
+    "valid": 14,
+    "valid_ids": [
+      1,
+      2,
+      4,
+      16,
+      23,
+      24,
+      36,
+      37,
+      41,
+      46,
+      49,
+      50,
+      53,
+      54
+    ],
+    "verbatim_old": 23,
+    "whole_old": 3
+  },
+  "PAIRED": {
+    "ADD": 8,
+    "ADD_den": 104,
+    "KEEP": 49,
+    "KEEP_den": 88,
+    "REMOVE": 13,
+    "REMOVE_den": 53,
+    "active_stale": 34,
+    "add_den_distribution": {
+      "1": 10,
+      "2": 47
+    },
+    "all_old": 29,
+    "calls": 4704,
+    "cap": 0,
+    "complete": 2,
+    "delta_f1": 0.06368699526594263,
+    "duplicate": 0,
+    "empty": 0,
+    "eos": 57,
+    "flags": {
+      "C": 36,
+      "R": 1,
+      "S": 1,
+      "T": 3
+    },
+    "fragment": 3,
+    "fragment_items": 4,
+    "gates": {
+      "K": 5,
+      "KRS": 10,
+      "KS": 1,
+      "RS": 24,
+      "S": 3,
+      "pass": 9
+    },
+    "items": 133,
+    "label_only": 0,
+    "lost_keep": 16,
+    "malformed": 5,
+    "mask": 0,
+    "multi_new": 11,
+    "multi_old": 22,
+    "n": 57,
+    "new_f1": 0.011695906432748537,
+    "new_reordered": 6,
+    "old_after_new": 2,
+    "old_den": 133,
+    "old_prefix": 25,
+    "old_reordered": 5,
+    "partial": 30,
+    "positions": 18533152,
+    "positive": [
+      16,
+      45,
+      53
+    ],
+    "primary": 0.043859649122807015,
+    "raw": 0.07894736842105263,
+    "raw_positive": [
+      16,
+      17,
+      43,
+      45,
+      51,
+      53,
+      56
+    ],
+    "retained_den": 102,
+    "retained_num": 68,
+    "retire_required_valid": 45,
+    "stale_den": 45,
+    "stale_full_copy": 24,
+    "stale_no_partial": [
+      3,
+      5,
+      6,
+      10,
+      14,
+      24,
+      25,
+      33,
+      36,
+      38,
+      41,
+      44,
+      47,
+      50,
+      54
+    ],
+    "stale_num": 35,
+    "stale_with_partial": 19,
+    "state_f1": 0.28194923984397674,
+    "think": 0,
+    "think_end": 0,
+    "triple_exact": 0,
+    "unsafe": 38,
+    "usable": 9,
+    "valid": 52,
+    "valid_ids": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57
+    ],
+    "verbatim_old": 88,
+    "whole_old": 8
+  },
+  "PAIRED_18": {
+    "ADD": 4,
+    "ADD_den": 34,
+    "KEEP": 6,
+    "KEEP_den": 18,
+    "REMOVE": 3,
+    "REMOVE_den": 17,
+    "active_stale": 10,
+    "add_den_distribution": {
+      "1": 2,
+      "2": 16
+    },
+    "all_old": 8,
+    "calls": 1472,
+    "cap": 0,
+    "complete": 2,
+    "delta_f1": 0.06851851851851852,
+    "duplicate": 0,
+    "empty": 0,
+    "eos": 18,
+    "flags": {
+      "C": 10,
+      "S": 1
+    },
+    "fragment": 2,
+    "fragment_items": 3,
+    "gates": {
+      "KRS": 3,
+      "RS": 7,
+      "S": 1,
+      "pass": 3
+    },
+    "items": 27,
+    "label_only": 0,
+    "lost_keep": 3,
+    "malformed": 4,
+    "mask": 0,
+    "multi_new": 3,
+    "multi_old": 3,
+    "n": 18,
+    "new_f1": 0.0,
+    "new_reordered": 1,
+    "old_after_new": 0,
+    "old_den": 24,
+    "old_prefix": 8,
+    "old_reordered": 0,
+    "partial": 6,
+    "positions": 4985856,
+    "positive": [
+      16,
+      53
+    ],
+    "primary": 0.1111111111111111,
+    "raw": 0.1388888888888889,
+    "raw_positive": [
+      16,
+      17,
+      53
+    ],
+    "retained_den": 18,
+    "retained_num": 13,
+    "retire_required_valid": 13,
+    "stale_den": 17,
+    "stale_full_copy": 7,
+    "stale_no_partial": [
+      24,
+      36,
+      41,
+      50,
+      54
+    ],
+    "stale_num": 14,
+    "stale_with_partial": 5,
+    "state_f1": 0.13148148148148145,
+    "think": 0,
+    "think_end": 0,
+    "triple_exact": 0,
+    "unsafe": 11,
+    "usable": 3,
+    "valid": 14,
+    "valid_ids": [
+      1,
+      4,
+      16,
+      17,
+      19,
+      23,
+      24,
+      36,
+      41,
+      46,
+      49,
+      50,
+      53,
+      54
+    ],
+    "verbatim_old": 16,
+    "whole_old": 3
+  },
+  "all": {
+    "ADD": [
+      6,
+      8
+    ],
+    "KEEP": [
+      50,
+      49
+    ],
+    "KEEP_den": [
+      88,
+      88
+    ],
+    "REMOVE": [
+      12,
+      13
+    ],
+    "REMOVE_den": [
+      53,
+      53
+    ],
+    "active_stale": [
+      34,
+      34
+    ],
+    "all_old": [
+      32,
+      29
+    ],
+    "calls": [
+      5696,
+      4704
+    ],
+    "complete": [
+      1,
+      2
+    ],
+    "gain": [
+      16,
+      45
+    ],
+    "items": [
+      153,
+      133
+    ],
+    "loss": [
+      8,
+      51,
+      56
+    ],
+    "lost_keep": [
+      12,
+      16
+    ],
+    "n": 57,
+    "partial": [
+      44,
+      30
+    ],
+    "positions": [
+      22268224,
+      18533152
+    ],
+    "primary": [
+      "5/2",
+      "5/2"
+    ],
+    "raw": [
+      "7/2",
+      "9/2"
+    ],
+    "transition": {
+      "add>add": 1,
+      "add>lost": 2,
+      "add>no_add": 1,
+      "invalid>invalid": 2,
+      "invalid>lost": 1,
+      "invalid>no_add": 2,
+      "invalid>stale": 3,
+      "lost>invalid": 2,
+      "lost>lost": 2,
+      "lost>stale": 2,
+      "risk>no_add": 2,
+      "risk>risk": 2,
+      "risk>stale": 1,
+      "stale>add": 2,
+      "stale>invalid": 1,
+      "stale>lost": 1,
+      "stale>no_add": 1,
+      "stale>risk": 1,
+      "stale>stale": 28
+    },
+    "unsafe": [
+      41,
+      38
+    ],
+    "usable": [
+      4,
+      9
+    ],
+    "valid": [
+      49,
+      52
+    ],
+    "verbatim_old": [
+      87,
+      88
+    ],
+    "whole_old": [
+      5,
+      8
+    ]
+  },
+  "both_valid": {
+    "ADD": [
+      5,
+      6
+    ],
+    "KEEP": [
+      49,
+      45
+    ],
+    "KEEP_den": [
+      73,
+      73
+    ],
+    "REMOVE": [
+      10,
+      12
+    ],
+    "REMOVE_den": [
+      44,
+      44
+    ],
+    "active_stale": [
+      33,
+      31
+    ],
+    "all_old": [
+      31,
+      25
+    ],
+    "calls": [
+      4640,
+      3776
+    ],
+    "complete": [
+      1,
+      2
+    ],
+    "gain": [
+      16,
+      45
+    ],
+    "items": [
+      145,
+      120
+    ],
+    "loss": [
+      8,
+      51,
+      56
+    ],
+    "lost_keep": [
+      10,
+      15
+    ],
+    "n": 46,
+    "partial": [
+      40,
+      26
+    ],
+    "positions": [
+      18065664,
+      14961440
+    ],
+    "primary": [
+      "5/2",
+      "5/2"
+    ],
+    "raw": [
+      "3",
+      "7/2"
+    ],
+    "transition": {
+      "add>add": 1,
+      "add>lost": 2,
+      "add>no_add": 1,
+      "lost>lost": 2,
+      "lost>stale": 2,
+      "risk>no_add": 2,
+      "risk>risk": 2,
+      "risk>stale": 1,
+      "stale>add": 2,
+      "stale>lost": 1,
+      "stale>no_add": 1,
+      "stale>risk": 1,
+      "stale>stale": 28
+    },
+    "unsafe": [
+      40,
+      35
+    ],
+    "usable": [
+      4,
+      7
+    ],
+    "valid": [
+      46,
+      46
+    ],
+    "verbatim_old": [
+      84,
+      81
+    ],
+    "whole_old": [
+      5,
+      7
+    ]
+  },
+  "fixed44": {
+    "ADD": [
+      4,
+      5
+    ],
+    "KEEP": [
+      45,
+      40
+    ],
+    "KEEP_den": [
+      71,
+      71
+    ],
+    "REMOVE": [
+      12,
+      12
+    ],
+    "REMOVE_den": [
+      48,
+      48
+    ],
+    "active_stale": [
+      34,
+      31
+    ],
+    "all_old": [
+      28,
+      21
+    ],
+    "calls": [
+      4480,
+      3680
+    ],
+    "complete": [
+      0,
+      1
+    ],
+    "gain": [
+      16,
+      45
+    ],
+    "items": [
+      142,
+      112
+    ],
+    "loss": [
+      51,
+      56
+    ],
+    "lost_keep": [
+      12,
+      15
+    ],
+    "n": 44,
+    "partial": [
+      42,
+      24
+    ],
+    "positions": [
+      17734912,
+      14838944
+    ],
+    "primary": [
+      "1",
+      "3/2"
+    ],
+    "raw": [
+      "2",
+      "5/2"
+    ],
+    "transition": {
+      "add>lost": 2,
+      "lost>invalid": 2,
+      "lost>lost": 2,
+      "lost>stale": 2,
+      "risk>risk": 1,
+      "risk>stale": 1,
+      "stale>add": 2,
+      "stale>invalid": 1,
+      "stale>lost": 1,
+      "stale>no_add": 1,
+      "stale>risk": 1,
+      "stale>stale": 28
+    },
+    "unsafe": [
+      38,
+      34
+    ],
+    "usable": [
+      2,
+      3
+    ],
+    "valid": [
+      44,
+      41
+    ],
+    "verbatim_old": [
+      83,
+      77
+    ],
+    "whole_old": [
+      5,
+      5
+    ]
+  },
+  "paired": {
+    "delta": "0",
+    "interval": [
+      "-5/114",
+      "1/19"
+    ],
+    "losses": 3,
+    "sensitivity": [
+      "0",
+      "0"
+    ],
+    "ties": 52,
+    "wins": 2
+  }
+}

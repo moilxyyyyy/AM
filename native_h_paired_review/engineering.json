@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "prompt": 7019654,
+    "answer": 202717,
+    "eos": 1876,
+    "micros": 3708,
+    "exposures": 3708,
+    "signal": 3670,
+    "both": 1876,
+    "tokens": 14433636,
+    "all_answer": 34
+  },
+  "paired_full_unchanged": 432,
+  "ppm": {
+    "prompt": 971663,
+    "answer": 28075,
+    "eos": 262
+  },
+  "B_range": [
+    58723,
+    67714
+  ],
+  "control": 57,
+  "eval_calls": 4704,
+  "positions": 18533152,
+  "total": 8412,
+  "seconds": [
+    6816,
+    2446
+  ],
+  "independent_private_replay": false
+}
