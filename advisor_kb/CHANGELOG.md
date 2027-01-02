@@ -1,5 +1,10 @@
 # 知识库变更
 
+## KB-20270102-03 · 2027-01-02 北京时间
+
+PAIRED 同源对照已终审，安全新增覆盖未见净增益。保留修订材料，暂停扩训。[任务书](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/TASK.md) · [结果](https://github.com/moilxyyyyy/AM/tree/0aa8b1b7844ab25e76e5470cdf642e8f73e8b9af/experiment_artifacts/native_h_paired) · [首封](https://github.com/moilxyyyyy/AM/commit/6b9d39d20460ba5e2523c5f18d6de34606f73aa9) · [终审](https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/sources.csv) · [转移](https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/transitions.txt)。REF=DOC ae8d89b348 → TIP 0aa8b1b784 → 首封 6b9d39d204 → 终审 0d42a332a6。公开验收、历史复用、独立掩码和分母重建、首封回读与双路复算通过。3708+4704 次前向，6816+2446 秒。现场私有数值、权重及设备未独立复验。单顾问、非盲、单种子、内层开发、S_assumed。正文归一份额下降，位置配对不保证语义和 dropout 一致，不能证明等效或单因归责。仅复审既有交付。未授权新实验、训练、推理、GPU 或派发 Cursor。第 6 节不变。
+
+
 ## KB-20270102-02 · 2027-01-02 北京时间
 
 长期研究顾问冻结 NATIVE_H_PAIRED_01。[正式任务书](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/TASK.md) · [CPU 验收](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/CPU.txt) · [运行入口](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/runner.py) · [历史与掩码](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/paired.py)。唯一主要比较为修订目标 PAIRED 减历史原 INTACT。固定历史 57 组输出和首封，0B 主分合计 5/2，均值 5/114。只训练 309 个 H 原来源的修订版。3708 微批、228 步，配对 q、提示、共同正文相对位置和 EOS，按新 B 归一。只评第 228 步的 57 请求。训练 6 小时、生成 8 小时，最多 40188 次顶层前向。仅在用户转交后由 Cursor 按任务书执行一次新臂训练及末步生成。顾问不自行派发、不运行模型，不追加算力、旧臂、种子或其他实验。第 6 节原字节不变。

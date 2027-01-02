@@ -67,3 +67,13 @@
 ## 同源配对单臂冻结
 
 2027-01-02。paired 修订目标单臂方案已冻结并回读，待用户转交，现场状态未知。[正式任务书](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/TASK.md) · [CPU 验收](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/CPU.txt) · [运行入口](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/runner.py) · [历史与掩码](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/paired.py)。唯一主要比较为修订目标 PAIRED 减历史原 INTACT。固定历史 57 组输出和首封，0B 主分合计 5/2，均值 5/114。只训练 309 个 H 原来源的修订版。3708 微批、228 步，配对 q、提示、共同正文相对位置和 EOS，按新 B 归一。只评第 228 步的 57 请求。训练 6 小时、生成 8 小时，最多 40188 次顶层前向。历史 118 文件已锁，57 输出与判读绑定、独立噪声、计数、合成损失和 54 个变异验证通过。首个真实前向前须核旧基座和初始 LoRA 张量摘要，不从旧末步续训。真实 PyTorch、分词复建、GPU 及新模型效果待现场。单种子、非盲，位置配对不代表事实或 dropout 完全相同。复用失败停审，不能自行重跑对照。
+
+## 2027-01-02 · PAIRED 同源终审
+
+**PAIRED 同源对照已终审，安全新增覆盖未见净增益。保留修订材料，暂停扩训。** [任务书](https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/TASK.md) · [结果](https://github.com/moilxyyyyy/AM/tree/0aa8b1b7844ab25e76e5470cdf642e8f73e8b9af/experiment_artifacts/native_h_paired) · [首封](https://github.com/moilxyyyyy/AM/commit/6b9d39d20460ba5e2523c5f18d6de34606f73aa9) · [终审](https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/REVIEW.md) · [逐来源](https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/sources.csv) · [转移](https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/transitions.txt)
+
+唯一主要比较 PAIRED 减历史 INTACT，57 组等权均为 2.5/57（4.39%），差 0.00 个百分点，2 胜 52 平 3 负，描述区间 −4.39 至 +5.26。512 种共同解释不变。旧→新有效 49→52，完整新增 6→8/104，保留 50→49/88，退休 12→13/53，风险 41→38/57。固定旧有效有撤旧义务的 44 组，退休均 12/48，保留 45→40/71，新版 3 组无效。16、45 转好，8、51、56 回退。
+
+REF=DOC ae8d89b348 → TIP 0aa8b1b784 → 首封 6b9d39d204 → 终审 0d42a332a6。公开验收、历史复用、独立掩码和分母重建、首封回读与双路复算通过。3708+4704 次前向，6816+2446 秒。现场私有数值、权重及设备未独立复验。单顾问、非盲、单种子、内层开发、S_assumed。正文归一份额下降，位置配对不保证语义和 dropout 一致，不能证明等效或单因归责。
+
+建议先讨论零前向核查同型示范覆盖与局部更新，聚焦持续残留、连带误删及真正替换。按需查历史差分和定位工作，避免重复干预。仅复审既有交付。未授权新实验、训练、推理、GPU 或派发 Cursor。

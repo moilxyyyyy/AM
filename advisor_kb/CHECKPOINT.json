@@ -1,14 +1,14 @@
 {
-  "record": "KB-20270102-02",
+  "record": "KB-20270102-03",
   "as_of": "2027-01-02 Asia/Shanghai",
   "knowledge_branch": "advisor/research-knowledge",
-  "previous_knowledge_commit": "4ef93af15a94c59bfdca5f081dba852cf3ce6f00",
+  "previous_knowledge_commit": "b599072c0b866d10c5a25ade346bad9e8f3258a6",
   "project": "DLM as Generative Memory",
-  "resume": "paired 修订目标单臂方案已冻结并回读，待用户转交，现场状态未知。",
+  "resume": "PAIRED 同源对照已终审，安全新增覆盖未见净增益。保留修订材料，暂停扩训。",
   "repository": "https://github.com/moilxyyyyy/AM",
   "pending_review": false,
   "assigned_to": "长期研究顾问",
-  "next_question": "收到回执后解析 research/native-h-paired-01，核 REF、实际 DOC、TIP、5 文件和预算。先核历史复用及真实配对，再对打散新队列逐条首封、回读，最后与旧判双路复算。",
+  "next_question": "建议先讨论零前向核查同型示范覆盖与局部更新，聚焦持续残留、连带误删及真正替换。按需查历史差分和定位工作，避免重复干预。",
   "new_experiment_authorized": false,
   "do_not_repeat": [
     "第一阶段只读前向与整套复审",
@@ -27,7 +27,8 @@
     "已封存的 309 条 H 修订及整套审计",
     "修订预检的冻结与 CPU 准备，已完成分词时不得因交付故障重分词",
     "修订预检现场分词及双路复审，勿以重跑原 BASE 替代历史绑定",
-    "paired 方案冻结，历史 INTACT 与 BASE 训练生成，任何有 started 或进度不明的真实调用"
+    "paired 方案冻结，历史 INTACT 与 BASE 训练生成，任何有 started 或进度不明的真实调用",
+    "PAIRED 本轮训练、生成、57 票首封与整套双路复审"
   ],
   "limits": [
     "旧长度轮语义原件缺失",
@@ -37,7 +38,7 @@
   "read_on_demand": "INDEX.md",
   "maintenance": "MAINTENANCE.md",
   "handoff": "HANDOFF.md",
-  "handoff_sha256": "e3e1c1877e6a1f561328cfeba024882e9a1706e1c76fe71287233a08d0fd9e63",
+  "handoff_sha256": "8f854cec8c5d5500858f4f93ce3760e52a2c24ddec8cf50be9c759cc5dae0bc4",
   "collaboration_sha256": "98336c0af282022c019e11cf26683ae6694e55695ddd8534a58cd070490c6867",
   "previous_study": {
     "study": "MEMORY_VALUE_GENERATION_01",
@@ -71,7 +72,7 @@
       "审计 checkpoints.json 中 DRAFT 仅记录首封前的分批状态"
     ]
   },
-  "authorization_scope": "仅在用户转交后由 Cursor 按任务书执行一次新臂训练及末步生成。顾问不自行派发、不运行模型，不追加算力、旧臂、种子或其他实验。",
+  "authorization_scope": "仅复审既有交付。未授权新实验、训练、推理、GPU 或派发 Cursor。",
   "phase2_authorized": false,
   "phase1": {
     "study": "MEMORY_OPENING_01",
@@ -116,7 +117,7 @@
     }
   },
   "discussion_only": {
-    "priority": "等待 paired 单臂结果并独立复审",
+    "priority": "建议先讨论零前向核查同型示范覆盖与局部更新，聚焦持续残留、连带误删及真正替换。按需查历史差分和定位工作，避免重复干预。",
     "source": "CURRENT_STATE.md",
     "full_context_sources": 32,
     "role_preserving_suffix_swaps": 19,
@@ -267,7 +268,9 @@
     "research/native-h-repair-preflight-ready": "a9dabd078fa666bbc56b40b3e37ba01a745e50c5",
     "research/native-h-repair-preflight": "1346b7379b3f457358f2a5d224b412265e1e25a2",
     "audit/native-h-repair-preflight": "070e4aee41c74fe9bfad4e6be7c8790af6008a62",
-    "research/native-h-paired-01-ready": "ae8d89b348b17ea161d12c4279efa7578bc01372"
+    "research/native-h-paired-01-ready": "ae8d89b348b17ea161d12c4279efa7578bc01372",
+    "research/native-h-paired-01": "0aa8b1b7844ab25e76e5470cdf642e8f73e8b9af",
+    "audit/native-h-paired-01-advisor": "0d42a332a6ed5cae5762b60a7956474bd147bd01"
   },
   "native_h_stage0": {
     "study": "NATIVE_H_STAGE0",
@@ -611,11 +614,11 @@
     }
   },
   "study": "NATIVE_H_PAIRED_01",
-  "review_status": "FIELD_PENDING",
-  "verdict": "DESIGN_FROZEN",
-  "stage": "WAIT_FIELD",
+  "review_status": "COMPLETE",
+  "verdict": "HOLD_EXPANSION",
+  "stage": "RESEARCH_DISCUSSION",
   "ref": "ae8d89b348b17ea161d12c4279efa7578bc01372",
-  "tip": null,
+  "tip": "0aa8b1b7844ab25e76e5470cdf642e8f73e8b9af",
   "task": "https://github.com/moilxyyyyy/AM/blob/ae8d89b348b17ea161d12c4279efa7578bc01372/native_h_paired/TASK.md",
   "task_sha256": "a6d3620122ee66028da1582273d65738aff4dac2fd4816889a583640e341064e",
   "result_branch": "research/native-h-paired-01",
@@ -638,5 +641,110 @@
     "code_sha256": "98345ea69903f29e9c22d383ae61887ccc736577c111a3eaf3706dfa2276b744",
     "cpu_negative": 54,
     "advisor_model_calls": 0
+  },
+  "doc": "ae8d89b348b17ea161d12c4279efa7578bc01372",
+  "audit": "0d42a332a6ed5cae5762b60a7956474bd147bd01",
+  "first_seal": "6b9d39d20460ba5e2523c5f18d6de34606f73aa9",
+  "report": "https://github.com/moilxyyyyy/AM/blob/0d42a332a6ed5cae5762b60a7956474bd147bd01/native_h_paired_review/REVIEW.md",
+  "result": {
+    "manifest_sha256": "bfb05c77f0828d83c9df7ae951f212d67cf8664ebd8f87d8b758413b220065b0",
+    "labels_sha256": "fa7e4eafa37e3787759042496cfdf756e1880c0b10270154762243e5b239a493",
+    "audit_manifest_sha256": "2295eec90f72e7bb72ab58c67a2184278f6df46c8d4880d7540d269d6c81c940",
+    "public_replay": true,
+    "private_reverified": false,
+    "dual": true,
+    "train_calls": 3708,
+    "eval_calls": 4704,
+    "eval_positions": 18533152,
+    "seconds": [
+      6816,
+      2446
+    ],
+    "adapter": "1386fbb8de3e1bb6216df60f2a0fd209cb0a1f4051c5bfecfdd48b6cd840c7c4",
+    "pairs": 57,
+    "primary": "PAIRED - INTACT",
+    "effect": {
+      "delta": "0",
+      "interval": [
+        "-5/114",
+        "1/19"
+      ],
+      "losses": 3,
+      "sensitivity": [
+        "0",
+        "0"
+      ],
+      "ties": 52,
+      "wins": 2
+    },
+    "ordering": [
+      "INTACT",
+      "PAIRED"
+    ],
+    "full": {
+      "valid": [
+        49,
+        52
+      ],
+      "primary": [
+        "5/2",
+        "5/2"
+      ],
+      "ADD": [
+        6,
+        8
+      ],
+      "KEEP": [
+        50,
+        49
+      ],
+      "REMOVE": [
+        12,
+        13
+      ],
+      "unsafe": [
+        41,
+        38
+      ],
+      "complete": [
+        1,
+        2
+      ],
+      "gain": [
+        16,
+        45
+      ],
+      "loss": [
+        8,
+        51,
+        56
+      ]
+    },
+    "fixed44": {
+      "valid": [
+        44,
+        41
+      ],
+      "ADD": [
+        4,
+        5
+      ],
+      "KEEP": [
+        45,
+        40
+      ],
+      "REMOVE": [
+        12,
+        12
+      ],
+      "active_stale": [
+        34,
+        31
+      ],
+      "lost_keep": [
+        12,
+        15
+      ]
+    }
   }
 }
