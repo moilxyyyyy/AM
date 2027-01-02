@@ -1,0 +1,4 @@
+{"state": "DRAFT", "done": 16, "next": 17, "sha256": "cb578894de549037284cccab9c57b937b618cf443273a43758b58e9b82276a8f", "known_arm": true, "exceptions": []}
+{"state": "DRAFT", "done": 33, "next": 34, "sha256": "15a760c19859ad15215257c36a1fc9457d25ab3459ce600949eb31cf4c1f752a", "known_arm": true, "exceptions": []}
+{"state": "DRAFT", "done": 49, "next": 50, "sha256": "50a2918be09297b469c75392c6afd1f6ffd2505dc1ed38c57365da383d7affc0", "known_arm": true, "exceptions": []}
+{"state": "DRAFT", "done": 57, "next": null, "sha256": "ad0856b790c128d4369325d4bfd8cbdd20c1db2c5051652c851dca48474df50c", "known_arm": true, "exceptions": []}
