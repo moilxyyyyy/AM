@@ -1,0 +1,5 @@
+PASS synthetic two-block counter, EOS trim and journal
+PASS historical arm 57/57 sum=5/2; identity score; 309 x 12 / 228; independent mask oracle; same training loop + init gate
+PASS synthetic CE, AdamW, gradient, variable decoding bridge, cold CLI and private/public transfer
+MUTATIONS 54 vote_rebind missing_vote train_warm_start initial frozen old_adapter full history noise sources ref doc generator task lr denom mask_tape wrong_micros bad_norm old_checkpoint wrong_final cap_train cap_eval temperature backend reuse drop dup request_control request_prefix request_uid request_model request_arm request_seq position stop partial_block queue_seq gapped_meter wrong_base wrong_init same_length_answer internal_eos mask_leak same_length_prompt eos_pair q_pair batch_order train_call one_more positions_cap clock resigned_private extra
+MODEL_FORWARDS=0 REAL_TORCH_AND_CUDA=FIELD_PENDING
